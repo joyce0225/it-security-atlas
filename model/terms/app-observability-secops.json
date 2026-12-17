@@ -1,0 +1,918 @@
+[
+  {
+    "id": "rest-openapi",
+    "name": "REST APIs, OpenAPI & BOLA / IDOR",
+    "aliases": ["REST", "OpenAPI", "Swagger", "BOLA", "IDOR"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "REST API",
+    "trendTier": "high",
+    "bridgeUrgency": 93,
+    "tags": ["api", "bola", "idor", "owasp-api1", "openapi"],
+    "glossary": "Resource-oriented HTTP/JSON APIs described by machine-readable OpenAPI contracts—where Broken Object Level Authorization (BOLA/IDOR, changing `/invoices/104` to `/invoices/105`) remains the #1 API vulnerability globally.",
+    "firstPrinciples": {
+      "whyItExists": "Standard HTTP verbs (`GET/POST/PUT/DELETE`), stateless URIs, and JSON make REST universal across browsers, mobile apps, and microservices.",
+      "howItWorks": "Clients send authenticated HTTP requests with resource IDs in URL paths/queries. The backend MUST verify BOTH (1) Authentication ('is the JWT valid?') AND (2) Object Authorization ('does THIS caller own invoice #105?').",
+      "mentalModel": "HTTP Request `/orders/{id}` + JWT -> AuthN (Valid User?) -> AuthZ (Does `order.tenantId === jwt.tenantId`?) -> Filtered Response DTO",
+      "trustBoundary": "Every resource ID in a URL, query param, or JSON body is attacker-controlled! Predictable auto-increment integers plus missing per-object ownership checks turn any authenticated account into a full database scraper."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "BOLA/IDOR (`GET /api/users/102`), Broken Function Level Authorization (regular user calling `DELETE /api/admin/users/5`), Mass Assignment (`{\"isAdmin\": true}`), and Excessive Data Exposure returning raw DB models.",
+      "abuseModes": [
+        "Iterating `/api/v1/documents/1000..9999` with a valid low-privilege JWT to scrape every customer's records (BOLA)",
+        "Sending extra unexpected JSON fields (`role: 'admin'`, `balance: 99999`) to a `PATCH /profile` handler that spreads `req.body` into the ORM",
+        "Discovering undocumented admin or beta endpoints via exposed Swagger/OpenAPI JSON files"
+      ],
+      "telemetry": [
+        "Sequential ID enumeration spikes (one user hitting hundreds of distinct object IDs with 403/200 responses)",
+        "OpenAPI contract drift alerts comparing live gateway routes against documented specs"
+      ],
+      "frameworks": ["OWASP API1:2023 (BOLA)", "OWASP API3:2023 (BOPLA)", "OWASP API5:2023 (BFLA)"],
+      "questionsForEngineers": [
+        "Is tenant/owner scoping enforced centrally in our repository/ORM/RLS layer rather than hoping every route remembers an `if` check?",
+        "Do we write automated negative authorization unit tests proving User A receives 403/404 on User B's object ID?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Enforce object/tenant ownership structurally inside data-access queries (`WHERE id = $1 AND tenant_id = $2` or PostgreSQL RLS)—never rely solely on random UUIDs as security",
+        "Validate request bodies against strict allowlisted DTO schemas (stripping unknown fields) and return explicit response projections (never `res.json(dbUser)`)",
+        "Add automated cross-tenant negative tests in CI for every single API endpoint"
+      ],
+      "antiPattern": "Fetching `Order.findById(req.params.id)` after checking `if (req.user)` without verifying `order.userId === req.user.id`",
+      "securePattern": "Scoped query `WHERE id = $1 AND tenant_id = $2` + strict Zod input/output DTOs + automated BOLA regression tests",
+      "snippet": "// Scope EVERY read/write directly to authenticated tenantId + userId\nconst order = await db.query(\n  'SELECT id, total, status FROM orders WHERE id = $1 AND tenant_id = $2',\n  [req.params.id, req.auth.tenantId]\n);"
+    },
+    "prerequisites": ["jwt", "relational-sql"],
+    "related": ["api-gateway", "graphql", "grpc-protobuf", "owasp-frameworks"],
+    "confusedWith": [
+      {
+        "termId": "graphql",
+        "distinction": "REST exposes distinct URL endpoints per resource; GraphQL exposes a single `/graphql` endpoint where clients compose custom nested queries against a typed graph schema."
+      }
+    ],
+    "repos": [
+      { "name": "OAI/OpenAPI-Specification", "url": "https://github.com/OAI/OpenAPI-Specification", "why": "Standard machine-readable contract format for REST APIs and schema validation" },
+      { "name": "schemathesis/schemathesis", "url": "https://github.com/schemathesis/schemathesis", "why": "Property-based automated API fuzzer testing OpenAPI and GraphQL endpoints for bugs & crashes" }
+    ],
+    "articles": [
+      { "title": "OWASP API1:2023 Broken Object Level Authorization (BOLA)", "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/", "source": "OWASP" },
+      { "title": "OWASP REST Security Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html", "source": "OWASP" }
+    ]
+  },
+  {
+    "id": "graphql",
+    "name": "GraphQL Schemas, Introspection & Query-Depth Attacks",
+    "aliases": ["GraphQL", "Introspection", "Batching Attack", "Query Complexity"],
+    "layer": "app-observability-secops",
+    "difficulty": "intermediate",
+    "trendKeyword": "GraphQL",
+    "trendTier": "high",
+    "bridgeUrgency": 82,
+    "tags": ["api", "graphql", "dos", "authorization"],
+    "glossary": "A strongly typed query language over a single HTTP endpoint allowing clients to request exact nested fields across connected objects—shifting query shape control from server to client.",
+    "firstPrinciples": {
+      "whyItExists": "Eliminates REST over-fetching and multi-roundtrip waterfalls for complex UIs by letting the client ask for precisely the graph slice it needs in one request.",
+      "howItWorks": "The server parses a client's GraphQL query string against a typed SDL schema, executes nested resolver functions for each requested field, and returns matching JSON—always as HTTP `200 OK` even on partial errors!",
+      "mentalModel": "Client Query String -> [Persisted Query / Depth & Complexity Gate] -> Typed Resolver Tree (Per-Field AuthZ!) -> JSON",
+      "trustBoundary": "Because clients dictate query shape, cyclic schemas (`author { posts { author { ... } } }`), alias batching (`a1: login(...) a2: login(...)`), and field-level authz gaps on nested edges break naive REST-era WAFs and rate limiters."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unbounded query depth / circular nested DoS, alias-based brute-force batching bypassing HTTP request-count rate limits (1 HTTP POST = 500 login attempts!), production introspection leaking hidden admin types, and nested-field BOLA.",
+      "abuseModes": [
+        "GraphQL Alias Batching sending 500 OTP/password guesses inside ONE single HTTP POST to bypass IP rate limits",
+        "Deeply nested circular query crashing the backend server CPU/DB in a single tiny payload",
+        "Accessing a forbidden field (`user.ssn`) by reaching `User` through a secondary nested edge (`comment.author.ssn`) that lacked field-level authorization"
+      ],
+      "telemetry": [
+        "GraphQL operation name, query complexity cost score, resolver error codes (don't rely on HTTP 200 status!), and alias count metrics",
+        "Persisted-query rejection logs"
+      ],
+      "frameworks": ["OWASP GraphQL Security Cheat Sheet", "OWASP API Security Top 10"],
+      "questionsForEngineers": [
+        "Are query depth, alias count, AND complexity cost budgets enforced—or better yet, Persisted Queries (allowlist of known query hashes) in production?",
+        "Is authorization enforced inside the domain/business layer (not just top-level resolvers) so nested edges cannot leak private fields?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use Persisted Queries (allowlisted query SHA-256 hashes) in production for first-party apps; for public GraphQL, enforce strict max depth, max aliases, and complexity cost limits",
+        "Disable Introspection and GraphiQL playgrounds in production unless intentionally public",
+        "Enforce authorization in the shared business/service layer called by ALL resolvers—never solely on root query entrypoints"
+      ],
+      "antiPattern": "Exposing unrestricted `/graphql` with Introspection enabled, zero depth/alias caps, and HTTP-only rate limiting",
+      "securePattern": "Persisted Queries (or strict depth/alias/cost limits) + centralized business-layer authz + disabled prod introspection + per-operation telemetry",
+      "snippet": "// Enforce hard query depth, alias, and complexity limits before execution\nvalidationRules: [depthLimit(6), maxAliasesRule(10), costLimitRule(1000)]"
+    },
+    "prerequisites": ["rest-openapi"],
+    "related": ["api-gateway", "owasp-frameworks"],
+    "confusedWith": [
+      {
+        "termId": "rest-openapi",
+        "distinction": "REST fixes endpoint query shapes on the server; GraphQL lets clients dynamically query nested object graphs over one endpoint, requiring query cost/depth guards and field-level authz."
+      }
+    ],
+    "repos": [
+      { "name": "graphql/graphql-js", "url": "https://github.com/graphql/graphql-js", "why": "Reference JavaScript implementation of the GraphQL specification" },
+      { "name": "dolevf/graphql-cop", "url": "https://github.com/dolevf/graphql-cop", "why": "Open-source security auditor testing GraphQL endpoints for introspection, batching, and depth flaws" }
+    ],
+    "articles": [
+      { "title": "OWASP GraphQL Security Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html", "source": "OWASP" },
+      { "title": "Apollo GraphQL Production Security Checklist", "url": "https://www.apollographql.com/docs/graphos/platform/security/overview", "source": "Apollo Docs" }
+    ]
+  },
+  {
+    "id": "grpc-protobuf",
+    "name": "gRPC, Protocol Buffers & HTTP/2",
+    "aliases": ["gRPC", "Protobuf", "HTTP/2", "RPC"],
+    "layer": "app-observability-secops",
+    "difficulty": "intermediate",
+    "trendKeyword": "gRPC",
+    "trendTier": "high",
+    "bridgeUrgency": 78,
+    "tags": ["rpc", "protobuf", "microservices", "http2"],
+    "glossary": "A high-performance, strongly typed binary Remote Procedure Call framework using Protocol Buffers (`.proto`) over multiplexed HTTP/2 streams—dominant for internal microservice, Kubernetes, and AI inference communication.",
+    "firstPrinciples": {
+      "whyItExists": "Parsing verbose JSON over HTTP/1.1 wastes CPU and breaks silently when fields change; binary Protobuf schemas compile into strongly typed client/server stubs with bidirectional HTTP/2 streaming.",
+      "howItWorks": "Services define RPC methods and typed messages in `.proto` files -> `protoc`/`buf` generates code -> binary frames stream over HTTP/2 with metadata headers (JWT/mTLS) enforced by gRPC interceptors.",
+      "mentalModel": ".proto Schema -> Generated Client Stub --[Binary Protobuf over HTTP/2 + mTLS/JWT Metadata]--> Server Interceptor -> Handler",
+      "trustBoundary": "Unauthenticated plaintext internal gRPC (`insecure.NewCredentials()`), exposed gRPC Server Reflection revealing every internal admin RPC, and oversized Protobuf payloads causing memory exhaustion."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Plaintext internal gRPC lacking mTLS/auth interceptors, enabled gRPC Server Reflection exposing internal APIs, missing per-RPC method authorization, and HTTP/2 Rapid Reset / message-size DoS.",
+      "abuseModes": [
+        "Using `grpcurl` against an internal service with Server Reflection enabled to enumerate and call unauthenticated admin RPCs",
+        "Skipping security scanners/WAFs that fail to parse binary Protobuf payloads over HTTP/2",
+        "Exploiting missing `MaxRecvMsgSize` or HTTP/2 stream-reset limits to crash microservice memory"
+      ],
+      "telemetry": [
+        "gRPC interceptor OTel spans recording `rpc.service`, `rpc.method`, caller SPIFFE/JWT identity, and `rpc.grpc.status_code`",
+        "Audit checks for `PERMISSION_DENIED` / `UNAUTHENTICATED` spikes"
+      ],
+      "frameworks": ["gRPC Authentication & Security Guide", "OWASP API Security Top 10"],
+      "questionsForEngineers": [
+        "Do ALL gRPC servers require TLS/mTLS + a default-deny authz interceptor (rather than opting individual RPC methods in)?",
+        "Is gRPC Server Reflection disabled in production and `MaxRecvMsgSize` explicitly bounded?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Never use `grpc.WithTransportCredentials(insecure.NewCredentials())` in production—enforce mTLS or TLS + per-RPC JWT metadata validation via a global unary/stream interceptor",
+        "Disable gRPC Server Reflection in production environments and set explicit `MaxRecvMsgSize` + per-RPC deadlines",
+        "Validate Protobuf fields declaratively with `protovalidate` rules before business logic runs"
+      ],
+      "antiPattern": "Running internal gRPC in plaintext with Server Reflection on and forgetting auth checks on a newly added RPC method",
+      "securePattern": "mTLS + default-deny authz interceptor + `protovalidate` schemas + bounded message sizes + disabled prod reflection",
+      "snippet": "// Go gRPC server: enforce TLS, bounded message size, and global auth interceptor\nsrv := grpc.NewServer(\n  grpc.Creds(mtlsCreds),\n  grpc.MaxRecvMsgSize(4*1024*1024),\n  grpc.UnaryInterceptor(requireAuthzInterceptor),\n)"
+    },
+    "prerequisites": ["mtls", "rest-openapi"],
+    "related": ["service-mesh", "opentelemetry", "quic-http3"],
+    "confusedWith": [
+      {
+        "termId": "rest-openapi",
+        "distinction": "REST uses human-readable JSON over HTTP verbs suited for public web APIs; gRPC uses compact binary Protobuf over HTTP/2 optimized for typed internal service-to-service RPC and streaming."
+      }
+    ],
+    "repos": [
+      { "name": "grpc/grpc", "url": "https://github.com/grpc/grpc", "why": "CNCF high-performance open-source universal RPC framework" },
+      { "name": "fullstorydev/grpcurl", "url": "https://github.com/fullstorydev/grpcurl", "why": "Command-line tool (like curl for gRPC) essential for inspecting and testing gRPC services" }
+    ],
+    "articles": [
+      { "title": "gRPC Official Authentication Guide", "url": "https://grpc.io/docs/guides/auth/", "source": "gRPC Docs" },
+      { "title": "Buf Protobuf Security & Validation (protovalidate)", "url": "https://buf.build/docs/reference/protovalidate/", "source": "Buf Docs" }
+    ]
+  },
+  {
+    "id": "browser-security-model",
+    "name": "Browser Security Model (SOP, CORS, CSP, XSS & CSRF)",
+    "aliases": ["CORS", "CSP", "XSS", "CSRF", "Same-Origin Policy", "Cookies"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "Content Security Policy",
+    "trendTier": "mid",
+    "bridgeUrgency": 90,
+    "tags": ["web", "xss", "cors", "csp", "csrf"],
+    "glossary": "The browser's fundamental multi-tab isolation primitives: Same-Origin Policy (SOP) blocks cross-site reads, CORS selectively relaxes SOP, CSP restricts executable scripts/exfil origins, and HttpOnly/SameSite cookies protect sessions.",
+    "firstPrinciples": {
+      "whyItExists": "A user visits `bank.com` and `random-blog.net` in adjacent browser tabs simultaneously; without origin isolation, any malicious website could silently read your email or submit authenticated transfers.",
+      "howItWorks": "Origin = `(scheme, host, port)`. SOP blocks Site B from reading Site A's responses. Reflected/Stored XSS runs attacker JS INSIDE Site A's origin (game over for SOP!). Strict nonce-based CSP + context-aware escaping neutralizes XSS; `SameSite=Lax/Strict` + CSRF tokens defeat cross-site request forgery.",
+      "mentalModel": "Same-Origin Policy (Isolation Wall) + Strict CSP (Blocks Rogue Scripts) + HttpOnly/SameSite Cookies (Protects Sessions)",
+      "trustBoundary": "Reflecting arbitrary `Origin` headers with `Access-Control-Allow-Credentials: true` COMPLETELY destroys SOP! Using `dangerouslySetInnerHTML` / `innerHTML` with untrusted HTML/Markdown hands attackers full origin takeover."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "XSS (`innerHTML`, unescaped Markdown/LLM output, unsafe `javascript:` URLs), misconfigured CORS (`Access-Control-Allow-Origin: <reflected>` + `Credentials: true`), missing `HttpOnly`/`SameSite` session cookies, and third-party script supply chain (Magecart).",
+      "abuseModes": [
+        "Stored XSS stealing JWTs from `localStorage` or driving authenticated API calls directly inside the victim's browser",
+        "Wildcard/reflected CORS with `Allow-Credentials: true` letting any malicious site `fetch()` private authenticated API JSON",
+        "Compromised third-party analytics/chat `<script>` tag skimming payment forms (Magecart) when strict CSP/SRI is missing"
+      ],
+      "telemetry": [
+        "CSP Violation Reports (`report-to` / `Content-Security-Policy-Report-Only`) detecting attempted XSS or unauthorized script injections",
+        "Security header posture grades (CSP, HSTS, `X-Content-Type-Options`, `Cross-Origin-Opener-Policy`)"
+      ],
+      "frameworks": ["OWASP XSS Prevention Cheat Sheet", "W3C Content Security Policy Level 3"],
+      "questionsForEngineers": [
+        "Are session tokens stored in `HttpOnly; Secure; SameSite=Lax` cookies rather than `localStorage`?",
+        "Does our CORS config check an exact origin allowlist (never blind reflection), and are we deploying a strict nonce-based CSP?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use modern framework auto-escaping (React JSX, `textContent`) and sanitize any required HTML with DOMPurify + Trusted Types—NEVER pass untrusted strings to `innerHTML`",
+        "Store auth sessions in `HttpOnly; Secure; SameSite=Lax` cookies (not `localStorage`) and enforce exact CORS origin allowlists",
+        "Deploy a strict nonce-based CSP (`script-src 'nonce-...' 'strict-dynamic'; object-src 'none'; base-uri 'none'`) with reporting enabled"
+      ],
+      "antiPattern": "Setting `res.setHeader('Access-Control-Allow-Origin', req.headers.origin)` with `Allow-Credentials: true` and storing JWTs in `localStorage`",
+      "securePattern": "Exact CORS allowlist + `HttpOnly; Secure; SameSite=Lax` cookies + strict nonce CSP + DOMPurify on rich text",
+      "snippet": "Set-Cookie: __Host-session=<opaque>; HttpOnly; Secure; SameSite=Lax; Path=/\nContent-Security-Policy: default-src 'self'; script-src 'nonce-RANDOM' 'strict-dynamic'; object-src 'none'; base-uri 'none'"
+    },
+    "prerequisites": ["tls-13"],
+    "related": ["passkeys-webauthn", "websockets-sse", "owasp-frameworks", "rag"],
+    "confusedWith": [
+      {
+        "termId": "waf",
+        "distinction": "CORS/CSP/SOP are deterministic browser-enforced architectural security boundaries; a WAF is a server-side heuristic filter."
+      }
+    ],
+    "repos": [
+      { "name": "cure53/DOMPurify", "url": "https://github.com/cure53/DOMPurify", "why": "Battle-tested, audited HTML/SVG sanitizer preventing DOM XSS" },
+      { "name": "helmetjs/helmet", "url": "https://github.com/helmetjs/helmet", "why": "Standard Node.js middleware enforcing strict HTTP browser security headers" }
+    ],
+    "articles": [
+      { "title": "Google: Strict CSP Guide", "url": "https://csp.withgoogle.com/docs/strict-csp.html", "source": "Google Security" },
+      { "title": "MDN Same-Origin Policy & CORS Deep Dive", "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy", "source": "MDN Web Docs" }
+    ]
+  },
+  {
+    "id": "opentelemetry",
+    "name": "OpenTelemetry (Traces, Metrics & Logs)",
+    "aliases": ["OpenTelemetry", "OTel", "Distributed Tracing", "Observability"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "OpenTelemetry",
+    "trendTier": "mid",
+    "bridgeUrgency": 85,
+    "tags": ["observability", "telemetry", "tracing", "logging"],
+    "glossary": "The CNCF vendor-neutral standard and collector pipeline unifying distributed traces, structured logs, and metrics (including GenAI/agent spans)—serving both SRE reliability and Security forensic reconstruction.",
+    "firstPrinciples": {
+      "whyItExists": "In distributed microservices and multi-agent AI, a single user click spawns 15 hops across gateways, queues, and DBs; without one shared `trace_id` and neutral telemetry standard, both SRE debugging and incident forensics go blind.",
+      "howItWorks": "SDKs/auto-instrumentation inject a W3C `traceparent` header across HTTP/gRPC/Kafka hops, exporting OTLP logs, spans, and metrics to an OpenTelemetry Collector that redacts PII/secrets and routes to SIEM + observability backends.",
+      "mentalModel": "App / Gateway / AI Agent -> W3C `traceparent` -> OTel Collector [PII Scrub + Enrich] -> SRE Backend + Security SIEM",
+      "trustBoundary": "Accidentally capturing raw `Authorization` headers, cookies, or full PII bodies in OTel spans—OR leaving OTel Collector OTLP ports (`:4317/:4318`) unauthenticated so attackers forge/flood telemetry."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Missing `trace_id` correlation between WAF/API Gateway/DB/AI logs, sensitive tokens accidentally leaked into trace attributes, and log-injection / unauthenticated OTLP collectors.",
+      "abuseModes": [
+        "Harvesting live session cookies or customer PII dumped accidentally into OTel span attributes viewable by all developers",
+        "Blind-spot evasion: an attacker pivoting across microservices where logs aren't correlated by `trace_id` or `user.id`",
+        "Log flooding / telemetry denial-of-service burying active intrusion alerts under garbage OTLP traffic"
+      ],
+      "telemetry": [
+        "Unified W3C `trace_id` linking edge proxy -> auth -> microservice -> DB -> AI tool call in one timeline",
+        "OTel Collector drop/redaction processor metrics confirming zero secrets leak into log sinks"
+      ],
+      "frameworks": ["OpenTelemetry Semantic Conventions (incl. Security & GenAI)", "W3C Trace Context"],
+      "questionsForEngineers": [
+        "Does our OpenTelemetry Collector centrally scrub secrets/PII AND route security-relevant auth/audit events straight to our SIEM?",
+        "Does every security-sensitive log record include `trace_id`, authenticated `user.id`/`spiffe.id`, `source.ip`, and outcome?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Configure the OTel Collector's `redaction` / `transform` processor centrally to strip secrets, auth headers, and PII before export",
+        "Emit structured JSON logs correlated with W3C `trace_id`, `span_id`, authenticated actor ID, and authorization outcome",
+        "Authenticate OTLP ingestion endpoints with mTLS/bearer tokens and never expose Collector ports publicly"
+      ],
+      "antiPattern": "Printing unstructured `console.log('error happened')` without trace IDs—or logging full HTTP headers into Datadog",
+      "securePattern": "OTel SDK + W3C `traceparent` + Collector PII/secret redaction + dual-routing security audit spans to SIEM",
+      "snippet": "# OTel Collector processor redacting sensitive attributes before export\nprocessors:\n  attributes/scrub:\n    actions:\n      - key: http.request.header.authorization\n        action: delete"
+    },
+    "prerequisites": ["reverse-proxy-load-balancer"],
+    "related": ["siem-soar", "dlp-tokenization", "ai-gateway-guardrails", "incident-response-forensics"],
+    "confusedWith": [
+      {
+        "termId": "siem-soar",
+        "distinction": "OpenTelemetry is the instrumentation and neutral data pipeline collecting traces/metrics/logs; a SIEM is the security analytics & detection platform consuming and alerting on those logs."
+      }
+    ],
+    "repos": [
+      { "name": "open-telemetry/opentelemetry-collector", "url": "https://github.com/open-telemetry/opentelemetry-collector", "why": "Vendor-neutral CNCF telemetry proxy for receiving, redacting, and routing logs, traces, and metrics" },
+      { "name": "vectordotdev/vector", "url": "https://github.com/vectordotdev/vector", "why": "High-performance Rust observability and security log pipeline (ideal for SIEM pre-filtering)" }
+    ],
+    "articles": [
+      { "title": "OpenTelemetry Architecture & Concepts", "url": "https://opentelemetry.io/docs/concepts/", "source": "OpenTelemetry Docs" },
+      { "title": "W3C Trace Context Specification", "url": "https://www.w3.org/TR/trace-context/", "source": "W3C" }
+    ]
+  },
+  {
+    "id": "siem-soar",
+    "name": "SIEM, SOAR & Detection-as-Code",
+    "aliases": ["SIEM", "SOAR", "Detection as Code", "Sigma", "KQL"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "SIEM",
+    "trendTier": "high",
+    "bridgeUrgency": 91,
+    "tags": ["secops", "detection", "sigma", "kql", "automation"],
+    "glossary": "Security Information and Event Management (SIEM) aggregates and correlates security logs across cloud, identity, endpoints, and apps; Detection-as-Code manages alerting rules (Sigma/KQL/Python) in Git with CI unit tests, while SOAR automates enrichment and containment.",
+    "firstPrinciples": {
+      "whyItExists": "No individual log source tells the whole breach story; correlating an Entra ID anomalous sign-in + GitHub OIDC token mint + AWS S3 bulk read turns three faint whispers into one unmistakable high-fidelity alert.",
+      "howItWorks": "Log pipelines normalize events into a common schema (OCSF/ECS) -> ingested into lake/SIEM -> Git-tested detection rules (Sigma/KQL) run continuously -> high-confidence alerts trigger SOAR enrichment (asset owner, threat intel) and human/automated containment.",
+      "mentalModel": "Cloud/IdP/EDR/App Logs -> OCSF Normalization -> Detection-as-Code (Git + Tests) -> Correlated Alert -> SOAR Enrich & Contain",
+      "trustBoundary": "Alert fatigue (95% false positives cause SOC analysts to miss the real breach!), silent log ingestion failures ('log source stopped sending 3 weeks ago'), and over-privileged SOAR playbooks."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Broken/stale log collectors creating silent blind spots, untuned high-noise vendor rules burning out analysts, unnormalized timestamps/schemas breaking joins, and attackers disabling audit trails.",
+      "abuseModes": [
+        "Living-off-the-land attacks hiding effortlessly inside a SIEM drowning in 2,000 unactionable low-fidelity alerts per day",
+        "Disabling CloudTrail or endpoint log forwarding when no 'missing heartbeat / silent log source' watchdog exists",
+        "Over-broad SOAR auto-remediation playbooks tricked into locking out legitimate executives or shutting down prod DBs"
+      ],
+      "telemetry": [
+        "Log-source health heartbeats (alert immediately if CloudTrail, Entra ID, or EDR drops > 30% volume!)",
+        "Detection metrics: True Positive rate, Mean Time to Acknowledge/Contain (MTTA/MTTC), and rule test coverage"
+      ],
+      "frameworks": ["OCSF (Open Cybersecurity Schema Framework)", "Sigma HQ Generic Detection Rules"],
+      "questionsForEngineers": [
+        "When launching a new service or cloud account, are its audit logs automatically wired to our SIEM via our Landing Zone / OTel pipeline?",
+        "Are our detection rules version-controlled in Git with automated positive/negative unit tests (Detection-as-Code)?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Emit clean, structured security events (auth success/fail, MFA change, role change, admin action, data export) in OCSF/JSON format with actor + target + trace ID",
+        "Build Detection-as-Code: author rules in Git (Sigma/KQL/SQL), validate syntax and positive/negative fixtures in CI before deploying",
+        "Add dead-man-switch monitors alerting whenever any critical log source stops ingesting"
+      ],
+      "antiPattern": "Clicking around a SIEM web UI to edit brittle regex alerts with zero tests and letting 500 noisy alerts fire daily",
+      "securePattern": "OCSF normalized data lake + Git-tested Detection-as-Code (Sigma/KQL) + silent-source watchdog + scoped SOAR enrichment",
+      "snippet": "# Sigma portable detection rule structure (transpiles to KQL, Splunk, Elastic, SQL)\ntitle: Suspicious AWS CloudTrail Logging Disabled\nlogsource: { product: aws, service: cloudtrail }\ndetection:\n  selection: { eventName: [StopLogging, DeleteTrail] }\n  condition: selection"
+    },
+    "prerequisites": ["opentelemetry"],
+    "related": ["edr-xdr", "mitre-attack", "incident-response-forensics"],
+    "confusedWith": [
+      {
+        "termId": "edr-xdr",
+        "distinction": "EDR/XDR runs deep behavioral sensors on endpoints/workloads to detect & block host attacks; SIEM aggregates logs across EVERY layer (cloud, identity, SaaS, apps, EDR) for cross-domain correlation and long-term retention."
+      }
+    ],
+    "repos": [
+      { "name": "SigmaHQ/sigma", "url": "https://github.com/SigmaHQ/sigma", "why": "Industry-standard open-source generic detection signature format transpiling to KQL, Splunk, and Elastic" },
+      { "name": "ocsf/ocsf-schema", "url": "https://github.com/ocsf/ocsf-schema", "why": "Open Cybersecurity Schema Framework standardizing security telemetry across vendors and data lakes" }
+    ],
+    "articles": [
+      { "title": "OCSF Open Cybersecurity Schema Framework Docs", "url": "https://schema.ocsf.io/", "source": "OCSF" },
+      { "title": "Palantir: Alerting and Detection Strategy (ADS) Framework", "url": "https://github.com/palantir/alerting-detection-strategy-framework", "source": "Palantir" }
+    ]
+  },
+  {
+    "id": "edr-xdr",
+    "name": "EDR, XDR & Endpoint Telemetry",
+    "aliases": ["EDR", "XDR", "Endpoint Detection", "Sysmon", "Osquery"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "Endpoint Detection and Response",
+    "trendTier": "mid",
+    "bridgeUrgency": 86,
+    "tags": ["endpoint", "telemetry", "processes", "containment"],
+    "glossary": "Host-level sensors (CrowdStrike, Defender, SentinelOne, Falco, Osquery) continuously monitoring process trees, command lines, network sockets, memory injections, and file writes to detect, block, and isolate compromised endpoints and servers.",
+    "firstPrinciples": {
+      "whyItExists": "Static antivirus signatures fail instantly against custom scripts, memory-only payloads, and living-off-the-land binaries (`powershell`, `curl`, `bash`); behavioral process-tree telemetry catches what malware DOES regardless of its file hash.",
+      "howItWorks": "Kernel/eBPF/ETW sensors stream process parent-child trees (`winword.exe -> cmd.exe -> powershell -enc ...`), DLL/library loads, and network connections to behavioral analytics, enabling instant one-click host network quarantine.",
+      "mentalModel": "Kernel ETW / eBPF Sensor -> Process Tree + Socket + Memory Events -> Behavioral Engine -> Block / Host Isolate",
+      "trustBoundary": "Unmonitored unmanaged BYOD laptops, kernel-driver update stability risks (CrowdStrike July 2024 outage lesson!), and BYOVD (Bring Your Own Vulnerable Driver) attacks blinding EDR."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Coverage gaps (servers/Macs/Linux dev boxes missing EDR), BYOVD attacks terminating EDR agents, unmonitored WSL/container subprocesses, and over-broad developer exclusion folders (`C:\\dev\\*`).",
+      "abuseModes": [
+        "Bring Your Own Vulnerable Driver (BYOVD) loading a signed vulnerable driver to kill EDR kernel callbacks before launching ransomware",
+        "Dropping malware inside a developer build folder excluded from EDR scanning for 'performance'",
+        "Living-off-the-land abuse executing malicious code via trusted signed binaries (LOLBins) or Python/Node interpreters"
+      ],
+      "telemetry": [
+        "Process lineage trees (`ppid -> pid`), command-line arguments, outbound sockets per binary, and unsigned binary loads",
+        "EDR agent health/tamper protection alerts and asset-vs-EDR coverage reconciliation (% of fleet enrolled)"
+      ],
+      "frameworks": ["MITRE ATT&CK Evaluations (Enterprise EDR)", "Sysmon Modular Config"],
+      "questionsForEngineers": [
+        "Do we use staged rollout rings for EDR content/kernel updates AND prefer user-space/eBPF telemetry where supported?",
+        "Are ALL developer workstations (macOS/Linux/Windows) and cloud servers covered with tamper-protected EDR/runtime sensors?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Ensure 100% fleet enrollment (laptops + cloud nodes via eBPF/Falco/Tetragon) reconciled continuously against MDM and cloud inventory",
+        "Never ask for broad global exclusions like `/Users/*` or `C:\\` — scope build-cache exclusions narrowly to specific signed compilers/paths",
+        "Enforce staged deployment rings (Canary -> Dev -> Prod) for EDR/security agent updates just like any mission-critical production software"
+      ],
+      "antiPattern": "Leaving Linux production servers and developer MacBooks completely unmonitored while disabling EDR across all project directories",
+      "securePattern": "100% MDM-verified EDR + Linux eBPF runtime monitoring + tamper protection + staged canary rollout rings",
+      "snippet": "# Query live host state across macOS/Linux/Windows with osquery\nSELECT p.pid, p.name, p.cmdline, s.remote_address, s.remote_port\nFROM processes p JOIN process_open_sockets s ON p.pid = s.pid WHERE s.remote_port != 0;"
+    },
+    "prerequisites": ["linux-kernel", "ebpf"],
+    "related": ["siem-soar", "mitre-attack", "incident-response-forensics", "cnapp-cspm"],
+    "confusedWith": [
+      {
+        "termId": "siem-soar",
+        "distinction": "EDR/XDR is the host/endpoint telemetry sensor and active containment engine; SIEM is the enterprise-wide log warehouse and cross-system correlation brain."
+      }
+    ],
+    "repos": [
+      { "name": "osquery/osquery", "url": "https://github.com/osquery/osquery", "why": "SQL-powered open-source endpoint instrumentation and security analytics agent" },
+      { "name": "Velocidex/velociraptor", "url": "https://github.com/Velocidex/velociraptor", "why": "High-speed open-source endpoint visibility, live triage, and digital forensics platform" }
+    ],
+    "articles": [
+      { "title": "Microsoft: Moving Security Out of Windows Kernel Mode (eBPF / Platform)", "url": "https://blogs.windows.com/windowsexperience/2024/09/12/taking-steps-that-drive-resiliency-and-security-for-windows-customers/", "source": "Microsoft Blog" },
+      { "title": "Osquery Official Deployment & Security Guide", "url": "https://osquery.readthedocs.io/en/stable/", "source": "osquery Docs" }
+    ]
+  },
+  {
+    "id": "sast-dast-sca",
+    "name": "AppSec Testing (SAST, DAST, IAST & SCA)",
+    "aliases": ["SAST", "DAST", "SCA", "Semgrep", "Reachability"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "SAST",
+    "trendTier": "mid",
+    "bridgeUrgency": 89,
+    "tags": ["appsec", "devsecops", "semgrep", "sca", "ci-cd"],
+    "glossary": "Complementary automated application security scanners: SAST analyzes first-party source code/ASTs, SCA inspects third-party dependencies & reachability, and DAST probes live running web apps/APIs from the outside.",
+    "firstPrinciples": {
+      "whyItExists": "Humans miss subtle taint flows and transitive CVEs across millions of lines of code; fast PR-level scanning catches entire classes of bugs before they ever merge into production.",
+      "howItWorks": "SAST (Semgrep/CodeQL) parses code into AST/dataflow graphs tracing untrusted sources to dangerous sinks; SCA checks lockfiles + call-graph reachability; DAST (ZAP/Nuclei) sends real HTTP attack probes to staging/prod endpoints.",
+      "mentalModel": "PR Diff -> [SAST (Your Code) + SCA (3rd-Party Deps) + Secret Scan] -> Deploy Staging -> [DAST (Live Runtime Config & Auth)]",
+      "trustBoundary": "High false-positive noise kills AppSec programs! Blocking PRs on low-confidence rules or unreachable transitive CVEs trains engineers to click 'bypass' or ignore security tools entirely."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unreachable SCA noise drowning out real exploitable vulnerabilities, SAST blind spots around business logic / authorization (BOLA!), and unauthenticated-only DAST scans missing 90% of endpoints behind login.",
+      "abuseModes": [
+        "Severe authorization/business-logic bugs (BOLA, race conditions) passing 100% green through SAST, SCA, and DAST",
+        "Real exploitable CVEs buried under 4,000 unreachable dev-dependency SCA alerts",
+        "Developers disabling or bypassing noisy CI scanners that take 45 minutes per pull request"
+      ],
+      "telemetry": [
+        "Scanner signal-to-noise ratio (False Positive rate < 5% on blocking PR rules!), Mean Time to Remediate (MTTR), and diff-aware adoption",
+        "Authenticated DAST endpoint coverage % vs OpenAPI inventory"
+      ],
+      "frameworks": ["OWASP SAMM (Security Testing)", "SARIF Standard Format"],
+      "questionsForEngineers": [
+        "Do blocking PR checks run ONLY high-confidence, diff-aware rules (< 2 min) with actionable auto-fix guidance?",
+        "Does our DAST (ZAP/Nuclei) run authenticated against OpenAPI specs in staging, and do we filter SCA by reachability/EPSS?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Run fast diff-aware SAST (Semgrep / CodeQL), secret scanning, and reachable SCA in CI—block ONLY on high-confidence true positives",
+        "Write custom Semgrep guardrails enforcing your own codebase's secure wrappers (e.g., flag raw SQL or missing auth middleware)",
+        "Run authenticated OpenAPI-driven DAST (OWASP ZAP / Nuclei) against staging environments automatically"
+      ],
+      "antiPattern": "Running a 30-minute legacy SAST scan on the whole monorepo and dumping 800 raw PDF pages on devs before release",
+      "securePattern": "Diff-aware fast Semgrep/CodeQL (<2m) + custom paved-road rules + reachable SCA + authenticated staging Nuclei/ZAP",
+      "snippet": "# Run fast, high-confidence Semgrep PR diff scan emitting SARIF\nsemgrep ci --baseline-commit origin/main --sarif --output semgrep.sarif"
+    },
+    "prerequisites": ["cicd-pipelines"],
+    "related": ["sbom-vex-vuln-mgmt", "devsecops-paved-roads", "owasp-frameworks", "ai-coding-assistants"],
+    "confusedWith": [
+      {
+        "termId": "threat-modeling-stride",
+        "distinction": "SAST/DAST/SCA find implementation bugs and known CVEs automatically; Threat Modeling catches architectural and business-logic flaws BEFORE code is even written."
+      }
+    ],
+    "repos": [
+      { "name": "semgrep/semgrep", "url": "https://github.com/semgrep/semgrep", "why": "Fast, developer-loved open-source SAST engine with easy custom YAML security rules" },
+      { "name": "projectdiscovery/nuclei", "url": "https://github.com/projectdiscovery/nuclei", "why": "Fast YAML-template-driven vulnerability & DAST scanner for live HTTP, API, and cloud targets" },
+      { "name": "zaproxy/zaproxy", "url": "https://github.com/zaproxy/zaproxy", "why": "OWASP flagship open-source web & API DAST security scanner" }
+    ],
+    "articles": [
+      { "title": "Semgrep: Writing Custom Secure Guardrail Rules", "url": "https://semgrep.dev/docs/writing-rules/overview/", "source": "Semgrep Docs" },
+      { "title": "GitHub CodeQL Security Analysis Overview", "url": "https://codeql.github.com/docs/", "source": "GitHub Docs" }
+    ]
+  },
+  {
+    "id": "threat-modeling-stride",
+    "name": "Threat Modeling (STRIDE, Attack Trees & Design Review)",
+    "aliases": ["Threat Modeling", "STRIDE", "Attack Trees", "Design Review"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "Threat modeling",
+    "trendTier": "mid",
+    "bridgeUrgency": 92,
+    "tags": ["architecture", "stride", "design", "first-principles"],
+    "glossary": "A lightweight engineering whiteboard conversation BEFORE writing code—asking Adam Shostack's 4 Questions: (1) What are we working on? (2) What can go wrong (STRIDE)? (3) What are we going to do about it? (4) Did we do a good enough job?",
+    "firstPrinciples": {
+      "whyItExists": "Fixing an architectural flaw (like missing tenant isolation or unsafe agent tool delegation) during design takes 20 minutes on a whiteboard; fixing it after launch takes 6 months and a breach.",
+      "howItWorks": "Draw a Data Flow Diagram (DFD) marking every process, data store, and TRUST BOUNDARY -> walk each boundary with STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege) -> log concrete engineering tickets.",
+      "mentalModel": "Data Flow Diagram + Trust Boundaries -> STRIDE Walkthrough -> Concrete Architectural Fixes / Eliminations -> Ship Safely",
+      "trustBoundary": "Turning Threat Modeling into a 3-week waterfall compliance gate! Heavyweight bureaucracy makes engineers skip it; 45-minute collaborative design sessions build shared mental models between IT and Security."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Architectural design flaws invisible to scanners (confused deputies, broken trust boundaries, missing rate limits, unsafe recovery flows, Lethal Trifecta AI agents).",
+      "abuseModes": [
+        "Shipping a brand-new AI/payment feature with a fundamental trust-boundary flaw that no SAST scanner could ever detect",
+        "Treating threat models as stale Word docs filed in a drawer instead of living diagrams checked into Git alongside architecture RFCs",
+        "Focusing purely on theoretical exotic attacks while missing obvious high-likelihood paths (stolen cookie, public bucket, BOLA)"
+      ],
+      "telemetry": [
+        "% of Tier-1 design RFCs completing a lightweight threat model before engineering kickoff",
+        "Ratio of vulnerabilities eliminated at design time vs discovered in pentests/bug bounty"
+      ],
+      "frameworks": ["Threat Modeling Manifesto", "STRIDE (Spoofing, Tampering, Repudiation, Info Disclosure, DoS, EoP)", "LASR Defensive Minimalism"],
+      "questionsForEngineers": [
+        "Can we spend 30 minutes sketching your Data Flow Diagram and marking every place untrusted input crosses a trust boundary?",
+        "Which risky capability in this design could we simply ELIMINATE rather than build complex controls around?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Include a 1-page Threat Model section (Mermaid Data Flow Diagram + Trust Boundaries + Top 5 Risks & Mitigations) inside every major architecture RFC in Git",
+        "Use STRIDE as a quick checklist across every trust boundary, and prefer LASR's Eliminate/Isolate strategies over complex bolt-ons",
+        "Revisit the threat model whenever you add a new external integration, auth flow, AI tool, or sensitive data store"
+      ],
+      "antiPattern": "Waiting until 2 days before launch to email Security asking for 'a quick pentest sign-off'",
+      "securePattern": "45-min collaborative RFC whiteboard threat model -> Mermaid diagram committed in repo -> tracked mitigation tasks",
+      "snippet": "## RFC Threat Model (4 Questions)\n1. What are we building? (Mermaid DFD + Trust Boundaries)\n2. What can go wrong? (STRIDE + Abuse Cases)\n3. What are we doing about it? (Linked Jira/GitHub Issues)\n4. Did we validate mitigations in tests/gates?"
+    },
+    "prerequisites": [],
+    "related": ["owasp-frameworks", "mitre-attack", "devsecops-paved-roads", "graph-database"],
+    "confusedWith": [
+      {
+        "termId": "mitre-attack",
+        "distinction": "STRIDE Threat Modeling proactively analyzes system architecture & design BEFORE attackers arrive; MITRE ATT&CK catalogs real-world observed attacker tactics and techniques for detection & defense."
+      }
+    ],
+    "repos": [
+      { "name": "OWASP/threat-dragon", "url": "https://github.com/OWASP/threat-dragon", "why": "OWASP open-source diagramming and STRIDE threat modeling application" },
+      { "name": "Nextron-Labs/LASR", "url": "https://github.com/Nextron-Labs/LASR", "why": "Layered Attack Surface Reduction model applying defensive minimalism across computing layers" }
+    ],
+    "articles": [
+      { "title": "The Threat Modeling Manifesto", "url": "https://www.threatmodelingmanifesto.org/", "source": "Threat Modeling Manifesto" },
+      { "title": "OWASP Threat Modeling Process", "url": "https://owasp.org/www-community/Threat_Modeling_Process", "source": "OWASP" }
+    ]
+  },
+  {
+    "id": "mitre-attack",
+    "name": "MITRE ATT&CK & D3FEND Behavioral Mapping",
+    "aliases": ["MITRE ATT&CK", "D3FEND", "TTPs", "Pyramid of Pain"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "MITRE ATT&CK",
+    "trendTier": "mid",
+    "bridgeUrgency": 88,
+    "tags": ["threat-intel", "ttp", "detection", "defense"],
+    "glossary": "The global shared vocabulary of real-world adversary Tactics (the 'why': Initial Access, Persistence, Lateral Movement, Exfiltration) and Techniques (the 'how': Kerberoasting, Escape to Host, Steal Access Token), paired with MITRE D3FEND defensive countermeasures.",
+    "firstPrinciples": {
+      "whyItExists": "Blocking malware hashes or IP addresses is trivial for attackers to evade (bottom of the Pyramid of Pain); mapping defenses to adversary TTPs (top of the Pyramid) forces attackers to rewrite their entire playbook.",
+      "howItWorks": "Every SIEM detection rule, red-team test, and incident report tags exact ATT&CK Technique IDs (e.g., `T1528`), visualized in ATT&CK Navigator heatmaps to expose blind spots across Enterprise, Cloud, Containers, and AI (ATLAS).",
+      "mentalModel": "Adversary Tactic (Why) -> Technique ID (How, e.g., T1528) -> Required Log Source -> Detection Rule + D3FEND Hardening Control",
+      "trustBoundary": "'Heatmap Bingo' trap: trying to turn every ATT&CK box green with shallow brittle detections instead of deeply covering the realistic threat paths targeting your actual tech stack."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Blind spots in Cloud/Identity/Container ATT&CK matrices where traditional Windows-only SOCs lack telemetry, plus unvalidated detections that break silently when log formats change.",
+      "abuseModes": [
+        "Adversaries shifting from noisy malware binaries (caught by hashes) to Identity/SaaS TTPs (T1528 OAuth Theft, T1098 Account Manipulation) where detection coverage is sparse",
+        "False confidence from 'green' ATT&CK heatmaps that have never been purple-team tested with Atomic Red Team",
+        "Treating ATT&CK as a compliance checklist rather than prioritizing threat actors relevant to your industry/region"
+      ],
+      "telemetry": [
+        "ATT&CK coverage matrix mapped to ACTUAL verified log sources and last purple-team test pass date",
+        "Continuous breach-and-attack simulation (Atomic Red Team) validation metrics"
+      ],
+      "frameworks": ["MITRE ATT&CK Enterprise / Cloud / Containers", "MITRE D3FEND", "MITRE ATLAS (AI)"],
+      "questionsForEngineers": [
+        "When we map top Cloud/Container ATT&CK techniques to your stack, which ones can we PREVENT structurally (D3FEND) vs only detect?",
+        "Can we partner on quarterly 2-hour Purple Team exercises validating our telemetry end-to-end?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use MITRE D3FEND and ATT&CK Mitigations to understand HOW attackers abuse your infrastructure—so your engineering fixes eliminate whole technique classes",
+        "Run safe, scoped Atomic Red Team / Stratus Red Team tests in staging accounts to verify that logs actually reach the SOC",
+        "Learn the top 10 Cloud & Identity ATT&CK techniques (`T1078`, `T1528`, `T1552`, `T1611`, `T1530`) to speak the exact same language as your SOC"
+      ],
+      "antiPattern": "Treating SOC alerts as mysterious jargon instead of tracing the exact ATT&CK technique back to the IT mechanism",
+      "securePattern": "Shared ATT&CK vocabulary + Stratus/Atomic Red Team validation in staging + D3FEND architectural mitigations",
+      "snippet": "# Safely simulate AWS Cloud ATT&CK techniques in a sandbox account with Stratus Red Team\nstratus warmup aws.credential-access.ec2-steal-instance-credentials\nstratus detonate aws.credential-access.ec2-steal-instance-credentials"
+    },
+    "prerequisites": [],
+    "related": ["siem-soar", "edr-xdr", "threat-modeling-stride", "incident-response-forensics"],
+    "confusedWith": [
+      {
+        "termId": "owasp-frameworks",
+        "distinction": "OWASP catalogs software/API/LLM vulnerability classes developers introduce; MITRE ATT&CK catalogs post-exploitation adversary behaviors across hosts, identities, and clouds."
+      }
+    ],
+    "repos": [
+      { "name": "redcanaryco/atomic-red-team", "url": "https://github.com/redcanaryco/atomic-red-team", "why": "Library of small, portable tests mapped directly to MITRE ATT&CK techniques for validating detections" },
+      { "name": "DataDog/stratus-red-team", "url": "https://github.com/DataDog/stratus-red-team", "why": "Granular cloud-native attack simulations (AWS, GCP, Azure, K8s, Entra ID) mapped to MITRE ATT&CK" }
+    ],
+    "articles": [
+      { "title": "MITRE ATT&CK Enterprise & Cloud Matrices", "url": "https://attack.mitre.org/", "source": "MITRE" },
+      { "title": "MITRE D3FEND Knowledge Graph of Countermeasures", "url": "https://d3fend.mitre.org/", "source": "MITRE" }
+    ]
+  },
+  {
+    "id": "owasp-frameworks",
+    "name": "OWASP Top 10 (Web, API, LLM & ASVS)",
+    "aliases": ["OWASP", "OWASP Top 10", "ASVS", "AppSec Standards"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "OWASP Top 10",
+    "trendTier": "high",
+    "bridgeUrgency": 89,
+    "tags": ["owasp", "appsec", "asvs", "standards"],
+    "glossary": "The Open Worldwide Application Security Project's benchmark taxonomies ranking the highest-impact vulnerability classes across Web Apps, APIs, LLMs, CI/CD, and Non-Human Identities—plus ASVS, the concrete engineering verification checklist.",
+    "firstPrinciples": {
+      "whyItExists": "Gives engineers and security analysts a shared, data-driven baseline of the recurring failure modes that cause 90% of application breaches (Broken Access Control, Injection, Crypto Failures, SSRF, BOLA, Prompt Injection).",
+      "howItWorks": "Use OWASP Top 10 for awareness and risk communication, OWASP Cheat Sheets for concrete secure-coding patterns, and OWASP ASVS (Levels 1/2/3) as testable engineering acceptance criteria.",
+      "mentalModel": "OWASP Top 10 (Awareness) -> OWASP ASVS (Engineering Spec) -> OWASP Cheat Sheets (How to Fix) -> CI Automated Checks",
+      "trustBoundary": "Treating 'OWASP Top 10' as a complete security standard (it is only an awareness list of the top 10—use ASVS for real verification!)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Broken Access Control (#1 across Web & API), Insecure Design, Supply Chain / Vulnerable Components, Auth Failures, SSRF, and GenAI Prompt Injection / Excessive Agency.",
+      "abuseModes": [
+        "Checking 'OWASP Top 10 compliant' solely from an unauthenticated automated DAST scan while missing Broken Access Control completely",
+        "Applying legacy 2013 web checklists to modern GraphQL, microservices, and LLM agent architectures",
+        "Failing to tailor ASVS verification depth by application risk tier (internal tool vs payment/AI platform)"
+      ],
+      "telemetry": [
+        "Vulnerability root-cause metrics grouped by OWASP/CWE category to spot systemic training or framework gaps",
+        "ASVS Level 1/2/3 verification coverage across Tier-1 apps"
+      ],
+      "frameworks": ["OWASP Top 10 Web", "OWASP API Top 10", "OWASP LLM Top 10", "OWASP ASVS"],
+      "questionsForEngineers": [
+        "Which OWASP ASVS level (L1 baseline, L2 sensitive, L3 critical) matches this application, and which controls are already handled by our platform framework?",
+        "Which recurring OWASP category shows up most in our pentests so we can build a paved-road library to kill it permanently?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use OWASP Cheat Sheets as your quick engineering reference when implementing auth, JWTs, SQL, file uploads, CORS, or LLM features",
+        "Adopt OWASP ASVS Level 1 as a baseline for all apps and Level 2 for apps handling sensitive PII/financial data",
+        "Eliminate entire OWASP classes structurally using safe frameworks (parameterized ORMs, React auto-escaping, strict Zod validation, centralized authz)"
+      ],
+      "antiPattern": "Trying to memorize OWASP acronyms for compliance while still writing ad-hoc auth and string-concatenated queries",
+      "securePattern": "Safe framework defaults + OWASP Cheat Sheet recipes + ASVS Level 2 acceptance tests in CI",
+      "snippet": "# Map recurring bugs to structural framework fixes:\n# A01 Access Control -> Centralized RLS/Policy\n# A03 Injection -> Parameterized Queries + Zod\n# LLM01 Prompt Inj -> Privilege Separation + HITL"
+    },
+    "prerequisites": [],
+    "related": ["rest-openapi", "browser-security-model", "sast-dast-sca", "threat-modeling-stride"],
+    "confusedWith": [
+      {
+        "termId": "mitre-attack",
+        "distinction": "OWASP focuses on application, API, CI/CD, and AI design/code weaknesses; MITRE ATT&CK focuses on adversary intrusion behavior and SOC detection."
+      }
+    ],
+    "repos": [
+      { "name": "OWASP/CheatSheetSeries", "url": "https://github.com/OWASP/CheatSheetSeries", "why": "Concise, actionable secure-coding cheat sheets for nearly every IT & security mechanism" },
+      { "name": "OWASP/ASVS", "url": "https://github.com/OWASP/ASVS", "why": "OWASP Application Security Verification Standard — concrete testable security requirements" }
+    ],
+    "articles": [
+      { "title": "OWASP Cheat Sheet Series Index", "url": "https://cheatsheetseries.owasp.org/", "source": "OWASP" },
+      { "title": "OWASP Top 10 Web Application Security Risks", "url": "https://owasp.org/www-project-top-ten/", "source": "OWASP" }
+    ]
+  },
+  {
+    "id": "sbom-vex-vuln-mgmt",
+    "name": "Vulnerability Prioritization (CVSS, EPSS, CISA KEV & VEX)",
+    "aliases": ["CVSS", "EPSS", "CISA KEV", "VEX", "Vulnerability Management"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "CISA KEV",
+    "trendTier": "mid",
+    "bridgeUrgency": 91,
+    "tags": ["vuln-mgmt", "epss", "kev", "vex", "prioritization"],
+    "glossary": "Moving beyond broken CVSS-only severity chasing by combining CISA KEV (proven actively exploited in the wild), EPSS (ML probability of exploitation in 30 days), internet reachability, and VEX (machine-readable 'not affected' attestations).",
+    "firstPrinciples": {
+      "whyItExists": "Over 40,000 CVEs are published annually, yet fewer than ~5% are EVER exploited in the wild! Patching blindly by raw CVSS score burns out engineers on theoretical Criticals while leaving actively exploited Mediums open.",
+      "howItWorks": "Enrich every scanner CVE with: (1) Is it in CISA KEV? (Drop everything & patch!) (2) High EPSS (>= 10%) + internet-exposed + code-reachable? (Urgent SLA!) (3) Unreachable dead code? (Emit signed VEX `not_affected` statement and schedule routine upgrade).",
+      "mentalModel": "Raw CVEs (10,000) -> Filter: [CISA KEV] + [EPSS Probability] + [Reachability/Exposure] + [VEX] -> Top ~25 Urgent Fixes!",
+      "trustBoundary": "Blindly trusting CVSS 9.8 theoretical scores without exploitability context—or abusing VEX `not_affected` waivers without verifying reachability across future code changes."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Slow patching on actively exploited edge/VPN/API CVEs (CISA KEV items are frequently weaponized within 24-48 hours of disclosure!), while teams waste sprints chasing unreachable container OS CVEs.",
+      "abuseModes": [
+        "Ransomware and APTs mass-scanning newly disclosed edge appliance / framework CVEs within hours of PoC release",
+        "Engineering alert fatigue ignoring security tickets entirely because 90% of filed 'Critical' CVEs weren't reachable or exploitable",
+        "Forgotten unpatched shadow servers / stale base images never rebuilt after initial launch"
+      ],
+      "telemetry": [
+        "CISA KEV Mean Time to Remediate (target <= 48-72 hours for internet-facing assets!)",
+        "EPSS-weighted exposure reduction trend and % of fleet auto-rebuilt on fresh base images"
+      ],
+      "frameworks": ["CISA Known Exploited Vulnerabilities (KEV)", "FIRST EPSS v3", "Stakeholder-Specific Vulnerability Categorization (SSVC)"],
+      "questionsForEngineers": [
+        "When a CISA KEV CVE drops on our edge or core framework, can our CI/CD rebuild and roll out a patch across production in under 2 hours?",
+        "Are we filtering vulnerability queues by KEV + EPSS + Reachability so engineers only get paged on real risk?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Triage vulnerabilities using SSVC / KEV + EPSS + Reachability rather than raw CVSS score alone",
+        "Automate routine dependency & distroless base-image updates (Renovate/Dependabot) so 80% of CVEs disappear before anyone files a ticket",
+        "Publish machine-readable OpenVEX documents when documenting verified `not_affected` / unreachable library findings"
+      ],
+      "antiPattern": "Paging engineers at midnight over an unreachable CVSS 9.1 dev-only test dependency while an internet-facing CVSS 7.5 KEV sits unpatched",
+      "securePattern": "Automated base-image updates + SSVC prioritization (KEV > High EPSS & Exposed > Routine) + OpenVEX reachability notes",
+      "snippet": "# Query live FIRST EPSS exploitation probability for any CVE\ncurl -s \"https://api.first.org/data/v1/epss?cve=CVE-2024-3094\" | jq '.data[0]'"
+    },
+    "prerequisites": ["sbom", "sast-dast-sca"],
+    "related": ["cnapp-cspm", "container-registry", "devsecops-paved-roads"],
+    "confusedWith": [
+      {
+        "termId": "sbom",
+        "distinction": "An SBOM inventories what components exist inside your software; VEX/EPSS/KEV determines which vulnerabilities in those components actually pose real exploitable risk."
+      }
+    ],
+    "repos": [
+      { "name": "anchore/grype", "url": "https://github.com/anchore/grype", "why": "Fast vulnerability scanner matching SBOMs/images against CISA KEV, EPSS, and OpenVEX" },
+      { "name": "openvex/vexctl", "url": "https://github.com/openvex/vexctl", "why": "CLI for generating, attesting, and applying OpenVEX exploitability statements" }
+    ],
+    "articles": [
+      { "title": "CISA Known Exploited Vulnerabilities (KEV) Catalog", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "source": "CISA" },
+      { "title": "FIRST Exploit Prediction Scoring System (EPSS)", "url": "https://www.first.org/epss/", "source": "FIRST.org" }
+    ]
+  },
+  {
+    "id": "incident-response-forensics",
+    "name": "Incident Response, Containment & Cloud Forensics",
+    "aliases": ["Incident Response", "DFIR", "Containment", "Forensics", "Tabletop"],
+    "layer": "app-observability-secops",
+    "difficulty": "intermediate",
+    "trendKeyword": "Incident response",
+    "trendTier": "high",
+    "bridgeUrgency": 91,
+    "tags": ["ir", "dfir", "containment", "cloud-forensics", "playbooks"],
+    "glossary": "The disciplined lifecycle (Prepare -> Detect -> Contain -> Eradicate -> Recover -> Post-Incident Learning) for stopping active intrusions, revoking compromised identities, preserving tamper-proof forensic evidence, and eliminating root causes.",
+    "firstPrinciples": {
+      "whyItExists": "Improvising during a live 3 AM breach causes panic mistakes—like terminating a compromised cloud VM (destroying RAM/disk evidence!) or only changing a password while leaving an attacker's active OAuth refresh token or IAM backdoor intact.",
+      "howItWorks": "Pre-built automated playbooks isolate compromised hosts/pods (quarantine SG / network isolate) -> snapshot EBS/RAM & preserve logs -> revoke ALL active sessions/PRTs/refresh tokens/IAM keys -> audit persistence mechanisms -> rebuild cleanly from immutable images.",
+      "mentalModel": "Detect -> Preserve Evidence (Snapshot RAM/Disk/Logs) -> Contain (Isolate + Revoke ALL Tokens) -> Eradicate Persistence -> Clean Rebuild",
+      "trustBoundary": "Incomplete containment! Resetting a human password does NOT revoke active cloud STS temporary credentials, OAuth app consents, SSH keys, or newly created secondary IAM access keys."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Volatile cloud evidence lost when autoscaling terminates infected pods/VMs, unrevoked session tokens/PRTs surviving password resets, compromised corporate Slack/email channels being watched by the attacker during IR, and untested playbooks.",
+      "abuseModes": [
+        "Attacker reading the defenders' live incident response Slack/email channel via a compromised admin M365/Google session",
+        "Re-entry within hours after 'containment' because defenders revoked one IAM key but missed a backdoor Lambda, OAuth app, or STS session",
+        "Losing forensic root cause completely because an engineer rebooted/rebuilt a compromised EC2/K8s pod without snapshotting it first"
+      ],
+      "telemetry": [
+        "Immutable centralized logs (CloudTrail, Entra ID, GitHub Audit, K8s Audit) stored in a separate Security Log Archive account",
+        "Automated forensic snapshot pipelines & Mean Time to Contain (MTTC) tabletop drill metrics"
+      ],
+      "frameworks": ["NIST SP 800-61 Rev 3 (Incident Response)", "AWS Security Incident Response Guide"],
+      "questionsForEngineers": [
+        "Do we have a 1-command playbook to quarantine a compromised pod/EC2 (deny egress, detach LB, snapshot disk/logs) WITHOUT deleting evidence?",
+        "Do we have an out-of-band secure communications channel ready if corporate Slack/Email is compromised during an incident?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Build automated API-driven containment runbooks: quarantine security group + snapshot volumes + revoke ALL active sessions/tokens + attach explicit Deny policy on compromised IAM roles",
+        "Run 60-minute cross-team tabletop drills (Engineering + SOC) twice a year practicing realistic cloud/AI breach scenarios",
+        "Write blameless post-mortems that fix the underlying systemic mechanism (not just 'engineer should be more careful')"
+      ],
+      "antiPattern": "Terminating a compromised VM immediately (destroying evidence) and only resetting the user's password without revoking sessions/OAuth apps",
+      "securePattern": "Out-of-band war room + automated quarantine & forensic snapshot + global token/session/IAM revocation + immutable clean rebuild + blameless root-cause fix",
+      "snippet": "# Revoke all active AWS IAM role sessions issued before NOW via inline Deny policy\n{\"Effect\":\"Deny\",\"Action\":\"*\",\"Resource\":\"*\",\"Condition\":{\"DateLessThan\":{\"aws:TokenIssueTime\":\"2026-12-17T15:00:00Z\"}}}"
+    },
+    "prerequisites": ["siem-soar", "backup-immutability"],
+    "related": ["edr-xdr", "immutable-infrastructure", "mitre-attack", "pam-jit"],
+    "confusedWith": [
+      {
+        "termId": "chaos-resilience",
+        "distinction": "Incident Response reacts to real active security intrusions and preserves forensic evidence; Chaos Engineering proactively injects controlled faults to prove resilience before real incidents hit."
+      }
+    ],
+    "repos": [
+      { "name": "TheHive-Project/TheHive", "url": "https://github.com/TheHive-Project/TheHive", "why": "Widely adopted open-source Security Incident Response & case-management platform" },
+      { "name": "google/timesketch", "url": "https://github.com/google/timesketch", "why": "Google's open-source collaborative forensic timeline analysis platform" }
+    ],
+    "articles": [
+      { "title": "NIST SP 800-61 Rev 3 Incident Response Recommendations", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final", "source": "NIST" },
+      { "title": "AWS Security Incident Response Guide", "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.html", "source": "AWS Whitepaper" }
+    ]
+  },
+  {
+    "id": "chaos-resilience",
+    "name": "Chaos Engineering & Blast-Radius Resilience",
+    "aliases": ["Chaos Engineering", "Security Chaos Engineering", "Fault Injection", "GameDay"],
+    "layer": "app-observability-secops",
+    "difficulty": "intermediate",
+    "trendKeyword": "Chaos engineering",
+    "trendTier": "mid",
+    "bridgeUrgency": 74,
+    "tags": ["resilience", "availability", "gamedays", "fail-safe"],
+    "glossary": "Proactively injecting controlled failures (killed instances, revoked credentials, blocked egress, expired certs, disabled guardrails) in staging and production to verify that reliability AND security controls fail safe rather than fail open.",
+    "firstPrinciples": {
+      "whyItExists": "Every security control looks perfect on a PowerPoint diagram—until a real outage or misconfiguration causes a webhook to fail-open, a backup restore to error out, or a SIEM alert to silently drop.",
+      "howItWorks": "Define steady-state hypothesis ('If an unauthorized security group port 22 opens, automation closes it and alerts SOC within 60s') -> inject controlled fault in scoped blast radius -> measure actual system response -> fix discovered gaps.",
+      "mentalModel": "Steady-State Security Hypothesis -> Controlled Fault Injection -> Verify Fail-Safe & Detection -> Eliminate Hidden Fragility",
+      "trustBoundary": "Fail-open vs fail-closed defaults! When an auth service, OPA admission webhook, or AI guardrail times out under load, does your app safely reject/degrade or silently wave everyone through?"
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Fail-open authentication/authorization caches, silent alert pipeline drops under load, untested disaster-recovery/ransomware failovers, and brittle security agents causing production outages.",
+      "abuseModes": [
+        "Intentionally DoSing a rate limiter, OPA policy webhook, or AI guardrail so the application falls into a fail-open bypass mode",
+        "Discovering during a live ransomware attack that immutable backup decryption keys were locked inside the encrypted corporate password vault",
+        "Silent monitoring blind spots when a cloud API quota limit throttles security log shipping"
+      ],
+      "telemetry": [
+        "GameDay experiment scorecards measuring actual Time-to-Detect and Time-to-Auto-Remediate",
+        "Fail-closed / circuit-breaker fallback verification metrics"
+      ],
+      "frameworks": ["Principles of Chaos Engineering", "Security Chaos Engineering (O'Reilly)"],
+      "questionsForEngineers": [
+        "If our OIDC IdP, Redis rate limiter, or AI Guardrail times out for 30 seconds, do our services fail-closed safely or accidentally fail-open?",
+        "Have we tested automated security drift remediation and backup restoration in a live GameDay?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Design security-critical gates (authz, admission control on untrusted namespaces, payment/admin checks) to fail-closed with resilient local caching/fallbacks",
+        "Run quarterly Security GameDays: test simulated credential leaks, expired cert rotations, blocked egress, and clean-room backup restores",
+        "Always define strict blast-radius stop conditions before executing any chaos experiment"
+      ],
+      "antiPattern": "Writing `try { await checkAuthz(); } catch { return true; }` (silent fail-open!) and never testing DR restores",
+      "securePattern": "Explicit fail-closed authz + resilient JWKS caching + quarterly Security Chaos GameDays verifying detection & auto-recovery",
+      "snippet": "// ALWAYS fail-closed on authorization / policy evaluation errors\ntry {\n  return await policyEngine.evaluate(input);\n} catch (err) {\n  logger.error({ err }, 'Policy evaluation failed; failing closed');\n  return { allow: false, reason: 'policy_unavailable' };\n}"
+    },
+    "prerequisites": ["opentelemetry", "backup-immutability"],
+    "related": ["incident-response-forensics", "policy-as-code-opa", "immutable-infrastructure"],
+    "confusedWith": [
+      {
+        "termId": "ai-red-teaming",
+        "distinction": "AI Red Teaming probes adversarial prompt/model vulnerabilities; Chaos Engineering injects controlled infrastructure and control-plane faults to verify resilience and fail-safe behavior."
+      }
+    ],
+    "repos": [
+      { "name": "chaos-mesh/chaos-mesh", "url": "https://github.com/chaos-mesh/chaos-mesh", "why": "CNCF cloud-native chaos engineering platform for Kubernetes fault injection" },
+      { "name": "litmuschaos/litmus", "url": "https://github.com/litmuschaos/litmus", "why": "CNCF open-source chaos engineering framework for running declarative resilience GameDays" }
+    ],
+    "articles": [
+      { "title": "Principles of Chaos Engineering", "url": "https://principlesofchaos.org/", "source": "principlesofchaos.org" },
+      { "title": "Security Chaos Engineering (Kelly Shortridge & Aaron Rinehart)", "url": "https://www.oreilly.com/library/view/security-chaos-engineering/9781098113810/", "source": "O'Reilly" }
+    ]
+  },
+  {
+    "id": "devsecops-paved-roads",
+    "name": "DevSecOps Paved Roads & Security Champions",
+    "aliases": ["DevSecOps", "Paved Roads", "Secure by Default", "Security Champions", "Shift Left"],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "trendKeyword": "DevSecOps",
+    "trendTier": "high",
+    "bridgeUrgency": 94,
+    "tags": ["culture", "paved-roads", "guardrails", "bridge"],
+    "glossary": "The cultural and technical operating model bridging IT engineers and Security analysts: replacing manual security tickets and 'Team No' gates with self-service secure-by-default libraries, fast deterministic CI gates, and embedded Security Champions.",
+    "firstPrinciples": {
+      "whyItExists": "Security teams are outnumbered 100:1 by developers; manual review queues cannot scale. Real security scales ONLY when safe defaults are built into the tools engineers love and both sides share first-principles mental models.",
+      "howItWorks": "Security engineers build paved-road SDKs, Terraform modules, reusable GitHub Actions, and deterministic quality gates; Security Champions inside product squads bridge daily design trade-offs and run blameless feedback loops.",
+      "mentalModel": "Shared Mental Models + Secure Paved-Road Templates + Fast Deterministic CI Gates (<2m) + Blameless Feedback = Scalable Security",
+      "trustBoundary": "'Shift-Left Dumping' anti-pattern: simply reassigning 5,000 noisy scanner tickets onto developers WITHOUT giving them paved roads, reachability filtering, or time—causing resentment and alert blindness."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Organizational silos where Security writes unenforceable policy PDFs while Engineering ships around them, plus 'shift-left fatigue' caused by slow, high-false-positive scanners.",
+      "abuseModes": [
+        "Friction-driven shadow IT: slow 3-week security review gates pushing product teams to spin up unapproved SaaS/AI services quietly",
+        "Recurring vulnerability classes (BOLA, leaked secrets, public S3) reappearing every quarter because fixes target symptoms instead of paved roads",
+        "Miscommunication during incidents because analysts don't understand K8s/OIDC/MCP mechanics and engineers don't understand threat models"
+      ],
+      "telemetry": [
+        "Developer friction metrics (CI gate latency, false-positive override rate, time-to-merge on security PRs)",
+        "% of services on Golden Path paved roads + declining recurrence rate of top vulnerability classes"
+      ],
+      "frameworks": ["OWASP SAMM", "Google Secure-by-Design / Paved Roads", "NIST SSDF (SP 800-218)"],
+      "questionsForEngineers": [
+        "Which security check currently slows your team down the most or generates the most false positives so we can fix it?",
+        "What reusable library, Terraform module, or CI template would eliminate this vulnerability class once and for all?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Invest in reusable secure-by-default abstractions (auth middleware, typed SQL/DTOs, hardened base images) rather than repeating manual checks in every repo",
+        "Keep deterministic CI security gates fast (<2 minutes), explain clearly WHY a check failed, and link to a 1-click paved-road fix",
+        "Pair engineers and security analysts on brief architecture design reviews, purple-team exercises, and blameless post-mortems"
+      ],
+      "antiPattern": "Treating Security as an external compliance police department at the end of a sprint—or dumping raw scanner lists on devs",
+      "securePattern": "Co-built Paved Roads + Security Champions + fast deterministic CI gates + shared first-principles knowledge atlas",
+      "snippet": "# One deterministic verification command shared by developers, CI, and security\nnpm run verify  # lint + typecheck + tests + plugin contracts + security gate"
+    },
+    "prerequisites": ["threat-modeling-stride", "sast-dast-sca"],
+    "related": ["platform-engineering-idp", "policy-as-code-opa", "ai-coding-assistants", "owasp-frameworks"],
+    "confusedWith": [
+      {
+        "termId": "sast-dast-sca",
+        "distinction": "SAST/DAST/SCA are individual scanning tools; DevSecOps Paved Roads is the socio-technical operating model making secure-by-default engineering effortless across the entire SDLC."
+      }
+    ],
+    "repos": [
+      { "name": "owaspsamm/core", "url": "https://github.com/owaspsamm/core", "why": "OWASP Software Assurance Maturity Model for building measurable DevSecOps programs" },
+      { "name": "google/osv-scanner", "url": "https://github.com/google/osv-scanner", "why": "Google's fast, clean open-source vulnerability scanner built for low-friction developer CI workflows" }
+    ],
+    "articles": [
+      { "title": "Google: Building Secure & Reliable Systems (Free Book)", "url": "https://sre.google/books/building-secure-reliable-systems/", "source": "Google SRE" },
+      { "title": "NIST SP 800-218 Secure Software Development Framework (SSDF)", "url": "https://csrc.nist.gov/pubs/sp/800/218/final", "source": "NIST" }
+    ]
+  }
+]

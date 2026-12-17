@@ -1,0 +1,39 @@
+{
+  "atlasApi": 1,
+  "id": "export-studio",
+  "name": "Export Studio & Plugin SDK",
+  "version": "1.0.0",
+  "description": "Generate Brief Markdown Glossaries, Anki flashcards, Obsidian wikilink notes, JSON snapshots, and llms.txt context packs—plus scaffold new atlasApi:1 plugins.",
+  "kind": "exporter",
+  "author": "joyce0225",
+  "icon": "download",
+  "order": 6,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "export"
+  ],
+  "permissions": [
+    "data:read",
+    "export:files",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "export",
+      "title": "Export & SDK",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "name": "IT & Security Atlas",
+    "shortName": "Atlas",
+    "subtitle": "First-Principles IT & Security Knowledge Atlas — Bridging Security Analysts and Software Engineers with Live Google Trends & Modular Plugins",
+    "version": "1.0.0",
+    "repo": "https://github.com/joyce0225/it-security-atlas",
+    "homepage": "https://joyce0225.github.io/it-security-atlas/",
+    "philosophy": "Every modern security incident is a broken assumption inside an IT mechanism, and every modern IT system introduces a trust boundary. Understand the mechanism from first principles, and both engineering and defense become clear."
+  },
+  "weights": {
+    "searchHeat": 0.35,
+    "momentum": 0.25,
+    "communityBuzz": 0.25,
+    "bridgeUrgency": 0.15
+  },
+  "perspectives": [
+    {
+      "id": "security-analyst",
+      "name": "Security Analyst / SOC / AppSec",
+      "goal": "Understand an unfamiliar IT mechanism in 60 seconds, spot the exact trust boundary, know what logs to pull, and ask sharp questions to engineers."
+    },
+    {
+      "id": "software-engineer",
+      "name": "Software / Platform / Cloud Engineer",
+      "goal": "Fix security issues at their root cause with secure-by-default architecture patterns instead of slapping brittle bandages onto alerts."
+    },
+    {
+      "id": "architect",
+      "name": "Security & Systems Architect",
+      "goal": "Design across all 7 computing layers with choke points, minimal attack surface, and automated verification gates."
+    },
+    {
+      "id": "tech-leader",
+      "name": "CISO / Engineering Leader",
+      "goal": "Track rising Google Trends heat and community velocity to prioritize team upskilling and platform paved roads before incidents hit."
+    }
+  ],
+  "strategies": [
+    {
+      "id": "decompose-mechanism",
+      "name": "Decompose to Primitives",
+      "prompt": "Strip away vendor buzzwords: what data flows, what process executes, and where is state stored?",
+      "file": "strategies/decompose-mechanism.md"
+    },
+    {
+      "id": "map-trust-boundaries",
+      "name": "Map Trust Boundaries",
+      "prompt": "Where does untrusted input cross into privileged code, identity assertion, or state mutation?",
+      "file": "strategies/map-trust-boundaries.md"
+    },
+    {
+      "id": "trace-blast-radius",
+      "name": "Trace Blast Radius",
+      "prompt": "If this single component or credential is compromised, what identities, networks, and data can it reach?",
+      "file": "strategies/trace-blast-radius.md"
+    },
+    {
+      "id": "instrument-telemetry",
+      "name": "Instrument Telemetry",
+      "prompt": "What tamper-resistant logs, traces, or kernel events prove normal behavior versus abuse?",
+      "file": "strategies/instrument-telemetry.md"
+    },
+    {
+      "id": "secure-by-default",
+      "name": "Enforce Secure-by-Default",
+      "prompt": "How do we make the safe pattern the path of least resistance via paved roads, policy-as-code, and typed APIs?",
+      "file": "strategies/secure-by-default.md"
+    },
+    {
+      "id": "eliminate-complexity",
+      "name": "Eliminate Attack Surface",
+      "prompt": "Which exposed ports, long-lived secrets, permissive roles, or unused features can we delete completely?",
+      "file": "strategies/eliminate-complexity.md"
+    }
+  ],
+  "layers": [
+    {
+      "id": "ai-agents",
+      "order": 1,
+      "name": "AI, Agents & Autonomous Systems",
+      "shortName": "AI & Agents",
+      "covers": "LLMs, RAG, MCP tool calling, autonomous agents, guardrails, model supply chains, and Shadow AI",
+      "coreQuestion": "How do non-deterministic models interact with deterministic tools, private data, and privileges?",
+      "primaryFailureMode": "Indirect prompt injection, confused-deputy tool execution, data exfiltration, and poisoned weights",
+      "colorDark": "#a78bfa",
+      "colorLight": "#6d28d9",
+      "accentBg": "rgba(167, 139, 250, 0.14)"
+    },
+    {
+      "id": "app-observability-secops",
+      "order": 2,
+      "name": "App Architecture, Observability & SecOps",
+      "shortName": "Apps & SecOps",
+      "covers": "REST/GraphQL/gRPC APIs, browsers, OpenTelemetry, SIEM/XDR, AppSec scanners, ATT&CK, and IR",
+      "coreQuestion": "How do applications expose interfaces, emit verifiable telemetry, and detect/contain failures?",
+      "primaryFailureMode": "Broken authorization (BOLA), blind spots in telemetry, alert fatigue, and unpatched exposure",
+      "colorDark": "#38bdf8",
+      "colorLight": "#0369a1",
+      "accentBg": "rgba(56, 189, 248, 0.14)"
+    },
+    {
+      "id": "cloud-supply-chain",
+      "order": 3,
+      "name": "Cloud, Infrastructure & Supply Chain",
+      "shortName": "Cloud & Supply Chain",
+      "covers": "Kubernetes, IaC, GitOps, CI/CD runners, SBOM, SLSA, Sigstore, registries, CNAPP, and FinOps",
+      "coreQuestion": "How is software built, signed, orchestrated, and kept compliant from commit to production?",
+      "primaryFailureMode": "Compromised CI/CD runners, poisoned dependencies, misconfigured cluster RBAC, and config drift",
+      "colorDark": "#22d3ee",
+      "colorLight": "#0e7490",
+      "accentBg": "rgba(34, 211, 238, 0.14)"
+    },
+    {
+      "id": "data-storage",
+      "order": 4,
+      "name": "Data, Storage & State",
+      "shortName": "Data & Storage",
+      "covers": "SQL, NoSQL, vector DBs, S3 object stores, Kafka streams, Redis caches, lakehouses, DSPM, and backups",
+      "coreQuestion": "Where does durable or cached state live, who can query it, and how is it encrypted and recovered?",
+      "primaryFailureMode": "Injection, public buckets, unauthenticated caches, poisoning, and mass exfiltration",
+      "colorDark": "#34d399",
+      "colorLight": "#047857",
+      "accentBg": "rgba(52, 211, 153, 0.14)"
+    },
+    {
+      "id": "identity-crypto",
+      "order": 5,
+      "name": "Identity, Trust & Cryptography",
+      "shortName": "Identity & Crypto",
+      "covers": "OAuth 2.1, OIDC, SAML, JWT, Passkeys, mTLS, SPIFFE, IAM/PAM, PKI, KMS/Vault, and Post-Quantum",
+      "coreQuestion": "How do humans and machines prove who they are and obtain least-privilege, time-bound authority?",
+      "primaryFailureMode": "Stolen bearer tokens, over-privileged non-human identities, confused deputies, and broken key lifecycles",
+      "colorDark": "#fbbf24",
+      "colorLight": "#b45309",
+      "accentBg": "rgba(251, 191, 36, 0.14)"
+    },
+    {
+      "id": "network-transport",
+      "order": 6,
+      "name": "Network & Transport",
+      "shortName": "Network & Transport",
+      "covers": "DNS, BGP, TLS 1.3, QUIC/HTTP3, Envoy proxies, API gateways, WAF, Service Mesh, ZTNA, and WireGuard",
+      "coreQuestion": "How do bytes traverse untrusted networks while preserving authenticity, confidentiality, and segmentation?",
+      "primaryFailureMode": "Lateral movement, SSRF into internal metadata, TLS misconfiguration, and proxy/WAF bypasses",
+      "colorDark": "#fb923c",
+      "colorLight": "#c2410c",
+      "accentBg": "rgba(251, 146, 60, 0.14)"
+    },
+    {
+      "id": "compute-execution",
+      "order": 7,
+      "name": "Compute & Execution Foundations",
+      "shortName": "Compute & Execution",
+      "covers": "Linux kernel, eBPF, OCI containers, Firecracker microVMs, WebAssembly, GPUs, Rust, seccomp, and TEEs",
+      "coreQuestion": "How does untrusted or multi-tenant code execute on hardware without escaping its isolation boundary?",
+      "primaryFailureMode": "Container escapes, kernel privilege escalation, memory corruption, and noisy-neighbor side channels",
+      "colorDark": "#f472b6",
+      "colorLight": "#be185d",
+      "accentBg": "rgba(244, 114, 182, 0.14)"
+    }
+  ]
+}

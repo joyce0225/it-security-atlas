@@ -1,0 +1,40 @@
+{
+  "atlasApi": 1,
+  "id": "dictionary-core",
+  "name": "First-Principles IT & Security Dictionary",
+  "version": "1.0.0",
+  "description": "105+ IT and Security-bridging terms with brief glossaries, first-principles mechanisms, dual Security↔Engineer lenses, verified GitHub repos, articles, and local bookmarks.",
+  "kind": "hybrid",
+  "author": "joyce0225",
+  "icon": "book",
+  "order": 2,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "search",
+    "explain"
+  ],
+  "permissions": [
+    "data:read",
+    "storage:local",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "dictionary",
+      "title": "Dictionary & Glossary",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

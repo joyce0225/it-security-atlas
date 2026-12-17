@@ -1,0 +1,131 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { createAtlasStore } from '../kernel/store.mjs';
+import { validatePluginManifest } from '../protocol/plugin-contract.mjs';
+import { createEventBus } from '../protocol/event-bus.mjs';
+import { createPluginRuntime } from '../host/plugin-runtime.mjs';
+import { packagePlugin } from '../host/plugin-packager.mjs';
+import { startHubServer } from '../host/server.mjs';
+import { REPO_ROOT } from '../kernel/model-loader.mjs';
+
+test('node:sqlite store persists snapshots, bookmarks, plugin state, and run audit log', () => {
+  const store = createAtlasStore(':memory:');
+  try {
+    const snapId = store.saveSnapshot({ generatedAt: '2026-12-17T00:00:00Z', terms: [{ id: 'mcp' }], news: [] });
+    assert.ok(snapId >= 1);
+    assert.equal(store.getLatestSnapshot().termCount, 1);
+
+    store.upsertBookmark('mcp', { mastery: 'mastered', note: 'Pinned schemas!' });
+    const bms = store.listBookmarks();
+    assert.equal(bms.length, 1);
+    assert.equal(bms[0].mastery, 'mastered');
+
+    store.setPluginState('google-trends-radar', { enabled: false, settings: { geo: 'HK' }, lastStatus: 'disabled' });
+    assert.equal(store.getPluginState('google-trends-radar').enabled, false);
+    assert.equal(store.getPluginState('google-trends-radar').settings.geo, 'HK');
+
+    store.recordRun({ kind: 'verify', status: 'ok', summary: 'All green', durationMs: 42 });
+    assert.equal(store.listRuns(5)[0].kind, 'verify');
+  } finally {
+    store.close();
+  }
+});
+
+test('validatePluginManifest blocks path traversal and enforces files declaration', () => {
+  const bad = validatePluginManifest({
+    atlasApi: 1,
+    id: 'bad-plugin',
+    name: 'Bad Plugin',
+    version: '1.0.0',
+    description: 'Attempts path traversal',
+    kind: 'surface',
+    ui: '../secret.mjs',
+    files: ['../secret.mjs'],
+  });
+  assert.equal(bad.ok, false);
+  assert.ok(bad.errors.some(e => e.includes('unsafe path')));
+});
+
+test('event bus isolates listener errors without crashing dispatch', async () => {
+  const caught = [];
+  const bus = createEventBus({ onError: err => caught.push(err.message) });
+  let secondRan = false;
+  bus.on('test:evt', () => { throw new Error('boom'); });
+  bus.on('test:evt', () => { secondRan = true; });
+  await bus.emit('test:evt', { x: 1 });
+  assert.equal(secondRan, true);
+  assert.deepEqual(caught, ['boom']);
+});
+
+test('plugin runtime + packager + local HTTP hub work end-to-end', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-hub-test-'));
+  let hub;
+  try {
+    // Test packager
+    const pkgOut = path.join(tmpDir, 'export-studio.atlasplugin');
+    const pkg = await packagePlugin(path.join(REPO_ROOT, 'plugins', 'export-studio'), pkgOut);
+    assert.equal(pkg.id, 'export-studio');
+    const bundle = JSON.parse(await fs.readFile(pkgOut, 'utf8'));
+    assert.equal(bundle.format, 'atlasplugin-v1');
+    assert.ok(bundle.checksums['manifest.json']);
+
+    // Test local Hub server on ephemeral port 0
+    hub = await startHubServer({
+      port: 0,
+      host: '127.0.0.1',
+      dataDir: tmpDir,
+      dbPath: path.join(tmpDir, 'test.db'),
+    });
+
+    const health = await (await fetch(`${hub.url}/api/health`)).json();
+    assert.equal(health.ok, true);
+    assert.ok(health.terms >= 100);
+    assert.ok(health.plugins >= 6);
+
+    const rpc = await (await fetch(`${hub.url}/api/plugins/dictionary-core/call`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ method: 'stats' }),
+    })).json();
+    assert.equal(rpc.ok, true);
+    assert.ok(rpc.result.totalTerms >= 100);
+
+    const bmPost = await (await fetch(`${hub.url}/api/bookmarks`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ termId: 'ebpf', mastery: 'mastered', note: 'Verified in test' }),
+    })).json();
+    assert.equal(bmPost.ok, true);
+
+    const bmList = await (await fetch(`${hub.url}/api/bookmarks`)).json();
+    assert.equal(bmList.bookmarks.length, 1);
+    assert.equal(bmList.bookmarks[0].termId, 'ebpf');
+  } finally {
+    if (hub) await hub.stop();
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('plugin runtime toggles disable/enable cleanly', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-rt-test-'));
+  try {
+    const rt = createPluginRuntime({
+      pluginDirs: [path.join(REPO_ROOT, 'plugins')],
+      dataRoot: tmpDir,
+      getDataset: async () => ({ terms: [], layers: [], rankings: [], trends: {}, buzz: {}, news: [] }),
+    });
+    await rt.init();
+    await rt.activatePlugin('export-studio');
+    const disabled = await rt.setEnabled('export-studio', false);
+    assert.equal(disabled.enabled, false);
+    await assert.rejects(() => rt.callPlugin('export-studio', 'formats'));
+    const reenabled = await rt.setEnabled('export-studio', true);
+    assert.equal(reenabled.enabled, true);
+    await rt.disposeAll();
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});

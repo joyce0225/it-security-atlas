@@ -1,0 +1,917 @@
+[
+  {
+    "id": "oauth2",
+    "name": "OAuth 2.0 / 2.1 Delegated Authorization",
+    "aliases": ["OAuth", "OAuth 2.0", "OAuth 2.1", "PKCE", "Access Token"],
+    "layer": "identity-crypto",
+    "difficulty": "foundational",
+    "trendKeyword": "OAuth 2.0",
+    "trendTier": "high",
+    "bridgeUrgency": 93,
+    "tags": ["authz", "tokens", "pkce", "delegation"],
+    "glossary": "An authorization framework enabling a user or service to grant an application scoped, revocable access to resources via short-lived access tokens without sharing raw passwords.",
+    "firstPrinciples": {
+      "whyItExists": "Giving third-party apps your password grants total irrevocable control; delegated authorization issues scoped, time-bound tokens with explicit user consent.",
+      "howItWorks": "In OAuth 2.1 Authorization Code + PKCE flow, the client redirects the user to the Authorization Server with a cryptographic `code_challenge`, receives a one-time `code`, and swaps `code + code_verifier` server-side for an access token and refresh token.",
+      "mentalModel": "User -> App -> Auth Server (Consent + PKCE) -> One-Time Code -> Scoped Access Token -> Resource API",
+      "trustBoundary": "Open redirect URIs stealing auth codes, over-broad consent scopes (illicit consent grant phishing), missing `state`/PKCE, and bearer token theft (anyone holding a bearer token IS the user unless sender-constrained via DPoP/mTLS)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Illicit OAuth app consent phishing (M365/Google Workspace), Device Code phishing, open `redirect_uri` wildcard matches, long-lived unrotated refresh tokens, and bearer token replay.",
+      "abuseModes": [
+        "OAuth consent phishing tricking users into approving a malicious third-party app with `Mail.Read` / `Files.Read.All`",
+        "Device Authorization Grant phishing bypassing MFA by luring victims to enter an attacker's device code",
+        "Stealing authorization codes via open redirects or missing PKCE enforcement"
+      ],
+      "telemetry": [
+        "IdP OAuth app consent grants, high-privilege scope approvals, and Device Code sign-in logs",
+        "Refresh token replay from anomalous ASN/IPs or concurrent multi-geo usage"
+      ],
+      "frameworks": ["MITRE ATT&CK T1528 (Steal Application Access Token)", "RFC 9700 (OAuth 2.0 Security Best Current Practice)"],
+      "questionsForEngineers": [
+        "Are we strictly enforcing OAuth 2.1 (Authorization Code + PKCE, exact `redirect_uri` match, zero Implicit/ROPC flows)?",
+        "Are refresh tokens rotated on every use with reuse-detection revocation, and is DPoP/mTLS used for high-value tokens?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use ONLY Authorization Code + PKCE (`S256`) for user flows and Client Credentials / OIDC federation for M2M; ban Implicit and Password grants",
+        "Enforce exact string matching on `redirect_uri` (no wildcards/open redirects) and validate `state` against CSRF",
+        "Keep access tokens short-lived (5-15 min), rotate refresh tokens with reuse detection, and adopt DPoP/mTLS where supported"
+      ],
+      "antiPattern": "Using legacy Implicit flow (`response_type=token`), wildcard redirect URIs, or storing long-lived tokens in `localStorage`",
+      "securePattern": "OAuth 2.1 Auth Code + PKCE + exact redirect URI + BFF HttpOnly cookies + refresh token rotation",
+      "snippet": "// PKCE S256 challenge generation (Node 22 native crypto)\nconst verifier = crypto.randomBytes(32).toString('base64url');\nconst challenge = crypto.createHash('sha256').update(verifier).digest('base64url');"
+    },
+    "prerequisites": ["tls-13"],
+    "related": ["oidc", "jwt", "entra-id-active-directory", "non-human-identity"],
+    "confusedWith": [
+      {
+        "termId": "oidc",
+        "distinction": "OAuth 2.1 handles delegated AUTHORIZATION (what an app can access via an Access Token); OIDC adds AUTHENTICATION (who the user is via an ID Token)."
+      }
+    ],
+    "repos": [
+      { "name": "ory/hydra", "url": "https://github.com/ory/hydra", "why": "Hardened, OpenID-certified OAuth 2.0 & OIDC server written in Go" },
+      { "name": "keycloak/keycloak", "url": "https://github.com/keycloak/keycloak", "why": "Widely deployed open-source identity and access management server" }
+    ],
+    "articles": [
+      { "title": "RFC 9700: Best Current Practice for OAuth 2.0 Security", "url": "https://datatracker.ietf.org/doc/html/rfc9700", "source": "IETF RFC" },
+      { "title": "OAuth 2.1 Specification Draft", "url": "https://oauth.net/2.1/", "source": "oauth.net" }
+    ]
+  },
+  {
+    "id": "oidc",
+    "name": "OpenID Connect (OIDC)",
+    "aliases": ["OIDC", "ID Token", "SSO", "Workload Identity Federation"],
+    "layer": "identity-crypto",
+    "difficulty": "foundational",
+    "trendKeyword": "OpenID Connect",
+    "trendTier": "mid",
+    "bridgeUrgency": 88,
+    "tags": ["authn", "sso", "federation", "ci-cd"],
+    "glossary": "A standardized identity layer built on top of OAuth 2.0 that issues a cryptographically signed JWT (`id_token`) proving who authenticated, powering both modern SSO and keyless CI/CD-to-cloud federation.",
+    "firstPrinciples": {
+      "whyItExists": "OAuth 2.0 alone only proves access permission—not user identity. OIDC standardizes user claims, discovery metadata (`.well-known/openid-configuration`), and JWKS signature verification.",
+      "howItWorks": "The Relying Party requests `scope=openid`, receives a signed `id_token` from the Identity Provider (IdP), fetches the IdP's public keys from its JWKS URI, and verifies signature, `iss` (issuer), `aud` (audience), `exp`, and `nonce`.",
+      "mentalModel": "User/CI Runner -> IdP Authenticates -> Signed ID Token (JWT) -> Relying Party Verifies JWKS + iss + aud + sub",
+      "trustBoundary": "Accepting unverified `sub`/`email` claims, omitting `aud` or `iss` checks (cross-client token confusion), or overly loose CI/CD OIDC trust policies (allowing any GitHub branch or fork to assume a cloud admin role)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Over-broad GitHub Actions OIDC IAM trust conditions (`sub: repo:org/*`), account takeover via unverified `email` claim matching (`email_verified: false`), and audience confusion.",
+      "abuseModes": [
+        "Assuming a production AWS/GCP IAM role from an untrusted pull-request branch because OIDC `sub` lacked branch/environment pinning",
+        "Account takeover by registering a social OIDC account with an unverified victim email when the app merges accounts by email",
+        "Replaying an `id_token` intended for App A against App B when `aud` validation is skipped"
+      ],
+      "telemetry": [
+        "CloudTrail `AssumeRoleWithWebIdentity` logs showing exact OIDC `sub` claims (repo, ref, environment)",
+        "IdP SSO sign-in anomalies and JWKS key rotation logs"
+      ],
+      "frameworks": ["OpenID Connect Core 1.0", "GitHub Actions OIDC Security Hardening"],
+      "questionsForEngineers": [
+        "Do our CI/CD OIDC cloud trust policies pin exact repository, branch/environment, AND `aud` claims?",
+        "Does our app key user identity on immutable `(iss, sub)` pairs rather than mutable `email`?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Always validate `iss`, `aud`, `exp`, `nonce`, and cryptographic signature against the IdP's JWKS endpoint",
+        "Key user accounts on `(iss, sub)`—never merge accounts purely on unverified email addresses",
+        "Replace static cloud keys in CI/CD with OIDC Workload Identity Federation pinned to specific repo + protected environment"
+      ],
+      "antiPattern": "Setting an AWS OIDC trust condition to `repo:my-org/*:*` (letting any dev branch in any repo assume prod admin)",
+      "securePattern": "Pin OIDC `sub` strictly to `repo:my-org/app:environment:production` + `aud: sts.amazonaws.com`",
+      "snippet": "\"Condition\": {\n  \"StringEquals\": {\n    \"token.actions.githubusercontent.com:aud\": \"sts.amazonaws.com\",\n    \"token.actions.githubusercontent.com:sub\": \"repo:org/service:environment:prod\"\n  }\n}"
+    },
+    "prerequisites": ["oauth2", "jwt"],
+    "related": ["saml", "non-human-identity", "cicd-pipelines", "spiffe-spire"],
+    "confusedWith": [
+      {
+        "termId": "saml",
+        "distinction": "OIDC uses lightweight JSON/JWT over REST/OAuth ideal for web, mobile, and CI/CD federation; SAML 2.0 uses XML assertions common in legacy enterprise SSO."
+      }
+    ],
+    "repos": [
+      { "name": "panva/node-openid-client", "url": "https://github.com/panva/node-openid-client", "why": "Certified, spec-compliant OpenID Connect / OAuth 2.1 client for Node.js" },
+      { "name": "dexidp/dex", "url": "https://github.com/dexidp/dex", "why": "Federated CNCF OpenID Connect identity connector" }
+    ],
+    "articles": [
+      { "title": "OpenID Connect Core 1.0 Specification", "url": "https://openid.net/specs/openid-connect-core-1_0.html", "source": "OpenID Foundation" },
+      { "title": "GitHub Docs: Security Hardening with OpenID Connect", "url": "https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect", "source": "GitHub Docs" }
+    ]
+  },
+  {
+    "id": "saml",
+    "name": "SAML 2.0 Enterprise Federation",
+    "aliases": ["SAML", "SAML 2.0", "Golden SAML", "XML Signature"],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "trendKeyword": "SAML",
+    "trendTier": "mid",
+    "bridgeUrgency": 78,
+    "tags": ["sso", "xml", "enterprise", "federation"],
+    "glossary": "An XML-based Single Sign-On federation standard where an enterprise Identity Provider (Okta, Entra ID, ADFS) signs XML assertions vouching for a user's identity and group memberships to Service Providers.",
+    "firstPrinciples": {
+      "whyItExists": "Centralizes workforce authentication and immediate offboarding across hundreds of enterprise SaaS apps without duplicating passwords.",
+      "howItWorks": "Service Provider redirects browser to IdP -> user authenticates -> IdP builds an XML SAMLResponse containing user NameID/groups, signs it with XML-DSig using the IdP's private key, and POSTs it via the browser back to the SP's ACS URL.",
+      "mentalModel": "Browser -> SP -> IdP Login -> Signed XML Assertion -> SP Verifies XML Signature -> App Session",
+      "trustBoundary": "Complex XML canonicalization/signature parsing creates XML Signature Wrapping (XSW) bugs, and stealing the IdP's SAML signing key ('Golden SAML') lets attackers forge admin logins to every federated SaaS app."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "XML Signature Wrapping (XSW), XXE in legacy XML parsers, stolen ADFS/IdP token-signing private keys (Golden SAML), and IdP-initiated SSO CSRF.",
+      "abuseModes": [
+        "Golden SAML: stealing the ADFS token-signing certificate to forge valid SAML assertions for any user into AWS/M365/Salesforce without touching the IdP logs",
+        "XML Signature Wrapping injecting an unsigned attacker NameID into a valid signed assertion",
+        "Assertion replay when the SP fails to track consumed assertion IDs"
+      ],
+      "telemetry": [
+        "Service Provider login logs correlated against IdP assertion-issuance logs (Golden SAML shows SP login with NO matching IdP event!)",
+        "ADFS/IdP certificate export and federation trust modification alerts"
+      ],
+      "frameworks": ["MITRE ATT&CK T1606.002 (Forge Web Credentials: SAML Tokens)", "OWASP SAML Security Cheat Sheet"],
+      "questionsForEngineers": [
+        "Does our SAML SP reject unsigned assertions, enforce exact `Recipient`/`Audience`, and block XML external entities (XXE)?",
+        "Can we correlate SP logins with IdP issuance logs to detect forged Golden SAML tokens?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Prefer OIDC over SAML for new integrations; when SAML is required, use maintained libraries and disable XXE/DTDs strictly",
+        "Validate the XML signature covers the entire Assertion/Response element, verify `Audience`, `Destination`, `NotOnOrAfter`, and reject replayed assertion IDs",
+        "Disable IdP-initiated SSO where possible and protect IdP signing keys inside HSMs"
+      ],
+      "antiPattern": "Hand-rolling XML regex/DOM parsing for SAML assertions or accepting unverified NameID attributes",
+      "securePattern": "Prefer OIDC; if SAML, use strict schema + full-document signature check + assertion replay cache + SP-initiated flow",
+      "snippet": "// Always disable DTD/external entities and require signed assertions\nwantAssertionsSigned: true,\nwantAuthnResponseSigned: true,\nacceptedClockSkewMs: 30000"
+    },
+    "prerequisites": ["pki-x509", "tls-13"],
+    "related": ["oidc", "entra-id-active-directory", "passkeys-webauthn"],
+    "confusedWith": [
+      {
+        "termId": "oidc",
+        "distinction": "SAML 2.0 passes heavy XML assertions primarily for enterprise browser SSO; OIDC uses JSON/JWT over OAuth 2.0 for web, mobile, APIs, and workloads."
+      }
+    ],
+    "repos": [
+      { "name": "node-saml/node-saml", "url": "https://github.com/node-saml/node-saml", "why": "Maintained SAML 2.0 library for Node.js with signature hardening" },
+      { "name": "crewjam/saml", "url": "https://github.com/crewjam/saml", "why": "Go SAML 2.0 service provider and identity provider implementation" }
+    ],
+    "articles": [
+      { "title": "OWASP SAML Security Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html", "source": "OWASP" },
+      { "title": "CISA Guidance on Detecting Golden SAML / Federation Abuse", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-008a", "source": "CISA" }
+    ]
+  },
+  {
+    "id": "jwt",
+    "name": "JSON Web Tokens (JWT, JWS & JWE)",
+    "aliases": ["JWT", "JWS", "JWE", "JWKS"],
+    "layer": "identity-crypto",
+    "difficulty": "foundational",
+    "trendKeyword": "JSON Web Token",
+    "trendTier": "high",
+    "bridgeUrgency": 89,
+    "tags": ["tokens", "crypto", "auth", "api"],
+    "glossary": "Compact, URL-safe JSON payloads signed (JWS) or encrypted (JWE) so services can statelessly verify claims (`sub`, `iss`, `aud`, `exp`, `scope`) without calling a central session database on every request.",
+    "firstPrinciples": {
+      "whyItExists": "Distributed microservices need to verify user/service claims locally in microseconds without every request hitting a central session lookup bottleneck.",
+      "howItWorks": "A JWS has three Base64URL parts: `Header.Payload.Signature`. Note that JWS payloads are SIGNED (tamper-evident), NOT encrypted — anyone can Base64-decode them! Verification recomputes the MAC/asymmetric signature using a strictly pinned algorithm and trusted key.",
+      "mentalModel": "Base64(Header) . Base64(Claims: sub/aud/exp) . Cryptographic Signature -> Stateless Local Verification",
+      "trustBoundary": "Trusting the untrusted JWT header (`alg: none`, RS256-to-HS256 algorithm confusion, `jku`/`kid` injection) or forgetting that stateless JWTs cannot be instantly revoked until `exp` without a deny-list or short TTL."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Algorithm confusion (`alg: none` or signing HS256 with the server's public RSA key), weak HMAC secrets brute-forceable offline, `kid` path traversal/SQLi, sensitive PII stored in plaintext JWS payloads, and overly long expiration times.",
+      "abuseModes": [
+        "Forging admin tokens via `alg: none` or asymmetric-to-symmetric (RS256 -> HS256) algorithm confusion",
+        "Cracking weak HS256 signing secrets offline using hashcat against a captured JWT",
+        "Replaying stolen long-lived JWTs for days even after the user clicks 'Log Out'"
+      ],
+      "telemetry": [
+        "API gateway JWT rejection metrics (bad signature, expired, wrong audience, unexpected `alg`)",
+        "Token usage from disparate geolocations/ASNs simultaneously"
+      ],
+      "frameworks": ["RFC 8725 (JWT Best Current Practices)", "OWASP JWT Cheat Sheet"],
+      "questionsForEngineers": [
+        "Does our verifier hardcode an explicit allowlist of asymmetric algorithms (e.g., `ES256`/`EdDSA`) rather than reading `header.alg`?",
+        "How short is our JWT `exp` lifetime (<= 15m), and how do we revoke compromised sessions immediately?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Pin allowed algorithms explicitly in verifier options (`algorithms: ['ES256']`) — NEVER accept `alg: none` or mix asymmetric/HMAC keys",
+        "Always validate `iss`, `aud`, `exp`, and `nbf`, and keep access JWT lifetimes short (5-15 minutes)",
+        "Never store secrets or sensitive PII inside JWS payloads (they are Base64-readable) and store browser tokens in `HttpOnly; Secure; SameSite` cookies"
+      ],
+      "antiPattern": "Calling `jwt.decode()` instead of `jwt.verify()`, using weak HS256 secret `'secret123'`, or minting 30-day JWTs",
+      "securePattern": "Asymmetric EdDSA/ES256 via JWKS + pinned algorithm allowlist + strict `iss`/`aud`/`exp` checks + short TTL",
+      "snippet": "import { jwtVerify, createRemoteJWKSet } from 'jose';\nconst { payload } = await jwtVerify(token, JWKS, {\n  issuer: 'https://idp.example.com',\n  audience: 'api://orders',\n  algorithms: ['ES256'],\n});"
+    },
+    "prerequisites": ["tls-13"],
+    "related": ["oauth2", "oidc", "api-gateway"],
+    "confusedWith": [
+      {
+        "termId": "oauth2",
+        "distinction": "JWT is just a signed/encrypted token data format; OAuth 2.1 is the authorization protocol that may choose to issue opaque tokens OR JWTs."
+      }
+    ],
+    "repos": [
+      { "name": "panva/jose", "url": "https://github.com/panva/jose", "why": "Zero-dependency, RFC-compliant JWS/JWE/JWT/JWKS library for Node.js and browsers" },
+      { "name": "ticarpi/jwt_tool", "url": "https://github.com/ticarpi/jwt_tool", "why": "Security testing toolkit for auditing JWT verification flaws" }
+    ],
+    "articles": [
+      { "title": "RFC 8725: JSON Web Token Best Current Practices", "url": "https://datatracker.ietf.org/doc/html/rfc8725", "source": "IETF RFC" },
+      { "title": "OWASP JSON Web Token Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html", "source": "OWASP" }
+    ]
+  },
+  {
+    "id": "passkeys-webauthn",
+    "name": "Passkeys, FIDO2 & WebAuthn",
+    "aliases": ["Passkeys", "FIDO2", "WebAuthn", "Phishing-Resistant MFA"],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "trendKeyword": "Passkeys",
+    "trendTier": "high",
+    "bridgeUrgency": 91,
+    "tags": ["mfa", "phishing-resistant", "fido2", "authn"],
+    "glossary": "Origin-bound public-key authentication built into browsers, phones, and hardware security keys (YubiKeys) that cryptographically defeats password theft and Adversary-in-the-Middle (AiTM) phishing.",
+    "firstPrinciples": {
+      "whyItExists": "Passwords, SMS OTPs, and TOTP codes are shared secrets that a user can be tricked into typing into a lookalike phishing proxy (`evil-login.com`).",
+      "howItWorks": "During registration, the authenticator generates a unique asymmetric keypair bound to the site's exact origin (`rpId`). On login, the browser enforces origin matching and signs a one-time server challenge—so a phishing domain gets a signature bound to the wrong origin (or no credential at all).",
+      "mentalModel": "Server Challenge -> Browser Checks Exact Origin (rpId) -> Device Biometric/PIN Unlocks Private Key -> Signed Assertion",
+      "trustBoundary": "Fallback recovery flows! If an account supports Passkeys PLUS weak SMS/email/helpdesk recovery, attackers simply downgrade to the weakest fallback method."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "MFA downgrade/fallback flows (SMS, TOTP, social-engineered helpdesk resets), unverified `origin`/`rpId` on custom WebAuthn backends, and session cookie theft post-authentication.",
+      "abuseModes": [
+        "Social engineering IT helpdesk to reset or add a rogue MFA factor bypassing FIDO2 enforcement",
+        "MFA downgrade attacks forcing a passkey-enabled account onto SMS/push fallback during AiTM phishing",
+        "Infostealer malware stealing post-login session cookies after the user completes a legitimate passkey sign-in"
+      ],
+      "telemetry": [
+        "IdP Authentication Strength logs (FIDO2 vs TOTP/SMS fallback usage) and new passkey enrollment alerts",
+        "Helpdesk MFA reset audit logs and anomalous post-auth session token replay"
+      ],
+      "frameworks": ["NIST SP 800-63B (AAL3 Phishing-Resistant)", "CISA Phishing-Resistant MFA Guidance"],
+      "questionsForEngineers": [
+        "For privileged/admin roles, have we completely disabled phishable MFA fallbacks (SMS/TOTP/push)?",
+        "Does our WebAuthn verifier enforce exact `origin`, `rpId`, `userVerification: required`, and single-use challenges?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Enforce server-side verification of `challenge` (single-use, short TTL), exact `origin`, `rpId`, and `userVerification` flags",
+        "Adopt Passkeys/FIDO2 for workforce admins and customer logins, and harden account recovery so it cannot downgrade security",
+        "Use vetted libraries (`@simplewebauthn/server`, `go-webauthn`) instead of writing CBOR/COSE verification by hand"
+      ],
+      "antiPattern": "Implementing WebAuthn login while keeping a 1-click insecure email magic-link or SMS fallback for admin accounts",
+      "securePattern": "WebAuthn/FIDO2 hardware-bound keys + strict `rpId`/challenge verification + high-assurance recovery + short sessions",
+      "snippet": "const verification = await verifyAuthenticationResponse({\n  response: body,\n  expectedChallenge: savedChallenge,\n  expectedOrigin: 'https://app.example.com',\n  expectedRPID: 'app.example.com',\n  requireUserVerification: true,\n});"
+    },
+    "prerequisites": ["pki-x509", "browser-security-model"],
+    "related": ["ztna", "oidc", "entra-id-active-directory"],
+    "confusedWith": [
+      {
+        "termId": "oauth2",
+        "distinction": "WebAuthn/Passkeys proves a human's identity phishing-resistantly to an IdP/site; OAuth delegates API permissions between apps afterward."
+      }
+    ],
+    "repos": [
+      { "name": "MasterKale/SimpleWebAuthn", "url": "https://github.com/MasterKale/SimpleWebAuthn", "why": "TypeScript server & browser libraries for standards-compliant Passkeys/WebAuthn" },
+      { "name": "go-webauthn/webauthn", "url": "https://github.com/go-webauthn/webauthn", "why": "Production Go library implementing FIDO2/WebAuthn" }
+    ],
+    "articles": [
+      { "title": "W3C Web Authentication (WebAuthn) Specification", "url": "https://www.w3.org/TR/webauthn-2/", "source": "W3C" },
+      { "title": "CISA Implementing Phishing-Resistant MFA", "url": "https://www.cisa.gov/resources-tools/resources/implementing-phishing-resistant-mfa", "source": "CISA" }
+    ]
+  },
+  {
+    "id": "mtls",
+    "name": "Mutual TLS (mTLS)",
+    "aliases": ["mTLS", "Client Certificates", "Mutual Authentication"],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "trendKeyword": "mTLS",
+    "trendTier": "mid",
+    "bridgeUrgency": 85,
+    "tags": ["crypto", "workload-identity", "zero-trust", "certificates"],
+    "glossary": "Two-way TLS authentication where BOTH the server AND the client present and verify X.509 certificates during the TLS handshake, cryptographically binding the transport session to strong machine/device identity.",
+    "firstPrinciples": {
+      "whyItExists": "Static bearer API keys can be copied from logs or memory and replayed from anywhere; mTLS requires possession of an unshared private key to establish the connection itself.",
+      "howItWorks": "During the TLS 1.3 handshake, the server sends a `CertificateRequest`; the client presents its X.509 certificate and signs a handshake transcript proving private key possession. Both sides validate chains against trusted private CAs and check SAN identities.",
+      "mentalModel": "Client Cert + Proof of Private Key <===TLS 1.3===> Server Cert + Proof of Private Key -> Verified Mutual Identity",
+      "trustBoundary": "Trusting any certificate signed by a broad CA without checking the client certificate's Subject Alternative Name (SAN/URI) allows any workload in the org to impersonate another."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Checking only that a client cert is signed by the internal CA without authorizing its specific SAN/CN, long-lived unrotated client certs (1+ year TTL), and plaintext headers injected behind mTLS proxies.",
+      "abuseModes": [
+        "Lateral movement: any low-privilege service with a valid internal CA cert accessing high-privilege APIs because SAN authorization was omitted",
+        "Outages or forced fallback to unauthenticated HTTP when manual client certs expire",
+        "Private key exfiltration from unencrypted host volumes if keys aren't ephemeral or TPM-bound"
+      ],
+      "telemetry": [
+        "TLS handshake failure logs (`bad_certificate`, `certificate_expired`) and client SAN identity logged on every API request",
+        "Private CA certificate issuance and rotation audit logs"
+      ],
+      "frameworks": ["RFC 8705 (OAuth 2.0 mTLS Client Auth)", "NIST SP 800-204A"],
+      "questionsForEngineers": [
+        "Does the server authorize the client certificate's exact SAN/SPIFFE URI—not just 'signed by our internal CA'?",
+        "Are client certificates short-lived (< 24h) and automatically rotated (SPIRE / cert-manager / Vault PKI)?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Always authorize the verified client certificate's exact SAN/SPIFFE URI, never merely chain validity",
+        "Automate short-lived certificate rotation (hours, not years) via SPIFFE/SPIRE, cert-manager, or Vault PKI",
+        "Use mTLS for service-to-service traffic, CDN-to-origin lockdown, and sender-constrained OAuth tokens"
+      ],
+      "antiPattern": "Issuing a single shared 5-year client certificate across all microservices and never checking the SAN",
+      "securePattern": "Per-workload automated short-lived mTLS certs (SPIRE/cert-manager) + strict SAN allowlist verification",
+      "snippet": "// Node.js HTTPS mTLS: always verify both chain AND specific authorized SAN\nconst server = https.createServer({ key, cert, ca, requestCert: true, rejectUnauthorized: true }, (req, res) => {\n  const peer = req.socket.getPeerCertificate();\n  if (!ALLOWED_SANS.has(peer.subjectaltname)) return res.writeHead(403).end();\n});"
+    },
+    "prerequisites": ["tls-13", "pki-x509"],
+    "related": ["spiffe-spire", "service-mesh", "non-human-identity"],
+    "confusedWith": [
+      {
+        "termId": "tls-13",
+        "distinction": "Standard TLS verifies only the server's certificate; mTLS additionally verifies a client X.509 certificate for strong two-way machine/device auth."
+      }
+    ],
+    "repos": [
+      { "name": "smallstep/certificates", "url": "https://github.com/smallstep/certificates", "why": "Open-source automated private CA (`step-ca`) for short-lived mTLS and SSH certs" },
+      { "name": "cert-manager/cert-manager", "url": "https://github.com/cert-manager/cert-manager", "why": "CNCF automated X.509 certificate controller for Kubernetes" }
+    ],
+    "articles": [
+      { "title": "Cloudflare: What is Mutual TLS (mTLS)?", "url": "https://www.cloudflare.com/learning/access-management/what-is-mutual-tls/", "source": "Cloudflare" },
+      { "title": "RFC 8705: OAuth 2.0 Mutual-TLS Client Authentication", "url": "https://datatracker.ietf.org/doc/html/rfc8705", "source": "IETF RFC" }
+    ]
+  },
+  {
+    "id": "spiffe-spire",
+    "name": "SPIFFE & SPIRE Workload Identity",
+    "aliases": ["SPIFFE", "SPIRE", "SVID", "Workload Identity"],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "trendKeyword": "SPIFFE",
+    "trendTier": "niche",
+    "bridgeUrgency": 82,
+    "tags": ["workload-identity", "zero-trust", "mtls", "cncf"],
+    "glossary": "A CNCF open standard (SPIFFE) and production runtime (SPIRE) that cryptographically attests workloads across clouds and clusters and issues short-lived, auto-rotated identities (`spiffe://trust-domain/workload`) with zero static secrets.",
+    "firstPrinciples": {
+      "whyItExists": "Solved the 'secret zero' bootstrapping problem: how does a freshly booted container prove who it is to get its first secret without hardcoding an API key into the image?",
+      "howItWorks": "SPIRE Agent inspects kernel/orchestrator metadata (K8s pod UID, AWS EC2 IID, Linux UID) via node & workload attestation, then fetches short-lived X.509 or JWT SVIDs from SPIRE Server over a local Unix socket (Workload API).",
+      "mentalModel": "Workload -> Local Unix Socket -> SPIRE Agent (Kernel/K8s Attestation) <-> SPIRE Server -> Short-Lived X.509/JWT SVID",
+      "trustBoundary": "Attestation selectors (if weak selectors like broad namespaces are used, rogue pods earn high-trust SVIDs) and SPIRE Server signing key security."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overly permissive SPIRE registration selectors, unhardened node attestation allowing rogue worker joins, and exposed Workload API Unix sockets mounted into untrusted sidecars.",
+      "abuseModes": [
+        "Spawning a rogue pod in an under-constrained namespace to acquire a privileged `spiffe://` SVID",
+        "Abusing JWT-SVIDs (which are bearer tokens unlike X.509-SVIDs) via confused-deputy replay if audience isn't pinned",
+        "Compromising SPIRE Server upstream CA to mint arbitrary workload identities"
+      ],
+      "telemetry": [
+        "SPIRE Server attestation & SVID issuance logs, node eviction alerts, and failed workload attestation attempts",
+        "Service Mesh / Vault audit logs keyed directly by exact `spiffe://` URI"
+      ],
+      "frameworks": ["CNCF SPIFFE Specification", "Zero Trust Workload Identity"],
+      "questionsForEngineers": [
+        "How do workloads solve 'secret zero' across hybrid/multi-cloud—static keys or attested SPIFFE/OIDC?",
+        "Are X.509-SVIDs (mTLS) preferred over bearer JWT-SVIDs for service-to-service calls?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use specific, multi-attribute workload selectors (`k8s:ns`, `k8s:sa`, `k8s:pod-image-digest`) in SPIRE entries",
+        "Prefer X.509-SVIDs with mTLS over bearer JWT-SVIDs, and keep SVID TTLs short (15-60 minutes)",
+        "Use SPIFFE federation to authenticate workloads across AWS, GCP, and on-prem without long-lived keys"
+      ],
+      "antiPattern": "Injecting static Vault tokens or AWS access keys into Kubernetes Secrets when workload attestation is available",
+      "securePattern": "SPIRE node+workload attestation -> automatic 1h X.509-SVID rotation -> mTLS & Vault/Cloud federation",
+      "snippet": "# Example SPIFFE ID URI embedded in X.509 SAN\nspiffe://prod.example.com/ns/payments/sa/checkout-api"
+    },
+    "prerequisites": ["mtls", "pki-x509"],
+    "related": ["service-mesh", "non-human-identity", "kms-secrets-vault"],
+    "confusedWith": [
+      {
+        "termId": "oidc",
+        "distinction": "OIDC focuses on federated JSON identity tokens (for humans & CI/CD); SPIFFE/SPIRE is a universal platform-agnostic standard issuing attested X.509 and JWT workload SVIDs."
+      }
+    ],
+    "repos": [
+      { "name": "spiffe/spire", "url": "https://github.com/spiffe/spire", "why": "CNCF graduated production implementation of the SPIFFE workload identity standard" },
+      { "name": "spiffe/spiffe", "url": "https://github.com/spiffe/spiffe", "why": "Official SPIFFE specifications and architecture docs" }
+    ],
+    "articles": [
+      { "title": "SPIFFE Concepts & Solving Secret Zero", "url": "https://spiffe.io/docs/latest/spiffe-about/overview/", "source": "spiffe.io" },
+      { "title": "Solving the Bottom Turtle (SPIFFE Book)", "url": "https://spiffe.io/book/", "source": "CNCF / SPIFFE" }
+    ]
+  },
+  {
+    "id": "iam-rbac-abac",
+    "name": "Cloud IAM, RBAC, ABAC & Policy Evaluation",
+    "aliases": ["IAM", "RBAC", "ABAC", "ReBAC", "Least Privilege"],
+    "layer": "identity-crypto",
+    "difficulty": "foundational",
+    "trendKeyword": "AWS IAM",
+    "trendTier": "high",
+    "bridgeUrgency": 94,
+    "tags": ["cloud", "authorization", "iam", "privilege-escalation"],
+    "glossary": "The control-plane authorization engine deciding which principal (human or machine) can perform which action on which resource under which conditions—enforced via Role-Based (RBAC), Attribute-Based (ABAC), or Relationship-Based (ReBAC) policies.",
+    "firstPrinciples": {
+      "whyItExists": "In the cloud, 'identity is the new network perimeter': a single IAM API call can read every S3 bucket, snapshot every database, or spin up 1,000 GPUs.",
+      "howItWorks": "On every API call, the policy engine evaluates explicit Denies (SCPs, resource policies) first -> Permission Boundaries -> Identity/Resource Allows. An explicit Deny ALWAYS wins; default is implicit Deny.",
+      "mentalModel": "Principal + Action + Resource + Context -> [Explicit Deny?] -> [SCP/Boundary?] -> [Allow Policy?] -> Permit/Deny",
+      "trustBoundary": "Indirect privilege escalation paths (e.g., `iam:PassRole` + `lambda:CreateFunction`, `sts:AssumeRole` loops, or wildcard `*` permissions) turn seemingly 'non-admin' roles into full account admins."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Wildcard `Action: *` / `Resource: *` policies, dangerous privilege-escalation permissions (`iam:PassRole`, `iam:PutRolePolicy`, `iam:CreateAccessKey`), cross-account trust policies missing `ExternalId`, and unused dormant permissions.",
+      "abuseModes": [
+        "IAM privilege escalation: a developer role with `iam:PassRole` + `ec2:RunInstances` passes an Admin role to a new VM and steals its token",
+        "Confused deputy cross-account role assumption when a third-party SaaS trust policy omits `sts:ExternalId`",
+        "Creating backdoor long-lived IAM access keys on a low-profile service user for persistence"
+      ],
+      "telemetry": [
+        "CloudTrail / GCP Audit / Azure Activity logs on IAM policy edits, `AssumeRole`, and `CreateAccessKey`",
+        "IAM Access Analyzer unused-permission and external-access findings"
+      ],
+      "frameworks": ["MITRE ATT&CK T1098 (Account Manipulation)", "AWS IAM Evaluation Logic"],
+      "questionsForEngineers": [
+        "Are SCPs and Permission Boundaries blocking developers from escalating beyond their intended blast radius?",
+        "How do we prune unused IAM permissions based on real CloudTrail usage (Access Analyzer)?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use short-lived assumed roles (SSO / OIDC) instead of static IAM user access keys",
+        "Scope every policy to exact `Action` and `Resource` ARNs and enforce organization-wide SCP guardrails",
+        "Require `aws:PrincipalOrgID` / `sts:ExternalId` on every cross-account trust policy"
+      ],
+      "antiPattern": "Granting `AdministratorAccess` or `iam:*` to a Terraform runner or microservice role 'to unblock deploy'",
+      "securePattern": "Scoped resource ARNs + Permission Boundaries + SCP guardrails + automated IAM Access Analyzer right-sizing",
+      "snippet": "{\n  \"Effect\": \"Deny\",\n  \"Action\": \"iam:CreateAccessKey\",\n  \"Resource\": \"*\",\n  \"Condition\": { \"StringNotEquals\": { \"aws:PrincipalTag/breakglass\": \"true\" } }\n}"
+    },
+    "prerequisites": ["oidc"],
+    "related": ["pam-jit", "policy-as-code-opa", "multi-cloud-landing-zone", "non-human-identity"],
+    "confusedWith": [
+      {
+        "termId": "pam-jit",
+        "distinction": "IAM defines standing policy rules and roles; PAM/JIT eliminates standing admin rights by granting temporary, approved, audited elevation only when needed."
+      }
+    ],
+    "repos": [
+      { "name": "RhinoSecurityLabs/pacu", "url": "https://github.com/RhinoSecurityLabs/pacu", "why": "AWS exploitation and IAM privilege-escalation testing framework" },
+      { "name": "openfga/openfga", "url": "https://github.com/openfga/openfga", "why": "CNCF Google-Zanzibar-inspired Relationship-Based Access Control (ReBAC) engine" }
+    ],
+    "articles": [
+      { "title": "AWS IAM Policy Evaluation Logic", "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html", "source": "AWS Docs" },
+      { "title": "HackingTheCloud: AWS IAM Privilege Escalation", "url": "https://hackingthe.cloud/aws/exploitation/iam_privilege_escalation/", "source": "Hacking The Cloud" }
+    ]
+  },
+  {
+    "id": "pam-jit",
+    "name": "Privileged Access Management & Just-In-Time (JIT)",
+    "aliases": ["PAM", "JIT", "Zero Standing Privileges", "Break-Glass"],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "trendKeyword": "Privileged Access Management",
+    "trendTier": "mid",
+    "bridgeUrgency": 85,
+    "tags": ["zero-standing-privilege", "admin", "audit", "breakglass"],
+    "glossary": "Eliminating permanent 'standing' admin privileges by requiring engineers and admins to request time-bound (e.g., 1-4 hour), peer-approved, session-recorded elevation only when performing a specific task.",
+    "firstPrinciples": {
+      "whyItExists": "If an engineer's laptop is compromised on a Tuesday afternoon, zero standing privileges means the attacker inherits ZERO production admin power.",
+      "howItWorks": "Engineers run with read-only or zero prod access by default. When fixing an incident, they request a temporary role via Slack/CLI -> peer/ticket approval -> broker issues a short-lived scoped credential -> full session recorded -> automatically revoked on expiry.",
+      "mentalModel": "Zero Standing Access -> Request + Reason + Peer Approval -> 2h Short-Lived Admin Token -> Audited Session -> Auto-Revoke",
+      "trustBoundary": "Self-approval loopholes, unmanaged break-glass accounts lacking hardware FIDO2 + instant paging, and out-of-band SSH keys bypassing the PAM broker."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Standing Global Admin / AWS Root / cluster-admin accounts, self-approved JIT grants, unmonitored break-glass accounts, and SSH/DB credentials left valid outside PAM.",
+      "abuseModes": [
+        "Compromising a single SRE laptop and immediately deleting production databases/backups because admin access was permanently active",
+        "Using a neglected break-glass account without alerting the SOC",
+        "Approving one's own JIT request or minting a persistent admin backdoor during a legitimate 1-hour elevation window"
+      ],
+      "telemetry": [
+        "JIT elevation requests, approver identity, justification ticket ID, and full SSH/K8s/SQL session transcripts",
+        "Immediate P1 SOC alert on any Break-Glass account usage or standing admin group addition"
+      ],
+      "frameworks": ["NIST SP 800-53 AC-6 (Least Privilege)", "LASR Limit-Time Strategy"],
+      "questionsForEngineers": [
+        "How many humans currently have permanent standing write/admin access to production cloud accounts or Kubernetes clusters?",
+        "Does every break-glass login trigger an immediate high-severity alert to security and require hardware FIDO2?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Remove all standing production admin roles; enforce JIT elevation (e.g., Teleport, Entra PIM, AWS IAM Identity Center + Common Fate) with <= 2h TTL",
+        "Require ticket-linked peer approval for production write access and record SSH/kubectl/SQL sessions",
+        "Lock break-glass accounts in physical vaults with hardware FIDO2 keys and real-time SIEM paging"
+      ],
+      "antiPattern": "Giving every senior engineer permanent `cluster-admin` and `AdministratorAccess` for convenience",
+      "securePattern": "Default read-only + Slack/CLI JIT elevation (1-2h) + peer approval + full session audit trail",
+      "snippet": "# Example JIT request workflow (Teleport / Entra PIM / Common Fate)\ntsh request create --roles=prod-db-readonly --reason=\"INC-4021 slow query triage\""
+    },
+    "prerequisites": ["iam-rbac-abac", "passkeys-webauthn"],
+    "related": ["ztna", "entra-id-active-directory", "incident-response-forensics"],
+    "confusedWith": [
+      {
+        "termId": "kms-secrets-vault",
+        "distinction": "Vaults store and rotate machine secrets/encryption keys; PAM/JIT governs human privileged elevation, approval workflows, and session recording."
+      }
+    ],
+    "repos": [
+      { "name": "gravitational/teleport", "url": "https://github.com/gravitational/teleport", "why": "Zero-standing-privilege JIT access requests and session recording for infra" },
+      { "name": "common-fate/common-fate", "url": "https://github.com/common-fate/common-fate", "why": "Open-source Just-In-Time cloud access governance workflows" }
+    ],
+    "articles": [
+      { "title": "Microsoft Entra Privileged Identity Management (PIM) Overview", "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure", "source": "Microsoft Learn" },
+      { "title": "Google: Zero Standing Privileges in Cloud", "url": "https://cloud.google.com/architecture/framework/security/iam", "source": "Google Cloud" }
+    ]
+  },
+  {
+    "id": "pki-x509",
+    "name": "Public Key Infrastructure (PKI, X.509 & ACME)",
+    "aliases": ["PKI", "X.509", "ACME", "Certificate Authority", "Let's Encrypt"],
+    "layer": "identity-crypto",
+    "difficulty": "foundational",
+    "trendKeyword": "Public Key Infrastructure",
+    "trendTier": "mid",
+    "bridgeUrgency": 78,
+    "tags": ["crypto", "certificates", "ca", "acme"],
+    "glossary": "The hierarchy of Certificate Authorities (CAs), X.509 certificates, trust stores, and automated issuance protocols (ACME) that bind public keys to verified DNS names, workloads, or code-signing identities.",
+    "firstPrinciples": {
+      "whyItExists": "Asymmetric cryptography only works if you know a public key genuinely belongs to `bank.com` and not an attacker; PKI delegates that vouching to a verifiable signature chain.",
+      "howItWorks": "An offline Root CA signs an online Intermediate CA, which signs leaf X.509 certificates containing public key, SAN identity, validity window, and KeyUsage. ACME automates domain verification and renewal before expiry.",
+      "mentalModel": "Offline Root CA (in Trust Store) -> Intermediate CA -> Short-Lived Leaf X.509 Cert (Key + SAN + Expiry)",
+      "trustBoundary": "Revocation (CRL/OCSP) is notoriously unreliable at internet scale—which is why short-lived automated certificates (days/hours, not years) are replacing revocation lists; ADCS misconfigurations (ESC1-ESC8) allow full domain takeover."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Active Directory Certificate Services (ADCS) misconfigured templates (ESC1-ESC8), exposed private CA keys, forgotten expiring certs causing outages, and overly broad wildcard certificates (`*.corp.com`).",
+      "abuseModes": [
+        "ADCS ESC1/ESC8: low-privileged domain user requests a certificate with Domain Admin SAN and instantly takes over Active Directory",
+        "Lateral impersonation when one wildcard `*.company.com` private key is copied across 40 servers",
+        "Silent MITM if an attacker installs a rogue Root CA into endpoint trust stores"
+      ],
+      "telemetry": [
+        "Certificate Transparency logs, private CA/ADCS issuance audit logs, and expiry monitoring dashboards",
+        "Endpoint trust-store integrity monitoring alerting on newly added Root CAs"
+      ],
+      "frameworks": ["MITRE ATT&CK T1649 (Steal or Forge Authentication Certificates)", "CA/Browser Forum Baseline Requirements"],
+      "questionsForEngineers": [
+        "Are all public and internal certificates automatically renewed via ACME/cert-manager with short lifetimes?",
+        "Have we audited Windows ADCS with Certify/Certipy to eliminate ESC1-ESC13 privilege escalation paths?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Automate 100% of certificate issuance and rotation (ACME / cert-manager / step-ca) with short lifetimes (<= 47 days public, hours internal)",
+        "Avoid shared wildcard certificates across unrelated services; issue dedicated per-service certs",
+        "Keep Root CAs offline in HSMs and harden ADCS templates (disable `CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT` unless strictly approved)"
+      ],
+      "antiPattern": "Manually renewing a 2-year wildcard `*.prod.com` cert in a spreadsheet and copying the `.pem` over Slack",
+      "securePattern": "Automated ACME / cert-manager per-service short-lived certificates + CAA records + CT monitoring",
+      "snippet": "apiVersion: cert-manager.io/v1\nkind: Certificate\nmetadata: { name: api-tls }\nspec:\n  secretName: api-tls-secret\n  duration: 2160h\n  renewBefore: 720h\n  dnsNames: [\"api.example.com\"]"
+    },
+    "prerequisites": [],
+    "related": ["tls-13", "mtls", "spiffe-spire", "entra-id-active-directory"],
+    "confusedWith": [
+      {
+        "termId": "kms-secrets-vault",
+        "distinction": "PKI binds public keys to identities via signed X.509 certificates; KMS/Vault manages raw symmetric encryption keys, dynamic DB creds, and application secrets."
+      }
+    ],
+    "repos": [
+      { "name": "letsencrypt/boulder", "url": "https://github.com/letsencrypt/boulder", "why": "ACME Certificate Authority powering Let's Encrypt" },
+      { "name": "ly4k/Certipy", "url": "https://github.com/ly4k/Certipy", "why": "Essential security auditing tool for discovering ADCS PKI misconfigurations" }
+    ],
+    "articles": [
+      { "title": "Let's Encrypt: How ACME Works", "url": "https://letsencrypt.org/how-it-works/", "source": "Let's Encrypt" },
+      { "title": "SpecterOps: Certified Pre-Owned (ADCS Security)", "url": "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf", "source": "SpecterOps" }
+    ]
+  },
+  {
+    "id": "kms-secrets-vault",
+    "name": "KMS, HSM & Secrets Management (Vault / OpenBao)",
+    "aliases": ["Vault", "OpenBao", "KMS", "HSM", "Secrets Manager"],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "trendKeyword": "HashiCorp Vault",
+    "trendTier": "mid",
+    "bridgeUrgency": 90,
+    "tags": ["secrets", "kms", "hsm", "dynamic-credentials"],
+    "glossary": "Centralized cryptographic key management services (KMS/HSM where master keys never leave hardware) and secrets engines (Vault/OpenBao) that dynamically generate, lease, audit, and auto-revoke short-lived credentials.",
+    "firstPrinciples": {
+      "whyItExists": "Static `.env` files and hardcoded database passwords inevitably leak into Git history, logs, and CI caches—and nobody dares rotate them for fear of breaking production.",
+      "howItWorks": "Workloads authenticate via platform identity (K8s/AWS OIDC/SPIFFE) to Vault/KMS -> KMS performs encrypt/decrypt inside hardware boundaries without exporting raw master keys -> Vault mints dynamic short-lived DB/cloud credentials with automatic TTL revocation.",
+      "mentalModel": "Workload Identity (OIDC/SPIFFE) -> Vault/KMS Policy Check -> Short-Lived Dynamic Credential / Hardware Crypto Op -> Audit Log",
+      "trustBoundary": "Static root/admin Vault tokens, secrets injected into plaintext process environment variables (`env` dumps), and unencrypted `.tfstate` or Git history leaking master credentials."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Leaked static API keys in Git/CI/Slack, plaintext secrets inside container `ENV` vars (exposed via `/proc/<pid>/environ` or crash dumps), overly broad KMS `kms:Decrypt` on `*`, and Vault root tokens left unrevoked.",
+      "abuseModes": [
+        "Harvesting hardcoded credentials from Git commit history, public forks, or CI build artifacts",
+        "Dumping environment variables via SSRF/debug endpoints to steal long-lived database and Stripe keys",
+        "Ransomware calling `kms:ScheduleKeyDeletion` or re-encrypting S3 data with an attacker-owned KMS key"
+      ],
+      "telemetry": [
+        "Vault/KMS audit logs (every secret read, lease creation, and unexpected accessor IP/identity)",
+        "Pre-commit and CI secret-scanning alerts (TruffleHog/Gitleaks) with automated revocation webhooks"
+      ],
+      "frameworks": ["OWASP Secrets Management Cheat Sheet", "MITRE ATT&CK T1552 (Unsecured Credentials)"],
+      "questionsForEngineers": [
+        "Can we rotate any database or third-party API key in under 5 minutes without downtime—or are they dynamic?",
+        "Are secret scanners blocking commits in pre-commit AND CI, with KMS `ScheduleKeyDeletion` restricted?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Prefer dynamic short-lived credentials (Vault DB secrets engine, IAM/OIDC) over static API keys wherever possible",
+        "Mount secrets via in-memory tmpfs files or direct SDK/CSI driver rather than leaking them into process `ENV` variables or image layers",
+        "Run Gitleaks/TruffleHog in pre-commit hooks and CI, and lock down `kms:Decrypt`/`kms:ScheduleKeyDeletion` per key ARN"
+      ],
+      "antiPattern": "Committing `.env.production` or pasting a shared Vault root token into GitHub Actions secrets",
+      "securePattern": "OIDC/SPIFFE auth -> Vault/Secrets Manager dynamic leases -> tmpfs mount -> automated secret scanning + rotation",
+      "snippet": "# Pre-commit & CI secret scanning gate\ngitleaks detect --source . --redact --exit-code 1"
+    },
+    "prerequisites": ["iam-rbac-abac", "pki-x509"],
+    "related": ["encryption-envelope", "non-human-identity", "spiffe-spire", "confidential-computing"],
+    "confusedWith": [
+      {
+        "termId": "encryption-envelope",
+        "distinction": "KMS/Vault is the service storing master keys and secrets; Envelope Encryption is the cryptographic pattern combining KMS master keys (KEKs) with local data keys (DEKs)."
+      }
+    ],
+    "repos": [
+      { "name": "openbao/openbao", "url": "https://github.com/openbao/openbao", "why": "Linux Foundation open-source community fork of HashiCorp Vault" },
+      { "name": "trufflesecurity/trufflehog", "url": "https://github.com/trufflesecurity/trufflehog", "why": "Secret scanner detecting and verifying live leaked credentials across Git, S3, and CI" }
+    ],
+    "articles": [
+      { "title": "OWASP Secrets Management Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", "source": "OWASP" },
+      { "title": "AWS KMS Cryptographic Details Whitepaper", "url": "https://docs.aws.amazon.com/kms/latest/cryptographic-details/intro.html", "source": "AWS Docs" }
+    ]
+  },
+  {
+    "id": "post-quantum-crypto",
+    "name": "Post-Quantum Cryptography (ML-KEM & ML-DSA)",
+    "aliases": ["PQC", "ML-KEM", "ML-DSA", "Kyber", "Dilithium", "Crypto Agility"],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "trendKeyword": "Post-Quantum Cryptography",
+    "trendTier": "mid",
+    "bridgeUrgency": 83,
+    "tags": ["quantum", "nist", "cryptography", "crypto-agility"],
+    "glossary": "NIST-standardized mathematical algorithms (lattice-based ML-KEM for key encapsulation and ML-DSA/SLH-DSA for signatures) designed to resist decryption and forgery by future cryptographically relevant quantum computers.",
+    "firstPrinciples": {
+      "whyItExists": "Shor's algorithm on a large fault-tolerant quantum computer will break RSA and Elliptic Curve (ECC) cryptography; adversaries can record encrypted TLS traffic TODAY and decrypt it later ('Harvest Now, Decrypt Later').",
+      "howItWorks": "Replaces integer-factorization/discrete-log math with hard lattice problems (Module-LWE). Hybrid TLS 1.3 (`X25519MLKEM768`) combines classical ECDHE + ML-KEM so the session remains secure if EITHER algorithm holds.",
+      "mentalModel": "Classical X25519 + Lattice ML-KEM-768 -> Hybrid Shared Secret -> AES-256-GCM (Safe vs Classical & Quantum)",
+      "trustBoundary": "Hardcoded cryptographic algorithms with zero crypto-agility, long-retention sensitive data still protected by classical-only TLS key exchange, and larger PQC key/signature sizes breaking legacy UDP/MTU assumptions."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Long-lived confidential data (healthcare, defense, IP, financial records) vulnerable to Harvest-Now-Decrypt-Later (HNDL), unknown cryptographic inventory across legacy apps, and firmware/code-signing roots with 10+ year lifespans.",
+      "abuseModes": [
+        "Nation-state passive capture of classical-only TLS/VPN traffic today for future quantum decryption",
+        "Forging long-lived software update or root CA signatures once quantum breaks RSA/ECDSA",
+        "Downgrade attacks stripping hybrid ML-KEM extensions on misconfigured middleboxes"
+      ],
+      "telemetry": [
+        "Cryptographic Bill of Materials (CBOM) tracking every RSA/ECC/TLS/KMS algorithm across the fleet",
+        "Percentage of TLS 1.3 ingress/egress connections negotiating `X25519MLKEM768`"
+      ],
+      "frameworks": ["NIST FIPS 203 (ML-KEM)", "NIST FIPS 204 (ML-DSA)", "NSA CNSA 2.0"],
+      "questionsForEngineers": [
+        "Do we maintain a Cryptographic Bill of Materials (CBOM) knowing where RSA/ECC keys and TLS libraries live?",
+        "Have we enabled hybrid ML-KEM TLS 1.3 on our edge CDN/proxies to stop Harvest-Now-Decrypt-Later right now?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Prioritize hybrid ML-KEM (`X25519MLKEM768`) on TLS 1.3 ingress/edge/VPNs FIRST to neutralize Harvest-Now-Decrypt-Later immediately",
+        "Build crypto-agility: abstract algorithm selection via configuration/KMS rather than hardcoding RSA-2048 keys",
+        "Upgrade TLS libraries (OpenSSL 3.5+, BoringSSL, Go 1.24+, Rustls) and generate a CBOM alongside SBOMs"
+      ],
+      "antiPattern": "Ignoring PQC until quantum computers arrive—forgetting that data intercepted today with a 15-year secrecy lifespan is already at risk",
+      "securePattern": "Enable hybrid X25519MLKEM768 on TLS 1.3 edges now + CBOM inventory + crypto-agile KMS/PKI roadmap",
+      "snippet": "# Go 1.24+ enables X25519MLKEM768 hybrid PQC key exchange in crypto/tls by default!\n# Verify OpenSSL / proxy PQC groups:\nopenssl s_client -connect example.com:443 -groups X25519MLKEM768"
+    },
+    "prerequisites": ["tls-13", "pki-x509"],
+    "related": ["kms-secrets-vault", "encryption-envelope", "sbom"],
+    "confusedWith": [
+      {
+        "termId": "encryption-envelope",
+        "distinction": "Symmetric AES-256 is already broadly quantum-resistant (Grover's halves effective bits to 128); PQC specifically replaces vulnerable ASYMMETRIC key exchange (RSA/ECDH) and signatures (RSA/ECDSA)."
+      }
+    ],
+    "repos": [
+      { "name": "open-quantum-safe/liboqs", "url": "https://github.com/open-quantum-safe/liboqs", "why": "Linux Foundation open-source C library implementing NIST PQC algorithms" },
+      { "name": "PQClean/PQClean", "url": "https://github.com/PQClean/PQClean", "why": "Clean, audited reference implementations of post-quantum cryptographic schemes" }
+    ],
+    "articles": [
+      { "title": "NIST Post-Quantum Cryptography Standards (FIPS 203, 204, 205)", "url": "https://csrc.nist.gov/projects/post-quantum-cryptography", "source": "NIST" },
+      { "title": "Cloudflare: The State of Post-Quantum Internet Adoption", "url": "https://blog.cloudflare.com/pq-2024/", "source": "Cloudflare Blog" }
+    ]
+  },
+  {
+    "id": "zero-knowledge-proofs",
+    "name": "Zero-Knowledge Proofs & Verifiable Compute",
+    "aliases": ["ZKP", "zk-SNARK", "zk-STARK", "Verifiable Compute"],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "trendKeyword": "Zero knowledge proof",
+    "trendTier": "mid",
+    "bridgeUrgency": 64,
+    "tags": ["cryptography", "privacy", "verification", "zk"],
+    "glossary": "Cryptographic proofs allowing a prover to convince a verifier that a statement or computation is true (e.g., 'age >= 18' or 'this batch ran validly') without revealing any underlying private input data.",
+    "firstPrinciples": {
+      "whyItExists": "Traditional verification requires disclosing raw sensitive data (ID cards, bank statements, private inputs), creating giant honeypots of PII.",
+      "howItWorks": "The computation is compiled into an arithmetic circuit (R1CS/AIR). The prover evaluates the circuit on private witness + public inputs to emit a succinct proof (SNARK/STARK) that any verifier checks in milliseconds.",
+      "mentalModel": "Private Witness + Public Statement -> Arithmetic Circuit -> Succinct Proof -> Fast Verifier (Zero Secret Leakage)",
+      "trustBoundary": "Under-constrained circuits (the #1 ZK vulnerability: a missing constraint lets a malicious prover forge valid proofs for false statements) and compromised trusted-setup ceremonies."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Under-constrained ZK circuits allowing forged proofs, soundness bugs in proving libraries, trusted setup toxic waste (for Groth16), and side-channel witness leakage on prover hosts.",
+      "abuseModes": [
+        "Exploiting an under-constrained arithmetic circuit to forge an identity/balance proof without owning the secret",
+        "Correlating unlinkable credentials through metadata/network IP leakage outside the ZK layer",
+        "Denial-of-service forcing expensive proof generation on unthrottled endpoints"
+      ],
+      "telemetry": [
+        "Proof verification failure spikes, circuit version hashes, and formal-verification audit coverage",
+        "Prover compute utilization and rate-limit metrics"
+      ],
+      "frameworks": ["ZKSecurity Common Vulnerabilities Taxonomy", "W3C Verifiable Credentials"],
+      "questionsForEngineers": [
+        "Have our ZK circuits undergone independent constraint-completeness audits or formal verification?",
+        "Are we using transparent setups (STARKs/Halo2) or audited multi-party ceremonies?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use high-level audited zkVMs (RISC Zero, SP1) or audited circuits rather than hand-writing low-level R1CS constraints",
+        "Write negative soundness tests proving invalid witnesses are REJECTED, not just positive happy-path tests",
+        "Pair ZK privacy proofs with unlinkable network transport so metadata doesn't de-anonymize users"
+      ],
+      "antiPattern": "Testing only that valid proofs verify while forgetting to test whether forged/under-constrained witnesses fail",
+      "securePattern": "Audited zkVM or formally checked circuits + negative constraint fuzzing + versioned verifier keys",
+      "snippet": "// Always audit both completeness (valid input passes) AND soundness (mutated witness fails)"
+    },
+    "prerequisites": ["pki-x509"],
+    "related": ["confidential-computing", "post-quantum-crypto"],
+    "confusedWith": [
+      {
+        "termId": "confidential-computing",
+        "distinction": "Confidential Computing relies on CPU hardware trust (TEEs) to hide data in RAM; Zero-Knowledge Proofs rely purely on mathematics to prove computation integrity without revealing secrets."
+      }
+    ],
+    "repos": [
+      { "name": "risc0/risc0", "url": "https://github.com/risc0/risc0", "why": "General-purpose RISC-V zkVM for verifiable Rust computation" },
+      { "name": "iden3/circom", "url": "https://github.com/iden3/circom", "why": "Widely used domain-specific language and compiler for arithmetic ZK circuits" }
+    ],
+    "articles": [
+      { "title": "0xPARC: ZK Bug Tracker & Under-Constrained Circuits", "url": "https://github.com/0xPARC/zk-bug-tracker", "source": "0xPARC" },
+      { "title": "Vitalik Buterin: An Approximate Introduction to zk-SNARKs", "url": "https://vitalik.eth.limo/general/2021/01/26/snarks.html", "source": "Vitalik.ca" }
+    ]
+  },
+  {
+    "id": "entra-id-active-directory",
+    "name": "Active Directory, Kerberos & Microsoft Entra ID",
+    "aliases": ["Active Directory", "Entra ID", "Azure AD", "Kerberos", "PRT"],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "trendKeyword": "Microsoft Entra ID",
+    "trendTier": "mid",
+    "bridgeUrgency": 92,
+    "tags": ["enterprise-identity", "kerberos", "m365", "hybrid"],
+    "glossary": "The dominant enterprise identity backbone: on-prem Active Directory uses LDAP and Kerberos tickets for domain trust, while cloud Microsoft Entra ID uses OAuth/OIDC, Conditional Access, and Primary Refresh Tokens (PRTs) across SaaS.",
+    "firstPrinciples": {
+      "whyItExists": "Enterprises need a single authoritative directory governing laptops, file servers, email, SaaS, and cloud subscriptions across tens of thousands of employees.",
+      "howItWorks": "On-prem AD issues Kerberos TGT/TGS tickets encrypted with service password hashes (KDC); hybrid sync (Entra Connect) bridges on-prem AD to Entra ID, which issues PRTs bound to TPM-registered devices and OAuth tokens governed by Conditional Access.",
+      "mentalModel": "On-Prem AD (Kerberos/LDAP/ADCS) <--[Entra Connect Sync]--> Cloud Entra ID (Conditional Access + PRT + OAuth)",
+      "trustBoundary": "Hybrid sync servers (compromise on-prem -> pivot to cloud!), weak Kerberos SPN passwords (Kerberoasting), stolen PRTs/session cookies (AiTM), and unmonitored Enterprise App consents."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Kerberoasting & AS-REP Roasting, DCSync/Golden Ticket, ADCS ESC attacks, Entra Connect sync-server compromise, AiTM token theft, and rogue Entra App registrations.",
+      "abuseModes": [
+        "Kerberoasting: any domain user requests TGS tickets for service accounts and cracks weak passwords offline",
+        "Primary Refresh Token (PRT) or session cookie theft via AiTM phishing bypassing non-FIDO2 MFA",
+        "Hybrid pivot: compromising an on-prem AD admin or Entra Connect server to hijack cloud Global Admin"
+      ],
+      "telemetry": [
+        "Windows Security Event IDs 4769 (Kerberos TGS), 4662 (DCSync), and BloodHound attack-path graphs",
+        "Entra ID Sign-In Logs, Audit Logs (App Consent, Role Assignment), and Identity Protection Risky Users"
+      ],
+      "frameworks": ["MITRE ATT&CK T1558.003 (Kerberoasting)", "MITRE ATT&CK T1528 (PRT / Token Theft)"],
+      "questionsForEngineers": [
+        "Are Cloud Global Admins strictly cloud-only (never synced from on-prem AD) with FIDO2 hardware keys?",
+        "Do we enforce Conditional Access Token Protection, block user OAuth app consent, and use gMSAs for AD services?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Keep Tier-0 cloud admin accounts cloud-only (never synced from on-prem AD) with phishing-resistant FIDO2 + PIM",
+        "Replace manual AD service accounts with Group Managed Service Accounts (gMSAs) and enforce AES-256 Kerberos (disable RC4)",
+        "Restrict user OAuth app consent to admin-approval workflow and require managed compliant devices in Conditional Access"
+      ],
+      "antiPattern": "Syncing Domain Admin accounts to Entra Global Admin and leaving user OAuth consent wide open",
+      "securePattern": "Tiered AD/Cloud separation + gMSAs + Conditional Access with FIDO2 + managed device compliance + admin-gated app consent",
+      "snippet": "# Audit risky Entra ID app registrations & high-privilege Graph permissions regularly\n# Require admin consent for all third-party OAuth Enterprise Apps"
+    },
+    "prerequisites": ["oauth2", "pki-x509"],
+    "related": ["passkeys-webauthn", "pam-jit", "saml", "graph-database"],
+    "confusedWith": [
+      {
+        "termId": "iam-rbac-abac",
+        "distinction": "Active Directory / Entra ID is the workforce Identity Provider (IdP) authenticating humans and devices; Cloud IAM authorizes resource API actions inside AWS/GCP/Azure."
+      }
+    ],
+    "repos": [
+      { "name": "SpecterOps/BloodHound", "url": "https://github.com/SpecterOps/BloodHound", "why": "Graph-based attack path discovery across Active Directory and Microsoft Entra ID" },
+      { "name": "cisagov/ScubaGear", "url": "https://github.com/cisagov/ScubaGear", "why": "CISA's automated security configuration assessment tool for Microsoft 365 / Entra ID" }
+    ],
+    "articles": [
+      { "title": "Microsoft Entra ID Security Operations Guide", "url": "https://learn.microsoft.com/en-us/entra/architecture/security-operations-introduction", "source": "Microsoft Learn" },
+      { "title": "CISA Secure Cloud Business Applications (SCuBA) Baselines", "url": "https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba-project", "source": "CISA" }
+    ]
+  },
+  {
+    "id": "non-human-identity",
+    "name": "Non-Human Identities (NHI — Service Accounts, Keys & Bots)",
+    "aliases": ["NHI", "Machine Identity", "Service Accounts", "API Keys", "PAT"],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "trendKeyword": "Non-human identity",
+    "trendTier": "niche",
+    "bridgeUrgency": 95,
+    "tags": ["nhi", "api-keys", "service-accounts", "ai-agents"],
+    "glossary": "Every automated machine identity—service accounts, OAuth bots, GitHub Personal Access Tokens (PATs), API keys, CI runners, and AI agents—which now outnumber human employees 20:1 to 50:1 in modern enterprises.",
+    "firstPrinciples": {
+      "whyItExists": "Software, CI/CD pipelines, SaaS integrations, and AI agents must authenticate programmatically without a human clicking an MFA prompt.",
+      "howItWorks": "Legacy NHIs use long-lived static secrets (API keys, JSON keyfiles, PATs); modern NHIs use ephemeral federated credentials (OIDC, SPIFFE, IAM instance roles) tied to an owner, lifecycle, and narrow scope.",
+      "mentalModel": "Workload / AI Agent -> [Ephemeral OIDC/SPIFFE Token (Preferred) OR Static Key (Risk!)] -> Scoped Target API + Owner Metadata",
+      "trustBoundary": "Orphaned, unowned, never-rotated static keys with admin privileges (e.g., an ex-employee's PAT running a critical cron job or an AI agent holding full Slack+GitHub+DB keys)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Leaked GitHub PATs / AWS keys / GCP JSON service account keys, orphaned integrations left active after employee departure, and over-privileged AI agent service accounts.",
+      "abuseModes": [
+        "Compromising a single leaked CI/CD or SaaS integration token to quietly exfiltrate source code or customer databases for months",
+        "Abusing an AI agent's overly broad non-human service account via indirect prompt injection",
+        "Persisting inside a cloud tenant by attaching a new credential to an unmonitored existing service principal"
+      ],
+      "telemetry": [
+        "Complete NHI inventory (owner, creation date, last used, permission scope, expiry) across Cloud, GitHub, and SaaS",
+        "Anomalous API call patterns from service accounts (new IP/ASN, sudden bulk reads, off-schedule activity)"
+      ],
+      "frameworks": ["OWASP Non-Human Identities Top 10", "CSA NHI Security Guidelines"],
+      "questionsForEngineers": [
+        "Does every service account, bot, and AI agent have a named human owner, narrow scope, and automatic expiration?",
+        "Which static API keys / PATs can we immediately replace with short-lived OIDC or GitHub Apps?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Eliminate static JSON keys and classic GitHub PATs; use short-lived OIDC federation, fine-grained GitHub Apps, and IAM roles",
+        "Tag every non-human identity with `owner`, `purpose`, and `expiry`, and automatically disable unused NHIs after 90 days",
+        "Give each AI agent / microservice its own minimal NHI—never share one mega-key across pipelines"
+      ],
+      "antiPattern": "Creating one immortal `bot-admin` Personal Access Token and pasting it into 15 repos and 3 AI agents",
+      "securePattern": "Dedicated OIDC / GitHub App per workload + scoped least privilege + named owner metadata + 90-day inactivity auto-revoke",
+      "snippet": "# GitHub Actions: always declare minimal explicit token permissions\npermissions:\n  contents: read\n  id-token: write"
+    },
+    "prerequisites": ["iam-rbac-abac", "oidc"],
+    "related": ["spiffe-spire", "kms-secrets-vault", "agentic-workflows", "mcp"],
+    "confusedWith": [
+      {
+        "termId": "pam-jit",
+        "distinction": "PAM/JIT manages human privileged access with approval workflows; NHI security governs programmatic machine/bot/agent identities via short-lived federation and lifecycle ownership."
+      }
+    ],
+    "repos": [
+      { "name": "OWASP/www-project-non-human-identities-top-10", "url": "https://github.com/OWASP/www-project-non-human-identities-top-10", "why": "OWASP Top 10 risk framework dedicated specifically to Non-Human Identities" },
+      { "name": "gitleaks/gitleaks", "url": "https://github.com/gitleaks/gitleaks", "why": "Fast secret scanner catching leaked NHI tokens before they reach Git remotes" }
+    ],
+    "articles": [
+      { "title": "OWASP Non-Human Identities Top 10", "url": "https://owasp.org/www-project-non-human-identities-top-10/", "source": "OWASP" },
+      { "title": "Google Cloud: Best Practices for Managing Service Accounts", "url": "https://cloud.google.com/iam/docs/best-practices-service-accounts", "source": "Google Cloud" }
+    ]
+  }
+]

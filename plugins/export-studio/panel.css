@@ -1,0 +1,77 @@
+.exp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.exp-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.exp-card h3 { margin: 0 0 4px; font-size: 15.5px; color: var(--text-strong); }
+.exp-card h4 { margin: 4px 0 0; font-size: 13px; color: var(--text-strong); }
+.exp-muted { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.exp-controls { display: flex; flex-direction: column; gap: 10px; }
+.exp-formats, .exp-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.exp-pill {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.exp-pill.is-active { background: var(--surface-2); border-color: var(--accent); color: var(--text-strong); }
+.exp-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-border);
+  background: var(--bg-solid);
+  color: var(--text);
+  font-size: 12px;
+}
+.exp-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  color: var(--text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.exp-btn.primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-color: transparent;
+}
+.exp-meta-bar { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+.exp-meta-bar code, .exp-muted code { font-family: var(--mono); color: var(--accent-from); }
+.exp-preview, .exp-code {
+  margin: 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--stage-bg);
+  border: 1px solid var(--surface-border);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  overflow: auto;
+}
+.exp-preview { max-height: 440px; white-space: pre-wrap; word-break: break-word; }
+.exp-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+@media (max-width: 940px) {
+  .exp-grid { grid-template-columns: 1fr; }
+}

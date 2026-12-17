@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "evaluatedAt": "2026-12-17T16:35:32.146Z",
+  "passed": true,
+  "summary": {
+    "terms": 105,
+    "layers": 7,
+    "edges": 516,
+    "confusedPairs": 93,
+    "googleTrendsLive": 101,
+    "newsItems": 168,
+    "plugins": 6,
+    "topRanked": [
+      {
+        "rank": 1,
+        "id": "agentic-workflows",
+        "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
+        "composite": 91.2,
+        "tier": "BREAKOUT"
+      },
+      {
+        "rank": 2,
+        "id": "containers-oci",
+        "name": "Containers & OCI Runtimes (Docker / containerd)",
+        "composite": 87.1,
+        "tier": "BREAKOUT"
+      },
+      {
+        "rank": 3,
+        "id": "reverse-proxy-load-balancer",
+        "name": "Reverse Proxies & L7 Load Balancers (Envoy / Nginx)",
+        "composite": 81.4,
+        "tier": "BREAKOUT"
+      },
+      {
+        "rank": 4,
+        "id": "kubernetes",
+        "name": "Kubernetes Control Plane & Cluster Architecture",
+        "composite": 79.6,
+        "tier": "SURGING"
+      },
+      {
+        "rank": 5,
+        "id": "iac-terraform",
+        "name": "Infrastructure as Code (Terraform / OpenTofu)",
+        "composite": 79.3,
+        "tier": "SURGING"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "canonical_layers",
+      "passed": true,
+      "detail": "7/7 canonical layers present"
+    },
+    {
+      "name": "term_count_minimum",
+      "passed": true,
+      "detail": "105 terms (minimum 100)"
+    },
+    {
+      "name": "term_schema_and_dual_lens",
+      "passed": true,
+      "detail": "All 105 terms passed strict dual-lens schema"
+    },
+    {
+      "name": "graph_referential_integrity",
+      "passed": true,
+      "detail": "516 edges, 0 broken refs"
+    },
+    {
+      "name": "graph_acyclic_prerequisites",
+      "passed": true,
+      "detail": "Prerequisite DAG verified acyclic"
+    },
+    {
+      "name": "google_trends_coverage",
+      "passed": true,
+      "detail": "101/105 valid (96.2%, 101 live Google Trends)"
+    },
+    {
+      "name": "github_repos_verified",
+      "passed": true,
+      "detail": "207/207 verified, 0 broken"
+    },
+    {
+      "name": "live_news_signals",
+      "passed": true,
+      "detail": "168 live ranked tech & security news items"
+    },
+    {
+      "name": "plugin_manifests",
+      "passed": true,
+      "detail": "6 valid plugins, 0 invalid"
+    }
+  ]
+}

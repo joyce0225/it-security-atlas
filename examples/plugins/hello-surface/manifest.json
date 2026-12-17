@@ -1,0 +1,23 @@
+{
+  "atlasApi": 1,
+  "id": "hello-surface",
+  "name": "Hello Surface (Example)",
+  "version": "1.0.0",
+  "description": "Minimal browser UI panel plugin showing activate(ctx) -> mount(container, context) -> { update, dispose }.",
+  "kind": "surface",
+  "author": "example",
+  "order": 91,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "files": ["ui.mjs", "panel.css"],
+  "permissions": ["data:read", "ui:panel"],
+  "views": [
+    {
+      "id": "hello-panel",
+      "title": "Hello Panel",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": { "enabled": true, "background": false }
+}

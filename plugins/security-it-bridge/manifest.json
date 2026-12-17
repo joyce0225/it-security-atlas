@@ -1,0 +1,38 @@
+{
+  "atlasApi": 1,
+  "id": "security-it-bridge",
+  "name": "Security ↔ IT Bridge Studio",
+  "version": "1.0.0",
+  "description": "Role-based fast-track learning paths, 90+ Commonly Confused IT/Security pairs comparator, and 6 LASR-inspired first-principles defensive strategies.",
+  "kind": "surface",
+  "author": "joyce0225",
+  "icon": "bridge",
+  "order": 4,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "bridge"
+  ],
+  "permissions": [
+    "data:read",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "bridge",
+      "title": "Sec ↔ IT Bridge",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

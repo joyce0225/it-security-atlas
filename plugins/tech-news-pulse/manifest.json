@@ -1,0 +1,41 @@
+{
+  "atlasApi": 1,
+  "id": "tech-news-pulse",
+  "name": "Tech & Security News Pulse",
+  "version": "1.0.0",
+  "description": "Live Hacker News Algolia, Security & Cloud RSS aggregator, and GitHub buzz scorer automatically linked to underlying IT & Security Atlas mechanisms.",
+  "kind": "hybrid",
+  "author": "joyce0225",
+  "icon": "radio",
+  "order": 3,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs",
+    "fetcher.mjs"
+  ],
+  "hooks": [
+    "sync",
+    "enrich"
+  ],
+  "permissions": [
+    "data:read",
+    "network:outbound",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "news-pulse",
+      "title": "News & Buzz",
+      "surfaces": ["page", "home"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

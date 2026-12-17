@@ -1,0 +1,25 @@
+name: CI Verify & Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Lint, typecheck, unit tests, plugin contract verify & deterministic gate
+        run: npm run verify
+      - name: Build layered model artifacts & static web app
+        run: npm run build

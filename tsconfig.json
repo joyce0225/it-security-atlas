@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "module": "node20",
+    "moduleResolution": "node16",
+    "target": "ES2023",
+    "skipLibCheck": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "bin/**/*.mjs",
+    "cli/**/*.mjs",
+    "kernel/**/*.mjs",
+    "protocol/**/*.mjs",
+    "host/**/*.mjs",
+    "plugins/**/*.mjs",
+    "scripts/**/*.mjs",
+    "tests/**/*.mjs"
+  ],
+  "exclude": [
+    "node_modules",
+    "_site",
+    "dist",
+    "tmp",
+    ".atlas-data"
+  ]
+}

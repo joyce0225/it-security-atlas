@@ -1,0 +1,15 @@
+{
+  "atlasApi": 1,
+  "id": "hello-source",
+  "name": "Hello Source (Example)",
+  "version": "1.0.0",
+  "description": "Minimal source plugin demonstrating how to ingest external feeds and correlate them with Atlas terms.",
+  "kind": "source",
+  "author": "example",
+  "order": 90,
+  "backend": "backend.mjs",
+  "files": ["backend.mjs"],
+  "hooks": ["sync"],
+  "permissions": ["data:read", "network:outbound"],
+  "defaults": { "enabled": true, "background": false }
+}

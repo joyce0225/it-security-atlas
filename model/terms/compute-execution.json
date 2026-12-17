@@ -1,0 +1,917 @@
+[
+  {
+    "id": "linux-kernel",
+    "name": "Linux Kernel, Namespaces & Cgroups",
+    "aliases": ["Linux", "Kernel", "Namespaces", "cgroups"],
+    "layer": "compute-execution",
+    "difficulty": "foundational",
+    "trendKeyword": "Linux kernel",
+    "trendTier": "high",
+    "bridgeUrgency": 82,
+    "tags": ["os", "isolation", "syscalls", "containers"],
+    "glossary": "The core operating system supervisor managing CPU scheduling, memory, devices, and system calls; namespaces isolate what a process can see while cgroups limit how much hardware it can consume.",
+    "firstPrinciples": {
+      "whyItExists": "Multiple programs must safely share one physical machine without reading each other's memory or starving each other of CPU and I/O.",
+      "howItWorks": "User-space programs invoke kernel services via system calls (syscalls) across a CPU privilege ring boundary (Ring 3 -> Ring 0). Namespaces partition kernel views (PID, NET, MNT, USER, UTS, IPC) and cgroups v2 meter CPU, memory, and PID quotas.",
+      "mentalModel": "User Process (Ring 3) --[syscall]--> Kernel Boundary (Ring 0) --> Namespaces (visibility) + cgroups (quotas) + LSM (policy)",
+      "trustBoundary": "The syscall interface between unprivileged user space and shared Ring 0 kernel memory; a single kernel bug breaks isolation for every container on the host."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Kernel syscalls, io_uring, netfilter, mount/user namespaces, and Linux capabilities (CAP_SYS_ADMIN, CAP_NET_RAW).",
+      "abuseModes": [
+        "Container breakout via privileged host mounts or kernel LPE (e.g., Dirty Pipe, nf_tables bugs)",
+        "Kernel rootkits or LD_PRELOAD/ptrace process injection hiding malicious workloads",
+        "Abusing user namespaces to expose privileged kernel attack surface from unprivileged pods"
+      ],
+      "telemetry": [
+        "Linux Auditd / eBPF execve, openat, ptrace, and bpf() syscall streams",
+        "Kernel dmesg / LSM (AppArmor/SELinux) denial events and /proc/<pid>/status capability masks"
+      ],
+      "frameworks": ["MITRE ATT&CK T1611 (Escape to Host)", "MITRE ATT&CK T1068 (Privilege Escalation)"],
+      "questionsForEngineers": [
+        "Are host kernels patched on an automated cadence, and are containers running with drop-ALL capabilities?",
+        "Do workloads run inside user namespaces or rootless runtimes rather than mapping UID 0 to host root?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Drop all Linux capabilities by default and grant only the minimum required (e.g., NET_BIND_SERVICE)",
+        "Enable cgroups v2 memory/PID limits and read-only root filesystems on every service",
+        "Disable unprivileged user namespaces or restrict io_uring on multi-tenant nodes"
+      ],
+      "antiPattern": "Running containers with --privileged or mounting /var/run/docker.sock into app pods",
+      "securePattern": "Non-root UID, drop ALL capabilities, seccomp RuntimeDefault, and explicit cgroup PID/memory ceilings",
+      "snippet": "securityContext:\n  runAsNonRoot: true\n  allowPrivilegeEscalation: false\n  capabilities:\n    drop: [\"ALL\"]\n  seccompProfile:\n    type: RuntimeDefault"
+    },
+    "prerequisites": [],
+    "related": ["containers-oci", "ebpf", "seccomp-apparmor", "systemd-init"],
+    "confusedWith": [
+      {
+        "termId": "hypervisor",
+        "distinction": "Linux namespaces share one host kernel across processes, whereas a hypervisor gives each guest its own isolated kernel and virtualized hardware."
+      }
+    ],
+    "repos": [
+      { "name": "torvalds/linux", "url": "https://github.com/torvalds/linux", "why": "Upstream Linux kernel source including namespaces, cgroups, and LSMs" },
+      { "name": "opencontainers/runc", "url": "https://github.com/opencontainers/runc", "why": "Reference OCI runtime configuring Linux namespaces and cgroups" }
+    ],
+    "articles": [
+      { "title": "Linux Kernel Namespaces Documentation", "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html", "source": "man7.org" },
+      { "title": "Linux Control Group v2 Official Guide", "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html", "source": "kernel.org" }
+    ]
+  },
+  {
+    "id": "ebpf",
+    "name": "eBPF (Extended Berkeley Packet Filter)",
+    "aliases": ["eBPF", "BPF", "XDP"],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "trendKeyword": "eBPF",
+    "trendTier": "niche",
+    "bridgeUrgency": 88,
+    "tags": ["kernel", "observability", "networking", "runtime-security"],
+    "glossary": "A sandboxed in-kernel virtual machine that lets safe, statically verified bytecode run inside the Linux kernel on syscalls, network packets, and tracepoints without loading risky kernel modules.",
+    "firstPrinciples": {
+      "whyItExists": "Traditional kernel modules can crash or backdoor the entire OS, while user-space agents miss fast kernel events and incur heavy context-switch overhead.",
+      "howItWorks": "User space compiles C/Rust to eBPF bytecode and loads it via bpf(). The kernel verifier proves memory safety and bounded termination, then JIT-compiles it to native CPU instructions attached to kprobes, tracepoints, LSM hooks, or XDP packet hooks.",
+      "mentalModel": "C/Rust Program -> eBPF Verifier (safety proof) -> JIT Native Code -> Attached to Kernel Hook -> RingBuf -> User Agent",
+      "trustBoundary": "The eBPF verifier and CAP_BPF/CAP_SYS_ADMIN privilege boundary: a verifier bug grants arbitrary Ring 0 read/write, and malicious eBPF programs can intercept sockets or hide processes."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unprivileged BPF (if enabled), CAP_BPF permissions, and stealthy eBPF rootkits intercepting syscalls or network packets before user-space tools see them.",
+      "abuseModes": [
+        "eBPF rootkits (e.g., BPFDoor-style magic packet triggers) opening covert shells invisible to iptables",
+        "Verifier bypass exploits escalating from unprivileged user to kernel root",
+        "Tampering with or detaching runtime security eBPF sensors on compromised nodes"
+      ],
+      "telemetry": [
+        "Audit bpf() syscalls (PROG_LOAD, LINK_CREATE) and bpftool prog list baselines",
+        "Tetragon / Falco eBPF runtime security alerts on unexpected execve, file access, or socket events"
+      ],
+      "frameworks": ["MITRE ATT&CK T1014 (Rootkit)", "MITRE ATT&CK T1205 (Traffic Signaling)"],
+      "questionsForEngineers": [
+        "Is kernel.unprivileged_bpf_disabled set to 1 or 2 across all production nodes?",
+        "Which daemonsets hold CAP_BPF, and do we monitor for unauthorized eBPF program loads?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Set sysctl kernel.unprivileged_bpf_disabled=1 (or 2) on every Linux host",
+        "Use CO-RE (Compile Once - Run Everywhere) eBPF tools like Cilium/Tetragon instead of custom kernel modules",
+        "Restrict CAP_BPF and CAP_PERFMON strictly to signed observability/security DaemonSets"
+      ],
+      "antiPattern": "Leaving unprivileged eBPF enabled or granting CAP_SYS_ADMIN to telemetry containers",
+      "securePattern": "Disable unprivileged BPF, use LSM-hook eBPF enforcement (Tetragon) for inline blocking, and pin trusted program hashes",
+      "snippet": "sysctl -w kernel.unprivileged_bpf_disabled=2\nsysctl -w net.core.bpf_jit_harden=2"
+    },
+    "prerequisites": ["linux-kernel"],
+    "related": ["cni-cilium", "edr-xdr", "seccomp-apparmor"],
+    "confusedWith": [
+      {
+        "termId": "seccomp-apparmor",
+        "distinction": "seccomp filters syscall numbers statically via classic BPF, whereas modern eBPF runs stateful programs across networking, tracing, and LSM enforcement."
+      }
+    ],
+    "repos": [
+      { "name": "cilium/tetragon", "url": "https://github.com/cilium/tetragon", "why": "eBPF-based real-time security observability and kernel-level runtime enforcement" },
+      { "name": "falcosecurity/falco", "url": "https://github.com/falcosecurity/falco", "why": "Cloud-native runtime threat detection powered by modern eBPF probes" }
+    ],
+    "articles": [
+      { "title": "What is eBPF? Official Introduction", "url": "https://ebpf.io/what-is-ebpf/", "source": "ebpf.io" },
+      { "title": "Linux Kernel BPF Documentation", "url": "https://docs.kernel.org/bpf/index.html", "source": "kernel.org" }
+    ]
+  },
+  {
+    "id": "containers-oci",
+    "name": "Containers & OCI Runtimes (Docker / containerd)",
+    "aliases": ["Docker", "Containers", "OCI", "containerd"],
+    "layer": "compute-execution",
+    "difficulty": "foundational",
+    "trendKeyword": "Docker",
+    "trendTier": "high",
+    "bridgeUrgency": 86,
+    "tags": ["containers", "docker", "oci", "packaging"],
+    "glossary": "Lightweight process isolation and immutable layered filesystem packaging defined by the Open Container Initiative (OCI), allowing software and its dependencies to run identically across environments.",
+    "firstPrinciples": {
+      "whyItExists": "Eliminates 'works on my machine' drift and heavy VM boot times by bundling an app's filesystem layers and running it as an isolated process on the host kernel.",
+      "howItWorks": "An OCI image is a content-addressed stack of read-only tar layers (OverlayFS) plus JSON config. containerd pulls the image and invokes runc to fork a process inside Linux namespaces, cgroups, and seccomp filters.",
+      "mentalModel": "OCI Image (layered FS + config) -> containerd -> runc -> Isolated Host Process (shared kernel!)",
+      "trustBoundary": "Containers are NOT VMs by default: they share the host Linux kernel, and mounted host paths, root UID mapping, or exposed Docker sockets collapse isolation immediately."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Root-in-container UID 0, exposed Docker daemon TCP/Unix sockets, bloated base images with vulnerable packages, and baked-in build secrets in image layers.",
+      "abuseModes": [
+        "Escaping to host root via mounted /var/run/docker.sock or --privileged flag",
+        "Extracting secrets left in earlier Dockerfile layers via `docker history` / image inspection",
+        "Cryptojacking or lateral movement from compromised container with default bridge network access"
+      ],
+      "telemetry": [
+        "Container runtime events (create, exec, attach), image digest provenance, and drift detection",
+        "Runtime process/network anomaly alerts comparing container behavior against immutable image baseline"
+      ],
+      "frameworks": ["CIS Docker Benchmark", "MITRE ATT&CK Containers Matrix"],
+      "questionsForEngineers": [
+        "Are production images distroless/minimal, pinned by SHA-256 digest, and running as non-root?",
+        "Is the container filesystem mounted read-only with no shell/package manager in production?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use multi-stage builds and distroless/Chainguard/Alpine minimal bases with explicit non-root USER",
+        "Pin base images by immutable `@sha256:...` digest, never mutable `:latest` tags",
+        "Never pass secrets via `ENV` or `ARG`; use BuildKit `--mount=type=secret` and runtime secret injection"
+      ],
+      "antiPattern": "Shipping `FROM ubuntu:latest` running as root with curl/bash and hardcoded API keys in ENV",
+      "securePattern": "Multi-stage build -> distroless non-root image pinned by digest -> read-only rootfs + dropped capabilities",
+      "snippet": "FROM gcr.io/distroless/nodejs22-debian12:nonroot@sha256:...\nWORKDIR /app\nCOPY --from=builder /app/dist ./dist\nUSER nonroot\nCMD [\"dist/server.js\"]"
+    },
+    "prerequisites": ["linux-kernel"],
+    "related": ["kubernetes", "microvm", "container-registry", "seccomp-apparmor"],
+    "confusedWith": [
+      {
+        "termId": "microvm",
+        "distinction": "Standard OCI containers share the host kernel; MicroVMs wrap each workload in a hardware-virtualized minimal kernel for multi-tenant isolation."
+      }
+    ],
+    "repos": [
+      { "name": "containerd/containerd", "url": "https://github.com/containerd/containerd", "why": "Industry-standard CNCF container runtime powering Docker and Kubernetes" },
+      { "name": "GoogleContainerTools/distroless", "url": "https://github.com/GoogleContainerTools/distroless", "why": "Minimal language-focused container images without shells or package managers" }
+    ],
+    "articles": [
+      { "title": "OCI Runtime Specification", "url": "https://github.com/opencontainers/runtime-spec/blob/main/spec.md", "source": "Open Container Initiative" },
+      { "title": "NIST SP 800-190 Application Container Security Guide", "url": "https://csrc.nist.gov/pubs/sp/800/190/final", "source": "NIST" }
+    ]
+  },
+  {
+    "id": "microvm",
+    "name": "MicroVMs (Firecracker & Kata Containers)",
+    "aliases": ["Firecracker", "Kata Containers", "gVisor", "MicroVM"],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "trendKeyword": "Firecracker microVM",
+    "trendTier": "niche",
+    "bridgeUrgency": 84,
+    "tags": ["isolation", "sandboxing", "serverless", "ai-sandbox"],
+    "glossary": "Ultra-minimal hardware-virtualized virtual machines that boot in ~125ms with <5MB memory overhead, combining container-like speed with hypervisor-grade multi-tenant isolation.",
+    "firstPrinciples": {
+      "whyItExists": "Standard containers cannot safely run untrusted user code or AI-generated scripts on shared infrastructure because one kernel bug compromises all tenants.",
+      "howItWorks": "A stripped-down Virtual Machine Monitor (VMM) like Firecracker uses Linux KVM hardware virtualization (VT-x/AMD-V) and exposes only minimal virtio devices (net, block, vsock) instead of legacy BIOS/PCI emulation.",
+      "mentalModel": "Untrusted Code / AI Agent -> Guest Kernel -> KVM Hardware Boundary -> Minimal Rust VMM (Firecracker) -> Host Kernel",
+      "trustBoundary": "Hardware virtualization boundary + minimal VMM device emulation surface; drastically shrinks attack surface compared to full QEMU or shared-kernel containers."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Virtio device emulation in the VMM, host jailer configuration, snapshot state reuse (RNG/key duplication across restored snapshots), and egress networking from sandboxes.",
+      "abuseModes": [
+        "Cryptographic nonce/key reuse when restoring multiple MicroVMs from an identical memory snapshot without re-seeding entropy",
+        "Data exfiltration or SSRF from untrusted AI code-execution sandboxes lacking egress firewalls",
+        "VMM escape if Firecracker runs outside its chroot/seccomp jailer"
+      ],
+      "telemetry": [
+        "VMM lifecycle events (boot, snapshot restore, destroy) and vsock/egress network flow logs",
+        "Host KVM & jailer seccomp violation metrics"
+      ],
+      "frameworks": ["MITRE ATT&CK T1611 (Escape to Host)", "OWASP LLM05 (Improper Output Handling / Sandbox)"],
+      "questionsForEngineers": [
+        "When executing untrusted user or AI-agent code, do we isolate it in MicroVMs/gVisor or plain containers?",
+        "If using VM snapshots for fast cold starts, how do we guarantee fresh CSPRNG entropy per clone?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Always launch Firecracker through its `jailer` binary inside dedicated cgroups, chroot, and strict seccomp filters",
+        "Isolate AI code-interpreter / untrusted build jobs inside MicroVMs with default-deny egress rules",
+        "Re-seed guest kernel entropy (`vmgenid` / virtio-rng) immediately after snapshot restore"
+      ],
+      "antiPattern": "Executing LLM-generated Python/Bash inside the main app container or a plain Docker container",
+      "securePattern": "Ephemeral Firecracker/Kata MicroVM per execution with strict timeout, memory cap, and zero host credentials",
+      "snippet": "runtimeClassName: kata-fc  # Kubernetes RuntimeClass backed by Firecracker MicroVM\nautomountServiceAccountToken: false"
+    },
+    "prerequisites": ["linux-kernel", "containers-oci", "hypervisor"],
+    "related": ["serverless-faas", "agentic-workflows", "webassembly"],
+    "confusedWith": [
+      {
+        "termId": "containers-oci",
+        "distinction": "Containers isolate processes on a shared kernel; MicroVMs boot a separate guest kernel per workload using hardware virtualization."
+      }
+    ],
+    "repos": [
+      { "name": "firecracker-microvm/firecracker", "url": "https://github.com/firecracker-microvm/firecracker", "why": "AWS's Rust-based MicroVM monitor powering Lambda and Fargate" },
+      { "name": "kata-containers/kata-containers", "url": "https://github.com/kata-containers/kata-containers", "why": "OCI-compatible lightweight VMs integrating directly with Kubernetes" }
+    ],
+    "articles": [
+      { "title": "Firecracker NSDI Paper (AWS)", "url": "https://www.usenix.org/conference/nsdi20/presentation/agache", "source": "USENIX NSDI" },
+      { "title": "Firecracker Production Host Security Setup", "url": "https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md", "source": "Firecracker Docs" }
+    ]
+  },
+  {
+    "id": "hypervisor",
+    "name": "Hypervisors & Hardware Virtualization",
+    "aliases": ["KVM", "VMware ESXi", "Xen", "Nitro", "Virtualization"],
+    "layer": "compute-execution",
+    "difficulty": "foundational",
+    "trendKeyword": "Hypervisor",
+    "trendTier": "mid",
+    "bridgeUrgency": 74,
+    "tags": ["virtualization", "kvm", "esxi", "infrastructure"],
+    "glossary": "Low-level firmware or kernel software (Type 1 bare-metal or Type 2 hosted) that partitions physical CPU, memory, and I/O into independent virtual machines using hardware extensions like Intel VT-x and AMD-V.",
+    "firstPrinciples": {
+      "whyItExists": "Cloud computing requires running multiple mutually untrusting operating systems securely on shared bare-metal servers.",
+      "howItWorks": "Hardware virtualization adds a root privilege mode (VMX root) below the guest OS kernel. Sensitive guest instructions trap into the hypervisor, while Extended Page Tables (EPT) enforce strict physical memory isolation.",
+      "mentalModel": "Guest App -> Guest OS Kernel -> [Hardware VT-x/EPT Trap] -> Hypervisor (KVM/ESXi/Nitro) -> Physical Silicon",
+      "trustBoundary": "Management plane (vCenter/ESXi SSH/APIs), virtual device emulators, and shared CPU microarchitectural caches (side-channel attacks)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Exposed hypervisor management interfaces (ESXi/vCenter), unpatched virtual device emulators, and ransomware targeting ESXi datastores directly.",
+      "abuseModes": [
+        "ESXi ransomware encrypting entire VM `.vmdk` fleets simultaneously via stolen vCenter/AD credentials",
+        "VM escape through vulnerable emulated virtual hardware (USB, graphics, network devices)",
+        "Cross-VM speculative execution side channels (Spectre/Downfall/Inception) on unmitigated CPUs"
+      ],
+      "telemetry": [
+        "Hypervisor management auth logs, SSH enablement alerts, and datastore modification telemetry",
+        "Hardware microcode / BIOS update compliance and out-of-band BMC/iLO access logs"
+      ],
+      "frameworks": ["MITRE ATT&CK Virtualization / ESXi Techniques", "CIS VMware ESXi Benchmark"],
+      "questionsForEngineers": [
+        "Is the hypervisor management network completely segmented from corporate AD and production workloads?",
+        "Are CPU microcode mitigations and hardware-offloaded virtualization (e.g., AWS Nitro) enforced?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Isolate hypervisor management planes on dedicated out-of-band VLANs with separate MFA identity (never joined to regular corporate AD)",
+        "Disable SSH/ESXi Shell by default and enforce signed VIB/hypervisor images",
+        "Automate host BIOS/UEFI and CPU microcode patching"
+      ],
+      "antiPattern": "Joining ESXi hosts directly to corporate Active Directory with shared domain admin credentials",
+      "securePattern": "Dedicated isolated identity & bastion for virtualization management + immutable off-cluster backups",
+      "snippet": "# Verify KVM hardware virtualization & CPU mitigations on Linux hosts\ngrep . /sys/devices/system/cpu/vulnerabilities/*"
+    },
+    "prerequisites": ["linux-kernel"],
+    "related": ["microvm", "confidential-computing", "firmware-uefi-tpm"],
+    "confusedWith": [
+      {
+        "termId": "containers-oci",
+        "distinction": "Hypervisors virtualize hardware so each VM runs its own OS kernel; containers virtualize the OS layer on a single shared kernel."
+      }
+    ],
+    "repos": [
+      { "name": "qemu/qemu", "url": "https://github.com/qemu/qemu", "why": "Open-source machine emulator and virtualizer paired with KVM" },
+      { "name": "cloud-hypervisor/cloud-hypervisor", "url": "https://github.com/cloud-hypervisor/cloud-hypervisor", "why": "Modern Rust-based VMM focused on cloud-native security and minimal attack surface" }
+    ],
+    "articles": [
+      { "title": "AWS Nitro System Security Design", "url": "https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/security-design-of-aws-nitro-system.html", "source": "AWS Whitepaper" },
+      { "title": "Linux KVM Official Architecture", "url": "https://docs.kernel.org/virt/kvm/index.html", "source": "kernel.org" }
+    ]
+  },
+  {
+    "id": "webassembly",
+    "name": "WebAssembly (Wasm) & WASI",
+    "aliases": ["Wasm", "WASI", "WebAssembly"],
+    "layer": "compute-execution",
+    "difficulty": "intermediate",
+    "trendKeyword": "WebAssembly",
+    "trendTier": "mid",
+    "bridgeUrgency": 76,
+    "tags": ["sandbox", "portable", "edge", "plugins"],
+    "glossary": "A portable, binary instruction format executing inside a memory-safe, capability-based sandbox across browsers, edge workers, proxies, and plugin hosts at near-native speed.",
+    "firstPrinciples": {
+      "whyItExists": "Enables safe execution of polyglot compiled code (Rust, C++, Go, Python) with sub-millisecond cold starts and default-deny host permissions.",
+      "howItWorks": "Wasm runs inside a linear sandboxed memory array with separate control-flow stack (no arbitrary jump to stack memory). Via WASI (WebAssembly System Interface), modules have ZERO ambient authority — the host must explicitly pass every file descriptor or socket capability.",
+      "mentalModel": "Compiled .wasm -> Wasmtime/V8 Sandbox -> Linear Memory (bounds-checked) -> Explicit WASI Capabilities -> Host",
+      "trustBoundary": "The host-guest FFI imports (what capabilities the host exposes to the Wasm module) plus JIT compiler correctness inside the Wasm runtime."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Over-broad WASI host bindings (granting filesystem root or unrestricted HTTP fetch), Wasm runtime JIT bugs, and obfuscated malicious payloads compiled to `.wasm` in browsers.",
+      "abuseModes": [
+        "Browser-based cryptominers or credential-stealing logic obfuscated inside `.wasm` binaries to evade static JS scanners",
+        "Capability leak when a plugin host exposes unconstrained WASI HTTP or preopened host directories",
+        "Resource exhaustion (CPU spin / memory allocation bombs) when fuel/epoch metering is omitted"
+      ],
+      "telemetry": [
+        "Wasm host fuel/memory execution limits, WASI capability audit logs, and Content Security Policy (CSP) wasm-unsafe-eval events",
+        "Signed Wasm component hashes and OCI artifact provenance"
+      ],
+      "frameworks": ["WASI Capability-Based Security Model", "OWASP Client-Side Security"],
+      "questionsForEngineers": [
+        "Do Wasm plugins enforce strict CPU fuel/timeout caps and memory limits?",
+        "Which exact WASI host interfaces (filesystem paths, outbound hosts) are granted to third-party modules?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Always configure execution fuel/epoch interruption and maximum linear memory caps in Wasmtime/WasmEdge",
+        "Pass minimal scoped WASI capabilities (no ambient filesystem or wildcard network access)",
+        "Use the Wasm Component Model (WIT) for strongly typed host-plugin boundaries"
+      ],
+      "antiPattern": "Exposing unrestricted host filesystem or `fetch()` to untrusted user-uploaded Wasm plugins",
+      "securePattern": "Capability-minimal WASI imports + CPU fuel limit + memory cap + signed Wasm component digests",
+      "snippet": "let mut config = wasmtime::Config::new();\nconfig.consume_fuel(true);\n// Grant zero filesystem or network capabilities unless explicitly allowlisted"
+    },
+    "prerequisites": ["linux-kernel"],
+    "related": ["edge-compute", "microvm", "memory-safety-rust"],
+    "confusedWith": [
+      {
+        "termId": "containers-oci",
+        "distinction": "Containers package an OS userland and boot in hundreds of milliseconds; Wasm modules are OS-agnostic, deny-by-default capability sandboxes booting in microseconds."
+      }
+    ],
+    "repos": [
+      { "name": "bytecodealliance/wasmtime", "url": "https://github.com/bytecodealliance/wasmtime", "why": "Security-focused standalone Wasm/WASI runtime written in Rust" },
+      { "name": "extism/extism", "url": "https://github.com/extism/extism", "why": "Cross-language WebAssembly plugin framework" }
+    ],
+    "articles": [
+      { "title": "WebAssembly Security Model", "url": "https://webassembly.org/docs/security/", "source": "WebAssembly.org" },
+      { "title": "WASI Overview & Capability-Based Security", "url": "https://wasi.dev/", "source": "Bytecode Alliance" }
+    ]
+  },
+  {
+    "id": "serverless-faas",
+    "name": "Serverless & FaaS (Lambda / Cloud Run)",
+    "aliases": ["Serverless", "FaaS", "AWS Lambda", "Cloud Functions"],
+    "layer": "compute-execution",
+    "difficulty": "foundational",
+    "trendKeyword": "AWS Lambda",
+    "trendTier": "high",
+    "bridgeUrgency": 78,
+    "tags": ["cloud", "faas", "event-driven", "iam"],
+    "glossary": "Event-driven compute where the cloud provider manages servers, OS patching, and elastic scaling down to zero, while teams deploy stateless functions triggered by HTTP, queues, or storage events.",
+    "firstPrinciples": {
+      "whyItExists": "Removes idle server costs and OS maintenance by executing short-lived functions only when an event arrives.",
+      "howItWorks": "An event trigger (API Gateway, S3 upload, SQS message) invokes a cloud scheduler that boots or reuses a warm MicroVM sandbox with an attached IAM execution role and environment variables.",
+      "mentalModel": "Event Trigger (HTTP/S3/Queue) -> Cloud Control Plane -> Ephemeral MicroVM + IAM Role -> Output",
+      "trustBoundary": "Event payload validation (poisoned S3/SQS events), over-privileged per-function IAM roles, warm-container `/tmp` state reuse, and unbounded scaling (Denial-of-Wallet)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Wildcard IAM execution roles, unauthenticated Function URLs, event-injection payloads (S3 filenames, SNS messages), and dependency supply chain bloat in Lambda layers.",
+      "abuseModes": [
+        "Stealing temporary AWS credentials from environment variables (`AWS_SESSION_TOKEN`) via SSRF or command injection",
+        "Persistence by modifying function code or injecting a malicious Lambda Layer",
+        "Denial-of-Wallet attack triggering millions of recursive or unthrottled invocations"
+      ],
+      "telemetry": [
+        "CloudTrail `UpdateFunctionCode`, `UpdateFunctionConfiguration`, and IAM role assumption logs",
+        "Invocation duration/error spikes and outbound VPC Flow Logs from function ENIs"
+      ],
+      "frameworks": ["OWASP Serverless Top 10", "MITRE ATT&CK Cloud Matrix"],
+      "questionsForEngineers": [
+        "Does every function have its own least-privilege IAM role rather than one shared wildcard role?",
+        "Are concurrency limits and dead-letter queues configured to prevent recursive billing loops?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Assign a dedicated single-purpose IAM role per function — never reuse one admin role across microservices",
+        "Set reserved/maximum concurrency caps and strict timeouts to bound blast radius and Denial-of-Wallet",
+        "Treat `/tmp` as potentially reused across warm invocations; never cache cross-tenant sensitive data on disk"
+      ],
+      "antiPattern": "Granting `s3:*` and `dynamodb:*` to a public webhook Lambda with no concurrency ceiling",
+      "securePattern": "Dedicated least-privilege IAM role + input schema validation + reserved concurrency cap + secrets fetched via KMS/Secrets Manager",
+      "snippet": "ReservedConcurrentExecutions: 25\nTimeout: 10\nPolicies:\n  - Statement: [{ Effect: Allow, Action: ['dynamodb:PutItem'], Resource: !GetAtt OrdersTable.Arn }]"
+    },
+    "prerequisites": ["microvm", "iam-rbac-abac"],
+    "related": ["edge-compute", "finops-cloud-economics", "api-gateway"],
+    "confusedWith": [
+      {
+        "termId": "edge-compute",
+        "distinction": "Regional FaaS (Lambda) runs full Linux MicroVMs in cloud regions near databases; Edge Compute runs ultra-light V8/Wasm isolates at hundreds of global PoPs."
+      }
+    ],
+    "repos": [
+      { "name": "aws/aws-sam-cli", "url": "https://github.com/aws/aws-sam-cli", "why": "CLI for building, testing, and deploying AWS serverless applications" },
+      { "name": "knative/serving", "url": "https://github.com/knative/serving", "why": "Open-source scale-to-zero serverless platform built on Kubernetes" }
+    ],
+    "articles": [
+      { "title": "AWS Lambda Security Overview", "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html", "source": "AWS Docs" },
+      { "title": "OWASP Serverless Top 10", "url": "https://owasp.org/www-project-serverless-top-10/", "source": "OWASP" }
+    ]
+  },
+  {
+    "id": "gpu-inference-runtime",
+    "name": "GPU Inference Runtimes (vLLM / CUDA / Triton)",
+    "aliases": ["vLLM", "CUDA", "Triton", "Ollama", "GPU Serving"],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "trendKeyword": "vLLM",
+    "trendTier": "mid",
+    "bridgeUrgency": 89,
+    "tags": ["ai-infra", "gpu", "inference", "kv-cache"],
+    "glossary": "High-throughput serving engines that load neural network weights onto GPUs, manage paged KV-caches, and batch concurrent user prompts into parallel tensor operations.",
+    "firstPrinciples": {
+      "whyItExists": "LLM generation is memory-bandwidth bound; naive sequential serving wastes >90% of expensive GPU compute unless continuous batching and paged KV-caching multiplex requests.",
+      "howItWorks": "The runtime loads model weights (safetensors/GGUF) into GPU VRAM via CUDA/ROCm drivers, dynamically batches token steps, and caches attention key-value tensors across requests (prefix caching).",
+      "mentalModel": "API Prompt -> Tokenizer -> Continuous Batch Scheduler -> GPU VRAM (Weights + Shared KV Cache) -> Token Stream",
+      "trustBoundary": "Multi-tenant GPU VRAM & prefix KV-cache sharing (timing side channels), unauthenticated local/cluster inference ports (Ollama/vLLM), and unsafe pickle deserialization during model load."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Exposed unauthenticated inference endpoints (`:11434`, `:8000`), Pickle/PyTorch RCE when loading untrusted model checkpoints, NVIDIA Container Toolkit escape bugs, and GPU cryptojacking.",
+      "abuseModes": [
+        "Exploiting exposed Ollama/vLLM/Ray clusters with zero authentication to exfiltrate private models or hijack GPUs",
+        "Prefix-cache timing attacks inferring another tenant's system prompt or conversation history",
+        "Deserialization RCE via malicious `.pt`/`.bin` pickle model files or custom Hugging Face `trust_remote_code=True`"
+      ],
+      "telemetry": [
+        "GPU utilization anomalies (dcgm-exporter), unauthorized container GPU mounts, and model download hashes",
+        "Inference gateway auth logs, token-per-second spikes, and blocked `trust_remote_code` flags"
+      ],
+      "frameworks": ["MITRE ATLAS", "OWASP Top 10 for LLM Applications"],
+      "questionsForEngineers": [
+        "Are all inference servers (vLLM/Ollama/Triton) bound behind authenticated AI gateways with zero public exposure?",
+        "Is `trust_remote_code` disabled and are only Safetensors/signed weights permitted?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Bind inference servers to loopback/private network only and require mTLS/JWT authentication via an AI gateway",
+        "Disable `trust_remote_code=True`, forbid pickle checkpoints, and load verified Safetensors exclusively",
+        "Isolate prefix KV caches per tenant (never share prefix caches across distinct security boundaries)"
+      ],
+      "antiPattern": "Exposing `vllm serve` or `ollama` on `0.0.0.0` with `trust_remote_code=True` and shared multi-tenant KV cache",
+      "securePattern": "Private VPC + authenticated gateway + Safetensors-only + NVIDIA MIG hardware partitioning for multi-tenancy",
+      "snippet": "vllm serve /models/verified-model \\\n  --host 127.0.0.1 --port 8000 \\\n  --load-format safetensors \\\n  --api-key \"$VLLM_INTERNAL_KEY\""
+    },
+    "prerequisites": ["containers-oci", "llm-transformer"],
+    "related": ["model-supply-chain", "ai-gateway-guardrails", "confidential-computing"],
+    "confusedWith": [
+      {
+        "termId": "ai-gateway-guardrails",
+        "distinction": "GPU inference runtimes execute tensor math on hardware; AI gateways sit in front to enforce auth, rate limits, PII redaction, and prompt guardrails."
+      }
+    ],
+    "repos": [
+      { "name": "vllm-project/vllm", "url": "https://github.com/vllm-project/vllm", "why": "High-throughput LLM serving engine with PagedAttention" },
+      { "name": "ollama/ollama", "url": "https://github.com/ollama/ollama", "why": "Widely deployed local LLM runtime whose misconfigured exposure is a frequent security finding" }
+    ],
+    "articles": [
+      { "title": "vLLM Security & Deployment Guide", "url": "https://docs.vllm.ai/en/latest/deployment/security.html", "source": "vLLM Docs" },
+      { "title": "NVIDIA Container Toolkit Architecture", "url": "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html", "source": "NVIDIA" }
+    ]
+  },
+  {
+    "id": "memory-safety-rust",
+    "name": "Memory Safety, Rust & Heap Isolation",
+    "aliases": ["Memory Safety", "Rust", "Buffer Overflow", "Use-After-Free"],
+    "layer": "compute-execution",
+    "difficulty": "intermediate",
+    "trendKeyword": "Rust programming",
+    "trendTier": "high",
+    "bridgeUrgency": 85,
+    "tags": ["memory-safety", "rust", "c-cpp", "vulnerabilities"],
+    "glossary": "Eliminating spatial and temporal memory corruption bugs (buffer overflows, use-after-free, data races) at compile time via ownership/borrowing rules rather than relying solely on runtime exploit mitigations.",
+    "firstPrinciples": {
+      "whyItExists": "Roughly 65-70% of critical CVEs in browsers, kernels, and network parsers historically stem from manual C/C++ memory management mistakes.",
+      "howItWorks": "Rust's borrow checker enforces single-owner or aliased-immutable references statically at compile time, freeing memory deterministically without a garbage collector; unsafe blocks isolate raw pointer FFI boundaries for focused auditing.",
+      "mentalModel": "Untrusted Bytes -> Parser -> Safe Ownership/Bounds Check (Compile-Time Proof) -> Zero UAF / Buffer Overrun",
+      "trustBoundary": "`unsafe` blocks, C/C++ FFI boundaries, and integer overflow/logic bugs (memory safety eliminates corruption CVEs, NOT logic or auth flaws)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Legacy C/C++ parsers (image/PDF/TLS/ASN.1/media codecs), `unsafe` Rust blocks and FFI wrappers, and missing compiler hardening flags (ASLR, CFI, stack canaries) in native binaries.",
+      "abuseModes": [
+        "Remote code execution via heap buffer overflow or use-after-free in internet-facing C/C++ parsers",
+        "Supply chain compromises hiding subtle memory corruption inside `unsafe` FFI crates",
+        "Logic/authorization bugs persisting even in memory-safe languages"
+      ],
+      "telemetry": [
+        "Crash dumps (SIGSEGV/SIGABRT), AddressSanitizer/fuzzing crash artifacts, and binary hardening audits (`checksec`)",
+        "Audit counts of `unsafe` blocks and C/C++ transitive native dependencies in SBOMs"
+      ],
+      "frameworks": ["CISA Memory Safe Roadmap", "CWE Top 25 (CWE-787, CWE-416)"],
+      "questionsForEngineers": [
+        "Which internet-facing parsers still run unsandboxed C/C++, and are they continuously fuzzed (OSS-Fuzz)?",
+        "Are compiler hardening flags (PIE, RELRO, stack-clash, CFI) enabled on every native build?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Prefer memory-safe languages (Rust, Go, TypeScript, Python) for all new network-facing parsers and agents",
+        "Run continuous coverage-guided fuzzing (libFuzzer / cargo-fuzz) on every binary parser",
+        "Enforce `#![forbid(unsafe_code)]` in pure-logic Rust crates and require security review on any `unsafe` block"
+      ],
+      "antiPattern": "Writing a new network protocol parser in manual C/C++ without sandboxing or fuzzing",
+      "securePattern": "Rust/Go parser or sandboxed Wasm/MicroVM around legacy C/C++ libraries + continuous fuzzing",
+      "snippet": "#![forbid(unsafe_code)]\n// Enforce compile-time memory safety across parsers & protocol handlers"
+    },
+    "prerequisites": ["linux-kernel"],
+    "related": ["webassembly", "ebpf", "sast-dast-sca"],
+    "confusedWith": [
+      {
+        "termId": "seccomp-apparmor",
+        "distinction": "Memory safety prevents memory corruption inside a process; seccomp/AppArmor confine what OS resources a process can touch after compromise."
+      }
+    ],
+    "repos": [
+      { "name": "rust-lang/rust", "url": "https://github.com/rust-lang/rust", "why": "Systems programming language enforcing memory safety at compile time" },
+      { "name": "google/oss-fuzz", "url": "https://github.com/google/oss-fuzz", "why": "Continuous fuzzing infrastructure uncovering memory corruption in critical open-source software" }
+    ],
+    "articles": [
+      { "title": "CISA & NSA: The Case for Memory Safe Roadmaps", "url": "https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps", "source": "CISA" },
+      { "title": "Google Security Blog: Memory Safe Languages in Android", "url": "https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html", "source": "Google Security Blog" }
+    ]
+  },
+  {
+    "id": "seccomp-apparmor",
+    "name": "Linux Sandboxing (seccomp, AppArmor & SELinux)",
+    "aliases": ["seccomp", "AppArmor", "SELinux", "Landlock", "LSM"],
+    "layer": "compute-execution",
+    "difficulty": "intermediate",
+    "trendKeyword": "SELinux",
+    "trendTier": "mid",
+    "bridgeUrgency": 75,
+    "tags": ["sandboxing", "lsm", "syscalls", "mac"],
+    "glossary": "Kernel-enforced Mandatory Access Control (MAC) and syscall filtering mechanisms that restrict exactly which system calls, files, and sockets a process may invoke—even if it runs as root.",
+    "firstPrinciples": {
+      "whyItExists": "Traditional Unix discretionary permissions (UID/GID) are too coarse: once an attacker gains RCE inside a daemon, they inherit everything that user can access.",
+      "howItWorks": "seccomp-bpf intercepts syscalls before kernel execution against an allowlist; Linux Security Modules (AppArmor path-based, SELinux label-based, Landlock self-sandboxing) validate every file, socket, and IPC operation against mandatory policy.",
+      "mentalModel": "Process Action -> seccomp (allowed syscall?) -> DAC (UID/GID) -> LSM (AppArmor/SELinux label policy?) -> Kernel Execution",
+      "trustBoundary": "Per-process policy enforcement; disabling SELinux (`setenforce 0`) or using `Unconfined` seccomp profiles removes the final containment net around compromised apps."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unconfined containers (`seccomp: Unconfined`), permissive SELinux mode left on after troubleshooting, and overly broad path globs in AppArmor profiles.",
+      "abuseModes": [
+        "Exploiting exotic kernel syscalls (`io_uring`, `userfaultfd`, `keyctl`) that seccomp RuntimeDefault would have blocked",
+        "Reading sibling service configs or host files when MAC policies are disabled",
+        "Silently flipping SELinux to permissive during post-exploitation"
+      ],
+      "telemetry": [
+        "Kernel `AVC denied` (SELinux), `apparmor=DENIED`, and `SECCOMP` audit log records",
+        "Kubernetes Pod Security Admission (PSA) violations for missing seccompProfile"
+      ],
+      "frameworks": ["CIS Linux Benchmark", "Kubernetes Pod Security Standards (Restricted)"],
+      "questionsForEngineers": [
+        "Is Kubernetes Pod Security Admission enforcing `Restricted` (including `RuntimeDefault` seccomp) on namespaces?",
+        "Are any hosts running SELinux in Permissive or Disabled mode?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Enable `seccompProfile: { type: RuntimeDefault }` on all Kubernetes pods (or generate tailored profiles via Security Profiles Operator)",
+        "Keep SELinux/AppArmor in Enforcing mode; fix denials with targeted policies instead of `setenforce 0`",
+        "Use Landlock LSM inside sensitive Linux utilities to self-restrict filesystem access after startup"
+      ],
+      "antiPattern": "Running `setenforce 0` or `seccomp=unconfined` to 'fix' permission errors quickly",
+      "securePattern": "Enforce Pod Security Standards `restricted` profile + audit-to-enforce custom seccomp profiles",
+      "snippet": "apiVersion: v1\nkind: Namespace\nmetadata:\n  name: prod-payments\n  labels:\n    pod-security.kubernetes.io/enforce: restricted"
+    },
+    "prerequisites": ["linux-kernel"],
+    "related": ["containers-oci", "ebpf", "kubernetes"],
+    "confusedWith": [
+      {
+        "termId": "iam-rbac-abac",
+        "distinction": "IAM/RBAC governs cloud and API calls; seccomp/AppArmor/SELinux govern OS-level syscalls, files, and process labels inside the Linux kernel."
+      }
+    ],
+    "repos": [
+      { "name": "kubernetes-sigs/security-profiles-operator", "url": "https://github.com/kubernetes-sigs/security-profiles-operator", "why": "Kubernetes operator recording and enforcing seccomp, AppArmor, and SELinux profiles" },
+      { "name": "SELinuxProject/selinux", "url": "https://github.com/SELinuxProject/selinux", "why": "Upstream SELinux userland libraries and policy tooling" }
+    ],
+    "articles": [
+      { "title": "Linux Kernel Seccomp BPF Filtering", "url": "https://docs.kernel.org/userspace-api/seccomp_filter.html", "source": "kernel.org" },
+      { "title": "Kubernetes Seccomp Tutorial", "url": "https://kubernetes.io/docs/tutorials/security/seccomp/", "source": "Kubernetes Docs" }
+    ]
+  },
+  {
+    "id": "confidential-computing",
+    "name": "Confidential Computing & Hardware TEEs",
+    "aliases": ["TEE", "SEV-SNP", "Intel TDX", "Nitro Enclaves", "Confidential Computing"],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "trendKeyword": "Confidential Computing",
+    "trendTier": "niche",
+    "bridgeUrgency": 74,
+    "tags": ["hardware-security", "enclaves", "attestation", "privacy"],
+    "glossary": "Hardware-based Trusted Execution Environments (TEEs) that encrypt data in use inside CPU/GPU memory and provide cryptographic remote attestation proving the exact code running before releasing secrets.",
+    "firstPrinciples": {
+      "whyItExists": "Encryption at rest and in transit still expose plaintext in RAM to the cloud provider, host OS admin, or compromised hypervisor.",
+      "howItWorks": "Silicon memory controllers (AMD SEV-SNP, Intel TDX, NVIDIA Confidential Computing) encrypt VM/enclave RAM with hardware-managed keys. During boot, hardware signs a measurement hash (attestation quote) that a KMS verifies before decrypting keys.",
+      "mentalModel": "Encrypted RAM Enclave -> Hardware Signed Measurement Quote -> Verifier/KMS Checks Hash -> Releases Decryption Key",
+      "trustBoundary": "Moves trust from the cloud OS/hypervisor down to CPU/GPU silicon + remote attestation verification logic; vulnerable if attestation is skipped or side-channel mitigations lag."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Skipped or weak remote attestation verification, outdated CPU firmware/TCB versions, host-to-enclave I/O rollback attacks, and microarchitectural side channels.",
+      "abuseModes": [
+        "Impersonating a genuine enclave when the relying party fails to verify the hardware attestation signature chain",
+        "Replay/rollback of untrusted encrypted disk blocks fed by a malicious host into the enclave",
+        "Exfiltrating secrets from enclave memory via unpatched CPU voltage/cache side channels"
+      ],
+      "telemetry": [
+        "Remote attestation verification logs, TCB firmware version posture, and KMS attestation policy denials",
+        "Reproducible build measurement hashes matching signed enclave images"
+      ],
+      "frameworks": ["Confidential Computing Consortium Architecture", "NIST Attestation Concepts"],
+      "questionsForEngineers": [
+        "Does our KMS policy cryptographically bind key release to the exact enclave measurement hash (PCR/MRTD)?",
+        "Are enclave images built reproducibly so auditors can independently verify the expected measurement?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Never trust an enclave without verifying its hardware attestation quote and minimum TCB firmware level",
+        "Bind KMS decrypt policies directly to expected image measurement hashes (e.g., AWS KMS Nitro Enclave PCR0 condition)",
+        "Use reproducible builds so measurement hashes are auditable from source"
+      ],
+      "antiPattern": "Deploying Confidential VMs for compliance marketing without enforcing KMS attestation-gated key release",
+      "securePattern": "Reproducible enclave image + KMS attestation policy verifying measurement hash + fresh TLS session bound to quote",
+      "snippet": "\"Condition\": {\n  \"StringEqualsIgnoreCase\": {\n    \"kms:RecipientAttestation:ImageSha384\": \"<verified-pcr0-digest>\"\n  }\n}"
+    },
+    "prerequisites": ["hypervisor", "pki-x509"],
+    "related": ["kms-secrets-vault", "gpu-inference-runtime", "firmware-uefi-tpm"],
+    "confusedWith": [
+      {
+        "termId": "encryption-envelope",
+        "distinction": "Envelope encryption protects data at rest on disk; Confidential Computing encrypts RAM in use and proves workload integrity via hardware attestation."
+      }
+    ],
+    "repos": [
+      { "name": "confidential-containers/confidential-containers", "url": "https://github.com/confidential-containers/confidential-containers", "why": "CNCF project enabling hardware-enforced confidential computing pods on Kubernetes" },
+      { "name": "aws/aws-nitro-enclaves-cli", "url": "https://github.com/aws/aws-nitro-enclaves-cli", "why": "Tooling to build and run attested isolated AWS Nitro Enclaves" }
+    ],
+    "articles": [
+      { "title": "Confidential Computing Consortium Technical Analysis", "url": "https://confidentialcomputing.io/whitepapers/", "source": "Linux Foundation CCC" },
+      { "title": "AWS Nitro Enclaves Cryptographic Attestation", "url": "https://docs.aws.amazon.com/enclaves/latest/user/set-up-attestation.html", "source": "AWS Docs" }
+    ]
+  },
+  {
+    "id": "edge-compute",
+    "name": "Edge Compute & V8 Isolates",
+    "aliases": ["Cloudflare Workers", "Edge Functions", "V8 Isolates", "Deno Deploy"],
+    "layer": "compute-execution",
+    "difficulty": "intermediate",
+    "trendKeyword": "Cloudflare Workers",
+    "trendTier": "mid",
+    "bridgeUrgency": 77,
+    "tags": ["edge", "isolates", "cdn", "javascript"],
+    "glossary": "Running lightweight application logic across hundreds of global CDN edge locations inside sub-millisecond V8 or WebAssembly isolates instead of centralized regional servers.",
+    "firstPrinciples": {
+      "whyItExists": "Speed of light limits latency to a single region; moving auth checks, routing, and API logic to the network edge cuts round-trips to single-digit milliseconds.",
+      "howItWorks": "Instead of booting a VM per request, an edge host runs thousands of isolated JS/Wasm contexts (V8 Isolates) in one hardened process, guarded by memory sandboxing, strict CPU budgets, and process-level Spectre mitigations.",
+      "mentalModel": "User Request -> Nearest Global PoP (<20ms) -> V8/Wasm Isolate -> Edge KV/Cache -> Origin API (if needed)",
+      "trustBoundary": "Edge middleware auth bypasses (header spoofing between edge and origin), secret leakage in edge bundles, and misconfigured cache keys serving one user's data to another."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Origin bypass (attackers hitting the origin IP directly and skipping edge auth/WAF), cache poisoning via unkeyed headers, and weak JWT verification in edge middleware.",
+      "abuseModes": [
+        "Direct-to-origin bypass completely circumventing edge authentication and rate limits",
+        "Web cache deception / cache poisoning storing authenticated responses at public edge PoPs",
+        "Forging internal trust headers (`X-Authenticated-User`) when edge-to-origin mTLS is missing"
+      ],
+      "telemetry": [
+        "Edge request logs (cf-ray / POP / cache status), origin firewall drops, and WAF/worker exception streams",
+        "Subrequest egress destination logs from edge workers"
+      ],
+      "frameworks": ["OWASP Web Cache Poisoning", "OWASP API Security Top 10"],
+      "questionsForEngineers": [
+        "Is the origin locked down via mTLS or IP allowlist so attackers cannot bypass our edge workers?",
+        "Are authenticated responses explicitly marked `Cache-Control: private, no-store` at the edge?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Lock down origins with Authenticated Origin Pulls (mTLS) or tunnel connections so edge security cannot be bypassed",
+        "Never trust client-supplied `X-Forwarded-*` or custom auth headers; overwrite them strictly at the edge",
+        "Store edge secrets in encrypted runtime bindings, never inline in bundled worker code"
+      ],
+      "antiPattern": "Enforcing auth in an Edge Worker while leaving the origin IP publicly reachable on port 443",
+      "securePattern": "Edge auth + mTLS/tunnel-only origin + explicit `Vary`/`Cache-Control: no-store` on private routes",
+      "snippet": "// Strip untrusted client headers before forwarding to origin\nconst headers = new Headers(request.headers);\nheaders.delete('x-internal-user');\nheaders.set('x-edge-verified-sub', verifiedJwt.sub);"
+    },
+    "prerequisites": ["cdn-ddos", "jvm-v8-runtime"],
+    "related": ["webassembly", "serverless-faas", "reverse-proxy-load-balancer"],
+    "confusedWith": [
+      {
+        "termId": "cdn-ddos",
+        "distinction": "CDNs cache static content and absorb volumetric traffic; Edge Compute runs custom programmable code at those PoPs."
+      }
+    ],
+    "repos": [
+      { "name": "cloudflare/workerd", "url": "https://github.com/cloudflare/workerd", "why": "Open-source JS/Wasm edge runtime powering Cloudflare Workers" },
+      { "name": "denoland/deno", "url": "https://github.com/denoland/deno", "why": "Secure-by-default V8/Rust runtime with permission sandboxing" }
+    ],
+    "articles": [
+      { "title": "How V8 Isolates Work at the Edge", "url": "https://developers.cloudflare.com/workers/reference/how-workers-works/", "source": "Cloudflare Docs" },
+      { "title": "Web Cache Deception & Poisoning Research", "url": "https://portswigger.net/web-security/web-cache-poisoning", "source": "PortSwigger" }
+    ]
+  },
+  {
+    "id": "systemd-init",
+    "name": "Init Systems, systemd & Process Trees",
+    "aliases": ["systemd", "PID 1", "Services", "Daemons"],
+    "layer": "compute-execution",
+    "difficulty": "foundational",
+    "trendKeyword": "systemd",
+    "trendTier": "mid",
+    "bridgeUrgency": 70,
+    "tags": ["linux", "persistence", "hardening", "daemons"],
+    "glossary": "The PID 1 service manager on modern Linux distributions responsible for booting the OS, supervising background daemons, managing journald logs, and applying per-service sandboxing directives.",
+    "firstPrinciples": {
+      "whyItExists": "Something must be the root ancestor of all processes, restart crashed services cleanly, track dependencies, and apply uniform resource and security limits.",
+      "howItWorks": "The kernel launches `/sbin/init` (systemd) as PID 1, which parses declarative `.service`/`.timer` unit files, isolates each daemon inside its own cgroup slice, and forwards stdout/stderr to journald.",
+      "mentalModel": "Kernel Boot -> PID 1 (systemd) -> Unit Files (.service/.timer) -> Cgroup Slice + Sandboxing Directives -> Daemon",
+      "trustBoundary": "Writable unit directories (`/etc/systemd/system`, `~/.config/systemd/user`) and unhardened root services are top Linux persistence and privilege escalation targets."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Malicious `.service`/`.timer` persistence units, systemd generators, user-level systemd timers, and daemons running as root without `DynamicUser` or filesystem protection.",
+      "abuseModes": [
+        "Establishing stealthy post-compromise persistence via custom systemd services or timers",
+        "Hijacking writable `ExecStart` binary paths or environment files referenced by root units",
+        "Clearing or tampering with local `journald` logs when remote log forwarding is absent"
+      ],
+      "telemetry": [
+        "File integrity monitoring on `/etc/systemd/system/`, `/usr/lib/systemd/system/`, and user unit dirs",
+        "Auditd events for `systemctl daemon-reload` and `journalctl` anomalous service spawns"
+      ],
+      "frameworks": ["MITRE ATT&CK T1543.002 (Systemd Service)", "MITRE ATT&CK T1053.006 (Systemd Timers)"],
+      "questionsForEngineers": [
+        "What score does `systemd-analyze security` give our internet-facing daemons?",
+        "Are systemd journald logs streamed off-host to immutable SIEM storage?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Run `systemd-analyze security <service>` and add `DynamicUser=yes`, `ProtectSystem=strict`, `NoNewPrivileges=yes`, and `PrivateTmp=yes`",
+        "Ensure all unit files and `ExecStart` binaries are owned by root and non-world-writable",
+        "Forward journald logs remotely via OTel/Fluent Bit so local tampering cannot erase evidence"
+      ],
+      "antiPattern": "Writing a 4-line `.service` file running an internet service as root with full filesystem read/write",
+      "securePattern": "Hardened unit file with `NoNewPrivileges=yes`, `ProtectSystem=strict`, `ProtectHome=yes`, and `CapabilityBoundingSet=`",
+      "snippet": "[Service]\nDynamicUser=yes\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nCapabilityBoundingSet="
+    },
+    "prerequisites": ["linux-kernel"],
+    "related": ["seccomp-apparmor", "immutable-infrastructure", "edr-xdr"],
+    "confusedWith": [
+      {
+        "termId": "containers-oci",
+        "distinction": "systemd manages host services and can sandbox them with unit directives; OCI containers package a full portable rootfs across machines."
+      }
+    ],
+    "repos": [
+      { "name": "systemd/systemd", "url": "https://github.com/systemd/systemd", "why": "Linux system and service manager with built-in sandboxing directives" },
+      { "name": "CISOfy/lynis", "url": "https://github.com/CISOfy/lynis", "why": "Open-source Linux host hardening and systemd audit scanner" }
+    ],
+    "articles": [
+      { "title": "systemd.exec Sandboxing Directives Manual", "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html", "source": "freedesktop.org" },
+      { "title": "Red Hat: Hardening systemd Services", "url": "https://www.redhat.com/en/blog/mastering-systemd", "source": "Red Hat" }
+    ]
+  },
+  {
+    "id": "firmware-uefi-tpm",
+    "name": "Firmware, UEFI Secure Boot & TPM 2.0",
+    "aliases": ["UEFI", "Secure Boot", "TPM 2.0", "Measured Boot", "Root of Trust"],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "trendKeyword": "TPM 2.0",
+    "trendTier": "mid",
+    "bridgeUrgency": 72,
+    "tags": ["hardware", "boot", "attestation", "root-of-trust"],
+    "glossary": "The hardware-anchored boot chain below the operating system: UEFI Secure Boot verifies cryptographic signatures of bootloaders/kernels, while TPM 2.0 chips record tamper-evident boot measurements and seal disk/identity keys.",
+    "firstPrinciples": {
+      "whyItExists": "If an attacker infects the bootloader or firmware before the OS starts, every OS-level security control (EDR, firewall, SELinux) runs on top of a compromised foundation.",
+      "howItWorks": "Hardware Boot ROM verifies UEFI firmware -> UEFI verifies bootloader against KEK/db keys -> each stage hashes the next into TPM Platform Configuration Registers (PCRs). Disk encryption keys (BitLocker/LUKS) unseal ONLY if PCRs match a clean boot.",
+      "mentalModel": "Silicon Root of Trust -> Signed UEFI -> Signed Bootloader -> Signed Kernel -> TPM PCRs Match -> Unseal Keys",
+      "trustBoundary": "Revoked bootloader keys (DBX updates), physical DMA/bus sniffing, and vulnerable BMC/IPMI out-of-band management controllers."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Outdated UEFI DBX revocation lists (allowing BlackLotus-style bootkits), exposed server BMCs/iDRAC/iLO, and unsealed TPM-only BitLocker without PIN/network unlock.",
+      "abuseModes": [
+        "UEFI bootkits persisting across full OS reinstalls by exploiting unrevoked signed bootloaders",
+        "Physical bus sniffing (SPI/LPC) extracting TPM-sealed volume keys when no pre-boot PIN is used",
+        "Compromising unpatched BMC/IPMI interfaces to mount malicious virtual ISO media"
+      ],
+      "telemetry": [
+        "TPM Measured Boot attestation logs, Secure Boot status, and firmware/DBX patch inventory",
+        "Out-of-band BMC authentication and virtual media mount logs"
+      ],
+      "frameworks": ["MITRE ATT&CK T1542 (Pre-OS Boot)", "NIST SP 800-193 Platform Firmware Resiliency"],
+      "questionsForEngineers": [
+        "Is UEFI Secure Boot enabled with up-to-date DBX revocations across laptops and bare-metal servers?",
+        "Are TPM-backed device keys bound to Zero Trust / MDM attestation before granting corporate access?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Enable UEFI Secure Boot + TPM 2.0 Measured Boot and automate DBX/firmware updates via fwupd/MDM",
+        "Bind machine certificates and SSH/mTLS private keys directly into TPM 2.0 (non-exportable keys)",
+        "Isolate server BMC/IPMI ports on a dedicated management network with zero internet exposure"
+      ],
+      "antiPattern": "Leaving Secure Boot disabled on Linux fleets or exposing IPMI/iLO on routable office VLANs",
+      "securePattern": "Secure Boot + fwupd/LVFS automation + TPM-bound non-exportable device identity keys",
+      "snippet": "# Inspect Secure Boot and TPM 2.0 PCR state on Linux\nmokutil --sb-state && tpm2_pcrread sha256:0,7"
+    },
+    "prerequisites": [],
+    "related": ["confidential-computing", "hypervisor", "pki-x509"],
+    "confusedWith": [
+      {
+        "termId": "confidential-computing",
+        "distinction": "UEFI/TPM secures and measures the boot chain of a machine; Confidential Computing additionally encrypts runtime RAM against a compromised host or hypervisor."
+      }
+    ],
+    "repos": [
+      { "name": "fwupd/fwupd", "url": "https://github.com/fwupd/fwupd", "why": "Linux daemon automating signed UEFI, DBX, and device firmware updates via LVFS" },
+      { "name": "tpm2-software/tpm2-tools", "url": "https://github.com/tpm2-software/tpm2-tools", "why": "Standard CLI utilities for TPM 2.0 key sealing and PCR attestation" }
+    ],
+    "articles": [
+      { "title": "NIST SP 800-193 Platform Firmware Resiliency Guidelines", "url": "https://csrc.nist.gov/pubs/sp/800/193/final", "source": "NIST" },
+      { "title": "Linux Vendor Firmware Service (LVFS) Security", "url": "https://fwupd.org/", "source": "LVFS / fwupd" }
+    ]
+  },
+  {
+    "id": "jvm-v8-runtime",
+    "name": "Managed Runtimes (V8, Node.js, JVM & JIT)",
+    "aliases": ["Node.js", "V8", "JVM", "JIT", "Garbage Collection"],
+    "layer": "compute-execution",
+    "difficulty": "foundational",
+    "trendKeyword": "Node.js",
+    "trendTier": "high",
+    "bridgeUrgency": 80,
+    "tags": ["runtime", "nodejs", "java", "jit", "deserialization"],
+    "glossary": "High-level language execution engines (V8 for JS/Node.js, HotSpot JVM for Java/Kotlin) that provide automatic garbage collection, reflection, and Just-In-Time (JIT) compilation of bytecode to native CPU code.",
+    "firstPrinciples": {
+      "whyItExists": "Prevents raw pointer bugs and gives portability while dynamically optimizing hot code paths to near-C performance via JIT compilers.",
+      "howItWorks": "Source/bytecode runs in an interpreter while a profiler tracks hot loops, then an optimizing JIT compiler emits native machine code into executable memory pages alongside a garbage collector reclaiming unused heap objects.",
+      "mentalModel": "Source/Bytecode -> Interpreter + Profiler -> Optimizing JIT (RWX/W^X) -> Managed Heap (GC) -> Runtime APIs",
+      "trustBoundary": "Dynamic language features (`eval`, prototype pollution, Java reflection/deserialization, JNDI lookups) and JIT compiler bugs (browser RCE)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unsafe deserialization (Java gadget chains), JS prototype pollution (`__proto__`), dynamic `eval`/template injection, ReDoS blocking single-threaded event loops, and unpatched Node/JVM runtimes.",
+      "abuseModes": [
+        "Java deserialization or JNDI expression injection (Log4Shell class) achieving instant RCE",
+        "JavaScript prototype pollution altering security-critical options (`isAdmin`, child_process env)",
+        "Regular Expression Denial of Service (ReDoS) freezing a single-threaded Node.js event loop"
+      ],
+      "telemetry": [
+        "Runtime version inventory (SBOM), unexpected `child_process` / `Runtime.exec` spawns from web workers",
+        "JVM/Node RASP or eBPF alerts when an app process opens shells or unexpected outbound connections"
+      ],
+      "frameworks": ["CWE-502 (Deserialization)", "CWE-1321 (Prototype Pollution)"],
+      "questionsForEngineers": [
+        "Are we on an active LTS Node.js/JVM runtime with automated security patching?",
+        "Are Node's `--permission` model or JVM serialization filters enabled where untrusted input is processed?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Never deserialize untrusted Java objects (use JSON/Protobuf); in JS, use `Object.create(null)` or `Map` for untrusted keys",
+        "Track LTS versions and leverage Node.js `--permission` flags to restrict filesystem/child-process access where applicable",
+        "Avoid catastrophic backtracking regexes and never pass untrusted input into `eval`, `new Function`, or shell strings"
+      ],
+      "antiPattern": "Merging unvalidated JSON deeply into plain objects (`lodash.merge`) or calling `ObjectInputStream.readObject()` on HTTP input",
+      "securePattern": "Strict schema validation (Zod/JSON Schema) + `execFile` without shell + current LTS runtime + automated SCA",
+      "snippet": "// Use execFile with explicit argument array (never shell interpolation)\nimport { execFile } from 'node:child_process';\nexecFile('/usr/bin/git', ['status', '--short'], { shell: false }, cb);"
+    },
+    "prerequisites": ["linux-kernel"],
+    "related": ["memory-safety-rust", "edge-compute", "package-supply-chain"],
+    "confusedWith": [
+      {
+        "termId": "webassembly",
+        "distinction": "Node.js/JVM grant ambient OS access by default (file, network, child processes); Wasm/WASI enforces deny-by-default capability sandboxing."
+      }
+    ],
+    "repos": [
+      { "name": "nodejs/node", "url": "https://github.com/nodejs/node", "why": "V8-powered JavaScript runtime including built-in permission model and native SQLite" },
+      { "name": "openjdk/jdk", "url": "https://github.com/openjdk/jdk", "why": "Reference open-source Java Development Kit and HotSpot JVM" }
+    ],
+    "articles": [
+      { "title": "Node.js Security Best Practices", "url": "https://nodejs.org/en/learn/getting-started/security-best-practices", "source": "Node.js Docs" },
+      { "title": "OWASP Deserialization Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html", "source": "OWASP" }
+    ]
+  }
+]

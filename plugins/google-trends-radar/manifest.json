@@ -1,0 +1,42 @@
+{
+  "atlasApi": 1,
+  "id": "google-trends-radar",
+  "name": "Google Trends Heat Radar",
+  "version": "1.0.0",
+  "description": "Live 3-tier anchor-bridged Google Trends harvester, 90-day velocity calculator, multi-term comparison chart, and composite Heat Leaderboard.",
+  "kind": "hybrid",
+  "author": "joyce0225",
+  "icon": "flame",
+  "order": 1,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs",
+    "fetcher.mjs"
+  ],
+  "hooks": [
+    "sync",
+    "rank"
+  ],
+  "permissions": [
+    "data:read",
+    "network:outbound",
+    "storage:local",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "trends-radar",
+      "title": "Heat & Trends",
+      "surfaces": ["page", "home"],
+      "defaultSurfaces": ["page", "home"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

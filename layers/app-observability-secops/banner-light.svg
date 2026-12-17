@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="App Architecture, Observability &amp; SecOps">
+  <defs>
+    <linearGradient id="g-app-observability-secops-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="220" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="1198" height="218" rx="15" fill="url(#g-app-observability-secops-light)" stroke="rgba(15,23,42,0.12)"/>
+  <rect x="0" y="0" width="8" height="220" rx="4" fill="#0369a1"/>
+  <rect x="44" y="34" width="122" height="28" rx="7" fill="#ffffff" stroke="#0369a1" stroke-opacity="0.5"/>
+  <text x="105" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#0369a1">LAYER 02 · 15 TERMS</text>
+  <text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="34" font-weight="800" fill="#0f172a">App Architecture, Observability &amp; SecOps</text>
+  <text x="44" y="142" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" fill="#475569">How do applications expose interfaces, emit verifiable telemetry, and detect/contain failures?</text>
+  <text x="44" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#0369a1">Primary failure mode: Broken authorization (BOLA), blind spots in telemetry, alert fatigue, and unpatched exposure</text>
+</svg>

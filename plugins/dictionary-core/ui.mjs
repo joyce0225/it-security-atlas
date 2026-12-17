@@ -1,0 +1,409 @@
+/**
+ * Browser UI for `dictionary-core` plugin (`atlasApi: 1`).
+ * Master-detail Dual-Lens IT & Security Dictionary + Compact Brief Glossary Mode.
+ */
+
+function esc(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function renderMiniTrendSvg(timeline, color = '#22d3ee') {
+  if (!Array.isArray(timeline) || timeline.length < 4) return '';
+  const pts = timeline.slice(0, -1);
+  const W = 280;
+  const H = 64;
+  const max = Math.max(1, ...pts.map(p => p.value));
+  const min = Math.min(...pts.map(p => p.value));
+  const span = Math.max(1, max - min);
+  const coords = pts.map((p, i) => {
+    const x = (i / Math.max(1, pts.length - 1)) * (W - 8) + 4;
+    const y = H - 6 - ((p.value - min) / span) * (H - 12);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const area = `4,${H - 4} ${coords.join(' ')} ${(W - 4).toFixed(1)},${H - 4}`;
+  return `<svg class="dic-trend-svg" viewBox="0 0 ${W} ${H}" aria-label="52-week Google Trends curve">
+    <polygon points="${area}" fill="${color}" fill-opacity="0.16"/>
+    <polyline points="${coords.join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+}
+
+export function activate(ctx) {
+  return {
+    mount(container, initialContext) {
+      const state = {
+        dataset: initialContext.dataset,
+        lens: initialContext.lens || 'both',
+        bookmarks: initialContext.bookmarks || {},
+        mode: 'explorer', // 'explorer' | 'glossary'
+        layer: 'all',
+        difficulty: 'all',
+        sortBy: 'heat',
+        query: '',
+        selectedId: initialContext.params?.termId || null,
+      };
+
+      const root = document.createElement('div');
+      root.className = 'dic-root';
+      container.append(root);
+
+      function filterTerms() {
+        const ds = state.dataset;
+        if (!ds) return [];
+        const rankMap = new Map(ds.rankings.map(r => [r.termId, r]));
+        const q = state.query.toLowerCase().trim();
+        const list = ds.terms.filter(t => {
+          if (state.layer !== 'all' && t.layer !== state.layer) return false;
+          if (state.difficulty !== 'all' && t.difficulty !== state.difficulty) return false;
+          if (q) {
+            const hay = [
+              t.name, t.id, ...(t.aliases || []), ...(t.tags || []), t.glossary,
+              t.firstPrinciples?.whyItExists, t.firstPrinciples?.howItWorks,
+              ...(t.forSecurityAnalysts?.abuseModes || []),
+              ...(t.forEngineers?.hardeningRules || []),
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sortBy === 'alpha') return a.name.localeCompare(b.name);
+          if (state.sortBy === 'velocity') return (rankMap.get(b.id)?.velocityPct ?? 0) - (rankMap.get(a.id)?.velocityPct ?? 0);
+          return (rankMap.get(b.id)?.composite ?? 0) - (rankMap.get(a.id)?.composite ?? 0);
+        });
+        return list;
+      }
+
+      function renderDetail(term, ds) {
+        if (!term) return `<div class="dic-empty">Select a term to inspect its first-principles mechanism.</div>`;
+        const layer = ds.layers.find(l => l.id === term.layer);
+        const rank = ds.rankings.find(r => r.termId === term.id);
+        const trend = ds.trends?.[term.id];
+        const termMap = new Map(ds.terms.map(t => [t.id, t]));
+        const bm = state.bookmarks[term.id];
+        const mastery = bm?.mastery || 'unread';
+        const showSec = state.lens === 'both' || state.lens === 'security';
+        const showEng = state.lens === 'both' || state.lens === 'engineer';
+        const relatedNews = (ds.news || []).filter(n => (n.linkedTerms || []).includes(term.id)).slice(0, 3);
+
+        return `
+          <article class="dic-detail">
+            <header class="dic-detail-head">
+              <div>
+                <div class="dic-badges">
+                  <span class="dic-layer-chip" style="--lc:${layer?.colorDark || '#5b9dff'}">${esc(layer?.name || term.layer)}</span>
+                  <span class="dic-chip">${esc(term.difficulty)}</span>
+                  ${rank ? `<span class="dic-chip tier-${rank.tier.toLowerCase()}">#${rank.rank} · ${rank.tier} (${rank.composite}/100)</span>` : ''}
+                </div>
+                <h2>${esc(term.name)}</h2>
+                ${term.aliases?.length ? `<div class="dic-aliases">Also known as: ${term.aliases.map(a => `<code>${esc(a)}</code>`).join(' ')}</div>` : ''}
+              </div>
+              <div class="dic-mastery-box">
+                <label class="dic-muted">Mastery:</label>
+                <div class="dic-seg">
+                  ${['unread', 'learning', 'mastered'].map(m => `
+                    <button class="${mastery === m ? 'is-active' : ''}" data-set-mastery="${m}">${m}</button>
+                  `).join('')}
+                </div>
+              </div>
+            </header>
+
+            <section class="dic-glossary-banner">
+              <div class="dic-sec-label">Brief Glossary</div>
+              <p>${esc(term.glossary)}</p>
+            </section>
+
+            <section class="dic-trend-strip">
+              <div class="dic-trend-left">
+                <div class="dic-sec-label">Google Trends 52-Week Heat (${esc(trend?.keyword || term.trendKeyword)})</div>
+                ${renderMiniTrendSvg(trend?.timeline, layer?.colorDark || '#22d3ee')}
+              </div>
+              <div class="dic-trend-metrics">
+                <div><span>90d Velocity</span><strong class="${(rank?.velocityPct ?? 0) >= 0 ? 'up' : 'down'}">${(rank?.velocityPct ?? 0) >= 0 ? '+' : ''}${rank?.velocityPct ?? 0}%</strong></div>
+                <div><span>Anchored Vol</span><strong>${rank?.relativeVolume ?? 0}</strong></div>
+                <div><span>Community Buzz</span><strong>${rank?.breakdown?.communityBuzz ?? 0}/100</strong></div>
+                <div><span>Bridge Urgency</span><strong>${rank?.breakdown?.bridgeUrgency ?? term.bridgeUrgency}/100</strong></div>
+              </div>
+            </section>
+
+            <section class="dic-fp-card">
+              <div class="dic-sec-label">First-Principles Mechanism</div>
+              <div class="dic-fp-grid">
+                <div>
+                  <h4>Why It Exists</h4>
+                  <p>${esc(term.firstPrinciples.whyItExists)}</p>
+                </div>
+                <div>
+                  <h4>How It Works Under the Hood</h4>
+                  <p>${esc(term.firstPrinciples.howItWorks)}</p>
+                </div>
+              </div>
+              <div class="dic-mental-model">
+                <span>Mental Model</span>
+                <code>${esc(term.firstPrinciples.mentalModel)}</code>
+              </div>
+              <div class="dic-trust-box">
+                <strong>Core Trust Boundary (Where Security Breaks):</strong> ${esc(term.firstPrinciples.trustBoundary)}
+              </div>
+            </section>
+
+            <section class="dic-bridge-grid ${state.lens !== 'both' ? 'single-col' : ''}">
+              ${showSec ? `
+              <div class="dic-lens-card lens-sec">
+                <div class="dic-lens-title">🛡️ For Security Analysts (Understanding IT)</div>
+                <p class="dic-attack-surface"><strong>Attack Surface:</strong> ${esc(term.forSecurityAnalysts.attackSurface)}</p>
+                <h4>Top Real-World Abuse Modes</h4>
+                <ul>${term.forSecurityAnalysts.abuseModes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                <h4>Telemetry & Logs to Pull</h4>
+                <ul>${term.forSecurityAnalysts.telemetry.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                <h4>Sharp Questions to Ask Engineers</h4>
+                <ul class="dic-qs">${term.forSecurityAnalysts.questionsForEngineers.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                ${term.forSecurityAnalysts.frameworks?.length ? `<div class="dic-fw-tags">${term.forSecurityAnalysts.frameworks.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
+              </div>` : ''}
+
+              ${showEng ? `
+              <div class="dic-lens-card lens-eng">
+                <div class="dic-lens-title">🔧 For IT / Software Engineers (Fixing Security)</div>
+                <h4>Secure-by-Default Hardening Rules</h4>
+                <ul>${term.forEngineers.hardeningRules.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                <div class="dic-diff-box">
+                  <div class="dic-anti"><span>DON'T (Anti-Pattern)</span>${esc(term.forEngineers.antiPattern)}</div>
+                  <div class="dic-good"><span>DO (Secure Pattern)</span>${esc(term.forEngineers.securePattern)}</div>
+                </div>
+                <h4>Copyable Hardening Pattern</h4>
+                <pre class="dic-code"><code>${esc(term.forEngineers.snippet)}</code></pre>
+              </div>` : ''}
+            </section>
+
+            <section class="dic-refs-grid">
+              <div class="dic-ref-card">
+                <div class="dic-sec-label">Verified Open-Source Repositories</div>
+                <div class="dic-ref-list">
+                  ${(term.repos || []).map(r => `
+                    <a class="dic-ref-item" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
+                      <div class="dic-ref-top">
+                        <strong>${esc(r.name)}</strong>
+                        ${r.stars ? `<span class="dic-stars">★ ${Number(r.stars).toLocaleString()}</span>` : ''}
+                      </div>
+                      <span class="dic-muted">${esc(r.why)}</span>
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="dic-ref-card">
+                <div class="dic-sec-label">Authoritative Articles & Specifications</div>
+                <div class="dic-ref-list">
+                  ${(term.articles || []).map(a => `
+                    <a class="dic-ref-item" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">
+                      <div class="dic-ref-top">
+                        <strong>${esc(a.title)}</strong>
+                        <span class="dic-src">${esc(a.source || 'Docs')}</span>
+                      </div>
+                      <span class="dic-muted dic-url">${esc(a.url)}</span>
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+            </section>
+
+            ${(term.prerequisites?.length || term.confusedWith?.length || term.related?.length) ? `
+            <section class="dic-graph-footer">
+              ${term.prerequisites?.length ? `
+              <div class="dic-link-row">
+                <span class="dic-sec-label">Learn First (Prerequisites):</span>
+                ${term.prerequisites.map(id => `<button class="dic-jump" data-select-term="${esc(id)}">${esc(termMap.get(id)?.name || id)}</button>`).join('')}
+              </div>` : ''}
+              ${term.related?.length ? `
+              <div class="dic-link-row">
+                <span class="dic-sec-label">Connected Concepts:</span>
+                ${term.related.map(id => `<button class="dic-jump" data-select-term="${esc(id)}">${esc(termMap.get(id)?.name || id)}</button>`).join('')}
+              </div>` : ''}
+              ${term.confusedWith?.length ? `
+              <div class="dic-confused-list">
+                <span class="dic-sec-label">Commonly Confused With:</span>
+                ${term.confusedWith.map(cw => `
+                  <div class="dic-confused-item">
+                    <button class="dic-jump" data-select-term="${esc(cw.termId)}">vs ${esc(termMap.get(cw.termId)?.name || cw.termId)}</button>
+                    <span>${esc(cw.distinction)}</span>
+                  </div>
+                `).join('')}
+              </div>` : ''}
+            </section>` : ''}
+
+            ${relatedNews.length ? `
+            <section class="dic-news-footer">
+              <div class="dic-sec-label">Recent News & Discussions Mentioning This Term</div>
+              ${relatedNews.map(n => `
+                <a class="dic-news-row" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">
+                  <strong>${esc(n.title)}</strong>
+                  <span class="dic-muted">${esc(n.source)} · ${esc(n.publishedAt?.slice(0, 10) || '')}</span>
+                </a>
+              `).join('')}
+            </section>` : ''}
+          </article>
+        `;
+      }
+
+      function render() {
+        const ds = state.dataset;
+        if (!ds) return;
+        const filtered = filterTerms();
+        const rankMap = new Map(ds.rankings.map(r => [r.termId, r]));
+        const layerMap = new Map(ds.layers.map(l => [l.id, l]));
+
+        if (!state.selectedId || !ds.terms.some(t => t.id === state.selectedId)) {
+          state.selectedId = filtered[0]?.id || ds.terms[0]?.id;
+        }
+        const selectedTerm = ds.terms.find(t => t.id === state.selectedId);
+
+        root.innerHTML = `
+          <div class="dic-controls">
+            <div class="dic-controls-left">
+              <input type="search" class="dic-search" placeholder="Search terms, attacks, fixes, RFCs..." value="${esc(state.query)}" />
+              <select class="dic-select" data-filter="layer">
+                <option value="all">All 7 Layers (${ds.terms.length})</option>
+                ${ds.layers.map(l => `<option value="${esc(l.id)}" ${state.layer === l.id ? 'selected' : ''}>${esc(l.shortName)}</option>`).join('')}
+              </select>
+              <select class="dic-select" data-filter="difficulty">
+                <option value="all">All Levels</option>
+                <option value="foundational" ${state.difficulty === 'foundational' ? 'selected' : ''}>Foundational</option>
+                <option value="intermediate" ${state.difficulty === 'intermediate' ? 'selected' : ''}>Intermediate</option>
+                <option value="advanced" ${state.difficulty === 'advanced' ? 'selected' : ''}>Advanced</option>
+              </select>
+              <select class="dic-select" data-filter="sortBy">
+                <option value="heat" ${state.sortBy === 'heat' ? 'selected' : ''}>Sort: Heat Rank</option>
+                <option value="velocity" ${state.sortBy === 'velocity' ? 'selected' : ''}>Sort: 90d Velocity</option>
+                <option value="alpha" ${state.sortBy === 'alpha' ? 'selected' : ''}>Sort: A → Z</option>
+              </select>
+            </div>
+            <div class="dic-mode-toggle">
+              <button class="${state.mode === 'explorer' ? 'is-active' : ''}" data-mode="explorer">Mechanism Explorer</button>
+              <button class="${state.mode === 'glossary' ? 'is-active' : ''}" data-mode="glossary">Brief A–Z Glossary</button>
+            </div>
+          </div>
+
+          ${state.mode === 'glossary' ? `
+            <div class="dic-glossary-table-wrap">
+              <table class="dic-glossary-table">
+                <thead>
+                  <tr><th>Term</th><th>Layer</th><th>Heat</th><th>Brief Glossary Definition</th><th>Top Repo</th></tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(t => {
+                    const r = rankMap.get(t.id);
+                    const l = layerMap.get(t.layer);
+                    const repo = t.repos?.[0];
+                    return `<tr data-glossary-open="${esc(t.id)}">
+                      <td><strong>${esc(t.name)}</strong><div class="dic-muted">${(t.aliases || []).slice(0, 3).join(', ')}</div></td>
+                      <td><span class="dic-layer-chip" style="--lc:${l?.colorDark || '#5b9dff'}">${esc(l?.shortName || t.layer)}</span></td>
+                      <td class="dic-mono">#${r?.rank ?? '-'} (${r?.composite ?? '-'})</td>
+                      <td>${esc(t.glossary)}</td>
+                      <td>${repo ? `<a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(repo.name)}</a>` : '—'}</td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `
+            <div class="dic-split">
+              <aside class="dic-list" aria-label="Terms list">
+                <div class="dic-list-count">${filtered.length} terms shown</div>
+                ${filtered.map(t => {
+                  const r = rankMap.get(t.id);
+                  const l = layerMap.get(t.layer);
+                  const bm = state.bookmarks[t.id];
+                  return `<button class="dic-item ${t.id === state.selectedId ? 'is-selected' : ''}" data-select-term="${esc(t.id)}">
+                    <div class="dic-item-top">
+                      <span class="dic-item-dot" style="background:${l?.colorDark || '#5b9dff'}"></span>
+                      <strong>${esc(t.name)}</strong>
+                      ${bm?.mastery === 'mastered' ? '<span class="dic-done" title="Mastered">✓</span>' : ''}
+                    </div>
+                    <div class="dic-item-sub">
+                      <span>#${r?.rank ?? '-'} · ${r?.tier || ''}</span>
+                      <span class="${(r?.velocityPct ?? 0) >= 0 ? 'up' : 'down'}">${(r?.velocityPct ?? 0) >= 0 ? '+' : ''}${r?.velocityPct ?? 0}%</span>
+                    </div>
+                  </button>`;
+                }).join('')}
+              </aside>
+              <div class="dic-detail-pane">
+                ${renderDetail(selectedTerm, ds)}
+              </div>
+            </div>
+          `}
+        `;
+
+        // Wire interactive events
+        const searchEl = root.querySelector('.dic-search');
+        searchEl?.addEventListener('input', e => {
+          state.query = e.target.value;
+          render();
+          const next = root.querySelector('.dic-search');
+          next?.focus();
+          next?.setSelectionRange(state.query.length, state.query.length);
+        });
+
+        root.querySelectorAll('[data-filter]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            state[sel.dataset.filter] = e.target.value;
+            render();
+          });
+        });
+
+        root.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.mode = btn.dataset.mode;
+            render();
+          });
+        });
+
+        root.querySelectorAll('[data-select-term]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedId = btn.dataset.selectTerm;
+            state.mode = 'explorer';
+            render();
+            root.querySelector('.dic-detail-pane')?.scrollTo?.({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        root.querySelectorAll('[data-glossary-open]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            state.selectedId = tr.dataset.glossaryOpen;
+            state.mode = 'explorer';
+            render();
+          });
+        });
+
+        root.querySelectorAll('[data-set-mastery]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const mastery = btn.dataset.setMastery;
+            await ctx.host?.call?.('setBookmark', { termId: state.selectedId, mastery });
+            state.bookmarks = { ...state.bookmarks, [state.selectedId]: { termId: state.selectedId, mastery } };
+            render();
+          });
+        });
+      }
+
+      render();
+      return {
+        update(next) {
+          state.dataset = next.dataset;
+          state.lens = next.lens || state.lens;
+          state.bookmarks = next.bookmarks || state.bookmarks;
+          if (next.params?.termId) {
+            state.selectedId = next.params.termId;
+            state.mode = 'explorer';
+          }
+          render();
+        },
+        dispose() {
+          root.remove();
+        },
+      };
+    },
+  };
+}

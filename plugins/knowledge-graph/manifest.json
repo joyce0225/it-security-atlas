@@ -1,0 +1,38 @@
+{
+  "atlasApi": 1,
+  "id": "knowledge-graph",
+  "name": "7-Layer First-Principles Stack & Graph",
+  "version": "1.0.0",
+  "description": "LASR-style 7-layer architectural stack explorer, prerequisite pathfinder from foundations to advanced AI/cloud topics, and dependency hub analytics.",
+  "kind": "surface",
+  "author": "joyce0225",
+  "icon": "network",
+  "order": 5,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "graph"
+  ],
+  "permissions": [
+    "data:read",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "stack-map",
+      "title": "7-Layer Map",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

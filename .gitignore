@@ -1,0 +1,13 @@
+node_modules/
+_site/
+dist/
+tmp/
+.atlas-data/
+*.db
+*.db-wal
+*.db-shm
+*.atlasplugin
+.env
+.env.local
+.DS_Store
+coverage/

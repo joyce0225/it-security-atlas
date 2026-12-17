@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="IT &amp; Security Atlas Mono-Plugin Architecture">
+  <defs>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#5b9dff"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b9dff"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="520" rx="18" fill="#07080b"/>
+  <rect x="1" y="1" width="1198" height="518" rx="17" fill="none" stroke="rgba(255,255,255,0.12)"/>
+
+  <text x="40" y="46" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700" fill="#22d3ee">MONO-PLUGIN HARNESS ARCHITECTURE (atlasApi: 1)</text>
+  <text x="40" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#f4f8ff">Single-Source Model + Zero-Dep Kernel + Swappable Plugins + Multi-Surface Delivery</text>
+
+  <!-- Column 1: Single Source & Live Sources -->
+  <rect x="40" y="110" width="245" height="170" rx="12" fill="#12161f" stroke="#a78bfa" stroke-opacity="0.55"/>
+  <text x="58" y="138" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#a78bfa">1. DECLARATIVE MODEL (LASR)</text>
+  <text x="58" y="164" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f4f8ff">model/atlas.json</text>
+  <text x="58" y="186" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• 7 First-Principles Layers</text>
+  <text x="58" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• 105 Dual-Lens Terms</text>
+  <text x="58" y="226" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• 210+ Verified GitHub Repos</text>
+  <text x="58" y="246" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• Generates layers/ &amp; poster/</text>
+
+  <rect x="40" y="304" width="245" height="170" rx="12" fill="#12161f" stroke="#fb923c" stroke-opacity="0.55"/>
+  <text x="58" y="332" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fb923c">2. LIVE INTELLIGENCE SYNC</text>
+  <text x="58" y="358" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f4f8ff">data/snapshots/v1.json</text>
+  <text x="58" y="380" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• Google Trends (3-Tier Bridge)</text>
+  <text x="58" y="400" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• Hacker News 30d Velocity</text>
+  <text x="58" y="420" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• CISA / Bleeping / Cloud RSS</text>
+  <text x="58" y="440" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• GitHub Stars &amp; Gate Evidence</text>
+
+  <!-- Column 2: Zero-Dep Kernel & Protocol -->
+  <rect x="345" y="110" width="250" height="364" rx="12" fill="#12161f" stroke="url(#accentGrad)" stroke-width="1.6"/>
+  <text x="365" y="138" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#22d3ee">3. ZERO-DEP KERNEL &amp; HOST</text>
+  <text x="365" y="166" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f4f8ff">kernel/ + protocol/ + host/</text>
+  <rect x="365" y="182" width="210" height="44" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="377" y="202" font-family="ui-monospace, monospace" font-size="11.5" fill="#f4f8ff">schema · ranking · graph</text>
+  <text x="377" y="218" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">Composite Heat &amp; DAG Engine</text>
+
+  <rect x="365" y="238" width="210" height="44" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="377" y="258" font-family="ui-monospace, monospace" font-size="11.5" fill="#f4f8ff">node:sqlite (DatabaseSync)</text>
+  <text x="377" y="274" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">Snapshots, Bookmarks, Runs</text>
+
+  <rect x="365" y="294" width="210" height="44" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="377" y="314" font-family="ui-monospace, monospace" font-size="11.5" fill="#f4f8ff">protocol/plugin-contract</text>
+  <text x="377" y="330" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">atlasApi: 1 Validator &amp; Bus</text>
+
+  <rect x="365" y="350" width="210" height="44" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="377" y="370" font-family="ui-monospace, monospace" font-size="11.5" fill="#f4f8ff">host/server.mjs (HTTP+SSE)</text>
+  <text x="377" y="386" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">Local-First Hub + RPC Runtime</text>
+
+  <rect x="365" y="406" width="210" height="48" rx="8" fill="rgba(52,211,153,0.1)" stroke="rgba(52,211,153,0.4)"/>
+  <text x="377" y="427" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#34d399">Deterministic Gate CI</text>
+  <text x="377" y="443" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">lint + tsc + test + verify:plugins</text>
+
+  <!-- Column 3: 6 Swappable Plugins -->
+  <rect x="655" y="110" width="245" height="364" rx="12" fill="#12161f" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="673" y="138" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#34d399">4. MONO-PLUGINS (plugins/*)</text>
+  <text x="673" y="160" font-family="system-ui, sans-serif" font-size="11.5" fill="#9aa7b8">manifest.json + backend + ui + css</text>
+  <g font-family="ui-monospace, monospace" font-size="12" fill="#f4f8ff">
+    <rect x="673" y="176" width="209" height="38" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="685" y="200">🔥 google-trends-radar</text>
+    <rect x="673" y="222" width="209" height="38" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="685" y="246">📖 dictionary-core</text>
+    <rect x="673" y="268" width="209" height="38" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="685" y="292">📡 tech-news-pulse</text>
+    <rect x="673" y="314" width="209" height="38" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="685" y="338">🌉 security-it-bridge</text>
+    <rect x="673" y="360" width="209" height="38" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="685" y="384">🕸️ knowledge-graph</text>
+    <rect x="673" y="406" width="209" height="48" rx="7" fill="rgba(34,211,238,0.1)" stroke="rgba(34,211,238,0.4)"/>
+    <text x="685" y="427">📦 export-studio + YOURS</text>
+    <text x="685" y="444" font-size="10.5" fill="#22d3ee">npm run create-plugin</text>
+  </g>
+
+  <!-- Column 4: Delivery Surfaces -->
+  <rect x="950" y="110" width="210" height="110" rx="12" fill="#12161f" stroke="#38bdf8" stroke-opacity="0.55"/>
+  <text x="968" y="138" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#38bdf8">WEB APP (React 19)</text>
+  <text x="968" y="162" font-family="system-ui, sans-serif" font-size="12" fill="#f4f8ff">site/ → _site/</text>
+  <text x="968" y="182" font-family="system-ui, sans-serif" font-size="11.5" fill="#9aa7b8">GitHub Pages + Local Hub</text>
+  <text x="968" y="200" font-family="system-ui, sans-serif" font-size="11.5" fill="#9aa7b8">Live Browser Plugin Host</text>
+
+  <rect x="950" y="236" width="210" height="110" rx="12" fill="#12161f" stroke="#fbbf24" stroke-opacity="0.55"/>
+  <text x="968" y="264" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fbbf24">CLI &amp; INK 8 TUI</text>
+  <text x="968" y="288" font-family="system-ui, sans-serif" font-size="12" fill="#f4f8ff">bin/atlas.mjs + cli/</text>
+  <text x="968" y="308" font-family="system-ui, sans-serif" font-size="11.5" fill="#9aa7b8">explain · rank · trends</text>
+  <text x="968" y="326" font-family="system-ui, sans-serif" font-size="11.5" fill="#9aa7b8">Interactive Terminal UI</text>
+
+  <rect x="950" y="362" width="210" height="112" rx="12" fill="#12161f" stroke="#f472b6" stroke-opacity="0.55"/>
+  <text x="968" y="390" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#f472b6">AI AGENTS &amp; EXPORTS</text>
+  <text x="968" y="414" font-family="system-ui, sans-serif" font-size="12" fill="#f4f8ff">skills/ + examples/recipes/</text>
+  <text x="968" y="434" font-family="system-ui, sans-serif" font-size="11.5" fill="#9aa7b8">SKILL.md · llms.txt · Anki</text>
+  <text x="968" y="452" font-family="system-ui, sans-serif" font-size="11.5" fill="#9aa7b8">Obsidian · GLOSSARY.md</text>
+
+  <!-- Connectors -->
+  <line x1="285" y1="195" x2="342" y2="230" stroke="#5b9dff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="285" y1="385" x2="342" y2="335" stroke="#5b9dff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="595" y1="292" x2="652" y2="292" stroke="#5b9dff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="900" y1="220" x2="947" y2="165" stroke="#5b9dff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="900" y1="292" x2="947" y2="292" stroke="#5b9dff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="900" y1="365" x2="947" y2="418" stroke="#5b9dff" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

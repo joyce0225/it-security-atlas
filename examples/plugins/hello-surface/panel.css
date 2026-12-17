@@ -1,0 +1,13 @@
+.hello-surface-box {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-md);
+  padding: 18px;
+}
+.hello-surface-box button {
+  background: none;
+  border: none;
+  color: var(--link);
+  cursor: pointer;
+  font-size: 13px;
+}

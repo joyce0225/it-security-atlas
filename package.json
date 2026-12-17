@@ -1,0 +1,66 @@
+{
+  "name": "it-security-atlas",
+  "version": "1.0.0",
+  "description": "First-principles IT & Security Knowledge Atlas with live Google Trends heat rankings, dual-lens Security↔Engineer explanations, verified repos, layered model artifacts, and a modular mono-plugin harness.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "author": "joyce0225",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joyce0225/it-security-atlas.git"
+  },
+  "homepage": "https://joyce0225.github.io/it-security-atlas/",
+  "bin": {
+    "atlas": "./bin/atlas.mjs"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "cli": "node bin/atlas.mjs",
+    "tui": "node bin/atlas.mjs tui",
+    "hub": "node host/server.mjs",
+    "build:model": "node scripts/build-model-artifacts.mjs",
+    "sync:intel": "node scripts/sync-intelligence.mjs",
+    "sync:links": "node scripts/verify-links.mjs",
+    "build:site": "node site/build.mjs",
+    "build": "npm run build:model && npm run build:site",
+    "create-plugin": "node scripts/create-plugin.mjs",
+    "package:plugin": "node scripts/build-plugin-package.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --project tsconfig.json",
+    "test": "node --test tests/*.test.mjs",
+    "verify:plugins": "node scripts/verify-plugins.mjs",
+    "test:gate": "node scripts/deterministic-gate.mjs",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run verify:plugins && npm run test:gate"
+  },
+  "keywords": [
+    "cybersecurity",
+    "it-dictionary",
+    "first-principles",
+    "google-trends",
+    "security-engineering",
+    "devsecops",
+    "plugin-architecture",
+    "local-first",
+    "sqlite",
+    "knowledge-graph",
+    "layered-model"
+  ],
+  "dependencies": {
+    "@clack/prompts": "1.9.0",
+    "ink": "8.0.0",
+    "marked": "18.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/compat": "2.1.1",
+    "@eslint/js": "10.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "typescript": "7.0.2"
+  }
+}
