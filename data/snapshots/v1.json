@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T17:42:41.458Z",
-  "durationMs": 790,
+  "generatedAt": "2026-12-18T21:57:50.264Z",
+  "durationMs": 350,
   "scalability": {
     "mode": "rolling-window",
     "totalTerms": 215,
@@ -11,8 +11,8 @@
     "trendsStaleRemaining": 0,
     "reposLiveQueried": 0,
     "reposCacheReused": 336,
-    "hnLiveQueried": 15,
-    "hnCacheReused": 200
+    "hnLiveQueried": 0,
+    "hnCacheReused": 215
   },
   "sources": {
     "googleTrends": {
@@ -39,14 +39,20 @@
         "count": 15
       },
       {
+        "id": "cisa",
+        "name": "CISA Advisories",
+        "ok": true,
+        "count": 15
+      },
+      {
         "id": "krebs",
         "name": "Krebs on Security",
         "ok": true,
         "count": 10
       },
       {
-        "id": "cisa",
-        "name": "CISA Advisories",
+        "id": "thn",
+        "name": "The Hacker News",
         "ok": true,
         "count": 15
       },
@@ -57,20 +63,14 @@
         "count": 15
       },
       {
-        "id": "aws-sec",
-        "name": "AWS Security Blog",
-        "ok": true,
-        "count": 15
-      },
-      {
-        "id": "thn",
-        "name": "The Hacker News",
-        "ok": true,
-        "count": 15
-      },
-      {
         "id": "trailofbits",
         "name": "Trail of Bits",
+        "ok": true,
+        "count": 15
+      },
+      {
+        "id": "aws-sec",
+        "name": "AWS Security Blog",
         "ok": true,
         "count": 15
       },
@@ -49117,7 +49117,7 @@
       "hnHits30d": 32,
       "hnPoints30d": 2582,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 7,
+      "newsMentions": 6,
       "topRepoStars": 257143
     },
     "ebpf": {
@@ -49201,7 +49201,7 @@
       "hnHits30d": 8,
       "hnPoints30d": 30,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 8,
+      "newsMentions": 7,
       "topRepoStars": 17133
     },
     "firmware-uefi-tpm": {
@@ -49621,7 +49621,7 @@
       "hnHits30d": 1,
       "hnPoints30d": 2,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 1,
+      "newsMentions": 2,
       "topRepoStars": 30173
     },
     "post-quantum-crypto": {
@@ -49768,7 +49768,7 @@
       "hnHits30d": 60,
       "hnPoints30d": 1157,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 5,
+      "newsMentions": 6,
       "topRepoStars": 39274
     },
     "nosql-document-kv": {
@@ -50048,7 +50048,7 @@
       "hnHits30d": 5,
       "hnPoints30d": 12,
       "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
-      "newsMentions": 1,
+      "newsMentions": 0,
       "topRepoStars": 5940
     },
     "platform-engineering-idp": {
@@ -50216,7 +50216,7 @@
       "hnHits30d": 518,
       "hnPoints30d": 1793,
       "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
-      "newsMentions": 7,
+      "newsMentions": 6,
       "topRepoStars": 15284
     },
     "prompt-injection": {
@@ -50293,7 +50293,7 @@
       "hnHits30d": 5,
       "hnPoints30d": 12,
       "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
-      "newsMentions": 0,
+      "newsMentions": 1,
       "topRepoStars": 468
     },
     "constrained-decoding-structured": {
@@ -53312,6 +53312,41 @@
   "news": [
     {
       "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "FreshBooks takes accounting platform offline after security threat",
+      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-18T21:11:31.000Z",
+      "points": 0,
+      "summary": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours. [...]",
+      "linkedTerms": []
+    },
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-18T20:12:09.000Z",
+      "points": 0,
+      "summary": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]",
+      "linkedTerms": []
+    },
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "Side-channel attack could leak 1Password vault data to any site",
+      "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-18T19:54:51.000Z",
+      "points": 0,
+      "summary": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. [...]",
+      "linkedTerms": [
+        "kms-secrets-vault"
+      ]
+    },
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
       "title": "Chatbots Are Your Frontline and Your Biggest Risk",
       "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
       "source": "BleepingComputer",
@@ -53445,155 +53480,17 @@
       "linkedTerms": []
     },
     {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "TikTok fined $2 bilion in Europe over addictive design",
-      "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/",
-      "source": "BleepingComputer",
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Advisories",
       "category": "security",
-      "publishedAt": "2026-12-17T13:24:48.000Z",
+      "publishedAt": "2026-12-18T12:00:00.000Z",
       "points": 0,
-      "summary": "The European Commission has fined TikTok a record €1.91 billion (approximately $2 billion) for breaching the EU's Digital Services Act (DSA) by failing to address how its addictive design affects users' well-being. [...]",
+      "summary": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Inje",
       "linkedTerms": [
-        "systemd-init"
+        "relational-sql"
       ]
-    },
-    {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "Microsoft: Users may need to reinstall Windows to fix update failures",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/",
-      "source": "BleepingComputer",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:21:42.000Z",
-      "points": 0,
-      "summary": "Microsoft says users may need to reinstall Windows to resolve a known issue that causes failures when installing the December 2026 security update. [...]",
-      "linkedTerms": []
-    },
-    {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
-      "source": "BleepingComputer",
-      "category": "security",
-      "publishedAt": "2026-12-17T11:19:46.000Z",
-      "points": 0,
-      "summary": "Microsoft warned customers on Wednesday that attackers are now exploiting a high-severity flaw recently patched in the Windows HTTP.sys kernel driver. [...]",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
-      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-16T03:00:29.000Z",
-      "points": 0,
-      "summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms ",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
-      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-11T13:07:34.000Z",
-      "points": 0,
-      "summary": "Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since t",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
-      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-09T00:42:14.000Z",
-      "points": 0,
-      "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpa",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Lawmakers Probe Data Security at ID Verification Firms",
-      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-02T15:17:48.000Z",
-      "points": 0,
-      "summary": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers lic",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "CTO of &#8216;RansomwareHelp' Indicted for Wire Fraud",
-      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-21T00:36:39.000Z",
-      "points": 0,
-      "summary": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire fraud after an FBI sting ",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
-      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-18T02:52:04.000Z",
-      "points": 0,
-      "summary": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Who Runs the Ransomware Group Qilin?",
-      "url": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-11T18:06:01.000Z",
-      "points": 0,
-      "summary": "The cybercrime group Qilin has emerged as the world's most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and ",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Microsoft Fixes Nearly 1,100 Security Vulnerabilities",
-      "url": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-10T21:55:03.000Z",
-      "points": 0,
-      "summary": "Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software. This month's Patch Tuesday addresses 63 critical flaws -- including a",
-      "linkedTerms": [
-        "verifiable-credentials-did"
-      ]
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Want to Rent an Internet Address at the White House?",
-      "url": "https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-05T04:36:17.000Z",
-      "points": 0,
-      "summary": "Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today. One of the proxy services is ",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies",
-      "url": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-03T02:24:31.000Z",
-      "points": 0,
-      "summary": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and co",
-      "linkedTerms": []
     },
     {
       "id": "cisa:aHR0cHM6Ly93d3cu",
@@ -53713,6 +53610,17 @@
     },
     {
       "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "LPD-MAX LPD-503",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device's network and Modbus configuration. The following versions of LPD-MAX LPD-503 are affected: LPD-503 vers:a",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
       "title": "Oxford Instruments Imaris Viewer",
       "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
       "source": "CISA Advisories",
@@ -53723,17 +53631,6 @@
       "linkedTerms": [
         "sbom-vex-vuln-mgmt"
       ]
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "LPD-MAX LPD-503",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device's network and Modbus configuration. The following versions of LPD-MAX LPD-503 are affected: LPD-503 vers:a",
-      "linkedTerms": []
     },
     {
       "id": "cisa:aHR0cHM6Ly93d3cu",
@@ -53748,24 +53645,309 @@
     },
     {
       "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens WIBU CodeMeter Runtime",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+      "title": "Siemens Polarion",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
       "source": "CISA Advisories",
       "category": "security",
       "publishedAt": "2026-12-15T12:00:00.000Z",
       "points": 0,
-      "summary": "View CSAF Summary WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products. Siemens has released n",
+      "summary": "View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recomme",
       "linkedTerms": []
     },
     {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Mitsubishi Electric GX Works3",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-02",
-      "source": "CISA Advisories",
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "source": "Krebs on Security",
       "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "publishedAt": "2026-12-16T03:00:29.000Z",
       "points": 0,
-      "summary": "View CSAF Summary A security bypass vulnerability exists in the Block Password function of GX Works3. Successful exploitation of this vulnerability could allow a local attacker to bypass Block Password authentication by directly opening the",
+      "summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms ",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-11T13:07:34.000Z",
+      "points": 0,
+      "summary": "Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since t",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-09T00:42:14.000Z",
+      "points": 0,
+      "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpa",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-02T15:17:48.000Z",
+      "points": 0,
+      "summary": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers lic",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "CTO of &#8216;RansomwareHelp' Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-21T00:36:39.000Z",
+      "points": 0,
+      "summary": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire fraud after an FBI sting ",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
+      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-18T02:52:04.000Z",
+      "points": 0,
+      "summary": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Who Runs the Ransomware Group Qilin?",
+      "url": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-11T18:06:01.000Z",
+      "points": 0,
+      "summary": "The cybercrime group Qilin has emerged as the world's most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and ",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Microsoft Fixes Nearly 1,100 Security Vulnerabilities",
+      "url": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-10T21:55:03.000Z",
+      "points": 0,
+      "summary": "Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software. This month's Patch Tuesday addresses 63 critical flaws -- including a",
+      "linkedTerms": [
+        "verifiable-credentials-did"
+      ]
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Want to Rent an Internet Address at the White House?",
+      "url": "https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-05T04:36:17.000Z",
+      "points": 0,
+      "summary": "Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today. One of the proxy services is ",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies",
+      "url": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-03T02:24:31.000Z",
+      "points": 0,
+      "summary": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and co",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T17:45:31.000Z",
+      "points": 0,
+      "summary": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicio",
+      "linkedTerms": [
+        "synthetic-media-deepfakes"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T17:44:35.000Z",
+      "points": 0,
+      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their e",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T12:02:23.000Z",
+      "points": 0,
+      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five",
+      "linkedTerms": [
+        "ai-gateway-guardrails"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:37:38.000Z",
+      "points": 0,
+      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
+      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:25:19.000Z",
+      "points": 0,
+      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to ",
+      "linkedTerms": [
+        "ai-gateway-guardrails",
+        "edr-xdr"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:13:35.000Z",
+      "points": 0,
+      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests pas",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T08:56:08.000Z",
+      "points": 0,
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, ci",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T06:04:58.000Z",
+      "points": 0,
+      "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published ",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T06:00:54.000Z",
+      "points": 0,
+      "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an ",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:21:43.000Z",
+      "points": 0,
+      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:21:26.000Z",
+      "points": 0,
+      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:18:19.000Z",
+      "points": 0,
+      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code ",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T19:48:21.000Z",
+      "points": 0,
+      "summary": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went",
+      "linkedTerms": [
+        "jvm-v8-runtime"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T18:55:47.000Z",
+      "points": 0,
+      "summary": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the te",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T14:55:00.000Z",
+      "points": 0,
+      "summary": "The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories publishe",
       "linkedTerms": []
     },
     {
@@ -53945,6 +54127,182 @@
       "publishedAt": "2026-12-08T19:06:08.000Z",
       "points": 0,
       "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "points": 0,
+      "summary": "Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bi",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "A patching playbook built from 500+ merged fixes",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "points": 0,
+      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Answering your questions about Anthropic's lattice cryptography results",
+      "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-12-01T18:30:00.000Z",
+      "points": 0,
+      "summary": "Anthropic’s recently posted quantum algorithms for module lattices do not break lattice-based cryptography. Cryptographers will need to study them further, as they raise important questions about the theoretical security of lattice-based sy",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "After Binance, check what your signing systems can approve",
+      "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-11-06T12:00:00.000Z",
+      "points": 0,
+      "summary": "Binance’s October 2026 security incident raises an operational question for every organization holding user funds: Can your security controls recognize when a valid signature grants an attacker wallet authority? If an organization only moni",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "The cryptography behind electronic voting (and why paper ballots are still essential)",
+      "url": "https://blog.trailofbits.com/2026/11/03/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-11-03T12:00:00.000Z",
+      "points": 0,
+      "summary": "As millions of Americans vote in today’s U.S. midterms, most will use paper ballots, which are protected by strict chain-of-custody protocols and, in some cases, statistical audits. You may wonder why we still use paper for our elections an",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Backporting security fixes at scale with Codex",
+      "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-11-02T12:00:00.000Z",
+      "points": 0,
+      "summary": "Stable Linux releases lack existing security fixes because backporting them is time-consuming and often thankless work. We’re using Codex to reduce the backporting process time from days to hours per fix, empowering human patch reviewers to",
+      "linkedTerms": [
+        "linux-kernel",
+        "ai-coding-assistants"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Your AI agent fixed the bug, but what else did it change?",
+      "url": "https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-10-21T15:00:00.000Z",
+      "points": 0,
+      "summary": "Today we’re publishing patching-bugs and regression-hunt , two plugins that let engineers delegate patch development and regression checks to agents. Our patching-bugs plugin reproduces reported bugs, develops fixes, and tests them. The reg",
+      "linkedTerms": [
+        "verifiable-credentials-did"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Package managers have an integrity problem",
+      "url": "https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-10-14T11:00:00.000Z",
+      "points": 0,
+      "summary": "I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or sign",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "SequenceHash: multihashing for the rest of us",
+      "url": "https://blog.trailofbits.com/2026/10/02/sequencehash-multihashing-for-the-rest-of-us/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-10-02T11:00:00.000Z",
+      "points": 0,
+      "summary": "Multihashing is one of those cryptographic tasks that’s easy not to think about too much. This is unfortunate, because multihashing is a common stumbling point when cryptographers try to use hashes. As part of our goal to “fix software, not",
+      "linkedTerms": [
+        "rest-openapi"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Don't let TEEs break your MPC",
+      "url": "https://blog.trailofbits.com/2026/09/25/dont-let-tees-break-your-mpc/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-25T11:00:00.000Z",
+      "points": 0,
+      "summary": "Threshold signature schemes, a form of multi-party computation (MPC) that lets a set of parties sign together without any one of them holding the key, are increasingly deployed inside trusted execution environments (TEEs). The combination i",
+      "linkedTerms": [
+        "threshold-signatures-mpc"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "SAML: A fractal of bad design",
+      "url": "https://blog.trailofbits.com/2026/09/21/saml-a-fractal-of-bad-design/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-21T11:00:00.000Z",
+      "points": 0,
+      "summary": "Born out of academia and raised in corporate IT departments, the Security Assertion Markup Language (SAML) authentication protocol continues to be a staple in these organizations. However, it&rsquo;s time for it to retire. With the rise of ",
+      "linkedTerms": [
+        "saml"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Auditing in the age of (good enough) AI",
+      "url": "https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-18T11:00:00.000Z",
+      "points": 0,
+      "summary": "Security firms have published numerous blog posts describing how they pointed their agent harness at a codebase and found dozens of bugs ( we’re one of them ). However, these posts tend to focus on agentic code review, which is just one asp",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "1Password's AI patching benchmark is misleading",
+      "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-15T11:00:00.000Z",
+      "points": 0,
+      "summary": "1Password’s FLAWED report , published on August 6, 2026, gives defenders a misleading picture of AI patching. Its headline says models produced clean fixes only 26% of the time. That figure includes experiments that deliberately instructed ",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "A “proof” of Fermat’s Last Theorem that fits the margin",
+      "url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-09T11:00:00.000Z",
+      "points": 0,
+      "summary": "Fermat famously claimed to have a “truly marvelous proof” of his Last Theorem , but he never wrote it down, insisting the margin of his page was too narrow to contain it. A few centuries later, Anthropic announced a complete formalization o",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "VMs won't contain cyber-capable agents",
+      "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-08-26T11:00:00.000Z",
+      "points": 0,
+      "summary": "As part of Patch the Planet , we received preview access to GPT 5.6-Cyber with a simple task: evaluate its cyber capabilities. Recent events inspired me to give it a challenge to work through: escape the VM I’d normally use for sandboxing. ",
       "linkedTerms": []
     },
     {
@@ -54141,365 +54499,6 @@
       "linkedTerms": [
         "post-quantum-crypto"
       ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
-      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T12:02:23.000Z",
-      "points": 0,
-      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five",
-      "linkedTerms": [
-        "ai-gateway-guardrails"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
-      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T11:37:38.000Z",
-      "points": 0,
-      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
-      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T11:25:19.000Z",
-      "points": 0,
-      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to ",
-      "linkedTerms": [
-        "ai-gateway-guardrails",
-        "edr-xdr"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T11:13:35.000Z",
-      "points": 0,
-      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests pas",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T08:56:08.000Z",
-      "points": 0,
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, ci",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T06:04:58.000Z",
-      "points": 0,
-      "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published ",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T06:00:54.000Z",
-      "points": 0,
-      "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an ",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:21:43.000Z",
-      "points": 0,
-      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:21:26.000Z",
-      "points": 0,
-      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
-      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:18:19.000Z",
-      "points": 0,
-      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code ",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T19:48:21.000Z",
-      "points": 0,
-      "summary": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went",
-      "linkedTerms": [
-        "jvm-v8-runtime"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
-      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T18:55:47.000Z",
-      "points": 0,
-      "summary": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the te",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
-      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T14:55:00.000Z",
-      "points": 0,
-      "summary": "The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories publishe",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
-      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T14:49:19.000Z",
-      "points": 0,
-      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without ",
-      "linkedTerms": [
-        "package-supply-chain",
-        "agentic-workflows"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
-      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T14:24:20.000Z",
-      "points": 0,
-      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "points": 0,
-      "summary": "Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bi",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "A patching playbook built from 500+ merged fixes",
-      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-12-08T12:00:00.000Z",
-      "points": 0,
-      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Answering your questions about Anthropic's lattice cryptography results",
-      "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-12-01T18:30:00.000Z",
-      "points": 0,
-      "summary": "Anthropic’s recently posted quantum algorithms for module lattices do not break lattice-based cryptography. Cryptographers will need to study them further, as they raise important questions about the theoretical security of lattice-based sy",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "After Binance, check what your signing systems can approve",
-      "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-11-06T12:00:00.000Z",
-      "points": 0,
-      "summary": "Binance’s October 2026 security incident raises an operational question for every organization holding user funds: Can your security controls recognize when a valid signature grants an attacker wallet authority? If an organization only moni",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "The cryptography behind electronic voting (and why paper ballots are still essential)",
-      "url": "https://blog.trailofbits.com/2026/11/03/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-11-03T12:00:00.000Z",
-      "points": 0,
-      "summary": "As millions of Americans vote in today’s U.S. midterms, most will use paper ballots, which are protected by strict chain-of-custody protocols and, in some cases, statistical audits. You may wonder why we still use paper for our elections an",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Backporting security fixes at scale with Codex",
-      "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-11-02T12:00:00.000Z",
-      "points": 0,
-      "summary": "Stable Linux releases lack existing security fixes because backporting them is time-consuming and often thankless work. We’re using Codex to reduce the backporting process time from days to hours per fix, empowering human patch reviewers to",
-      "linkedTerms": [
-        "linux-kernel",
-        "ai-coding-assistants"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Your AI agent fixed the bug, but what else did it change?",
-      "url": "https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-10-21T15:00:00.000Z",
-      "points": 0,
-      "summary": "Today we’re publishing patching-bugs and regression-hunt , two plugins that let engineers delegate patch development and regression checks to agents. Our patching-bugs plugin reproduces reported bugs, develops fixes, and tests them. The reg",
-      "linkedTerms": [
-        "verifiable-credentials-did"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Package managers have an integrity problem",
-      "url": "https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-10-14T11:00:00.000Z",
-      "points": 0,
-      "summary": "I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or sign",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "SequenceHash: multihashing for the rest of us",
-      "url": "https://blog.trailofbits.com/2026/10/02/sequencehash-multihashing-for-the-rest-of-us/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-10-02T11:00:00.000Z",
-      "points": 0,
-      "summary": "Multihashing is one of those cryptographic tasks that’s easy not to think about too much. This is unfortunate, because multihashing is a common stumbling point when cryptographers try to use hashes. As part of our goal to “fix software, not",
-      "linkedTerms": [
-        "rest-openapi"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Don't let TEEs break your MPC",
-      "url": "https://blog.trailofbits.com/2026/09/25/dont-let-tees-break-your-mpc/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-25T11:00:00.000Z",
-      "points": 0,
-      "summary": "Threshold signature schemes, a form of multi-party computation (MPC) that lets a set of parties sign together without any one of them holding the key, are increasingly deployed inside trusted execution environments (TEEs). The combination i",
-      "linkedTerms": [
-        "threshold-signatures-mpc"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "SAML: A fractal of bad design",
-      "url": "https://blog.trailofbits.com/2026/09/21/saml-a-fractal-of-bad-design/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-21T11:00:00.000Z",
-      "points": 0,
-      "summary": "Born out of academia and raised in corporate IT departments, the Security Assertion Markup Language (SAML) authentication protocol continues to be a staple in these organizations. However, it&rsquo;s time for it to retire. With the rise of ",
-      "linkedTerms": [
-        "saml"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Auditing in the age of (good enough) AI",
-      "url": "https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-18T11:00:00.000Z",
-      "points": 0,
-      "summary": "Security firms have published numerous blog posts describing how they pointed their agent harness at a codebase and found dozens of bugs ( we’re one of them ). However, these posts tend to focus on agentic code review, which is just one asp",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "1Password's AI patching benchmark is misleading",
-      "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-15T11:00:00.000Z",
-      "points": 0,
-      "summary": "1Password’s FLAWED report , published on August 6, 2026, gives defenders a misleading picture of AI patching. Its headline says models produced clean fixes only 26% of the time. That figure includes experiments that deliberately instructed ",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "A “proof” of Fermat’s Last Theorem that fits the margin",
-      "url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-09T11:00:00.000Z",
-      "points": 0,
-      "summary": "Fermat famously claimed to have a “truly marvelous proof” of his Last Theorem , but he never wrote it down, insisting the margin of his page was too narrow to contain it. A few centuries later, Anthropic announced a complete formalization o",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "VMs won't contain cyber-capable agents",
-      "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-08-26T11:00:00.000Z",
-      "points": 0,
-      "summary": "As part of Patch the Planet , we received preview access to GPT 5.6-Cyber with a simple task: evaluate its cyber capabilities. Recent events inspired me to give it a challenge to work through: escape the VM I’d normally use for sandboxing. ",
-      "linkedTerms": []
     },
     {
       "id": "cncf:aHR0cHM6Ly93d3cu",
