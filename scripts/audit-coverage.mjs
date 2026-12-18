@@ -215,7 +215,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
 
   // 2. Click EVERY plugin tab at desktop 1280px and verify non-empty render + zero horizontal overflow
   const tabLabels = await page.locator('.atlas-tab').allTextContents();
-  assertCheck('plugins_tabs_loaded', tabLabels.length >= 9, `${tabLabels.length} tabs: ${tabLabels.join(', ')}`);
+  assertCheck('plugins_tabs_loaded', tabLabels.length >= 10, `${tabLabels.length} tabs: ${tabLabels.join(', ')}`);
 
   for (const label of tabLabels) {
     await page.locator('.atlas-tab', { hasText: label }).click();
@@ -224,6 +224,25 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assertCheck(`desktop_tab_${label.replace(/\W+/g, '_').toLowerCase()}`, len > 100 && !overflow, `textLen=${len}, overflow=${overflow}`);
   }
+
+  // Accessibility landmarks & heading structure check
+  const a11y = await page.evaluate(() => {
+    const hasHeader = Boolean(document.querySelector('header'));
+    const hasNav = Boolean(document.querySelector('nav[aria-label]'));
+    const hasMain = Boolean(document.querySelector('main'));
+    const hasFooter = Boolean(document.querySelector('footer'));
+    const h1Count = document.querySelectorAll('h1').length;
+    const unlabeledBtns = [...document.querySelectorAll('button')].filter(b => {
+      const txt = (b.textContent || '').trim();
+      return !txt && !b.getAttribute('aria-label') && !b.getAttribute('title');
+    }).length;
+    return { hasHeader, hasNav, hasMain, hasFooter, h1Count, unlabeledBtns };
+  });
+  assertCheck(
+    'a11y_landmarks_and_buttons',
+    a11y.hasHeader && a11y.hasNav && a11y.hasMain && a11y.hasFooter && a11y.h1Count === 1 && a11y.unlabeledBtns === 0,
+    JSON.stringify(a11y)
+  );
 
   // 3. Heat & Trends deep interaction test (search without losing focus, sort, tier filter, checkbox, chart hover)
   await page.locator('.atlas-tab', { hasText: 'Heat & Trends' }).click();
@@ -234,7 +253,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.waitForTimeout(150);
   const gtrRows = await page.locator('.gtr-table tbody tr').count();
   const stillFocused = await page.evaluate(() => document.activeElement?.classList.contains('gtr-search'));
-  assertCheck('trends_search_ime_safe', gtrRows >= 1 && gtrRows < 20 && stillFocused, `rows=${gtrRows}, focused=${stillFocused}`);
+  assertCheck('trends_search_ime_safe', gtrRows >= 1 && gtrRows < 25 && stillFocused, `rows=${gtrRows}, focused=${stillFocused}`);
   await gtrSearch.fill('');
   await page.waitForTimeout(120);
 
@@ -280,8 +299,22 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   const dualBothCount = (await page.locator('.lens-sec').count()) + (await page.locator('.lens-eng').count());
   assertCheck('dual_lens_toggle', secOnlyEngCount === 0 && engOnlySecCount === 0 && dualBothCount === 2, `secOnlyEng=${secOnlyEngCount}, engOnlySec=${engOnlySecCount}, dual=${dualBothCount}`);
 
-  // Test Mastery bookmark + Personal Note persistence across full reload!
+  // Test Mastery button immediate visual feedback (card border, status banner, toast, +25 XP) + Learning switch + reload persistence!
+  await page.locator('button[data-set-mastery="learning"]').click();
+  await page.waitForTimeout(140);
+  const learningBanner = (await page.locator('.dic-mastery-banner.is-learning').count()) > 0;
   await page.locator('button[data-set-mastery="mastered"]').click();
+  await page.waitForTimeout(160);
+  const masteredCardAttr = await page.locator('.dic-detail').getAttribute('data-mastery');
+  const masteredBanner = (await page.locator('.dic-mastery-banner.is-mastered').count()) > 0;
+  const toastVisible = (await page.locator('.atlas-toast.tone-mastered').count()) > 0;
+  const xpAfterMaster = (await page.locator('.atlas-streak-btn').textContent()) || '';
+  assertCheck(
+    'mastery_visual_feedback_and_xp',
+    learningBanner && masteredCardAttr === 'mastered' && masteredBanner && toastVisible && xpAfterMaster.includes('30 XP'),
+    `learningBanner=${learningBanner}, attr=${masteredCardAttr}, banner=${masteredBanner}, toast=${toastVisible}, pill="${xpAfterMaster.trim()}"`
+  );
+
   const noteBox = page.locator('.dic-note-input');
   if (await noteBox.count()) {
     await noteBox.fill('Playwright audit note verified');
@@ -298,11 +331,11 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
     `watchdog="${reloadedWatchdog.trim()}", note="${reloadedNote}"`
   );
 
-  // Test Brief A-Z Glossary mode + copy snippet
+  // Test Brief A-Z Glossary mode + copy snippet (all 210+ terms)
   await page.locator('button[data-mode="glossary"]').click();
   await page.waitForTimeout(150);
   const glossRows = await page.locator('.dic-glossary-table tbody tr').count();
-  assertCheck('brief_glossary_mode', glossRows >= 140, `glossary rows=${glossRows}`);
+  assertCheck('brief_glossary_mode', glossRows >= 210, `glossary rows=${glossRows}`);
   await page.locator('.dic-glossary-table tbody tr').first().click();
   await page.waitForTimeout(150);
 
@@ -338,6 +371,25 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.waitForTimeout(150);
   const hasFeedback = (await page.locator('.sim-feedback').count()) > 0;
   assertCheck('incident_simulator_drill', hasFeedback, `feedback rendered=${hasFeedback}`);
+
+  // Test Sec Lab plugin #10 (all 4 interactive security tools)
+  await page.locator('.atlas-tab', { hasText: 'Sec Lab' }).click();
+  await page.waitForTimeout(180);
+  const jwtText = await page.locator('.sl-card').innerText();
+  const jwtOk = jwtText.includes('alg: none') && jwtText.includes('Grade: F');
+  await page.locator('button[data-lab="ssrf"]').click();
+  await page.waitForTimeout(100);
+  const ssrfText = await page.locator('.sl-card').innerText();
+  const ssrfOk = ssrfText.includes('127.0.0.1') && ssrfText.includes('CRITICAL_BLOCK');
+  await page.locator('button[data-lab="headers"]').click();
+  await page.waitForTimeout(100);
+  const hdrText = await page.locator('.sl-card').innerText();
+  const hdrOk = hdrText.includes('CORS') && hdrText.includes('Grade: F');
+  await page.locator('button[data-lab="prompt"]').click();
+  await page.waitForTimeout(100);
+  const promptText = await page.locator('.sl-card').innerText();
+  const promptOk = promptText.includes('CRITICAL_INJECTION') && promptText.includes('MCP Tool-Poisoning');
+  assertCheck('sec_lab_all_4_tools', jwtOk && ssrfOk && hdrOk && promptOk, `jwt=${jwtOk}, ssrf=${ssrfOk}, hdr=${hdrOk}, prompt=${promptOk}`);
 
   // Test Health & Audit watchdog plugin (coverage telemetry + candidate radar + filter pills)
   const healthTab = page.locator('.atlas-tab', { hasText: 'Health & Audit' });
@@ -399,7 +451,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   const previewLen = (await page.locator('.exp-preview').innerText()).length;
   assertCheck('export_studio_all_formats', previewLen > 200, `previewLen=${previewLen}`);
 
-  // Test Command Palette (Ctrl+K) + Plugin Inspector + Light/Dark Theme toggle
+  // Test Command Palette (Ctrl+K) + ? Keyboard Shortcuts Modal + Plugin Inspector + Light/Dark Theme toggle
   await page.keyboard.press('Control+k');
   await page.waitForTimeout(120);
   const cmdVisible = await page.locator('.atlas-modal').isVisible();
@@ -409,11 +461,17 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.keyboard.press('Escape');
   assertCheck('command_palette_search', cmdVisible && cmdHits >= 1, `visible=${cmdVisible}, eBPF hits=${cmdHits}`);
 
+  await page.locator('button[aria-label="Keyboard Shortcuts"]').click();
+  await page.waitForTimeout(100);
+  const helpModalVisible = await page.locator('[role="dialog"][aria-label="Keyboard Shortcuts"]').isVisible();
+  await page.keyboard.press('Escape');
+  assertCheck('keyboard_shortcuts_modal', helpModalVisible, `visible=${helpModalVisible}`);
+
   await page.locator('button', { hasText: 'Plugins (' }).click();
   await page.waitForTimeout(120);
   const pluginModalRows = await page.locator('.atlas-plugin-row').count();
   await page.keyboard.press('Escape');
-  assertCheck('plugin_inspector_modal', pluginModalRows >= 9, `plugin rows=${pluginModalRows}`);
+  assertCheck('plugin_inspector_modal', pluginModalRows >= 10, `plugin rows=${pluginModalRows}`);
 
   // Toggle theme dark -> light -> dark
   await page.locator('button[title="Toggle Dark/Light Theme"]').click();
@@ -422,18 +480,57 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   const darkTheme = await page.evaluate(() => document.documentElement.dataset.theme);
   assertCheck('theme_toggle', lightTheme === 'light' && darkTheme === 'dark', `${lightTheme} -> ${darkTheme}`);
 
-  // 5. Mobile 390x844 responsive overflow check across EVERY tab!
+  // 5. Multi-Viewport Responsive Checks: Desktop 1440px, Tablet 768px & Mobile 390px + Daily Quest overlap guard!
+  for (const [vpName, size] of [['desktop_1440', { width: 1440, height: 900 }], ['tablet_768', { width: 768, height: 1024 }]]) {
+    await page.setViewportSize(size);
+    await page.waitForTimeout(100);
+    const { sw, cw } = await page.evaluate(() => ({
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth,
+    }));
+    assertCheck(`${vpName}_no_overflow`, sw <= cw, `scrollW=${sw}, clientW=${cw}`);
+  }
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(150);
   for (const label of tabLabels) {
     await page.locator('.atlas-tab', { hasText: label }).click();
-    await page.waitForTimeout(180);
+    await page.waitForTimeout(160);
     const { sw, cw } = await page.evaluate(() => ({
       sw: document.documentElement.scrollWidth,
       cw: document.documentElement.clientWidth,
     }));
     assertCheck(`mobile_390_no_overflow_${label.replace(/\W+/g, '_').toLowerCase()}`, sw <= cw, `scrollW=${sw}, clientW=${cw}`);
   }
+
+  // Dedicated mobile bounding-box overlap guard on Daily Quest hero (`.dq-week-strip` vs `.dq-rank-box` / `.dq-streak-pill`)
+  await page.locator('.atlas-tab', { hasText: 'Daily Quest' }).click();
+  await page.waitForTimeout(180);
+  const overlapCheck = await page.evaluate(() => {
+    const rects = ['.dq-streak-pill', '.dq-rank-box', '.dq-week-strip']
+      .map(sel => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { sel, left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+      })
+      .filter(Boolean);
+    const collisions = [];
+    for (let i = 0; i < rects.length; i++) {
+      for (let j = i + 1; j < rects.length; j++) {
+        const a = rects[i];
+        const b = rects[j];
+        const overlaps = !(a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1);
+        if (overlaps) collisions.push(`${a.sel} overlaps ${b.sel}`);
+      }
+    }
+    return { count: rects.length, collisions };
+  });
+  assertCheck(
+    'mobile_390_dq_hero_zero_overlap',
+    overlapCheck.count === 3 && overlapCheck.collisions.length === 0,
+    overlapCheck.collisions.join('; ') || `checked ${overlapCheck.count}/3 elements: zero overlap`
+  );
 
   // 6. Zero console errors, zero page errors, zero 4xx/5xx responses!
   assertCheck('zero_console_errors', consoleErrors.length === 0, consoleErrors.join(' | ') || 'none');

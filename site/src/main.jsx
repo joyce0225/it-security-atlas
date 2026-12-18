@@ -95,6 +95,15 @@ function AtlasApp() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
   const [pluginsOpen, setPluginsOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
+
+  const showToast = (message, tone = 'info') => {
+    setToast({ message, tone, id: Date.now() });
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(null), 3600);
+  };
 
   // Sync theme to document root
   useEffect(() => {
@@ -168,16 +177,22 @@ function AtlasApp() {
     return () => { cancelled = true; };
   }, []);
 
-  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  // Global Cmd+K / Ctrl+K Command Palette & ? Keyboard Shortcut Cheat-Sheet
   useEffect(() => {
     function onKey(e) {
+      const tag = (e.target?.tagName || '').toLowerCase();
+      const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCmdOpen(v => !v);
         setCmdQuery('');
+      } else if (!typing && e.key === '?' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setHelpOpen(v => !v);
       } else if (e.key === 'Escape') {
         setCmdOpen(false);
         setPluginsOpen(false);
+        setHelpOpen(false);
       }
     }
     window.addEventListener('keydown', onKey);
@@ -190,13 +205,14 @@ function AtlasApp() {
   );
 
   // Keep latest callbacks in refs so `pluginHost` stays a true singleton without stale closures
-  const latestRef = useRef({ hubMode, bookmarks, lens, progress });
-  latestRef.current = { hubMode, bookmarks, lens, progress };
+  const latestRef = useRef({ hubMode, bookmarks, lens, progress, dataset });
+  latestRef.current = { hubMode, bookmarks, lens, progress, dataset };
 
   const navigate = (viewId, params = {}, { scrollTop = true } = {}) => {
     setActiveView(viewId);
     setViewParams(params);
     setCmdOpen(false);
+    setHelpOpen(false);
     if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
@@ -204,15 +220,64 @@ function AtlasApp() {
     if (method === 'setBookmark') {
       const prevMap = latestRef.current.bookmarks || {};
       const existing = prevMap[args.termId] || {};
+      const nextMastery = args.mastery ?? existing.mastery ?? 'learning';
       const record = {
         termId: args.termId,
-        mastery: args.mastery ?? existing.mastery ?? 'learning',
+        mastery: nextMastery,
         note: args.note !== undefined ? args.note : (existing.note || ''),
         updatedAt: new Date().toISOString(),
       };
       const next = { ...prevMap, [args.termId]: record };
       setBookmarks(next);
       localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(next));
+
+      // Award one-time XP when marking a term Learning (+5 XP) or Mastered (+25 XP)
+      let xpDelta = 0;
+      if (args.mastery) {
+        const curProg = latestRef.current.progress || { xp: 0, streak: 0 };
+        const masteredXpIds = Array.isArray(curProg.masteredXpIds) ? curProg.masteredXpIds : [];
+        const learningXpIds = Array.isArray(curProg.learningXpIds) ? curProg.learningXpIds : [];
+        let nextProg = null;
+        if (nextMastery === 'mastered' && !masteredXpIds.includes(args.termId)) {
+          xpDelta = 25;
+          nextProg = {
+            ...curProg,
+            xp: (Number(curProg.xp) || 0) + xpDelta,
+            masteredXpIds: [...masteredXpIds, args.termId],
+            updatedAt: new Date().toISOString(),
+          };
+        } else if (nextMastery === 'learning' && !learningXpIds.includes(args.termId)) {
+          xpDelta = 5;
+          nextProg = {
+            ...curProg,
+            xp: (Number(curProg.xp) || 0) + xpDelta,
+            learningXpIds: [...learningXpIds, args.termId],
+            updatedAt: new Date().toISOString(),
+          };
+        }
+        if (nextProg) {
+          setProgress(nextProg);
+          localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(nextProg));
+          if (latestRef.current.hubMode === 'hub') {
+            fetch('./api/progress', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ progress: nextProg }),
+            }).catch(() => {});
+          }
+        }
+        const totalMastered = Object.values(next).filter(b => b.mastery === 'mastered').length;
+        const totalTerms = latestRef.current.dataset?.terms?.length || 210;
+        const label = args.termName ? args.termName.split('(')[0].trim() : args.termId;
+        if (nextMastery === 'mastered') {
+          showToast(`✓ ${label} marked Mastered${xpDelta ? ` (+${xpDelta} XP)` : ''} · ${totalMastered}/${totalTerms} mastered`, 'mastered');
+        } else if (nextMastery === 'learning') {
+          showToast(`📖 ${label} added to Learning Queue${xpDelta ? ` (+${xpDelta} XP)` : ''}`, 'learning');
+        } else {
+          showToast(`○ ${label} reset to Unread`, 'info');
+        }
+      }
+
       if (latestRef.current.hubMode === 'hub') {
         await fetch('./api/bookmarks', {
           method: 'POST',
@@ -220,7 +285,7 @@ function AtlasApp() {
           body: JSON.stringify(record),
         }).catch(() => {});
       }
-      return record;
+      return { ...record, xpDelta };
     }
     if (method === 'saveProgress') {
       const next = { ...args, updatedAt: new Date().toISOString() };
@@ -296,7 +361,7 @@ function AtlasApp() {
             <span className="atlas-logo">A1</span>
             <span className="atlas-brand-text">
               <strong>IT &amp; Security Atlas</strong>
-              <span>First-Principles · Mono-Plugin v2</span>
+              <span>First-Principles · Mono-Plugin v3</span>
             </span>
           </button>
 
@@ -338,8 +403,17 @@ function AtlasApp() {
             </button>
             <button
               className="atlas-icon-btn"
+              onClick={() => setHelpOpen(true)}
+              title="Keyboard Shortcuts (?)"
+              aria-label="Keyboard Shortcuts"
+            >
+              ?
+            </button>
+            <button
+              className="atlas-icon-btn"
               onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
               title="Toggle Dark/Light Theme"
+              aria-label="Toggle Dark or Light Theme"
             >
               {theme === 'dark' ? '☀️' : '🌙'}
             </button>
@@ -351,7 +425,7 @@ function AtlasApp() {
         <div>
           <h1>Every security issue is a broken assumption inside an IT mechanism.</h1>
           <p>
-            {dataset?.terms?.length || 140} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
+            {dataset?.terms?.length || 210} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
             Real-time Security &amp; Hacker News buzz · Dual-lens translator for Security Analysts &amp; Engineers.
           </p>
         </div>
@@ -400,6 +474,12 @@ function AtlasApp() {
         </div>
       </footer>
 
+      {toast && (
+        <div className={`atlas-toast tone-${toast.tone}`} role="status" aria-live="polite" key={toast.id}>
+          {toast.message}
+        </div>
+      )}
+
       {cmdOpen && (
         <div className="atlas-modal-backdrop" onClick={() => setCmdOpen(false)}>
           <div className="atlas-modal" onClick={e => e.stopPropagation()}>
@@ -426,6 +506,25 @@ function AtlasApp() {
                   <span className="atlas-kbd">#{rank?.rank ?? '-'} {rank?.tier || ''}</span>
                 </button>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {helpOpen && (
+        <div className="atlas-modal-backdrop" onClick={() => setHelpOpen(false)}>
+          <div className="atlas-modal" onClick={e => e.stopPropagation()} role="dialog" aria-label="Keyboard Shortcuts">
+            <div className="atlas-modal-head">
+              <strong>Keyboard Shortcuts &amp; Power Navigation</strong>
+              <button className="atlas-icon-btn" onClick={() => setHelpOpen(false)}>ESC</button>
+            </div>
+            <div className="atlas-modal-body">
+              <div className="atlas-shortcut-row"><strong>Quick-jump any of {dataset?.terms?.length || 210} terms</strong><span className="atlas-kbd">⌘K / Ctrl+K</span></div>
+              <div className="atlas-shortcut-row"><strong>Open or close this shortcuts cheat-sheet</strong><span className="atlas-kbd">?</span></div>
+              <div className="atlas-shortcut-row"><strong>Close active modal / search overlay</strong><span className="atlas-kbd">ESC</span></div>
+              <div className="atlas-shortcut-row"><strong>Mark term Learning (+5 XP) or Mastered (+25 XP)</strong><span>Dictionary → Mastery pills</span></div>
+              <div className="atlas-shortcut-row"><strong>Test JWT, SSRF, CSP &amp; Prompt Injection payloads</strong><span>Sec Lab tab (100% client-side)</span></div>
+              <div className="atlas-shortcut-row"><strong>Keep streak alive &amp; practice flashcards</strong><span>Daily Quest tab</span></div>
             </div>
           </div>
         </div>

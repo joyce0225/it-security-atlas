@@ -1963,5 +1963,894 @@
         "source": "Datadog Security Labs"
       }
     ]
+  },
+  {
+    "id": "epss-kev-risk-prioritization",
+    "name": "EPSS & CISA KEV (Exploit-Probability Vulnerability Triage)",
+    "aliases": [
+      "EPSS",
+      "CISA KEV",
+      "Risk-Based Vuln Mgmt"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "glossary": "Data-driven vulnerability triage combining CISA’s Known Exploited Vulnerabilities catalog (KEV) with FIRST’s Exploit Prediction Scoring System (EPSS) instead of blindly patching by static CVSS scores.",
+    "trendKeyword": "CISA KEV",
+    "trendTier": "mid",
+    "bridgeUrgency": 92,
+    "tags": [
+      "vuln-mgmt",
+      "epss",
+      "kev",
+      "secops"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Less than 5% of published CVEs are ever exploited in the wild; patching purely by CVSS >= 7.0 burns out engineering teams while real active exploits sit unpatched.",
+      "howItWorks": "EPSS uses daily threat-intel ML models to output the 0–100% probability a CVE will be exploited in the next 30 days; KEV flags CVEs confirmed under active exploitation today.",
+      "mentalModel": "[10,000 Scanner CVEs] --> [Filter: In CISA KEV OR EPSS > 10% + Reachable] --> [Top 15 Must-Patch Now!]",
+      "trustBoundary": "Signal-to-noise prioritization boundary determining whether engineering teams fix real exploit paths or chase theoretical CVSS ghosts."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Delayed KEV/EPSS feed ingestion, or ignoring reachability/internet-exposure context.",
+      "abuseModes": [
+        "Edge VPN/gateway CVE added to CISA KEV exploited within hours while engineering queue is clogged with low-EPSS internal library tickets",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing EPSS & CISA KEV enforcement boundaries"
+      ],
+      "telemetry": [
+        "Mean Time to Remediate (MTTR) specifically tracked for KEV and EPSS >= 0.2 CVEs",
+        "EPSS & CISA KEV structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does our vulnerability pipeline automatically auto-escalate any CVE appearing in CISA KEV or EPSS > 20%?",
+        "Do we combine EPSS with runtime reachability?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Generating 500 P1 Jira tickets per week based solely on raw CVSS >= 7.0 severity.",
+      "securePattern": "Prioritize SLA patching via CISA KEV (24–72h SLA) -> High EPSS + Reachable -> Routine dependency hygiene via Renovate/Dependabot.",
+      "hardeningRules": [
+        "Sync CISA KEV JSON and FIRST EPSS API daily into your vulnerability pipeline",
+        "Set aggressive SLAs on KEV + Internet-exposed services instead of raw CVSS"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# Query live FIRST EPSS score for a CVE\ncurl -s \"https://api.first.org/data/v1/epss?cve=CVE-2024-3094\" | jq .data"
+    },
+    "repos": [
+      {
+        "name": "cisagov/kev-data",
+        "url": "https://github.com/cisagov/kev-data",
+        "why": "Official machine-readable CISA Known Exploited Vulnerabilities JSON catalog"
+      },
+      {
+        "name": "FIRSTdotorg/epss",
+        "url": "https://github.com/FIRSTdotorg/epss",
+        "why": "FIRST Exploit Prediction Scoring System documentation and tools"
+      }
+    ],
+    "articles": [
+      {
+        "title": "FIRST.org: Exploit Prediction Scoring System (EPSS) Model",
+        "url": "https://www.first.org/epss/"
+      },
+      {
+        "title": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ],
+    "prerequisites": [
+      "sbom-vex-vuln-mgmt",
+      "sast-dast-sca",
+      "openssf-osv-ecosystem"
+    ],
+    "related": [
+      "trivy-syft-grype-scanners",
+      "siem-soar",
+      "bug-bounty-vdp-triage"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "oscal-compliance-as-code",
+    "name": "NIST OSCAL (Machine-Readable Security Controls as Code)",
+    "aliases": [
+      "OSCAL",
+      "Compliance as Code",
+      "Continuous ATO"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "intermediate",
+    "glossary": "NIST JSON/YAML/XML schemas replacing 400-page Word-document security plans (SOC 2, FedRAMP, ISO 27001) with Git-versioned, CI-verifiable compliance artifacts.",
+    "trendKeyword": "NIST OSCAL",
+    "trendTier": "niche",
+    "bridgeUrgency": 79,
+    "tags": [
+      "compliance",
+      "grc",
+      "oscal",
+      "automation"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Manual screenshot-driven audits freeze engineering velocity and only prove compliance for a single point in time.",
+      "howItWorks": "Maps control catalogs (NIST 800-53, ISO) to machine-readable Component Definitions and Assessment Results emitted directly from Terraform, OPA, and CI quality gates.",
+      "mentalModel": "[CI Gate + Cloud Policy Checks] --> [OSCAL JSON Assessment Results] --> [Automated Auditor / Continuous ATO]",
+      "trustBoundary": "Evidence integrity boundary proving automated control results truly reflect live production configuration."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Stale OSCAL manifests disconnected from real infrastructure state (\"compliance theater in JSON\").",
+      "abuseModes": [
+        "Passing an automated compliance audit using mock/stale evidence files while production encryption was disabled via console",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing NIST OSCAL enforcement boundaries"
+      ],
+      "telemetry": [
+        "Continuous control-drift failure rates and signed CI evidence attestations",
+        "NIST OSCAL structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Can our CI deterministic gate emit machine-readable evidence mapped directly to SOC 2 / NIST controls?",
+        "Does NIST OSCAL fail closed or fail open during partial control-plane outages, and how is drift detected in CI?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Collecting manual AWS console screenshots once a year in spreadsheets.",
+      "securePattern": "Generate signed machine-readable compliance evidence automatically from live IaC, Kyverno/OPA reports, and CI gates.",
+      "hardeningRules": [
+        "Tie every OSCAL assessment result to a cryptographic commit SHA and live verification timestamp",
+        "Store control definitions alongside code in Git"
+      ],
+      "snippetLang": "json",
+      "snippet": "{\n  \"assessment-results\": {\n    \"uuid\": \"f1a2b3c4-...\",\n    \"metadata\": { \"title\": \"Automated CI & Gate Evidence\", \"oscal-version\": \"1.1.2\" }\n  }\n}"
+    },
+    "repos": [
+      {
+        "name": "usnistgov/OSCAL",
+        "url": "https://github.com/usnistgov/OSCAL",
+        "why": "Official NIST Open Security Controls Assessment Language schemas"
+      },
+      {
+        "name": "oscal-compass/compliance-trestle",
+        "url": "https://github.com/oscal-compass/compliance-trestle",
+        "why": "OSCAL GitOps toolkit for managing compliance-as-code"
+      }
+    ],
+    "articles": [
+      {
+        "title": "NIST OSCAL Official Documentation",
+        "url": "https://pages.nist.gov/OSCAL/"
+      },
+      {
+        "title": "NIST OSCAL GitHub Overview",
+        "url": "https://github.com/usnistgov/OSCAL/blob/main/README.md"
+      }
+    ],
+    "prerequisites": [
+      "policy-as-code-opa",
+      "devsecops-paved-roads"
+    ],
+    "related": [
+      "cnapp-cspm",
+      "cloud-iam-permission-boundaries",
+      "detection-as-code-ci"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "sigma-yara-detection-rules",
+    "name": "Sigma & YARA (Portable SIEM & Binary Detection Rules)",
+    "aliases": [
+      "Sigma Rules",
+      "YARA",
+      "YARA-X"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "glossary": "Vendor-neutral open standards for writing log-based detection rules (Sigma -> compiles to KQL/SPL/SQL) and file/memory malware pattern signatures (YARA / YARA-X).",
+    "trendKeyword": "Sigma rules",
+    "trendTier": "mid",
+    "bridgeUrgency": 88,
+    "tags": [
+      "detection",
+      "sigma",
+      "yara",
+      "siem"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Locks detection logic out of proprietary SIEM dialects so threat hunters can share, version-control, and transpile detections across Sentinel, Splunk, Elastic, and ClickHouse.",
+      "howItWorks": "Sigma defines structured YAML logsource + selection/condition logic compiled via `pySigma` into target SIEM queries; YARA-X evaluates fast Rust byte/string/PE/ELF conditions against files and process memory.",
+      "mentalModel": "[Sigma YAML / YARA Rule in Git] --(pySigma Compiler)--> [KQL / Splunk SPL / ClickHouse SQL]",
+      "trustBoundary": "Detection coverage fidelity vs SIEM vendor lock-in and alert-evasion blind spots."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Brittle literal command-line regexes trivially bypassed by argument quoting/obfuscation, or untested rules flooding SOC queues.",
+      "abuseModes": [
+        "Evading naive Sigma command-line matches via environment variable substitution or base64 encoding",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Sigma & YARA enforcement boundaries"
+      ],
+      "telemetry": [
+        "Rule hit rate, true-positive/false-positive ratio, and MITRE ATT&CK coverage matrix",
+        "Sigma & YARA structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do our application audit logs emit clean JSON fields that map cleanly to Sigma/ECS/OCSF schemas?",
+        "Are detection rules unit-tested in CI?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Hand-editing undocumented one-off SIEM alerts directly in a web UI with zero version control or unit tests.",
+      "securePattern": "Author portable Sigma/YARA rules in Git, validate against positive/negative log fixtures in CI, and deploy via Detection-as-Code.",
+      "hardeningRules": [
+        "Match behavioral parent-child process & API patterns rather than fragile exact filenames",
+        "Pair every rule with ATT&CK technique IDs and false-positive tuning notes"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "title: Suspicious Cloud Metadata Token Fetch\nlogsource:\n  category: process_creation\ndetection:\n  selection:\n    CommandLine|contains: \"169.254.169.254\"\n  condition: selection"
+    },
+    "repos": [
+      {
+        "name": "SigmaHQ/sigma",
+        "url": "https://github.com/SigmaHQ/sigma",
+        "why": "Community repository of 3,000+ portable SIEM detection rules"
+      },
+      {
+        "name": "VirusTotal/yara-x",
+        "url": "https://github.com/VirusTotal/yara-x",
+        "why": "Next-generation memory-safe Rust YARA malware pattern matcher"
+      }
+    ],
+    "articles": [
+      {
+        "title": "SigmaHQ Official Rule Specification",
+        "url": "https://sigmahq.io/docs/"
+      },
+      {
+        "title": "YARA-X Official Documentation",
+        "url": "https://virustotal.github.io/yara-x/"
+      }
+    ],
+    "prerequisites": [
+      "siem-soar",
+      "mitre-attack",
+      "edr-xdr"
+    ],
+    "related": [
+      "detection-as-code-ci",
+      "stix-taxii-threat-intel",
+      "purple-teaming-continuous-validation"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "osquery-wazuh-host-telemetry",
+    "name": "osquery & Wazuh (SQL-Driven Endpoint Telemetry & FIM)",
+    "aliases": [
+      "osquery",
+      "Wazuh",
+      "FleetDM",
+      "FIM"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "glossary": "Open-source endpoint visibility stack exposing OS state (processes, sockets, browser extensions, SSH keys) as live SQL tables (osquery) plus File Integrity Monitoring and SIEM alerting (Wazuh).",
+    "trendKeyword": "Wazuh",
+    "trendTier": "mid",
+    "bridgeUrgency": 85,
+    "tags": [
+      "edr",
+      "osquery",
+      "wazuh",
+      "telemetry"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Gives security and IT teams cross-platform (Linux, macOS, Windows) fleet visibility and rapid incident hunting without opaque proprietary agents.",
+      "howItWorks": "osquery exposes hundreds of virtual SQL tables (`SELECT * FROM listening_ports JOIN processes...`) scheduled via Fleet; Wazuh agents stream FIM, rootcheck, and auth logs to an indexed manager.",
+      "mentalModel": "[Linux / macOS / Windows Fleet] --> [osquery SQL Tables + Wazuh FIM] --> [Fleet / SIEM Hunt Queries]",
+      "trustBoundary": "Agent enrollment TLS trust and local root tampering resistance."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unauthenticated agent enrollment endpoints, or attackers with root stopping user-space osquery/Wazuh services.",
+      "abuseModes": [
+        "Malware killing the user-space Wazuh/osquery daemon right before deploying ransomware—caught by agent heartbeat silence alerts",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing osquery & Wazuh enforcement boundaries"
+      ],
+      "telemetry": [
+        "Agent heartbeat loss alerts, FIM hashes on /etc/ssh & /etc/sudoers, unexpected listening sockets",
+        "osquery & Wazuh structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Can SOC query live fleet state via osquery across all developer laptops and prod Linux nodes?",
+        "Do we alert if an agent stops checking in?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Deploying host agents without alerting on silent heartbeat dropouts or collecting macOS/Linux developer workstation telemetry.",
+      "securePattern": "Run osquery (Fleet) + Wazuh/EDR with TLS enrollment certificates, scheduled differential queries, and automated heartbeat-loss alerting.",
+      "hardeningRules": [
+        "Alert whenever a production host agent goes silent unexpectedly",
+        "Schedule differential osquery packs for listening ports, cron/systemd persistence, and browser extensions"
+      ],
+      "snippetLang": "sql",
+      "snippet": "SELECT p.name, p.path, l.port, l.address FROM listening_ports l JOIN processes p USING (pid) WHERE l.address = \"0.0.0.0\";"
+    },
+    "repos": [
+      {
+        "name": "osquery/osquery",
+        "url": "https://github.com/osquery/osquery",
+        "why": "SQL-powered operating system instrumentation and analytics framework"
+      },
+      {
+        "name": "wazuh/wazuh",
+        "url": "https://github.com/wazuh/wazuh",
+        "why": "Open-source XDR, SIEM, and File Integrity Monitoring platform"
+      }
+    ],
+    "articles": [
+      {
+        "title": "osquery Official Documentation",
+        "url": "https://osquery.readthedocs.io/en/stable/"
+      },
+      {
+        "title": "Wazuh Architecture Documentation",
+        "url": "https://documentation.wazuh.com/current/getting-started/architecture.html"
+      }
+    ],
+    "prerequisites": [
+      "edr-xdr",
+      "linux-kernel",
+      "siem-soar"
+    ],
+    "related": [
+      "tetragon-falco-runtime",
+      "incident-response-forensics",
+      "sigma-yara-detection-rules"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "bola-idor-object-authorization",
+    "name": "BOLA / IDOR (Broken Object-Level Authorization Defense)",
+    "aliases": [
+      "BOLA",
+      "IDOR",
+      "OWASP API1"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "glossary": "The #1 API vulnerability class where an endpoint checks THAT a user is logged in, but forgets to verify THAT the user owns or has permission on the requested object ID.",
+    "trendKeyword": "IDOR vulnerability",
+    "trendTier": "mid",
+    "bridgeUrgency": 95,
+    "tags": [
+      "api-security",
+      "bola",
+      "idor",
+      "authorization"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Authentication proves who you are, NOT which records you may access—changing `/api/invoices/1042` to `1043` exposes another customer’s data whenever object ownership isn’t checked.",
+      "howItWorks": "Prevented structurally by deriving `tenant_id` strictly from the verified server session/JWT (never request body!) and enforcing database RLS or centralized ReBAC checks on every query.",
+      "mentalModel": "[GET /api/orders/999 (Auth=Alice)] --> [Check: order.tenant_id == Alice.tenant_id] --> [404/403 vs 200]",
+      "trustBoundary": "Object-instance ownership boundary between authenticated caller identity and database primary keys."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Sequential numeric IDs, GraphQL node(id) resolvers, bulk export endpoints, and trusting `user_id`/`org_id` from JSON payloads.",
+      "abuseModes": [
+        "Iterating `/api/v1/receipts/1..50000` with a valid free-tier JWT to scrape every customer’s billing records",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing BOLA / IDOR enforcement boundaries"
+      ],
+      "telemetry": [
+        "High-rate 403/404 enumeration bursts across distinct object IDs from a single authenticated account",
+        "BOLA / IDOR structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Is tenant/owner scoping enforced in a shared repository/RLS layer so individual handlers cannot forget it?",
+        "Do integration tests assert cross-user 403/404 on every endpoint?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Querying `SELECT * FROM invoices WHERE id = $1` using only the URL param after checking `if (!req.user) return 401`.",
+      "securePattern": "Scope every query by `(id, req.user.tenantId)` or PostgreSQL RLS / OpenFGA Check() AND write automated dual-tenant cross-access tests in CI.",
+      "hardeningRules": [
+        "Never trust tenant_id or owner_id supplied by client JSON/query params",
+        "Write an automated dual-tenant negative test for every new API endpoint"
+      ],
+      "snippetLang": "javascript",
+      "snippet": "// Structural BOLA defense: bind verified session tenant into every query\nconst row = await db.query(\"SELECT * FROM invoices WHERE id = $1 AND tenant_id = $2\", [req.params.id, req.auth.tenantId]);"
+    },
+    "repos": [
+      {
+        "name": "OWASP/API-Security",
+        "url": "https://github.com/OWASP/API-Security",
+        "why": "Official OWASP API Security Top 10 (API1:2023 BOLA)"
+      },
+      {
+        "name": "openfga/openfga",
+        "url": "https://github.com/openfga/openfga",
+        "why": "Fine-grained object authorization eliminating ad-hoc BOLA checks"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OWASP API1:2023 Broken Object Level Authorization",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+      },
+      {
+        "title": "OWASP Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      }
+    ],
+    "prerequisites": [
+      "rest-openapi",
+      "iam-rbac-abac",
+      "multi-tenant-saas-isolation"
+    ],
+    "related": [
+      "openfga-zanzibar-rebac",
+      "graphql",
+      "bug-bounty-vdp-triage"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "xss-trusted-types-csp",
+    "name": "DOM XSS, Trusted Types & Strict Nonce-Based CSP",
+    "aliases": [
+      "Trusted Types",
+      "Strict CSP",
+      "DOM XSS"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "intermediate",
+    "glossary": "Modern browser-enforced defenses locking down dangerous DOM sinks (`innerHTML`, `eval`) via Trusted Types policies and cryptographic per-response CSP nonces.",
+    "trendKeyword": "Content Security Policy",
+    "trendTier": "mid",
+    "bridgeUrgency": 88,
+    "tags": [
+      "xss",
+      "csp",
+      "browser",
+      "frontend"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Even in React/modern SPAs, `dangerouslySetInnerHTML`, Markdown renderers, third-party widgets, and `javascript:` links still cause account-hijacking DOM XSS.",
+      "howItWorks": "Strict CSP (`script-src 'nonce-RND' 'strict-dynamic'`) blocks all injected inline scripts; `require-trusted-types-for 'script'` makes the browser throw a TypeError if any raw string reaches `innerHTML` without passing through a sanitizer like DOMPurify.",
+      "mentalModel": "[Untrusted String] --X(TypeError!)--> [el.innerHTML] | [DOMPurify TrustedType Policy] --(OK)--> [Safe DOM]",
+      "trustBoundary": "DOM execution sink boundary separating untrusted text/Markdown/LLM output from browser JavaScript execution."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "`unsafe-inline` or overly broad CDN allowlists (`*.googleapis.com`) in CSP, unvalidated `href=\"javascript:...\"` links, or stale static nonces.",
+      "abuseModes": [
+        "Injecting `<img src=x onerror=...>` via LLM Markdown output or SVG uploads to steal session tokens or perform actions as the victim",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing DOM XSS, Trusted Types & Strict Nonce-Based CSP enforcement boundaries"
+      ],
+      "telemetry": [
+        "CSP `report-to` violation endpoints alerting on blocked inline script / Trusted Types violations in production",
+        "DOM XSS, Trusted Types & Strict Nonce-Based CSP structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does our CSP avoid `unsafe-inline` and `unsafe-eval` using per-request nonces or hashes?",
+        "Is `require-trusted-types-for 'script'` enabled?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Shipping an allowlist CSP with `unsafe-inline` and `https://cdn.jsdelivr.net` (trivially bypassed via JSONP/Angular gadgets).",
+      "securePattern": "Deploy Strict Nonce-Based CSP + `object-src 'none'` + `base-uri 'none'` + Trusted Types + DOMPurify for any HTML/Markdown sink.",
+      "hardeningRules": [
+        "Generate a fresh >=128-bit cryptographic nonce per HTTP response (never cache nonces)",
+        "Validate URL protocols explicitly (`https:` / `http:`) before binding `href`"
+      ],
+      "snippetLang": "http",
+      "snippet": "Content-Security-Policy: default-src 'self'; script-src 'nonce-<random>' 'strict-dynamic'; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script';"
+    },
+    "repos": [
+      {
+        "name": "cure53/DOMPurify",
+        "url": "https://github.com/cure53/DOMPurify",
+        "why": "Audited DOM-only XSS sanitizer with native Trusted Types support"
+      },
+      {
+        "name": "google/csp-evaluator",
+        "url": "https://github.com/google/csp-evaluator",
+        "why": "Google tool detecting subtle CSP allowlist bypasses"
+      }
+    ],
+    "articles": [
+      {
+        "title": "web.dev: Mitigate XSS with Strict Content Security Policy",
+        "url": "https://web.dev/articles/strict-csp"
+      },
+      {
+        "title": "web.dev: Prevent DOM-based XSS with Trusted Types",
+        "url": "https://web.dev/articles/trusted-types"
+      }
+    ],
+    "prerequisites": [
+      "browser-security-model",
+      "owasp-frameworks"
+    ],
+    "related": [
+      "csrf-samesite-fetch-metadata",
+      "sast-dast-sca",
+      "bug-bounty-vdp-triage"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "csrf-samesite-fetch-metadata",
+    "name": "CSRF, SameSite Cookies & Sec-Fetch-Site Metadata",
+    "aliases": [
+      "CSRF",
+      "SameSite",
+      "Fetch Metadata",
+      "Sec-Fetch-Site"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "foundational",
+    "glossary": "Defense-in-depth browser mechanisms stopping malicious third-party sites from forging authenticated state-changing requests using a victim’s ambient cookies.",
+    "trendKeyword": "CSRF SameSite",
+    "trendTier": "mid",
+    "bridgeUrgency": 86,
+    "tags": [
+      "csrf",
+      "cookies",
+      "browser",
+      "appsec"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Browsers historically attached session cookies automatically to cross-site `<form>` submits and `fetch()` calls, letting evil.com trigger password resets or transfers on bank.com.",
+      "howItWorks": "Setting `SameSite=Lax` (or `Strict`) stops cross-site cookie attachment on POSTs; server-side Fetch Metadata middleware rejects non-GET requests where `Sec-Fetch-Site: cross-site` alongside anti-CSRF tokens.",
+      "mentalModel": "[evil.com Cross-Site POST] --(Sec-Fetch-Site: cross-site)--> [Server Fetch Metadata Middleware] --> [403 Blocked!]",
+      "trustBoundary": "Cross-site ambient cookie authority boundary in web browsers."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "State-changing GET endpoints (bypassing `SameSite=Lax`!), subdomain takeovers (same-site is NOT same-origin!), or CORS `Access-Control-Allow-Origin` reflecting arbitrary origins with credentials.",
+      "abuseModes": [
+        "Triggering a state-changing action via top-level navigation to a misdesigned GET endpoint, or cross-subdomain cookie tossing",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing CSRF, SameSite Cookies & Sec-Fetch-Site Metadata enforcement boundaries"
+      ],
+      "telemetry": [
+        "Server-side 403 logs for `Sec-Fetch-Site: cross-site` rejections and invalid CSRF tokens",
+        "CSRF, SameSite Cookies & Sec-Fetch-Site Metadata structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do all session cookies set `HttpOnly; Secure; SameSite=Lax` (or `Strict`)?",
+        "Do we reject `Sec-Fetch-Site: cross-site` on state-changing routes?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Assuming CORS alone stops CSRF (simple HTML form POSTs bypass CORS preflight completely!).",
+      "securePattern": "Combine `HttpOnly; Secure; SameSite=Lax` cookies with Fetch Metadata (`Sec-Fetch-Site`) middleware and never mutate state on GET requests.",
+      "hardeningRules": [
+        "Reject mutating requests when `Sec-Fetch-Site === \"cross-site\"` (unless explicit webhook)",
+        "Use `__Host-` cookie prefix to block subdomain cookie-tossing attacks"
+      ],
+      "snippetLang": "javascript",
+      "snippet": "// Express / Node Fetch Metadata CSRF guard\nif (req.method !== \"GET\" && req.headers[\"sec-fetch-site\"] === \"cross-site\") return res.status(403).end();"
+    },
+    "repos": [
+      {
+        "name": "helmetjs/helmet",
+        "url": "https://github.com/helmetjs/helmet",
+        "why": "Node.js middleware enforcing modern HTTP security headers"
+      },
+      {
+        "name": "OWASP/CheatSheetSeries",
+        "url": "https://github.com/OWASP/CheatSheetSeries",
+        "why": "Authoritative OWASP CSRF & browser defense patterns"
+      }
+    ],
+    "articles": [
+      {
+        "title": "web.dev: Protect Your Resources with Fetch Metadata",
+        "url": "https://web.dev/articles/fetch-metadata"
+      },
+      {
+        "title": "OWASP Cross-Site Request Forgery Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+    ],
+    "prerequisites": [
+      "browser-security-model",
+      "owasp-frameworks"
+    ],
+    "related": [
+      "xss-trusted-types-csp",
+      "rest-openapi",
+      "oauth-pkce-par-hardening"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "deserialization-prototype-pollution",
+    "name": "Unsafe Deserialization & Prototype Pollution",
+    "aliases": [
+      "Prototype Pollution",
+      "Insecure Deserialization",
+      "Pickle RCE"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "advanced",
+    "glossary": "High-impact code-execution vulnerabilities occurring when untrusted bytes are hydrated into live language objects (Java/Python Pickle/YAML) or merged recursively into `Object.prototype` (`__proto__`).",
+    "trendKeyword": "Prototype pollution",
+    "trendTier": "mid",
+    "bridgeUrgency": 87,
+    "tags": [
+      "appsec",
+      "rce",
+      "javascript",
+      "serialization"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Recursive object merges and polymorphic serializers blur the line between passive data and executable object graphs/prototypes.",
+      "howItWorks": "An attacker supplies `{\"__proto__\": {\"isAdmin\": true}}` to an unsafe deep-merge helper (poisoning every JS object in the process!) or feeds a crafted Pickle/Java gadget chain triggering `exec()` during `loads()`.",
+      "mentalModel": "[Untrusted JSON/Bytes] --(Unsafe merge / pickle.loads)--> [Mutated Object.prototype / Gadget RCE!]",
+      "trustBoundary": "Data-to-code parsing boundary between untrusted serialized bytes and live runtime memory structures."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Recursive JS `merge()`/`setByPath()` helpers, `yaml.load()` instead of `safe_load()`, Python `pickle`, PHP `unserialize()`, and Java `ObjectInputStream`.",
+      "abuseModes": [
+        "Injecting `__proto__.shell` or `constructor.prototype` in Node.js to escalate from JSON merge bug to child_process RCE",
+        "RCE via malicious Python Pickle ML model file"
+      ],
+      "telemetry": [
+        "WAF/app alerts on `__proto__`/`constructor.prototype` keys in JSON payloads, SAST rules for unsafe deserializers",
+        "Unsafe Deserialization & Prototype Pollution structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are `pickle`, `yaml.load`, and `ObjectInputStream` banned on untrusted inputs by SAST?",
+        "Do JSON schema validators strip unknown keys and block `__proto__`?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Using custom recursive object merge helpers without blocking `__proto__`, `constructor`, and `prototype` keys—or calling `pickle.loads` on user/external files.",
+      "securePattern": "Use strict schema validation (Zod/JSON Schema) on data-only formats (JSON/Protobuf/Safetensors) and use `Object.create(null)` or `Map` for untrusted dynamic keys.",
+      "hardeningRules": [
+        "Use `Map` or `Object.create(null)` instead of plain objects for untrusted key dictionaries",
+        "Replace Pickle/Java serialization with JSON, Protobuf, or Safetensors"
+      ],
+      "snippetLang": "javascript",
+      "snippet": "// Safe key validation blocking prototype pollution\nconst FORBIDDEN = new Set([\"__proto__\", \"prototype\", \"constructor\"]);\nif (FORBIDDEN.has(key)) throw new Error(\"Forbidden property key\");"
+    },
+    "repos": [
+      {
+        "name": "colinhacks/zod",
+        "url": "https://github.com/colinhacks/zod",
+        "why": "TypeScript-first schema validator stripping unknown/dangerous properties"
+      },
+      {
+        "name": "trailofbits/fickling",
+        "url": "https://github.com/trailofbits/fickling",
+        "why": "Python Pickle decompiler and static malware analyzer"
+      }
+    ],
+    "articles": [
+      {
+        "title": "PortSwigger: Prototype Pollution Technical Guide",
+        "url": "https://portswigger.net/web-security/prototype-pollution"
+      },
+      {
+        "title": "OWASP Deserialization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+      }
+    ],
+    "prerequisites": [
+      "jvm-v8-runtime",
+      "owasp-frameworks",
+      "sast-dast-sca"
+    ],
+    "related": [
+      "model-supply-chain",
+      "rest-openapi",
+      "bug-bounty-vdp-triage"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "bloodhound-attack-path-mgmt",
+    "name": "BloodHound & Identity Attack Path Management",
+    "aliases": [
+      "BloodHound",
+      "Attack Path Management",
+      "Identity Graph"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "intermediate",
+    "glossary": "Graph-theoretic analysis of Active Directory, Entra ID, and Cloud IAM permissions that reveals hidden multi-hop escalation chains from low-privilege accounts to Tier-0 Domain/Cloud Admin.",
+    "trendKeyword": "BloodHound Active Directory",
+    "trendTier": "mid",
+    "bridgeUrgency": 87,
+    "tags": [
+      "active-directory",
+      "iam",
+      "graph",
+      "red-teaming"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Defenders think in lists (single IAM roles), while attackers think in graphs (chaining Group A -> WriteDACL -> Service Principal B -> Global Admin).",
+      "howItWorks": "Ingests AD/Entra/AWS/Azure ACLs, group memberships, sessions, and OAuth app roles into a graph database and runs shortest-path queries to Tier-0 crown jewels.",
+      "mentalModel": "[Compromised Dev Laptop] --(Session)--> [Helpdesk User] --(WriteOwner)--> [Tier-0 Admin Group!]",
+      "trustBoundary": "Tier-0 isolation boundary preventing indirect multi-hop identity control paths."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Chained WriteDACL/GenericAll ACLs, Entra ID application ownership paths, and Tier-0 admin sessions lingering on Tier-2 workstations.",
+      "abuseModes": [
+        "Discovering a 4-hop AD/Entra permission chain from a standard contractor account to Global Administrator",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing BloodHound & Identity Attack Path Management enforcement boundaries"
+      ],
+      "telemetry": [
+        "Continuous attack-path count trending toward zero choke points, Tier-0 ACL change alerts",
+        "BloodHound & Identity Attack Path Management structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do we run BloodHound CE or cloud attack-path analysis quarterly to cut identity choke points to Tier-0?",
+        "Are Tier-0 admins blocked from logging into standard workstations?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Auditing individual admin group members while ignoring transitive ACL ownership (`WriteDACL`, `AddMember`, `Owns`) over those groups.",
+      "securePattern": "Continuously map identity graphs with BloodHound CE, eliminate transitive Tier-0 choke points, and enforce strict Tier-0/1/2 administrative tiering.",
+      "hardeningRules": [
+        "Cut the highest-leverage choke-point edges feeding Tier-0 assets first",
+        "Audit both human groups AND non-human service principals / Entra Enterprise Apps"
+      ],
+      "snippetLang": "cypher",
+      "snippet": "// Cypher query finding shortest path to Domain Admins in BloodHound\nMATCH p=shortestPath((u:User {owned:true})-[*1..]->(g:Group {name:\"DOMAIN ADMINS@CORP.LOCAL\"})) RETURN p"
+    },
+    "repos": [
+      {
+        "name": "SpecterOps/BloodHound",
+        "url": "https://github.com/SpecterOps/BloodHound",
+        "why": "BloodHound Community Edition graph analyzer for AD & Azure/Entra ID"
+      },
+      {
+        "name": "cartography-cncf/cartography",
+        "url": "https://github.com/cartography-cncf/cartography",
+        "why": "CNCF infrastructure and IAM asset graph intelligence platform"
+      }
+    ],
+    "articles": [
+      {
+        "title": "BloodHound Community Edition Documentation",
+        "url": "https://support.bloodhoundenterprise.io/hc/en-us/categories/16403433818779-BloodHound-Community-Edition"
+      },
+      {
+        "title": "Microsoft: Securing Privileged Access (Tiering Model)",
+        "url": "https://bloodhound.specterops.io/home"
+      }
+    ],
+    "prerequisites": [
+      "entra-id-active-directory",
+      "graph-database",
+      "iam-rbac-abac"
+    ],
+    "related": [
+      "adcs-certificate-abuse",
+      "non-human-identity",
+      "purple-teaming-continuous-validation"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "detection-as-code-ci",
+    "name": "Detection-as-Code (Unit-Tested SIEM Rules & Replay CI)",
+    "aliases": [
+      "Detection as Code",
+      "DaC",
+      "SIEM CI/CD"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "intermediate",
+    "glossary": "Applying software engineering discipline (Git PRs, unit tests with real attack/benign log fixtures, linting, and CI deployment) to SIEM and EDR detection rules.",
+    "trendKeyword": "Detection as Code",
+    "trendTier": "niche",
+    "bridgeUrgency": 87,
+    "tags": [
+      "secops",
+      "detection",
+      "cicd",
+      "siem"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Ad-hoc SIEM queries edited manually in web consoles break silently when log schemas drift, lack peer review, and bury SOC analysts in false positives.",
+      "howItWorks": "Stores detection rules (Sigma/KQL/Python/SQL) alongside positive attack logs and negative benign logs in Git; every PR runs automated validation, replay testing, and canary deployment.",
+      "mentalModel": "[Rule PR + Positive/Negative Log Fixtures] --> [CI Syntax + Replay Test Gate] --> [SIEM Auto-Deploy]",
+      "trustBoundary": "Detection engineering quality gate ensuring rules catch real TTPs without breaking on log schema changes."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Broken SIEM queries after upstream app engineers rename JSON log fields, or untested rules generating alert storms.",
+      "abuseModes": [
+        "Upstream schema change silently breaks a critical credential-theft detection for 3 months because no CI replay tests existed",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Detection-as-Code enforcement boundaries"
+      ],
+      "telemetry": [
+        "Detection test coverage %, rule execution errors, and alert true-positive rate per rule",
+        "Detection-as-Code structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does every production detection rule have Git history, positive/negative test fixtures, and schema-contract alerts when engineers change log formats?",
+        "Does Detection-as-Code fail closed or fail open during partial control-plane outages, and how is drift detected in CI?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Editing 200 SIEM correlation rules directly in production UI with zero Git history or automated test fixtures.",
+      "securePattern": "Manage all SIEM/EDR detections as code in Git with positive/negative log fixtures, syntax/lint CI gates, and automated deployment.",
+      "hardeningRules": [
+        "Require at least one positive attack fixture and one benign negative fixture per rule PR",
+        "Run weekly atomic purple-team replay tests verifying live alert firing end-to-end"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# CI detection rule test step\npytest tests/detections/ && sigma check rules/ --fail-on-error"
+    },
+    "repos": [
+      {
+        "name": "panther-labs/panther-analysis",
+        "url": "https://github.com/panther-labs/panther-analysis",
+        "why": "Production Python Detection-as-Code rules with unit test fixtures"
+      },
+      {
+        "name": "panther-labs/panther-analysis",
+        "url": "https://github.com/panther-labs/panther-analysis",
+        "why": "Production Python detection-as-code rules, unit tests, and CI pipelines for cloud & endpoint security telemetry"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Palantir: Alerting and Detection Strategy Framework",
+        "url": "https://blog.palantir.com/alerting-and-detection-strategy-framework-52dc33722df2"
+      },
+      {
+        "title": "SigmaHQ pySigma Toolchain Documentation",
+        "url": "https://sigmahq-pysigma.readthedocs.io/en/latest/"
+      }
+    ],
+    "prerequisites": [
+      "siem-soar",
+      "sigma-yara-detection-rules",
+      "cicd-pipelines"
+    ],
+    "related": [
+      "purple-teaming-continuous-validation",
+      "opentelemetry",
+      "oscal-compliance-as-code"
+    ],
+    "confusedWith": []
   }
 ]

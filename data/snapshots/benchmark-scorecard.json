@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "auditedAt": "2026-12-18T11:17:48.960Z",
+  "overallScore": 94,
+  "grade": "A",
+  "benchDocPresent": true,
+  "dimensions": [
+    {
+      "id": "architecture",
+      "label": "Architecture & Mono-Plugin SDK",
+      "score": 100,
+      "detail": "10 built-in + 4 starter plugins, zero-dep kernel"
+    },
+    {
+      "id": "content",
+      "label": "Content Depth & Link Verification",
+      "score": 93,
+      "detail": "210 dual-lens terms (30+/layer), 0 broken repos"
+    },
+    {
+      "id": "signals",
+      "label": "Live Signal Freshness & Scalability",
+      "score": 85,
+      "detail": "140/210 live Trends (66.7%), 6h rolling budget + workflow_run deploy"
+    },
+    {
+      "id": "security",
+      "label": "Security Hardening & Sec Lab",
+      "score": 100,
+      "detail": "HTTP headers, traversal/413/SQLi tests, 4-tool Sec Lab workbench"
+    },
+    {
+      "id": "testing",
+      "label": "Test & Coverage Rigor (c8 + Playwright)",
+      "score": 95,
+      "detail": "c8 91.05% lines / 91.11% funcs, Playwright 104/104"
+    },
+    {
+      "id": "ux",
+      "label": "UX, Mobile Polish & Accessibility",
+      "score": 100,
+      "detail": "4-viewport checks, Mastery XP/toast, ? shortcuts, dark/light themes"
+    },
+    {
+      "id": "retention",
+      "label": "Retention & Team SaaS Readiness",
+      "score": 82,
+      "detail": "Daily Quest, SM-2 SRS, Streak Freeze, Slack Digest (local-first; no cloud SSO yet)"
+    }
+  ],
+  "gaps": [
+    {
+      "area": "content",
+      "priority": "P2",
+      "title": "Continue scaling corpus from 210 toward 300+ verified mechanisms",
+      "action": "Weekly discover-terms.yml auto-promotes 2 verified candidates/week with link & schema gates."
+    },
+    {
+      "area": "signals",
+      "priority": "P1",
+      "title": "Live Google Trends coverage is 66.7% (140/210)",
+      "action": "Run `gh workflow run trends-intelligence.yml -f mode=missing-only` to backfill newly added terms to 100%."
+    },
+    {
+      "area": "saas-honest-gap",
+      "priority": "P2",
+      "title": "No hosted multi-tenant Cloud Auth / Team Leaderboard backend yet (local-first only)",
+      "action": "If monetizing as Team SaaS later, add OAuth/SSO + Postgres/Supabase org progress sync + Stripe billing."
+    }
+  ],
+  "peers": [
+    {
+      "repo": "Javis603/token-monitor",
+      "stars": 4631,
+      "forks": 442,
+      "workflows": 23,
+      "strength": "Battle-tested plugin marketplace, mature CI workflows & multi-provider live telemetry"
+    },
+    {
+      "repo": "Nextron-Labs/LASR",
+      "stars": 75,
+      "forks": 8,
+      "workflows": 2,
+      "strength": "Clean YAML single-source layered security model & printable dark/light posters"
+    },
+    {
+      "repo": "KKKKhazix/agent-autoloop",
+      "stars": 7508,
+      "forks": 1365,
+      "workflows": 4,
+      "strength": "Minimal zero-dep autonomous harness & crisp developer onboarding"
+    },
+    {
+      "repo": "kamranahmedse/developer-roadmap",
+      "stars": 374058,
+      "forks": 45513,
+      "workflows": 12,
+      "strength": "Massive community ecosystem, hosted user accounts, interactive career roadmaps"
+    },
+    {
+      "repo": "OWASP/CheatSheetSeries",
+      "stars": 34523,
+      "forks": 4848,
+      "workflows": 15,
+      "strength": "Authoritative peer-reviewed AppSec guidance trusted industry-wide"
+    }
+  ]
+}

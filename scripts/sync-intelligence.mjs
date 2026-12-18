@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * Master Intelligence Harvester (`npm run sync:intel`)
- * Modeled after Javis603/token-monitor's `scripts/update-model-intelligence.mjs`.
+ * Scalable Intelligence Harvester (`npm run sync:intel`)
  *
- * Pulls live signals from 4 independent public sources:
- *   1. Google Trends (3-tier anchor-bridged 52-week time series for all 105 terms)
- *   2. Hacker News Algolia API (30-day mentions, upvotes & top front-page stories)
- *   3. Security & Cloud Engineering RSS Feeds (BleepingComputer, THN, Krebs, CISA, Cloudflare, CNCF, Trail of Bits, AWS)
- *   4. GitHub REST API (live star counts, primary language, license & existence check for every referenced repo)
+ * Designed to scale smoothly from 140 -> 500 -> 1,000+ terms without hitting Google Trends 429
+ * or GitHub REST API rate limits:
+ *   1. Google Trends: Staleness-prioritized rolling budget (`--budget=80 --stale-hours=24`)
+ *      Priority 1: missing terms | Priority 2: oldest stale terms | Fresh cached terms reused
+ *   2. GitHub REST API: TTL freshness cache (`--repo-ttl-hours=48`) — skips fresh repos
+ *   3. Hacker News Algolia: Rolling TTL cache (`--hn-ttl-hours=12`, capped per run)
+ *   4. Security & Cloud RSS Feeds: Parallel 8-feed harvester with AbortSignal.timeout
  *
  * Writes `data/snapshots/v1.json` atomically while preserving last-known-good records on transient rate limits.
  */
@@ -17,6 +18,13 @@ import { execFileSync } from 'node:child_process';
 import { REPO_ROOT, loadModel, loadSnapshot, writeJsonAtomic } from '../kernel/model-loader.mjs';
 import { syncAllGoogleTrends } from '../plugins/google-trends-radar/fetcher.mjs';
 import { fetchHackerNewsSignals, fetchRssNews } from '../plugins/tech-news-pulse/fetcher.mjs';
+
+function parseNumFlag(argv, name, fallback) {
+  const found = argv.find(a => a.startsWith(`--${name}=`));
+  if (!found) return fallback;
+  const val = Number(found.split('=')[1]);
+  return Number.isFinite(val) ? val : fallback;
+}
 
 function getGitHubToken() {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
@@ -28,11 +36,11 @@ function getGitHubToken() {
   }
 }
 
-async function fetchGitHubRepoMetadata(terms, existingRepoMeta = {}) {
+async function fetchGitHubRepoMetadata(terms, existingRepoMeta = {}, { repoTtlHours = 48, forceRepos = false } = {}) {
   const token = getGitHubToken();
   const headers = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'IT-Security-Atlas/1.0',
+    'User-Agent': 'IT-Security-Atlas/3.0',
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
@@ -43,10 +51,24 @@ async function fetchGitHubRepoMetadata(terms, existingRepoMeta = {}) {
     }
   }
 
+  const nowMs = Date.now();
+  const ttlMs = repoTtlHours * 3600_000;
   const repoMeta = { ...existingRepoMeta };
   const broken = [];
-  const queue = [...uniqueUrls];
-  let verified = 0;
+  const queue = [];
+  let cacheReused = 0;
+
+  for (const url of uniqueUrls) {
+    const cached = repoMeta[url];
+    const ageMs = cached?.verifiedAt ? (nowMs - Date.parse(cached.verifiedAt)) : Infinity;
+    if (!forceRepos && cached && Number.isFinite(ageMs) && ageMs < ttlMs) {
+      cacheReused++;
+    } else {
+      queue.push(url);
+    }
+  }
+
+  let queriedOk = 0;
 
   async function worker() {
     while (queue.length > 0) {
@@ -73,7 +95,7 @@ async function fetchGitHubRepoMetadata(terms, existingRepoMeta = {}) {
           pushedAt: j.pushed_at || null,
           verifiedAt: new Date().toISOString(),
         };
-        verified++;
+        queriedOk++;
       } catch {
         // Keep existing cached metadata if network blips
       }
@@ -81,35 +103,75 @@ async function fetchGitHubRepoMetadata(terms, existingRepoMeta = {}) {
   }
 
   await Promise.all(Array.from({ length: 8 }, () => worker()));
-  return { repoMeta, verified, total: uniqueUrls.size, broken };
+  const verifiedTotal = [...uniqueUrls].filter(u => repoMeta[u]?.verifiedAt).length;
+  return {
+    repoMeta,
+    verified: verifiedTotal,
+    queried: queriedOk,
+    cacheReused,
+    total: uniqueUrls.size,
+    broken,
+  };
+}
+
+function selectStaleHnTerms(terms, prevBuzz = {}, { hnTtlHours = 12, maxHnTerms = 90 } = {}) {
+  if (hnTtlHours <= 0) return { targetTerms: terms, cacheReused: 0 };
+  const nowMs = Date.now();
+  const ttlMs = hnTtlHours * 3600_000;
+  const stale = [];
+  for (const t of terms) {
+    const b = prevBuzz[t.id];
+    const ageMs = b?.hnUpdatedAt ? (nowMs - Date.parse(b.hnUpdatedAt)) : Infinity;
+    if (!b || !Number.isFinite(ageMs) || ageMs >= ttlMs) {
+      stale.push({ term: t, ageMs: Number.isFinite(ageMs) ? ageMs : Infinity });
+    }
+  }
+  stale.sort((a, b) => b.ageMs - a.ageMs);
+  const picked = maxHnTerms > 0 ? stale.slice(0, maxHnTerms).map(s => s.term) : stale.map(s => s.term);
+  return { targetTerms: picked, cacheReused: terms.length - picked.length };
 }
 
 async function main() {
-  const skipTrends = process.argv.includes('--skip-trends');
-  const missingOnly = process.argv.includes('--missing-only');
-  const delayArg = process.argv.find(a => a.startsWith('--delay-ms='));
-  const delayMs = delayArg ? Math.max(500, Number(delayArg.split('=')[1]) || 1800) : (missingOnly ? 2200 : 1600);
+  const argv = process.argv.slice(2);
+  const skipTrends = argv.includes('--skip-trends');
+  const missingOnly = argv.includes('--missing-only');
+  const forceRepos = argv.includes('--force-repos');
+  const budget = parseNumFlag(argv, 'budget', 0);
+  const staleHours = parseNumFlag(argv, 'stale-hours', 0);
+  const repoTtlHours = parseNumFlag(argv, 'repo-ttl-hours', 48);
+  const hnTtlHours = parseNumFlag(argv, 'hn-ttl-hours', 12);
+  const delayMs = Math.max(500, parseNumFlag(argv, 'delay-ms', missingOnly || budget > 0 ? 2200 : 1800));
+
   const t0 = Date.now();
   const model = await loadModel(REPO_ROOT);
   const previous = await loadSnapshot(REPO_ROOT);
   console.log(`[sync:intel] Loaded ${model.terms.length} terms across ${model.layers.length} layers`);
 
+  const hnPlan = selectStaleHnTerms(model.terms, previous?.buzz || {}, { hnTtlHours, maxHnTerms: 100 });
+  console.log(
+    `[sync:intel] Scalable sync plan: HN=${hnPlan.targetTerms.length}/${model.terms.length} (cached ${hnPlan.cacheReused}), ` +
+    `RepoTTL=${forceRepos ? 'force' : repoTtlHours + 'h'}, Trends=${skipTrends ? 'skip' : missingOnly ? 'missing-only' : budget > 0 ? `rolling(${budget}, stale>=${staleHours}h)` : 'full'}`
+  );
+
   // Run HN + RSS + GitHub metadata in parallel!
-  console.log('[sync:intel] Fetching Hacker News 30d signals, Security/Tech RSS feeds, and GitHub repo metadata...');
   const [hnRes, rssRes, ghRes] = await Promise.all([
-    fetchHackerNewsSignals(model.terms),
+    hnPlan.targetTerms.length ? fetchHackerNewsSignals(hnPlan.targetTerms) : Promise.resolve({ buzzByTerm: {}, hnStories: [] }),
     fetchRssNews(model.terms),
-    fetchGitHubRepoMetadata(model.terms, previous?.repoMeta || {}),
+    fetchGitHubRepoMetadata(model.terms, previous?.repoMeta || {}, { repoTtlHours, forceRepos }),
   ]);
 
-  console.log(`[sync:intel] HN stories: ${hnRes.hnStories.length} | RSS stories: ${rssRes.rssItems.length} | GitHub repos verified: ${ghRes.verified}/${ghRes.total}`);
+  console.log(
+    `[sync:intel] HN stories: ${hnRes.hnStories.length} | RSS stories: ${rssRes.rssItems.length} | ` +
+    `GitHub repos verified: ${ghRes.verified}/${ghRes.total} (live=${ghRes.queried}, cached=${ghRes.cacheReused})`
+  );
   if (ghRes.broken.length > 0) {
     console.warn('[sync:intel] WARNING — Broken GitHub repos detected:', ghRes.broken);
   }
 
-  // Merge and deduplicate news
+  // Merge and deduplicate news (preserve fresh HN stories from previous snapshot within 14d when using HN TTL cache)
   const newsByUrl = new Map();
-  for (const item of [...rssRes.rssItems, ...hnRes.hnStories]) {
+  const prevHnStories = (previous?.news || []).filter(n => n.category === 'hn');
+  for (const item of [...rssRes.rssItems, ...hnRes.hnStories, ...prevHnStories.slice(0, 80)]) {
     if (!newsByUrl.has(item.url)) {
       newsByUrl.set(item.url, item);
     } else {
@@ -121,7 +183,7 @@ async function main() {
       }
     }
   }
-  const mergedNews = [...newsByUrl.values()];
+  const mergedNews = [...newsByUrl.values()].slice(0, 240);
 
   // Compute per-term buzz summary (HN + news mentions + top GitHub repo stars)
   const newsCountByTerm = new Map();
@@ -130,9 +192,14 @@ async function main() {
       newsCountByTerm.set(tid, (newsCountByTerm.get(tid) || 0) + 1);
     }
   }
+  const nowIso = new Date().toISOString();
   const buzz = {};
   for (const term of model.terms) {
-    const hn = hnRes.buzzByTerm[term.id] || previous?.buzz?.[term.id] || { hnHits30d: 0, hnPoints30d: 0 };
+    const freshHn = hnRes.buzzByTerm[term.id];
+    const prevHn = previous?.buzz?.[term.id];
+    const hn = freshHn
+      ? { ...freshHn, hnUpdatedAt: nowIso }
+      : (prevHn || { hnHits30d: 0, hnPoints30d: 0, hnUpdatedAt: null });
     const topRepoStars = Math.max(
       0,
       ...(term.repos || []).map(r => ghRes.repoMeta[r.url]?.stars || 0)
@@ -140,21 +207,23 @@ async function main() {
     buzz[term.id] = {
       hnHits30d: hn.hnHits30d || 0,
       hnPoints30d: hn.hnPoints30d || 0,
+      hnUpdatedAt: hn.hnUpdatedAt || null,
       newsMentions: newsCountByTerm.get(term.id) || 0,
       topRepoStars,
     };
   }
 
-  // Fetch live 3-tier anchored Google Trends
+  // Fetch live 3-tier anchored Google Trends with rolling staleness budget
   let trends = previous?.trends || {};
   const existingLiveCount = Object.values(trends).filter(t => t?.source === 'google-trends-live' && t?.timeline?.length >= 20).length;
   let trendStats = { fetchedLive: existingLiveCount, total: model.terms.length, skipped: skipTrends, missingOnly };
   if (!skipTrends) {
-    console.log(`[sync:intel] Fetching live 52-week Google Trends (${missingOnly ? 'missing-only backfill' : 'full 3-tier anchor bridge'}, delay=${delayMs}ms)...`);
     const tr = await syncAllGoogleTrends(model.terms, {
       existingTrends: trends,
       existingCalibration: previous?.sources?.googleTrends?.calibration || null,
       missingOnly,
+      staleHours,
+      maxTermsPerRun: budget,
       delayMs,
       onProgress: ({ tier, fetchedCount, failedCount, total }) => {
         if (fetchedCount % 8 === 0 || fetchedCount + failedCount === total) {
@@ -171,10 +240,22 @@ async function main() {
     version: 1,
     generatedAt: new Date().toISOString(),
     durationMs: Date.now() - t0,
+    scalability: {
+      mode: skipTrends ? 'skip-trends' : missingOnly ? 'missing-only' : budget > 0 ? 'rolling-window' : 'full',
+      totalTerms: model.terms.length,
+      trendsBudgetPerRun: budget || model.terms.length,
+      trendsRefreshed: trendStats.newlyFetched || 0,
+      trendsCacheReused: trendStats.cacheReused || 0,
+      trendsStaleRemaining: trendStats.staleRemaining || 0,
+      reposLiveQueried: ghRes.queried,
+      reposCacheReused: ghRes.cacheReused,
+      hnLiveQueried: hnPlan.targetTerms.length,
+      hnCacheReused: hnPlan.cacheReused,
+    },
     sources: {
       googleTrends: trendStats,
       rss: rssRes.sourceStatus,
-      hn: { stories: hnRes.hnStories.length },
+      hn: { stories: mergedNews.filter(n => n.category === 'hn').length },
       github: { verified: ghRes.verified, total: ghRes.total, broken: ghRes.broken },
     },
     trends,

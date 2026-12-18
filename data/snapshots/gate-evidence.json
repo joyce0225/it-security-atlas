@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-18T08:30:03.525Z",
+  "evaluatedAt": "2026-12-18T11:21:39.902Z",
   "passed": true,
   "summary": {
-    "terms": 140,
+    "terms": 210,
     "layers": 7,
-    "edges": 680,
-    "confusedPairs": 128,
+    "edges": 1079,
+    "confusedPairs": 129,
     "googleTrendsLive": 140,
     "newsItems": 175,
-    "plugins": 9,
+    "plugins": 10,
     "topRanked": [
       {
         "rank": 1,
@@ -57,17 +57,17 @@
     {
       "name": "term_count_minimum",
       "passed": true,
-      "detail": "140 terms (minimum 140)"
+      "detail": "210 terms (minimum 210)"
     },
     {
       "name": "term_schema_and_dual_lens",
       "passed": true,
-      "detail": "All 140 terms passed strict dual-lens schema"
+      "detail": "All 210 terms passed strict dual-lens schema"
     },
     {
       "name": "graph_referential_integrity",
       "passed": true,
-      "detail": "680 edges, 0 broken refs"
+      "detail": "1079 edges, 0 broken refs"
     },
     {
       "name": "graph_acyclic_prerequisites",
@@ -77,7 +77,7 @@
     {
       "name": "google_trends_coverage",
       "passed": true,
-      "detail": "140/140 valid (100%, 140 live Google Trends)"
+      "detail": "140/210 valid (66.7%, 140 live Google Trends)"
     },
     {
       "name": "github_repos_verified",
@@ -92,7 +92,7 @@
     {
       "name": "plugin_manifests",
       "passed": true,
-      "detail": "9 valid plugins, 0 invalid"
+      "detail": "10 valid plugins, 0 invalid"
     }
   ]
 }

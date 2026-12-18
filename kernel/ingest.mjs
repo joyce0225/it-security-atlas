@@ -155,7 +155,7 @@ export const EMERGING_RADAR_SEEDS = [
     name: 'DuckDB (In-Process Columnar Analytics & Parquet Forensics)',
     aliases: ['DuckDB', 'Embedded OLAP'],
     layer: 'data-storage',
-    difficulty: 'beginner',
+    difficulty: 'foundational',
     trendKeyword: 'DuckDB',
     trendTier: 'mid',
     bridgeUrgency: 83,
@@ -181,7 +181,7 @@ export const EMERGING_RADAR_SEEDS = [
     wikiSlug: 'Infrastructure_as_code',
     seedRepos: ['crossplane/crossplane', 'opentofu/opentofu'],
     seedArticles: [
-      { title: 'Crossplane Concepts & RBAC Security Boundaries', url: 'https://docs.crossplane.io/latest/concepts/' },
+      { title: 'Crossplane Concepts & RBAC Security Boundaries', url: 'https://docs.crossplane.io/latest/' },
       { title: 'CNCF Crossplane Architecture Overview', url: 'https://www.crossplane.io/' },
     ],
     prerequisites: ['kubernetes', 'iac-terraform', 'gitops'],
@@ -238,7 +238,7 @@ export const EMERGING_RADAR_SEEDS = [
     wikiSlug: 'Retrieval-augmented_generation',
     seedRepos: ['microsoft/graphrag', 'neo4j/neo4j-graphrag-python'],
     seedArticles: [
-      { title: 'Microsoft Research: From Local to Global GraphRAG', url: 'https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/' },
+      { title: 'From Local to Global: A Graph RAG Approach (arXiv)', url: 'https://arxiv.org/abs/2404.16130' },
       { title: 'GraphRAG Architecture Documentation', url: 'https://microsoft.github.io/graphrag/' },
     ],
     prerequisites: ['rag', 'graph-database', 'embeddings-semantic-search'],
@@ -250,14 +250,14 @@ export const EMERGING_RADAR_SEEDS = [
     name: 'EPSS & CISA KEV (Exploit-Probability Vulnerability Triage)',
     aliases: ['EPSS', 'CISA KEV', 'Exploit Prediction Scoring System'],
     layer: 'app-observability-secops',
-    difficulty: 'beginner',
+    difficulty: 'foundational',
     trendKeyword: 'CISA KEV',
     trendTier: 'mid',
     bridgeUrgency: 92,
     wikiSlug: 'Common_Vulnerability_Scoring_System',
     seedRepos: ['cisagov/kev-data', 'FIRSTdotorg/epss'],
     seedArticles: [
-      { title: 'FIRST.org: Exploit Prediction Scoring System (EPSS) Model', url: 'https://www.first.org/epss/model' },
+      { title: 'FIRST.org: Exploit Prediction Scoring System (EPSS)', url: 'https://www.first.org/epss/' },
       { title: 'CISA Known Exploited Vulnerabilities (KEV) Catalog', url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
     ],
     prerequisites: ['sbom-vex-vuln-mgmt', 'sast-dast-sca', 'openssf-osv-ecosystem'],
@@ -283,40 +283,406 @@ export const EMERGING_RADAR_SEEDS = [
     related: ['cnapp-cspm', 'sbom', 'slsa'],
     keywords: ['oscal', 'compliance as code', 'fedramp automation', 'nist 800-53 json'],
   },
+  // Next-Wave 2026 Radar Seeds (post-210 corpus expansion)
+  {
+    id: 'valkey-in-memory-store',
+    name: 'Valkey (Linux Foundation High-Performance Redis Fork)',
+    aliases: ['Valkey', 'Redis Fork'],
+    layer: 'data-storage',
+    difficulty: 'foundational',
+    trendKeyword: 'Valkey',
+    trendTier: 'mid',
+    bridgeUrgency: 80,
+    wikiSlug: 'Redis',
+    seedRepos: ['valkey-io/valkey', 'redis/redis'],
+    seedArticles: [
+      { title: 'Valkey Documentation & ACL Security Architecture', url: 'https://valkey.io/topics/security/' },
+      { title: 'Valkey Official Project Overview', url: 'https://valkey.io/' },
+    ],
+    prerequisites: ['redis-caching', 'tls-https'],
+    related: ['data-at-rest-in-transit', 'iam-rbac-abac'],
+    keywords: ['valkey', 'redis fork', 'in-memory acl', 'cache security'],
+  },
+  {
+    id: 'garak-llm-scanner',
+    name: 'Garak & PyRIT (Automated LLM Vulnerability Scanners)',
+    aliases: ['Garak', 'PyRIT', 'LLM Fuzzing'],
+    layer: 'ai-agents',
+    difficulty: 'intermediate',
+    trendKeyword: 'PyRIT LLM',
+    trendTier: 'niche',
+    bridgeUrgency: 90,
+    wikiSlug: 'Prompt_injection',
+    seedRepos: ['NVIDIA/garak', 'Azure/PyRIT'],
+    seedArticles: [
+      { title: 'NVIDIA Garak LLM Vulnerability Scanner Documentation', url: 'https://docs.garak.ai/' },
+      { title: 'Microsoft PyRIT: Python Risk Identification Tool for Generative AI', url: 'https://azure.github.io/PyRIT/' },
+    ],
+    prerequisites: ['prompt-injection', 'ai-red-teaming', 'llm-transformer'],
+    related: ['guardrails', 'agentic-sandboxing', 'mcp'],
+    keywords: ['garak', 'pyrit', 'llm scanner', 'jailbreak probe', 'ai red team'],
+  },
+  {
+    id: 'envoy-ai-gateway',
+    name: 'Envoy AI Gateway (Unified LLM Routing, Quotas & Guardrails)',
+    aliases: ['Envoy AI Gateway', 'LLM Gateway'],
+    layer: 'network-transport',
+    difficulty: 'advanced',
+    trendKeyword: 'AI Gateway',
+    trendTier: 'mid',
+    bridgeUrgency: 88,
+    wikiSlug: 'API_management',
+    seedRepos: ['envoyproxy/ai-gateway', 'envoyproxy/gateway'],
+    seedArticles: [
+      { title: 'Envoy AI Gateway Architecture & Rate Limiting Docs', url: 'https://aigateway.envoyproxy.io/' },
+      { title: 'Envoy Gateway Official Documentation', url: 'https://gateway.envoyproxy.io/' },
+    ],
+    prerequisites: ['kubernetes-gateway-api', 'api-gateway-waf', 'llm-transformer'],
+    related: ['guardrails', 'rate-limiting-backpressure', 'mtls'],
+    keywords: ['envoy ai gateway', 'llm gateway', 'token rate limit', 'model router'],
+  },
+  {
+    id: 'kyverno-k8s-policy',
+    name: 'Kyverno (Kubernetes-Native Admission & Image Verification Engine)',
+    aliases: ['Kyverno', 'K8s Policy Engine'],
+    layer: 'cloud-supply-chain',
+    difficulty: 'intermediate',
+    trendKeyword: 'Kyverno',
+    trendTier: 'mid',
+    bridgeUrgency: 87,
+    wikiSlug: 'Kubernetes',
+    seedRepos: ['kyverno/kyverno', 'open-policy-agent/gatekeeper'],
+    seedArticles: [
+      { title: 'Kyverno Official Documentation: Validate, Mutate & Verify Images', url: 'https://kyverno.io/docs/' },
+      { title: 'Kubernetes Dynamic Admission Control Specification', url: 'https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/' },
+    ],
+    prerequisites: ['kubernetes', 'policy-as-code-opa', 'sigstore'],
+    related: ['slsa', 'sbom', 'gitops'],
+    keywords: ['kyverno', 'admission controller', 'verifyimages', 'kubernetes policy'],
+  },
+  {
+    id: 'wazuh-open-xdr',
+    name: 'Wazuh (Open-Source Unified SIEM, FIM & Host XDR)',
+    aliases: ['Wazuh', 'Open SIEM', 'OSSEC'],
+    layer: 'app-observability-secops',
+    difficulty: 'foundational',
+    trendKeyword: 'Wazuh',
+    trendTier: 'mid',
+    bridgeUrgency: 86,
+    wikiSlug: 'Security_information_and_event_management',
+    seedRepos: ['wazuh/wazuh', 'SigmaHQ/sigma'],
+    seedArticles: [
+      { title: 'Wazuh Architecture & Security Monitoring Documentation', url: 'https://documentation.wazuh.com/' },
+      { title: 'Wazuh Open-Source XDR & SIEM Overview', url: 'https://wazuh.com/' },
+    ],
+    prerequisites: ['siem-soar', 'edr-xdr', 'detection-engineering-sigma'],
+    related: ['mitre-attack', 'opentelemetry', 'linux-kernel'],
+    keywords: ['wazuh', 'open siem', 'file integrity monitoring', 'xdr agent'],
+  },
+  {
+    id: 'openziti-programmable-ztna',
+    name: 'OpenZiti (Application-Embedded Zero-Trust Overlay SDK)',
+    aliases: ['OpenZiti', 'App-Embedded ZTNA'],
+    layer: 'network-transport',
+    difficulty: 'advanced',
+    trendKeyword: 'OpenZiti',
+    trendTier: 'niche',
+    bridgeUrgency: 83,
+    wikiSlug: 'Zero_trust_security_model',
+    seedRepos: ['openziti/ziti', 'tailscale/tailscale'],
+    seedArticles: [
+      { title: 'OpenZiti Overview: Dark Services Without Listening Ports', url: 'https://openziti.io/docs/learn/introduction/' },
+      { title: 'NIST Zero Trust Architecture (SP 800-207)', url: 'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf' },
+    ],
+    prerequisites: ['ztna', 'mtls', 'spiffe-spire'],
+    related: ['tailscale-headscale-overlay', 'service-mesh'],
+    keywords: ['openziti', 'dark services', 'embedded zero trust', 'overlay sdk'],
+  },
+  {
+    id: 'trufflehog-secret-scanning',
+    name: 'TruffleHog & Gitleaks (Live-Verified Secret & Credential Scanning)',
+    aliases: ['TruffleHog', 'Gitleaks', 'Secret Scanning'],
+    layer: 'cloud-supply-chain',
+    difficulty: 'foundational',
+    trendKeyword: 'TruffleHog',
+    trendTier: 'mid',
+    bridgeUrgency: 93,
+    wikiSlug: 'Credential_stuffing',
+    seedRepos: ['trufflesecurity/trufflehog', 'gitleaks/gitleaks'],
+    seedArticles: [
+      { title: 'TruffleHog Git & Cloud Secret Verification Guide', url: 'https://github.com/trufflesecurity/trufflehog#readme' },
+      { title: 'OWASP Secrets Management Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html' },
+    ],
+    prerequisites: ['ci-cd-pipelines', 'kms-secrets-vault', 'non-human-identity'],
+    related: ['sast-dast-sca', 'devsecops-paved-roads', 'github-actions-oidc'],
+    keywords: ['trufflehog', 'gitleaks', 'secret scanning', 'leaked api key', 'credential leak'],
+  },
+  {
+    id: 'osquery-endpoint-sql',
+    name: 'osquery & Fleet (SQL-Driven Cross-Platform Endpoint Telemetry)',
+    aliases: ['osquery', 'FleetDM', 'Endpoint SQL'],
+    layer: 'app-observability-secops',
+    difficulty: 'intermediate',
+    trendKeyword: 'osquery',
+    trendTier: 'mid',
+    bridgeUrgency: 85,
+    wikiSlug: 'Endpoint_detection_and_response',
+    seedRepos: ['osquery/osquery', 'fleetdm/fleet'],
+    seedArticles: [
+      { title: 'osquery Documentation: Querying OS State as Relational Tables', url: 'https://osquery.readthedocs.io/en/stable/' },
+      { title: 'Fleet Open-Source Device Management & osquery Orchestration', url: 'https://fleetdm.com/docs' },
+    ],
+    prerequisites: ['edr-xdr', 'linux-kernel', 'relational-sql'],
+    related: ['siem-soar', 'ebpf', 'detection-engineering-sigma'],
+    keywords: ['osquery', 'fleetdm', 'endpoint telemetry', 'host forensics sql'],
+  },
 ];
+
+const OPEN_WORLD_TOPICS = [
+  'cybersecurity',
+  'cloud-native',
+  'devsecops',
+  'ai-security',
+  'ebpf',
+  'zero-trust',
+];
+
+const LAYER_FALLBACK_COMPANION = {
+  'compute-execution': { name: 'cilium/ebpf', url: 'https://github.com/cilium/ebpf', why: 'Pure-Go eBPF reference library for Linux kernel execution telemetry' },
+  'network-transport': { name: 'envoyproxy/envoy', url: 'https://github.com/envoyproxy/envoy', why: 'CNCF graduated L4/L7 edge and service proxy' },
+  'identity-crypto': { name: 'spiffe/spire', url: 'https://github.com/spiffe/spire', why: 'CNCF graduated workload identity and attestation control plane' },
+  'data-storage': { name: 'duckdb/duckdb', url: 'https://github.com/duckdb/duckdb', why: 'In-process analytical SQL engine for modern data pipelines' },
+  'cloud-supply-chain': { name: 'sigstore/cosign', url: 'https://github.com/sigstore/cosign', why: 'Keyless cryptographic signing and verification for software artifacts' },
+  'ai-agents': { name: 'modelcontextprotocol/specification', url: 'https://github.com/modelcontextprotocol/specification', why: 'Open standard protocol connecting LLM agents to external tools and data' },
+  'app-observability-secops': { name: 'open-telemetry/opentelemetry-collector', url: 'https://github.com/open-telemetry/opentelemetry-collector', why: 'Vendor-neutral telemetry collector for traces, metrics, and logs' },
+};
+
+const LAYER_FALLBACK_ARTICLE = {
+  'compute-execution': { title: 'Linux Kernel Security Documentation', url: 'https://docs.kernel.org/security/index.html' },
+  'network-transport': { title: 'Cloudflare Learning Center: Network & Transport Security', url: 'https://www.cloudflare.com/learning/security/what-is-web-application-security/' },
+  'identity-crypto': { title: 'OWASP Authentication Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html' },
+  'data-storage': { title: 'OWASP Database Security Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html' },
+  'cloud-supply-chain': { title: 'SLSA Supply-Chain Levels for Software Artifacts', url: 'https://slsa.dev/' },
+  'ai-agents': { title: 'OWASP Top 10 for Large Language Model Applications', url: 'https://genai.owasp.org/' },
+  'app-observability-secops': { title: 'MITRE ATT&CK Enterprise Matrix', url: 'https://attack.mitre.org/' },
+};
+
+/**
+ * Deterministically classify an open-world GitHub project or news topic into one of the 7 canonical layers.
+ */
+export function classifyLayerFromSignals(text = '', topics = []) {
+  const hay = `${text} ${(topics || []).join(' ')}`.toLowerCase();
+  if (/\b(llm|rag|agent|mcp|prompt|model|transformer|ai-security|openai|langchain|inference|vector|diffusion)\b/.test(hay)) {
+    return 'ai-agents';
+  }
+  if (/\b(ebpf|kernel|syscall|sandbox|microvm|wasm|webassembly|container|runc|gvisor|seccomp|firmware|tee|enclave|hypervisor)\b/.test(hay)) {
+    return 'compute-execution';
+  }
+  if (/\b(oauth|oidc|jwt|saml|pki|x509|crypto|kms|vault|secret|passkey|fido|iam|rbac|spiffe|spire|mtls|kerberos|zero-trust|identity)\b/.test(hay)) {
+    return 'identity-crypto';
+  }
+  if (/\b(proxy|mesh|envoy|wireguard|vpn|dns|bgp|http3|quic|waf|firewall|ddos|network|tls|ingress|gateway|grpc|ztna)\b/.test(hay)) {
+    return 'network-transport';
+  }
+  if (/\b(sql|postgres|sqlite|redis|valkey|kafka|parquet|lakehouse|iceberg|duckdb|clickhouse|database|storage|s3|encryption|dlp)\b/.test(hay)) {
+    return 'data-storage';
+  }
+  if (/\b(siem|soar|edr|xdr|sigma|yara|otel|opentelemetry|tracing|observability|vuln|cve|kev|forensic|pentest|scanner|honeypot|bloodhound|osquery|wazuh)\b/.test(hay)) {
+    return 'app-observability-secops';
+  }
+  return 'cloud-supply-chain';
+}
 
 function normalizeKey(s) {
   return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+function toSlug(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48);
+}
+
 export function buildExistingTermIndex(existingTerms) {
   const ids = new Set();
   const names = new Set();
+  const repoUrls = new Set();
   for (const t of existingTerms || []) {
     ids.add(String(t.id || '').toLowerCase());
     names.add(normalizeKey(t.name));
     names.add(normalizeKey(t.trendKeyword));
     for (const a of t.aliases || []) names.add(normalizeKey(a));
+    for (const r of t.repos || []) repoUrls.add(String(r.url || '').toLowerCase());
   }
-  return { ids, names };
+  return { ids, names, repoUrls };
 }
 
 export function isAlreadyCovered(candidate, index) {
   if (index.ids.has(String(candidate.id || '').toLowerCase())) return true;
   if (index.names.has(normalizeKey(candidate.name))) return true;
   if (candidate.trendKeyword && index.names.has(normalizeKey(candidate.trendKeyword))) return true;
+  for (const a of candidate.aliases || []) {
+    if (a && a.length >= 4 && index.names.has(normalizeKey(a))) return true;
+  }
   return false;
 }
 
 /**
- * Score emerging radar candidates against live HN/RSS news corpus + live GitHub stars + Wikipedia summary.
+ * Open-World Dynamic Discovery: queries GitHub Search API across rotating high-signal IT & security topics
+ * so candidate generation scales indefinitely with ZERO hardcoded seed ceiling.
+ */
+export async function discoverOpenWorldGitHubCandidates({
+  existingTerms = [],
+  newsItems = [],
+  githubToken = '',
+  request = fetch,
+  limit = 12,
+  seenIds = new Set(),
+} = {}) {
+  const index = buildExistingTermIndex(existingTerms);
+  const ghHeaders = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'IT-Security-Atlas-Ingestor/3.0',
+    ...(githubToken ? { Authorization: `Bearer ${githubToken}` } : {}),
+  };
+  const corpus = (newsItems || []).map(n => ({
+    title: n.title || '',
+    url: n.url || '',
+    source: n.source || '',
+    points: Number(n.points) || 0,
+    haystack: `${n.title || ''} ${n.summary || ''}`.toLowerCase(),
+  }));
+
+  const discovered = [];
+  const trendingRepos = [];
+  const pickedRepoUrls = new Set(index.repoUrls);
+
+  for (const topic of OPEN_WORLD_TOPICS) {
+    if (discovered.length >= limit) break;
+    try {
+      const q = encodeURIComponent(`topic:${topic} stars:>2500 archived:false fork:false`);
+      const res = await request(
+        `https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=8`,
+        { headers: ghHeaders, signal: AbortSignal.timeout(9000) }
+      );
+      if (!res.ok) continue;
+      const json = await res.json();
+      const items = (json.items || []).filter(item => {
+        const url = String(item.html_url || '').toLowerCase();
+        if (!url || pickedRepoUrls.has(url)) return false;
+        const desc = String(item.description || '').trim();
+        // Skip pure awesome-lists or empty repos — focus on real mechanisms/tools
+        if (desc.length < 25 || /\bawesome\b|curated list|collection of/i.test(`${item.name} ${desc}`)) return false;
+        return true;
+      });
+
+      for (const item of items) {
+        const url = String(item.html_url || '').toLowerCase();
+        if (pickedRepoUrls.has(url)) continue;
+        pickedRepoUrls.add(url);
+
+        trendingRepos.push({
+          name: item.full_name,
+          url: item.html_url,
+          stars: item.stargazers_count,
+          language: item.language,
+          description: (item.description || '').slice(0, 160),
+          topics: (item.topics || []).slice(0, 5),
+        });
+
+        if (discovered.length >= limit) continue;
+
+        const layer = classifyLayerFromSignals(`${item.name} ${item.description}`, item.topics);
+        const slugBase = toSlug(item.name);
+        const id = `${slugBase}-${layer.split('-')[0]}`.slice(0, 56);
+        if (!slugBase || slugBase.length < 3 || seenIds.has(id) || index.ids.has(id) || index.ids.has(slugBase)) continue;
+        if (index.names.has(normalizeKey(item.name))) continue;
+        seenIds.add(id);
+
+        const cleanTitle = item.name.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        const shortDesc = String(item.description || '').replace(/\s+/g, ' ').trim().slice(0, 95);
+        const name = `${cleanTitle} (${shortDesc.split('.')[0].slice(0, 48)})`;
+
+        const kw = item.name.toLowerCase();
+        const matchedStories = corpus.filter(c => c.haystack.includes(kw));
+        const newsMentions = matchedStories.length;
+        const newsPoints = matchedStories.reduce((s, x) => s + x.points, 0);
+
+        const companion = LAYER_FALLBACK_COMPANION[layer] || LAYER_FALLBACK_COMPANION['cloud-supply-chain'];
+        const repos = [
+          {
+            name: item.full_name,
+            url: item.html_url,
+            why: String(item.description || `Open-source project for ${cleanTitle}`).slice(0, 180),
+            stars: Number(item.stargazers_count) || 0,
+            language: item.language || null,
+            license: item.license?.spdx_id || null,
+            verified: true,
+          },
+          { ...companion, stars: 0, verified: true },
+        ];
+
+        const articles = [];
+        const homepage = String(item.homepage || '').trim();
+        if (/^https:\/\/[^\s/$.?#].[^\s]*$/i.test(homepage) && homepage !== item.html_url) {
+          articles.push({ title: `${cleanTitle} Official Documentation`, url: homepage });
+        }
+        articles.push({ title: `${item.full_name} Architecture & Security Guide (README)`, url: `${item.html_url}#readme` });
+        if (articles.length < 2) {
+          articles.push(LAYER_FALLBACK_ARTICLE[layer] || LAYER_FALLBACK_ARTICLE['cloud-supply-chain']);
+        }
+
+        const topStars = Number(item.stargazers_count) || 0;
+        const starScore = Math.min(35, Math.round(Math.log10(topStars + 1) * 7.5));
+        const buzzScore = Math.min(30, newsMentions * 8 + Math.round(Math.log10(newsPoints + 1) * 5));
+        const discoveryScore = Math.min(100, starScore + buzzScore + 28);
+
+        discovered.push({
+          id,
+          name,
+          origin: 'open-world-github',
+          aliases: [cleanTitle, item.full_name],
+          layer,
+          difficulty: 'intermediate',
+          trendKeyword: cleanTitle,
+          trendTier: topStars >= 25000 ? 'mid' : 'niche',
+          bridgeUrgency: 82,
+          discoveryScore,
+          signals: {
+            newsMentions,
+            newsPoints,
+            topRepoStars: topStars,
+            sampleStories: matchedStories.slice(0, 2).map(s => ({ title: s.title, url: s.url, source: s.source })),
+          },
+          wikiSummary: String(item.description || '').slice(0, 240),
+          repos,
+          articles: articles.slice(0, 2),
+          prerequisites: [],
+          related: [],
+          discoveredAt: new Date().toISOString(),
+        });
+      }
+    } catch {
+      // keep topic scanning resilient to transient GitHub rate limits
+    }
+  }
+
+  return { discovered, trendingRepos };
+}
+
+/**
+ * Score curated emerging radar seeds PLUS open-world GitHub discovery against live HN/RSS news corpus,
+ * live GitHub stars, and Wikipedia REST summaries — zero hardcoded corpus ceiling.
  */
 export async function discoverTermCandidates({
   existingTerms = [],
   newsItems = [],
   githubToken = '',
   request = fetch,
-  limit = 14,
+  limit = 20,
+  includeOpenWorld = true,
 } = {}) {
   const index = buildExistingTermIndex(existingTerms);
   const uncovered = EMERGING_RADAR_SEEDS.filter(s => !isAlreadyCovered(s, index));
@@ -331,13 +697,15 @@ export async function discoverTermCandidates({
 
   const ghHeaders = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'IT-Security-Atlas-Ingestor/2.0',
+    'User-Agent': 'IT-Security-Atlas-Ingestor/3.0',
     ...(githubToken ? { Authorization: `Bearer ${githubToken}` } : {}),
   };
 
   const discovered = [];
+  const seenIds = new Set();
 
   for (const seed of uncovered.slice(0, limit)) {
+    seenIds.add(seed.id);
     // 1. Live HN & RSS mentions
     const matchedStories = corpus.filter(item =>
       seed.keywords.some(kw => item.haystack.includes(kw.toLowerCase()))
@@ -378,7 +746,7 @@ export async function discoverTermCandidates({
         const wRes = await request(
           `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(seed.wikiSlug)}`,
           {
-            headers: { 'User-Agent': 'IT-Security-Atlas-Ingestor/2.0' },
+            headers: { 'User-Agent': 'IT-Security-Atlas-Ingestor/3.0' },
             signal: AbortSignal.timeout(7000),
           }
         );
@@ -401,9 +769,10 @@ export async function discoverTermCandidates({
     discovered.push({
       id: seed.id,
       name: seed.name,
+      origin: 'curated-radar',
       aliases: seed.aliases,
       layer: seed.layer,
-      difficulty: seed.difficulty,
+      difficulty: seed.difficulty === 'beginner' ? 'foundational' : seed.difficulty,
       trendKeyword: seed.trendKeyword,
       trendTier: seed.trendTier,
       bridgeUrgency: seed.bridgeUrgency,
@@ -423,46 +792,32 @@ export async function discoverTermCandidates({
     });
   }
 
-  // Also mine live GitHub trending security/cloud repositories not yet referenced anywhere in the Atlas
-  const existingRepoUrls = new Set();
-  for (const t of existingTerms) {
-    for (const r of t.repos || []) existingRepoUrls.add(String(r.url || '').toLowerCase());
-  }
-  const trendingRepos = [];
-  try {
-    const q = encodeURIComponent('topic:security stars:>3000 pushed:>2026-06-01');
-    const ghSearch = await request(`https://api.github.com/search/repositories?q=${q}&sort=updated&order=desc&per_page=10`, {
-      headers: ghHeaders,
-      signal: AbortSignal.timeout(9000),
+  // 5. Open-world dynamic GitHub topic mining — removes any hardcoded seed ceiling!
+  let trendingRepos = [];
+  if (includeOpenWorld) {
+    const remainingSlots = Math.max(6, limit - discovered.length);
+    const openWorld = await discoverOpenWorldGitHubCandidates({
+      existingTerms,
+      newsItems,
+      githubToken,
+      request,
+      limit: remainingSlots,
+      seenIds,
     });
-    if (ghSearch.ok) {
-      const sj = await ghSearch.json();
-      for (const item of sj.items || []) {
-        if (!existingRepoUrls.has(String(item.html_url || '').toLowerCase())) {
-          trendingRepos.push({
-            name: item.full_name,
-            url: item.html_url,
-            stars: item.stargazers_count,
-            language: item.language,
-            description: (item.description || '').slice(0, 160),
-            topics: (item.topics || []).slice(0, 5),
-          });
-        }
-      }
-    }
-  } catch {
-    // GitHub trending search is optional best-effort
+    discovered.push(...openWorld.discovered);
+    trendingRepos = openWorld.trendingRepos;
   }
 
   discovered.sort((a, b) => b.discoveryScore - a.discoveryScore || b.signals.topRepoStars - a.signals.topRepoStars);
 
   return {
-    version: 1,
+    version: 2,
     discoveredAt: new Date().toISOString(),
     existingTermCount: existingTerms.length,
     candidateCount: discovered.length,
+    openWorldCount: discovered.filter(c => c.origin === 'open-world-github').length,
     candidates: discovered,
-    trendingSecurityRepos: trendingRepos.slice(0, 8),
+    trendingSecurityRepos: trendingRepos.slice(0, 10),
   };
 }
 
@@ -493,7 +848,9 @@ export function buildTermFromCandidate(candidate, existingTerms = []) {
     tags: [...new Set([candidate.layer, 'auto-ingested', ...(candidate.aliases || []).slice(0, 2).map(a => a.toLowerCase().replace(/\s+/g, '-'))])],
     firstPrinciples: {
       whyItExists: `Solves operational and security bottlenecks in ${candidate.layer} by enforcing tighter isolation, observability, or cryptographic verification than legacy defaults.`,
-      howItWorks: candidate.wikiSummary || `${candidate.name} operates at the ${candidate.layer} boundary to enforce deterministic policies and structured telemetry across workloads.`,
+      howItWorks: (candidate.wikiSummary && candidate.wikiSummary.length >= 45)
+        ? candidate.wikiSummary
+        : `${candidate.name} operates at the ${candidate.layer} boundary to enforce deterministic policies and structured telemetry across workloads.`,
       mentalModel: `[Client / Control Plane] --(Verified Policy / Identity)--> [${candidate.name}] --(Isolated Execution)--> [Protected Resource]`,
       trustBoundary: `The boundary between untrusted workload/user inputs and the ${candidate.name} control or data plane enforcement layer.`,
     },

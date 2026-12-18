@@ -1,41 +1,41 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-18T07:42:46.100Z",
-  "durationMs": 55567,
+  "auditedAt": "2026-12-18T11:17:48.594Z",
+  "durationMs": 64554,
   "passed": true,
   "nodeCoverage": {
-    "linesPct": 94.58,
-    "statementsPct": 94.58,
-    "functionsPct": 91.41,
-    "branchesPct": 69.32
+    "linesPct": 91.05,
+    "statementsPct": 91.05,
+    "functionsPct": 91.11,
+    "branchesPct": 73.8
   },
   "browserCoverage": {
     "js": {
-      "totalBytes": 366055,
-      "usedBytes": 331059,
-      "bytePct": 90.4,
-      "totalFunctions": 1239,
-      "usedFunctions": 659,
-      "functionsPct": 53.2,
+      "totalBytes": 406983,
+      "usedBytes": 369329,
+      "bytePct": 90.7,
+      "totalFunctions": 1292,
+      "usedFunctions": 697,
+      "functionsPct": 53.9,
       "files": [
         {
           "file": "atlas.js",
-          "totalBytes": 366055,
-          "usedBytes": 331059,
-          "bytePct": 90.4,
-          "functionsPct": 53.2
+          "totalBytes": 406983,
+          "usedBytes": 369329,
+          "bytePct": 90.7,
+          "functionsPct": 53.9
         }
       ]
     },
     "css": {
-      "totalBytes": 131340,
-      "usedBytes": 61049,
-      "bytePct": 46.5
+      "totalBytes": 149484,
+      "usedBytes": 68052,
+      "bytePct": 45.5
     }
   },
   "playwright": {
-    "totalChecks": 86,
-    "passedChecks": 86,
+    "totalChecks": 104,
+    "passedChecks": 104,
     "failedChecks": 0,
     "failures": []
   },
@@ -43,42 +43,42 @@
     {
       "name": "static:initial_load_watchdog",
       "passed": true,
-      "detail": "STATIC SNAPSHOT · 140 terms · 0 mastered · GATE PASS"
+      "detail": "STATIC SNAPSHOT · 210 terms · 0 mastered · GATE PASS"
     },
     {
       "name": "static:mode_detection",
       "passed": true,
-      "detail": "Expected \"STATIC SNAPSHOT\", got \"STATIC SNAPSHOT · 140 terms · 0 mastered · GATE PASS\""
+      "detail": "Expected \"STATIC SNAPSHOT\", got \"STATIC SNAPSHOT · 210 terms · 0 mastered · GATE PASS\""
     },
     {
       "name": "static:plugins_tabs_loaded",
       "passed": true,
-      "detail": "9 tabs: Heat & Trends, Dictionary & Glossary, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, Health & Audit, Daily Quest"
+      "detail": "10 tabs: Heat & Trends, Dictionary & Glossary, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, Health & Audit, Daily Quest, Sec Lab"
     },
     {
       "name": "static:desktop_tab_heat_trends",
       "passed": true,
-      "detail": "textLen=46219, overflow=false"
+      "detail": "textLen=65137, overflow=false"
     },
     {
       "name": "static:desktop_tab_dictionary_glossary",
       "passed": true,
-      "detail": "textLen=14798, overflow=false"
+      "detail": "textLen=19928, overflow=false"
     },
     {
       "name": "static:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12670, overflow=false"
+      "detail": "textLen=12796, overflow=false"
     },
     {
       "name": "static:desktop_tab_sec_it_bridge",
       "passed": true,
-      "detail": "textLen=13988, overflow=false"
+      "detail": "textLen=13875, overflow=false"
     },
     {
       "name": "static:desktop_tab_7_layer_map",
       "passed": true,
-      "detail": "textLen=16592, overflow=false"
+      "detail": "textLen=22660, overflow=false"
     },
     {
       "name": "static:desktop_tab_export_sdk",
@@ -93,22 +93,32 @@
     {
       "name": "static:desktop_tab_health_audit",
       "passed": true,
-      "detail": "textLen=10281, overflow=false"
+      "detail": "textLen=14308, overflow=false"
     },
     {
       "name": "static:desktop_tab_daily_quest",
       "passed": true,
-      "detail": "textLen=1160, overflow=false"
+      "detail": "textLen=1070, overflow=false"
+    },
+    {
+      "name": "static:desktop_tab_sec_lab",
+      "passed": true,
+      "detail": "textLen=2204, overflow=false"
+    },
+    {
+      "name": "static:a11y_landmarks_and_buttons",
+      "passed": true,
+      "detail": "{\"hasHeader\":true,\"hasNav\":true,\"hasMain\":true,\"hasFooter\":true,\"h1Count\":1,\"unlabeledBtns\":0}"
     },
     {
       "name": "static:trends_search_ime_safe",
       "passed": true,
-      "detail": "rows=5, focused=true"
+      "detail": "rows=16, focused=true"
     },
     {
       "name": "static:trends_tier_filter",
       "passed": true,
-      "detail": "breakout rows=49"
+      "detail": "breakout rows=48"
     },
     {
       "name": "static:trends_compare_checkbox",
@@ -126,14 +136,19 @@
       "detail": "secOnlyEng=0, engOnlySec=0, dual=2"
     },
     {
+      "name": "static:mastery_visual_feedback_and_xp",
+      "passed": true,
+      "detail": "learningBanner=true, attr=mastered, banner=true, toast=true, pill=\"🔥 0d · ⚡ 30 XP\""
+    },
+    {
       "name": "static:bookmark_and_deeplink_persistence",
       "passed": true,
-      "detail": "watchdog=\"STATIC SNAPSHOT · 140 terms · 1 mastered · GATE PASS\", note=\"Playwright audit note verified\""
+      "detail": "watchdog=\"STATIC SNAPSHOT · 210 terms · 1 mastered · GATE PASS\", note=\"Playwright audit note verified\""
     },
     {
       "name": "static:brief_glossary_mode",
       "passed": true,
-      "detail": "glossary rows=140"
+      "detail": "glossary rows=210"
     },
     {
       "name": "static:news_security_filter",
@@ -156,14 +171,19 @@
       "detail": "feedback rendered=true"
     },
     {
+      "name": "static:sec_lab_all_4_tools",
+      "passed": true,
+      "detail": "jwt=true, ssrf=true, hdr=true, prompt=true"
+    },
+    {
       "name": "static:coverage_watchdog_panel",
       "passed": true,
-      "detail": "kpi cards=4, candidate radar cards=8"
+      "detail": "kpi cards=4, candidate radar cards=20"
     },
     {
       "name": "static:daily_quest_streak_and_xp",
       "passed": true,
-      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 25 XP\""
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 55 XP\""
     },
     {
       "name": "static:daily_quest_srs_review",
@@ -173,7 +193,7 @@
     {
       "name": "static:daily_quest_team_readiness_and_digest",
       "passed": true,
-      "detail": "rings=7, badges=8, digestLen=1637"
+      "detail": "rings=7, badges=8, digestLen=1478"
     },
     {
       "name": "static:export_studio_all_formats",
@@ -183,17 +203,32 @@
     {
       "name": "static:command_palette_search",
       "passed": true,
-      "detail": "visible=true, eBPF hits=3"
+      "detail": "visible=true, eBPF hits=5"
+    },
+    {
+      "name": "static:keyboard_shortcuts_modal",
+      "passed": true,
+      "detail": "visible=true"
     },
     {
       "name": "static:plugin_inspector_modal",
       "passed": true,
-      "detail": "plugin rows=9"
+      "detail": "plugin rows=10"
     },
     {
       "name": "static:theme_toggle",
       "passed": true,
       "detail": "light -> dark"
+    },
+    {
+      "name": "static:desktop_1440_no_overflow",
+      "passed": true,
+      "detail": "scrollW=1440, clientW=1440"
+    },
+    {
+      "name": "static:tablet_768_no_overflow",
+      "passed": true,
+      "detail": "scrollW=768, clientW=768"
     },
     {
       "name": "static:mobile_390_no_overflow_heat_trends",
@@ -241,6 +276,16 @@
       "detail": "scrollW=390, clientW=390"
     },
     {
+      "name": "static:mobile_390_no_overflow_sec_lab",
+      "passed": true,
+      "detail": "scrollW=390, clientW=390"
+    },
+    {
+      "name": "static:mobile_390_dq_hero_zero_overlap",
+      "passed": true,
+      "detail": "checked 3/3 elements: zero overlap"
+    },
+    {
       "name": "static:zero_console_errors",
       "passed": true,
       "detail": "none"
@@ -258,42 +303,42 @@
     {
       "name": "hub:initial_load_watchdog",
       "passed": true,
-      "detail": "LOCAL HUB (SQLite) · 140 terms · 0 mastered · GATE PASS"
+      "detail": "LOCAL HUB (SQLite) · 210 terms · 0 mastered · GATE PASS"
     },
     {
       "name": "hub:mode_detection",
       "passed": true,
-      "detail": "Expected \"LOCAL HUB (SQLite)\", got \"LOCAL HUB (SQLite) · 140 terms · 0 mastered · GATE PASS\""
+      "detail": "Expected \"LOCAL HUB (SQLite)\", got \"LOCAL HUB (SQLite) · 210 terms · 0 mastered · GATE PASS\""
     },
     {
       "name": "hub:plugins_tabs_loaded",
       "passed": true,
-      "detail": "9 tabs: Heat & Trends, Dictionary & Glossary, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, Health & Audit, Daily Quest"
+      "detail": "10 tabs: Heat & Trends, Dictionary & Glossary, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, Health & Audit, Daily Quest, Sec Lab"
     },
     {
       "name": "hub:desktop_tab_heat_trends",
       "passed": true,
-      "detail": "textLen=46219, overflow=false"
+      "detail": "textLen=65137, overflow=false"
     },
     {
       "name": "hub:desktop_tab_dictionary_glossary",
       "passed": true,
-      "detail": "textLen=14798, overflow=false"
+      "detail": "textLen=19928, overflow=false"
     },
     {
       "name": "hub:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12670, overflow=false"
+      "detail": "textLen=12796, overflow=false"
     },
     {
       "name": "hub:desktop_tab_sec_it_bridge",
       "passed": true,
-      "detail": "textLen=13988, overflow=false"
+      "detail": "textLen=13875, overflow=false"
     },
     {
       "name": "hub:desktop_tab_7_layer_map",
       "passed": true,
-      "detail": "textLen=16592, overflow=false"
+      "detail": "textLen=22660, overflow=false"
     },
     {
       "name": "hub:desktop_tab_export_sdk",
@@ -308,22 +353,32 @@
     {
       "name": "hub:desktop_tab_health_audit",
       "passed": true,
-      "detail": "textLen=10281, overflow=false"
+      "detail": "textLen=15761, overflow=false"
     },
     {
       "name": "hub:desktop_tab_daily_quest",
       "passed": true,
-      "detail": "textLen=1160, overflow=false"
+      "detail": "textLen=1070, overflow=false"
+    },
+    {
+      "name": "hub:desktop_tab_sec_lab",
+      "passed": true,
+      "detail": "textLen=2204, overflow=false"
+    },
+    {
+      "name": "hub:a11y_landmarks_and_buttons",
+      "passed": true,
+      "detail": "{\"hasHeader\":true,\"hasNav\":true,\"hasMain\":true,\"hasFooter\":true,\"h1Count\":1,\"unlabeledBtns\":0}"
     },
     {
       "name": "hub:trends_search_ime_safe",
       "passed": true,
-      "detail": "rows=5, focused=true"
+      "detail": "rows=16, focused=true"
     },
     {
       "name": "hub:trends_tier_filter",
       "passed": true,
-      "detail": "breakout rows=49"
+      "detail": "breakout rows=48"
     },
     {
       "name": "hub:trends_compare_checkbox",
@@ -341,14 +396,19 @@
       "detail": "secOnlyEng=0, engOnlySec=0, dual=2"
     },
     {
+      "name": "hub:mastery_visual_feedback_and_xp",
+      "passed": true,
+      "detail": "learningBanner=true, attr=mastered, banner=true, toast=true, pill=\"🔥 0d · ⚡ 30 XP\""
+    },
+    {
       "name": "hub:bookmark_and_deeplink_persistence",
       "passed": true,
-      "detail": "watchdog=\"LOCAL HUB (SQLite) · 140 terms · 1 mastered · GATE PASS\", note=\"Playwright audit note verified\""
+      "detail": "watchdog=\"LOCAL HUB (SQLite) · 210 terms · 1 mastered · GATE PASS\", note=\"Playwright audit note verified\""
     },
     {
       "name": "hub:brief_glossary_mode",
       "passed": true,
-      "detail": "glossary rows=140"
+      "detail": "glossary rows=210"
     },
     {
       "name": "hub:news_security_filter",
@@ -371,14 +431,19 @@
       "detail": "feedback rendered=true"
     },
     {
+      "name": "hub:sec_lab_all_4_tools",
+      "passed": true,
+      "detail": "jwt=true, ssrf=true, hdr=true, prompt=true"
+    },
+    {
       "name": "hub:coverage_watchdog_panel",
       "passed": true,
-      "detail": "kpi cards=4, candidate radar cards=8"
+      "detail": "kpi cards=4, candidate radar cards=20"
     },
     {
       "name": "hub:daily_quest_streak_and_xp",
       "passed": true,
-      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 25 XP\""
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 55 XP\""
     },
     {
       "name": "hub:daily_quest_srs_review",
@@ -388,7 +453,7 @@
     {
       "name": "hub:daily_quest_team_readiness_and_digest",
       "passed": true,
-      "detail": "rings=7, badges=8, digestLen=1637"
+      "detail": "rings=7, badges=8, digestLen=1478"
     },
     {
       "name": "hub:export_studio_all_formats",
@@ -398,17 +463,32 @@
     {
       "name": "hub:command_palette_search",
       "passed": true,
-      "detail": "visible=true, eBPF hits=3"
+      "detail": "visible=true, eBPF hits=5"
+    },
+    {
+      "name": "hub:keyboard_shortcuts_modal",
+      "passed": true,
+      "detail": "visible=true"
     },
     {
       "name": "hub:plugin_inspector_modal",
       "passed": true,
-      "detail": "plugin rows=9"
+      "detail": "plugin rows=10"
     },
     {
       "name": "hub:theme_toggle",
       "passed": true,
       "detail": "light -> dark"
+    },
+    {
+      "name": "hub:desktop_1440_no_overflow",
+      "passed": true,
+      "detail": "scrollW=1440, clientW=1440"
+    },
+    {
+      "name": "hub:tablet_768_no_overflow",
+      "passed": true,
+      "detail": "scrollW=768, clientW=768"
     },
     {
       "name": "hub:mobile_390_no_overflow_heat_trends",
@@ -454,6 +534,16 @@
       "name": "hub:mobile_390_no_overflow_daily_quest",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
+    },
+    {
+      "name": "hub:mobile_390_no_overflow_sec_lab",
+      "passed": true,
+      "detail": "scrollW=390, clientW=390"
+    },
+    {
+      "name": "hub:mobile_390_dq_hero_zero_overlap",
+      "passed": true,
+      "detail": "checked 3/3 elements: zero overlap"
     },
     {
       "name": "hub:zero_console_errors",

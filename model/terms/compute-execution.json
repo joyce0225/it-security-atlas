@@ -281,7 +281,7 @@
       },
       {
         "title": "NIST SP 800-190 Application Container Security Guide",
-        "url": "https://csrc.nist.gov/pubs/sp/800/190/final",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf",
         "source": "NIST"
       }
     ]
@@ -1340,7 +1340,7 @@
     "articles": [
       {
         "title": "NIST SP 800-193 Platform Firmware Resiliency Guidelines",
-        "url": "https://csrc.nist.gov/publications/detail/sp/800-193/final",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-193.pdf",
         "source": "NIST"
       },
       {
@@ -1931,5 +1931,888 @@
         "source": "NVIDIA Docs"
       }
     ]
+  },
+  {
+    "id": "gvisor-kata-sandbox",
+    "name": "gVisor & Kata Containers (User-Space Kernel Sandboxing)",
+    "aliases": [
+      "gVisor",
+      "Kata Containers",
+      "runsc"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "glossary": "Container runtimes that interpose a user-space Go kernel (gVisor) or lightweight hardware VM (Kata) between untrusted workloads and the host Linux kernel.",
+    "trendKeyword": "gVisor",
+    "trendTier": "niche",
+    "bridgeUrgency": 89,
+    "tags": [
+      "containers",
+      "sandboxing",
+      "kernel-isolation"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Standard OCI containers share the host Linux kernel; a single kernel syscall CVE gives full node escape.",
+      "howItWorks": "gVisor intercepts Linux syscalls via ptrace/KVM and implements them in memory-safe Go (Sentry); Kata boots each pod inside a minimal hardware-virtualized microVM.",
+      "mentalModel": "[Untrusted Pod] --(Syscalls)--> [gVisor Sentry / Kata VM] --(Minimal Host Calls)--> [Host Linux Kernel]",
+      "trustBoundary": "The syscall boundary separating untrusted application code from the shared host kernel."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Syscall emulation bugs, overly broad host volume mounts, or privileged RuntimeClass bypasses.",
+      "abuseModes": [
+        "Container escape attempts targeting raw host syscalls blocked by gVisor",
+        "Exploiting hostPath mounts that bypass kernel isolation"
+      ],
+      "telemetry": [
+        "Kubernetes RuntimeClass audit events",
+        "gVisor Sentry syscall denial logs",
+        "Host kernel dmesg/auditd alerts"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Which multi-tenant or AI-code-execution pods enforce RuntimeClass gvisor or kata?",
+        "Are hostPath mounts prohibited on sandboxed pods?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Running untrusted user-submitted code or AI-generated scripts in default runc containers on shared K8s nodes.",
+      "securePattern": "Assign a dedicated Kubernetes RuntimeClass (gvisor or kata) with readOnlyRootFilesystem and zero hostPath mounts.",
+      "hardeningRules": [
+        "Use RuntimeClass gvisor/kata for all untrusted code execution",
+        "Combine with Cilium egress policies to stop lateral pivoting"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: v1\nkind: Pod\nspec:\n  runtimeClassName: gvisor\n  automountServiceAccountToken: false"
+    },
+    "repos": [
+      {
+        "name": "google/gvisor",
+        "url": "https://github.com/google/gvisor",
+        "why": "User-space application kernel for container sandboxing"
+      },
+      {
+        "name": "kata-containers/kata-containers",
+        "url": "https://github.com/kata-containers/kata-containers",
+        "why": "OCI-compatible lightweight VM container runtime"
+      }
+    ],
+    "articles": [
+      {
+        "title": "gVisor Architecture Guide",
+        "url": "https://gvisor.dev/docs/architecture_guide/"
+      },
+      {
+        "title": "Kata Containers Architecture Overview",
+        "url": "https://katacontainers.io/learn/"
+      }
+    ],
+    "prerequisites": [
+      "linux-kernel",
+      "containers-oci",
+      "microvm"
+    ],
+    "related": [
+      "seccomp-apparmor",
+      "linux-sandboxing-bwrap",
+      "kubernetes"
+    ],
+    "confusedWith": [
+      {
+        "termId": "containers-oci",
+        "distinction": "Standard OCI runc shares the host kernel directly; gVisor/Kata insert a user-space kernel or VM barrier."
+      }
+    ]
+  },
+  {
+    "id": "tetragon-falco-runtime",
+    "name": "Tetragon & Falco (eBPF Runtime Security Enforcement)",
+    "aliases": [
+      "Tetragon",
+      "Falco",
+      "eBPF Runtime Enforcement"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "glossary": "Kernel-level runtime security engines using eBPF to detect and synchronously kill malicious container syscalls, file reads, and privilege escalations.",
+    "trendKeyword": "Falco Kubernetes",
+    "trendTier": "niche",
+    "bridgeUrgency": 91,
+    "tags": [
+      "ebpf",
+      "runtime-security",
+      "kubernetes"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Static image scanning misses zero-days and living-off-the-land attacks that happen only after a container starts.",
+      "howItWorks": "Attaches eBPF programs to Linux tracepoints/kprobes/LSM hooks inside the kernel to correlate syscalls with Kubernetes pod identity and optionally send SIGKILL synchronously.",
+      "mentalModel": "[Pod Process] --(execve / open / connect)--> [Kernel eBPF LSM Hook] --(Enforce/SIGKILL + JSON Event)--> [SIEM]",
+      "trustBoundary": "In-kernel enforcement boundary between running workload processes and host OS resources."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Rule blind spots, noisy alert fatigue disabling enforcement, or privileged DaemonSet compromise.",
+      "abuseModes": [
+        "Reading Kubernetes service account tokens or /etc/shadow inside compromised pods",
+        "Spawning reverse shells via curl/python after container boot"
+      ],
+      "telemetry": [
+        "Tetragon TracingPolicy JSON events",
+        "Falco priority alerts enriched with K8s pod/namespace metadata"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are Tetragon TracingPolicies running in enforce (Sigkill) mode on sensitive credential paths?",
+        "Do Falco alerts flow into SIEM with pod owner tags?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Relying solely on build-time CVE scans with zero runtime kernel telemetry in production clusters.",
+      "securePattern": "Deploy Tetragon/Falco DaemonSets with GitOps-managed TracingPolicies blocking unexpected binary execs and credential reads.",
+      "hardeningRules": [
+        "Alert/kill on execve from /tmp or memory-backed memfd",
+        "Block non-authorized processes from reading /var/run/secrets/kubernetes.io"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: cilium.io/v1alpha1\nkind: TracingPolicy\nspec:\n  kprobes:\n    - call: security_file_open\n      syscall: false"
+    },
+    "repos": [
+      {
+        "name": "cilium/tetragon",
+        "url": "https://github.com/cilium/tetragon",
+        "why": "eBPF-based security observability and synchronous runtime enforcement"
+      },
+      {
+        "name": "falcosecurity/falco",
+        "url": "https://github.com/falcosecurity/falco",
+        "why": "CNCF graduated cloud-native runtime threat detection engine"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Cilium Tetragon Documentation",
+        "url": "https://tetragon.io/docs/overview/"
+      },
+      {
+        "title": "Falco Cloud Native Runtime Security Docs",
+        "url": "https://falco.org/docs/"
+      }
+    ],
+    "prerequisites": [
+      "ebpf",
+      "linux-kernel",
+      "kubernetes"
+    ],
+    "related": [
+      "cni-cilium",
+      "edr-xdr",
+      "seccomp-apparmor"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "talos-bottlerocket-os",
+    "name": "Talos Linux & Bottlerocket (Immutable API-Driven OS)",
+    "aliases": [
+      "Talos Linux",
+      "Bottlerocket",
+      "Immutable Container OS"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "intermediate",
+    "glossary": "Minimal, read-only Linux distributions built exclusively for Kubernetes with no SSH, no shell, and mTLS-authenticated API management.",
+    "trendKeyword": "Talos Linux",
+    "trendTier": "niche",
+    "bridgeUrgency": 83,
+    "tags": [
+      "immutable",
+      "linux",
+      "kubernetes"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "General-purpose Linux servers carry shells, package managers, and SSH daemons that expand attack surface and invite configuration drift.",
+      "howItWorks": "Boots a signed squashfs/dm-verity read-only root filesystem managed strictly via gRPC/mTLS APIs; OS upgrades atomically swap A/B partitions.",
+      "mentalModel": "[Operator] --(mTLS gRPC API)--> [Talos/Bottlerocket Read-Only Root (No SSH/Bash)] --> [Kubelet]",
+      "trustBoundary": "The mTLS management API and dm-verity verified boot chain replacing interactive SSH root shells."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Exposed Talos API port (:50000), stolen client admin certificates, or privileged debug containers.",
+      "abuseModes": [
+        "Stolen talosconfig admin certificate granting full cluster control",
+        "Mounting host root via privileged pod on misconfigured RBAC"
+      ],
+      "telemetry": [
+        "Talos/Bottlerocket API audit logs",
+        "TPM2/SecureBoot attestation measurements"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Is the Talos management API restricted to private bastion/VPN CIDRs?",
+        "Are OS updates rolled out via immutable A/B images?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Managing Kubernetes worker nodes with SSH keys, Ansible mutations, and mutable Ubuntu root filesystems.",
+      "securePattern": "Run Kubernetes nodes on Talos or Bottlerocket with SecureBoot/TPM disk encryption and mTLS-scoped API access.",
+      "hardeningRules": [
+        "Disable SSH and interactive shells on container hosts completely",
+        "Enable dm-verity and TPM2-backed disk encryption"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "machine:\n  install:\n    wipe: false\n  features:\n    rbac: true\n    diskQuotaSupport: true"
+    },
+    "repos": [
+      {
+        "name": "siderolabs/talos",
+        "url": "https://github.com/siderolabs/talos",
+        "why": "API-driven, immutable Linux OS designed for Kubernetes"
+      },
+      {
+        "name": "bottlerocket-os/bottlerocket",
+        "url": "https://github.com/bottlerocket-os/bottlerocket",
+        "why": "AWS open-source immutable container host Linux OS"
+      }
+    ],
+    "articles": [
+      {
+        "title": "What is Talos Linux?",
+        "url": "https://www.talos.dev/latest/introduction/what-is-talos/"
+      },
+      {
+        "title": "Bottlerocket Security Features",
+        "url": "https://bottlerocket.dev/"
+      }
+    ],
+    "prerequisites": [
+      "linux-kernel",
+      "kubernetes",
+      "immutable-infrastructure"
+    ],
+    "related": [
+      "firmware-uefi-tpm",
+      "mtls",
+      "containers-oci"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "io-uring-async-syscalls",
+    "name": "Linux io_uring (Zero-Copy Async Syscall Rings)",
+    "aliases": [
+      "io_uring",
+      "Async Ring Buffer"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "glossary": "High-performance Linux asynchronous I/O interface using shared user/kernel ring buffers that can bypass traditional syscall-based security filters.",
+    "trendKeyword": "io_uring",
+    "trendTier": "niche",
+    "bridgeUrgency": 82,
+    "tags": [
+      "linux",
+      "kernel",
+      "performance",
+      "seccomp"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Eliminates per-operation syscall context-switch overhead for high-throughput databases, proxies, and storage engines.",
+      "howItWorks": "User space writes I/O requests into a shared Submission Queue (SQ) memory ring and reads results from a Completion Queue (CQ) without invoking individual open/read/write syscalls.",
+      "mentalModel": "[App] --(Write SQ Ring in Shared RAM)--> [Kernel io_uring Worker] --(Write CQ Ring)--> [App]",
+      "trustBoundary": "Shared memory ring buffer between untrusted user space and kernel execution workers."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Complex kernel async state machines (major source of Linux LPE CVEs) and EDR/seccomp blind spots.",
+      "abuseModes": [
+        "Rootkits using io_uring SQEs to perform file/network I/O invisibly to syscall-hooking EDRs",
+        "Kernel use-after-free privilege escalation exploits via io_uring"
+      ],
+      "telemetry": [
+        "io_uring_setup syscall auditing",
+        "Kernel LSM hooks (security_file_open) rather than raw syscall table hooks"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does our production seccomp profile block io_uring_setup for workloads that do not require it?",
+        "Does our EDR hook LSM functions instead of raw syscalls?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Allowing unrestricted io_uring_setup across multi-tenant containers while relying on syscall-level detection rules.",
+      "securePattern": "Block io_uring syscalls in default container seccomp profiles and enable sysctl kernel.io_uring_disabled=2 where unused.",
+      "hardeningRules": [
+        "Set kernel.io_uring_disabled=2 on general-purpose servers",
+        "Use LSM-based eBPF enforcement (Tetragon) so async kernel operations remain visible"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# Disable io_uring for unprivileged processes\nsysctl -w kernel.io_uring_disabled=2"
+    },
+    "repos": [
+      {
+        "name": "axboe/liburing",
+        "url": "https://github.com/axboe/liburing",
+        "why": "Official C helper library for Linux io_uring"
+      },
+      {
+        "name": "tokio-rs/tokio-uring",
+        "url": "https://github.com/tokio-rs/tokio-uring",
+        "why": "Async Rust runtime integration for io_uring"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Google Security Blog: Learnings from Kernel Vulnerability Research (io_uring)",
+        "url": "https://security.googleblog.com/2023/06/learnings-from-kctf-vrps-42-linux.html"
+      },
+      {
+        "title": "Linux Kernel io_uring Documentation",
+        "url": "https://kernel.dk/io_uring.pdf"
+      }
+    ],
+    "prerequisites": [
+      "linux-kernel",
+      "seccomp-apparmor"
+    ],
+    "related": [
+      "ebpf",
+      "edr-xdr",
+      "tetragon-falco-runtime"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "cgroups-v2-resource-isolation",
+    "name": "Linux cgroups v2 & User Namespaces",
+    "aliases": [
+      "cgroups v2",
+      "User Namespaces",
+      "Rootless Containers"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "intermediate",
+    "glossary": "Linux kernel primitives that enforce hierarchical CPU/memory/PID quotas (cgroups v2) and remap container UID 0 to an unprivileged host UID (user namespaces).",
+    "trendKeyword": "cgroups v2",
+    "trendTier": "niche",
+    "bridgeUrgency": 84,
+    "tags": [
+      "linux",
+      "containers",
+      "isolation"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Prevents noisy-neighbor DoS (fork bombs, OOM exhaustion) and eliminates host-root impact when a container process breaks out.",
+      "howItWorks": "cgroups v2 organizes processes in a single unified tree with memory/CPU/PID controllers; user namespaces translate UID 0 inside a pod to a high unprivileged UID on the host.",
+      "mentalModel": "[Container UID 0] --(UserNS Map)--> [Host UID 100000] | [cgroups v2: CPU/RAM/PID Cap]",
+      "trustBoundary": "Resource accounting and UID privilege mapping boundary between containers and host kernel."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unbounded PID/memory limits causing node OOM DoS, or host UID 0 mapping without user namespaces.",
+      "abuseModes": [
+        "Fork-bombing a shared Kubernetes node lacking pids.max limits",
+        "Exploiting container breakout as real host root when user namespaces are disabled"
+      ],
+      "telemetry": [
+        "Kubelet OOMKill and cgroup throttling metrics",
+        "PodSecurityAdmission violations for hostUsers: true"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are Kubernetes user namespaces (hostUsers: false) enabled for stateless workloads?",
+        "Do all pods define memory limits and pids.max?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Running containers as UID 0 mapped directly to host root with no memory or PID quotas.",
+      "securePattern": "Run non-root images with Kubernetes user namespaces (hostUsers: false) and explicit cgroups v2 CPU/memory/PID limits.",
+      "hardeningRules": [
+        "Enable cgroups v2 across all Linux container nodes",
+        "Enforce runAsNonRoot: true and hostUsers: false via Pod Security Admission"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "spec:\n  hostUsers: false\n  securityContext:\n    runAsNonRoot: true\n    runAsUser: 10001"
+    },
+    "repos": [
+      {
+        "name": "opencontainers/runc",
+        "url": "https://github.com/opencontainers/runc",
+        "why": "Reference OCI runtime implementing cgroups v2 and Linux namespaces"
+      },
+      {
+        "name": "containers/podman",
+        "url": "https://github.com/containers/podman",
+        "why": "Daemonless rootless container engine leveraging user namespaces"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Linux Kernel Control Group v2 Documentation",
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+      },
+      {
+        "title": "Kubernetes User Namespaces for Pods",
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/"
+      }
+    ],
+    "prerequisites": [
+      "linux-kernel",
+      "containers-oci"
+    ],
+    "related": [
+      "kubernetes",
+      "seccomp-apparmor",
+      "linux-sandboxing-bwrap"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "v8-isolates-workers",
+    "name": "V8 Isolates (Multi-Tenant Sub-Millisecond Sandboxes)",
+    "aliases": [
+      "V8 Isolates",
+      "Cloudflare Workers",
+      "workerd"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "intermediate",
+    "glossary": "Lightweight JavaScript/WebAssembly runtime sandboxes sharing one OS process with separate heaps, enabling sub-millisecond cold starts at the edge.",
+    "trendKeyword": "Cloudflare Workers",
+    "trendTier": "mid",
+    "bridgeUrgency": 80,
+    "tags": [
+      "edge",
+      "v8",
+      "serverless",
+      "sandboxing"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Containers and VMs incur tens-to-hundreds of milliseconds of cold-start latency and memory overhead per tenant.",
+      "howItWorks": "The V8 engine allocates isolated garbage-collected heaps and strict Web API capability surfaces inside one process, relying on memory safety, pointer compression, and Spectre mitigations.",
+      "mentalModel": "[HTTP Request] --> [OS Process (workerd)] --> [Tenant A V8 Isolate | Tenant B V8 Isolate] (Zero Shared Heap)",
+      "trustBoundary": "In-process V8 heap & JIT sandbox boundary separating multi-tenant customer scripts."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "V8 JIT compiler memory corruption bugs, Spectre timing side-channels, and misconfigured outbound fetch SSRF.",
+      "abuseModes": [
+        "Exploiting V8 TurboFan JIT vulnerabilities to escape into the host worker process",
+        "Leaking cross-tenant secrets via high-resolution timing side-channels"
+      ],
+      "telemetry": [
+        "Edge worker invocation logs, subrequest destinations, and CPU time anomalies",
+        "Edge worker runtime invocation logs, CPU-time quota breaches, and subrequest egress audit trails"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do multi-tenant isolate runtimes enforce hardware process isolation between untrusted security tiers?",
+        "Are outbound fetch destinations restricted?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Running untrusted third-party JS plugins directly in Node.js vm.runInNewContext (which is NOT a security sandbox!).",
+      "securePattern": "Use hardened isolate runtimes (workerd/Deno/Wasm) wrapped in OS process/seccomp sandboxes with strict outbound allowlists.",
+      "hardeningRules": [
+        "Never treat Node.js node:vm as a security boundary",
+        "Layer OS-level seccomp/microVM isolation around untrusted multi-tenant V8 isolates"
+      ],
+      "snippetLang": "javascript",
+      "snippet": "// Never use Node vm for untrusted code; isolate via workerd/WASI/container boundary\nexport default {\n  async fetch(request, env) {\n    return new Response(\"Isolated execution\");\n  }\n};"
+    },
+    "repos": [
+      {
+        "name": "cloudflare/workerd",
+        "url": "https://github.com/cloudflare/workerd",
+        "why": "Open-source JavaScript/Wasm V8 Isolate runtime powering Cloudflare Workers"
+      },
+      {
+        "name": "denoland/deno",
+        "url": "https://github.com/denoland/deno",
+        "why": "Capability-secure V8 TypeScript/JavaScript runtime"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Cloudflare: How Workers V8 Isolates Work",
+        "url": "https://developers.cloudflare.com/workers/reference/how-workers-works/"
+      },
+      {
+        "title": "V8 Sandbox Architecture Design",
+        "url": "https://v8.dev/blog/sandbox"
+      }
+    ],
+    "prerequisites": [
+      "jvm-v8-runtime",
+      "edge-compute",
+      "serverless-faas"
+    ],
+    "related": [
+      "webassembly",
+      "microvm",
+      "browser-security-model"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "intel-tdx-amd-sev-snp",
+    "name": "Intel TDX & AMD SEV-SNP (Confidential VM Attestation)",
+    "aliases": [
+      "Intel TDX",
+      "AMD SEV-SNP",
+      "Confidential VMs"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "glossary": "CPU hardware extensions that encrypt VM RAM in-flight and produce cryptographic remote attestation quotes proving code integrity even against a malicious cloud hypervisor.",
+    "trendKeyword": "AMD SEV",
+    "trendTier": "niche",
+    "bridgeUrgency": 78,
+    "tags": [
+      "hardware-security",
+      "tee",
+      "confidential-computing"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Standard VMs expose plaintext memory to the host hypervisor and cloud administrator.",
+      "howItWorks": "The CPU memory controller encrypts each VM’s DRAM pages with per-VM hardware keys inaccessible to the host OS, and signs a hardware measurement (MRTD/Launch Digest) verified before releasing decryption keys.",
+      "mentalModel": "[KMS] --(Verify Hardware Quote)--> [CPU TEE (Encrypted RAM)] <--X-- [Untrusted Hypervisor]",
+      "trustBoundary": "CPU silicon package boundary excluding the host hypervisor and physical DRAM from the trusted computing base."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Skipping remote attestation verification, I/O side channels, or microarchitectural/firmware vulnerabilities.",
+      "abuseModes": [
+        "Launching an unattested spoofed VM when KMS releases secrets without verifying hardware quote claims",
+        "Hypervisor-injected interrupt or I/O replay attacks against unhardened guest kernels"
+      ],
+      "telemetry": [
+        "KMS attestation verification logs (MRTD/measurement digest)",
+        "CPU microcode & firmware version inventory"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does our KMS key policy cryptographically verify the TDX/SEV-SNP measurement quote before releasing data keys?",
+        "Is guest disk encrypted with LUKS sealed to the attestation policy?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Checking \"Confidential VM\" in the cloud console without verifying hardware attestation quotes in KMS.",
+      "securePattern": "Gate KMS decryption strictly on verified TDX/SEV-SNP signed attestation tokens matching pinned image digests.",
+      "hardeningRules": [
+        "Always validate attestation quote signatures against Intel/AMD root certs",
+        "Encrypt all guest disks and network traffic with mTLS end-to-end"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Verify attestation quote measurement before KMS key release\npolicy:\n  tee_type: AMD_SEV_SNP\n  require_debug_disabled: true"
+    },
+    "repos": [
+      {
+        "name": "confidential-containers/confidential-containers",
+        "url": "https://github.com/confidential-containers/confidential-containers",
+        "why": "CNCF project integrating TDX/SEV-SNP confidential VMs with Kubernetes"
+      },
+      {
+        "name": "google/go-sev-guest",
+        "url": "https://github.com/google/go-sev-guest",
+        "why": "Go library for verifying AMD SEV-SNP attestation reports"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Google Cloud Confidential Computing Technical Overview",
+        "url": "https://cloud.google.com/security/products/confidential-computing"
+      },
+      {
+        "title": "Confidential Computing Consortium Technical Analysis",
+        "url": "https://confidentialcomputing.io/white-papers-reports/"
+      }
+    ],
+    "prerequisites": [
+      "confidential-computing",
+      "hypervisor",
+      "firmware-uefi-tpm"
+    ],
+    "related": [
+      "gpu-confidential-mig",
+      "kms-secrets-vault",
+      "microvm"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "linux-lsm-landlock",
+    "name": "Landlock LSM (Unprivileged Linux Self-Sandboxing)",
+    "aliases": [
+      "Landlock",
+      "Linux Security Modules"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "glossary": "A Linux Security Module allowing any unprivileged application to irreversibly restrict its own future filesystem and TCP network access without root.",
+    "trendKeyword": "Landlock Linux",
+    "trendTier": "niche",
+    "bridgeUrgency": 79,
+    "tags": [
+      "linux",
+      "lsm",
+      "sandboxing"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Traditional MAC systems (SELinux/AppArmor) require root privileges and central ops policies; apps could not easily drop their own file/network access after startup.",
+      "howItWorks": "After loading config/certs, a process calls landlock_create_ruleset() and landlock_restrict_self() to lock itself and all child processes into an explicit allowlist of paths and TCP ports.",
+      "mentalModel": "[Process Startup (Read Config)] --> [landlock_restrict_self()] --> [Locked Sandbox: Only /var/data + TCP 443]",
+      "trustBoundary": "Irreversible kernel-enforced capability reduction boundary inside a running process tree."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Forgetting to drop open file descriptors before locking, or omitting PR_SET_NO_NEW_PRIVS.",
+      "abuseModes": [
+        "Post-RCE attacker attempting to read ~/.ssh or pivot laterally inside a parser worker—blocked by Landlock",
+        "Bypassing incomplete Landlock rulesets via pre-opened inherited file descriptors or unsupported ABI syscalls"
+      ],
+      "telemetry": [
+        "Kernel LSM audit denials for Landlock-restricted processes",
+        "Linux auditd EACCES/LSM denial records and eBPF LSM hook telemetry (Tetragon/Falco)"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Can our parsers, build workers, and AI agent runners self-sandbox with Landlock before handling untrusted input?",
+        "Which Landlock ABI version is checked at startup and does the process fail closed on older kernels?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Giving a PDF parser or webhook worker read access to the entire container filesystem and environment.",
+      "securePattern": "Apply Landlock rulesets right after startup to allow read/write only on the exact scratch directory needed.",
+      "hardeningRules": [
+        "Call prctl(PR_SET_NO_NEW_PRIVS, 1) before activating Landlock",
+        "Combine Landlock filesystem rules with seccomp syscall filtering"
+      ],
+      "snippetLang": "rust",
+      "snippet": "// Restrict process in Rust/Go using Landlock before parsing untrusted bytes\nRuleset::default().handle_access(AccessFs::from_all(ABI::V4))?.restrict_self()?;"
+    },
+    "repos": [
+      {
+        "name": "landlock-lsm/rust-landlock",
+        "url": "https://github.com/landlock-lsm/rust-landlock",
+        "why": "Official Rust bindings for Linux Landlock LSM"
+      },
+      {
+        "name": "landlock-lsm/go-landlock",
+        "url": "https://github.com/landlock-lsm/go-landlock",
+        "why": "Official Go library for self-sandboxing with Landlock"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Linux Kernel Landlock LSM Documentation",
+        "url": "https://docs.kernel.org/userspace-api/landlock.html"
+      },
+      {
+        "title": "Landlock Official Site & Compatibility Matrix",
+        "url": "https://landlock.io/"
+      }
+    ],
+    "prerequisites": [
+      "linux-kernel",
+      "seccomp-apparmor"
+    ],
+    "related": [
+      "linux-sandboxing-bwrap",
+      "memory-safety-rust",
+      "containers-oci"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "ebpf-xdp-packet-filtering",
+    "name": "eBPF XDP (Wire-Speed NIC Driver Packet Filtering)",
+    "aliases": [
+      "XDP",
+      "eXpress Data Path"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "glossary": "High-speed Linux packet processing hook that executes verified eBPF programs directly inside the NIC driver before the kernel allocates sk_buff memory.",
+    "trendKeyword": "eBPF XDP",
+    "trendTier": "niche",
+    "bridgeUrgency": 77,
+    "tags": [
+      "ebpf",
+      "networking",
+      "ddos",
+      "linux"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Volumetric DDoS floods exhaust CPU and RAM inside the Linux TCP/IP stack before iptables or user-space firewalls can even inspect packets.",
+      "howItWorks": "Runs verifier-checked eBPF bytecode on raw RX ring frames returning XDP_DROP, XDP_PASS, or XDP_TX at tens of millions of packets per second per core.",
+      "mentalModel": "[NIC RX Ring] --> [eBPF XDP Hook (Drop 20Mpps!)] --(Clean Traffic)--> [Linux TCP/IP Stack]",
+      "trustBoundary": "Pre-TCP/IP packet ingress boundary protecting host kernel memory from volumetric floods."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Misconfigured XDP drop maps causing self-inflicted outages, or privileged CAP_BPF abuse.",
+      "abuseModes": [
+        "Volumetric SYN/UDP amplification floods dropped cleanly at NIC driver level",
+        "Malicious CAP_BPF rootkit hiding C2 packets via XDP hook"
+      ],
+      "telemetry": [
+        "bpftool prog list / XDP drop counters exported to Prometheus",
+        "XDP_DROP / XDP_PASS per-CPU map counters exported to Prometheus alongside NIC driver ring drops"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are eBPF/XDP programs inventoried and restricted to CAP_BPF infrastructure DaemonSets?",
+        "Do we monitor XDP_DROP spikes?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Attempting to mitigate multi-million-pps volumetric floods solely with legacy iptables rules on edge hosts.",
+      "securePattern": "Use XDP-accelerated load balancers/firewalls (Cilium/Katran) backed by upstream Anycast DDoS scrubbing.",
+      "hardeningRules": [
+        "Monitor all loaded BPF programs via auditd bpf() syscall logs",
+        "Keep XDP BPF maps tightly pinned and access-controlled"
+      ],
+      "snippetLang": "c",
+      "snippet": "SEC(\"xdp\")\nint drop_syn_flood(struct xdp_md *ctx) {\n  // Drop malformed or blocklisted L3/L4 frames before sk_buff allocation\n  return XDP_PASS;\n}"
+    },
+    "repos": [
+      {
+        "name": "facebookincubator/katran",
+        "url": "https://github.com/facebookincubator/katran",
+        "why": "Meta open-source high-performance Layer 4 XDP load balancer"
+      },
+      {
+        "name": "xdp-project/xdp-tools",
+        "url": "https://github.com/xdp-project/xdp-tools",
+        "why": "Reference utilities and libraries for eBPF XDP"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Cloudflare: How to Drop 10 Million Packets per Second with XDP",
+        "url": "https://blog.cloudflare.com/how-to-drop-10-million-packets/"
+      },
+      {
+        "title": "Cilium eBPF & XDP Reference Guide",
+        "url": "https://docs.cilium.io/en/stable/network/ebpf/"
+      }
+    ],
+    "prerequisites": [
+      "ebpf",
+      "linux-kernel",
+      "cdn-ddos"
+    ],
+    "related": [
+      "cni-cilium",
+      "bgp-anycast",
+      "tetragon-falco-runtime"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "kubernetes-kubelet-cri",
+    "name": "Container Runtime Interface (containerd / CRI-O)",
+    "aliases": [
+      "CRI",
+      "containerd",
+      "CRI-O"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "intermediate",
+    "glossary": "Standardized gRPC plugin interface connecting Kubernetes kubelet to OCI container runtimes like containerd and CRI-O.",
+    "trendKeyword": "containerd",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "kubernetes",
+      "containers",
+      "runtime"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Decouples Kubernetes node orchestration from monolithic container daemons (replacing dockershim) for smaller attack surface and cleaner OCI lifecycle.",
+      "howItWorks": "kubelet calls containerd/CRI-O over a local Unix socket (/run/containerd/containerd.sock) to pull OCI images, configure namespaces, and spawn runc/gVisor shims.",
+      "mentalModel": "[kubelet] --(Unix Socket CRI gRPC)--> [containerd / CRI-O] --> [runc / gVisor Shim] --> [Pod]",
+      "trustBoundary": "The local CRI Unix socket (/run/containerd/containerd.sock) which grants full node-level container execution."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Mounting containerd.sock into pods, exposed kubelet port 10250 without auth, or unverified image pulls.",
+      "abuseModes": [
+        "Host takeover via mounting /run/containerd/containerd.sock inside a CI runner pod",
+        "Unauthenticated kubelet /run API exploitation when anonymous-auth is enabled"
+      ],
+      "telemetry": [
+        "kubelet audit logs, containerd image pull & shim spawn events",
+        "Container Runtime Interface structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Is mounting /run/containerd/containerd.sock blocked by admission policy?",
+        "Is kubelet anonymous-auth=false enforced on all nodes?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Mounting the host containerd or Docker socket into Jenkins/GitLab build pods to build container images.",
+      "securePattern": "Block runtime socket mounts via Kyverno/OPA and use rootless BuildKit/Kaniko for in-cluster builds.",
+      "hardeningRules": [
+        "Set kubelet authentication.anonymous.enabled=false and authorization.mode=Webhook",
+        "Verify image signatures before containerd unpacks layers"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: kubelet.config.k8s.io/v1beta1\nkind: KubeletConfiguration\nauthentication:\n  anonymous:\n    enabled: false\nauthorization:\n  mode: Webhook"
+    },
+    "repos": [
+      {
+        "name": "containerd/containerd",
+        "url": "https://github.com/containerd/containerd",
+        "why": "CNCF graduated industry-standard OCI container runtime"
+      },
+      {
+        "name": "cri-o/cri-o",
+        "url": "https://github.com/cri-o/cri-o",
+        "why": "Lightweight Kubernetes-focused CRI container runtime"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Kubernetes Container Runtime Interface (CRI) Docs",
+        "url": "https://kubernetes.io/docs/concepts/architecture/cri/"
+      },
+      {
+        "title": "containerd Architecture Overview",
+        "url": "https://containerd.io/docs/"
+      }
+    ],
+    "prerequisites": [
+      "containers-oci",
+      "kubernetes",
+      "linux-kernel"
+    ],
+    "related": [
+      "gvisor-kata-sandbox",
+      "buildkit-layer-caching",
+      "sigstore"
+    ],
+    "confusedWith": []
   }
 ]

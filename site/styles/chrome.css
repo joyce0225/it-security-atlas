@@ -345,3 +345,89 @@ button, input, select { font-family: inherit; }
   background: var(--surface-2);
   color: var(--accent-from);
 }
+
+@media (max-width: 820px) {
+  .atlas-topbar {
+    position: relative;
+  }
+  .atlas-topbar-inner {
+    width: calc(100% - 24px);
+    gap: 8px;
+    padding: 10px 0 8px;
+  }
+  .atlas-tabs {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    gap: 4px;
+  }
+  .atlas-tabs::-webkit-scrollbar { display: none; }
+  .atlas-tab {
+    flex-shrink: 0;
+    background: var(--surface);
+    border-color: var(--surface-border);
+  }
+  .atlas-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .atlas-hero-strip, .atlas-main, .atlas-footer-inner {
+    width: calc(100% - 24px);
+  }
+  .atlas-hero-strip {
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .atlas-hero-strip h1 { font-size: 17px; }
+}
+
+/* Global Toast & Keyboard Shortcut Cheat-Sheet */
+.atlas-toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 95;
+  max-width: min(440px, calc(100vw - 28px));
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  animation: atlasPopIn 220ms var(--ease-spring) both;
+}
+.atlas-toast.tone-mastered {
+  background: linear-gradient(135deg, #059669, #047857);
+  border-color: rgba(167, 243, 208, 0.5);
+}
+.atlas-toast.tone-learning {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: rgba(191, 219, 254, 0.5);
+}
+@media (max-width: 600px) {
+  .atlas-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    text-align: center;
+  }
+}
+.atlas-shortcut-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  font-size: 13px;
+  color: var(--text);
+}
+.atlas-shortcut-row strong { color: var(--text-strong); }

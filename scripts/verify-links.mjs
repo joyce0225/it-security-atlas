@@ -80,13 +80,14 @@ async function main() {
           headers: { 'User-Agent': 'Mozilla/5.0' },
           signal: AbortSignal.timeout(10000),
         });
-        if (res.status === 405 || res.status === 403) {
+        if (res.status === 405 || res.status === 403 || res.status === 404) {
           res = await fetch(entry.url, {
             method: 'GET',
             redirect: 'follow',
             headers: { 'User-Agent': 'Mozilla/5.0' },
-            signal: AbortSignal.timeout(10000),
+            signal: AbortSignal.timeout(12000),
           });
+          res.body?.cancel?.().catch(() => {});
         }
         if (res.status === 404 || res.status === 410) {
           brokenArticles.push({ ...entry, status: res.status });

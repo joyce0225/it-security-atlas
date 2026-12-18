@@ -93,6 +93,7 @@ async function main() {
       ['verify:plugins', 'node', ['scripts/verify-plugins.mjs']],
       ['test:gate', 'node', ['scripts/deterministic-gate.mjs']],
       ['audit:coverage', 'node', ['scripts/audit-coverage.mjs']],
+      ['audit:self', 'node', ['scripts/self-improve-audit.mjs']],
       ['build:site:final', 'node', ['site/build.mjs']],
     ];
 

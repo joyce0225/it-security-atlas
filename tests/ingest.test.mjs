@@ -69,27 +69,27 @@ test('discoverTermCandidates mines news buzz, GitHub metadata, and Wikipedia sum
   const report = await discoverTermCandidates({
     existingTerms: [{ id: 'kubernetes', name: 'Kubernetes', aliases: [] }],
     newsItems: [
-      { title: 'Deep dive into GraphRAG and Tetragon eBPF security', summary: 'GraphRAG production lessons', url: 'https://example.com/1', source: 'HN', points: 250 },
+      { title: 'Deep dive into Garak LLM vulnerability scanner and eBPF security', summary: 'Garak production lessons', url: 'https://example.com/1', source: 'HN', points: 250 },
     ],
     request: mockRequest,
     limit: 3,
+    includeOpenWorld: false,
   });
 
   assert.equal(report.candidateCount, 3);
-  assert.equal(report.trendingSecurityRepos.length, 1);
   assert.ok(report.candidates[0].discoveryScore >= report.candidates[1].discoveryScore);
   assert.ok(report.candidates[0].repos.length >= 1);
 });
 
 test('buildTermFromCandidate and promoteCandidateToModel produce schema-valid terms and write atomically', async () => {
   const model = await loadModel();
-  const seed = EMERGING_RADAR_SEEDS.find(s => s.id === 'graphrag-knowledge-retrieval');
+  const seed = EMERGING_RADAR_SEEDS.find(s => s.id === 'garak-llm-scanner');
   const candidate = {
     ...seed,
-    wikiSummary: 'GraphRAG combines structured entity knowledge graphs with vector retrieval to improve multi-hop reasoning.',
+    wikiSummary: 'Garak and PyRIT automate adversarial red-team probing of LLMs to uncover prompt injection, jailbreak, and data-exfiltration vulnerabilities.',
     repos: [
-      { name: 'microsoft/graphrag', url: 'https://github.com/microsoft/graphrag', why: 'Official GraphRAG framework' },
-      { name: 'neo4j/neo4j-graphrag-python', url: 'https://github.com/neo4j/neo4j-graphrag-python', why: 'Neo4j GraphRAG library' },
+      { name: 'NVIDIA/garak', url: 'https://github.com/NVIDIA/garak', why: 'Official NVIDIA Garak LLM vulnerability scanner' },
+      { name: 'Azure/PyRIT', url: 'https://github.com/Azure/PyRIT', why: 'Microsoft Python Risk Identification Tool for Generative AI' },
     ],
     articles: seed.seedArticles,
   };
@@ -106,7 +106,7 @@ test('buildTermFromCandidate and promoteCandidateToModel produce schema-valid te
     await fs.writeFile(path.join(termsDir, 'ai-agents.json'), '[]\n', 'utf8');
 
     const promoted = await promoteCandidateToModel(candidate, { repoRoot: tmpRepo, existingTerms: model.terms });
-    assert.equal(promoted.term.id, 'graphrag-knowledge-retrieval');
+    assert.equal(promoted.term.id, 'garak-llm-scanner');
     const written = JSON.parse(await fs.readFile(path.join(termsDir, 'ai-agents.json'), 'utf8'));
     assert.equal(written.length, 1);
 

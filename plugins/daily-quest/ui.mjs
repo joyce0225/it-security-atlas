@@ -377,10 +377,12 @@ export function activate(ctx) {
                 <div class="dq-sync-bar">
                   <div>
                     <strong>Portable Progress Backup (Zero Lock-In):</strong>
-                    <span class="dq-muted">Export your Streak, XP &amp; Spaced-Repetition JSON to transfer across devices (Local Hub syncs automatically to SQLite).</span>
+                    <span class="dq-muted">Export or restore your Streak, XP &amp; Spaced-Repetition JSON across devices (Local Hub syncs automatically to SQLite).</span>
                   </div>
-                  <div class="dq-sync-btns">
+                  <div class="dq-sync-btns" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                     <button class="dq-btn" data-export-progress="1">⬇ Copy Sync Code</button>
+                    <input class="dq-import-input" data-import-input placeholder="Paste Sync JSON..." aria-label="Paste Sync Code JSON" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--surface-border);background:var(--bg-solid);color:var(--text);font-size:12px;width:190px;" />
+                    <button class="dq-btn" data-import-progress="1">⬆ Restore</button>
                   </div>
                 </div>
               </section>
@@ -484,6 +486,41 @@ export function activate(ctx) {
             // ignore
           }
           copiedToast = '✓ Portable Streak & XP Sync JSON copied to clipboard!';
+          render();
+        });
+
+        container.querySelector('[data-import-progress]')?.addEventListener('click', () => {
+          const raw = container.querySelector('[data-import-input]')?.value?.trim() || '';
+          if (!raw) {
+            copiedToast = 'Paste a previously copied Sync JSON first.';
+            render();
+            return;
+          }
+          try {
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              throw new Error('Sync payload must be a JSON object');
+            }
+            const base = createDefaultProgress();
+            const restored = {
+              ...base,
+              xp: Math.max(0, Math.min(1000000, Number(parsed.xp) || 0)),
+              streak: Math.max(0, Math.min(3650, Number(parsed.streak) || 0)),
+              bestStreak: Math.max(0, Math.min(3650, Number(parsed.bestStreak) || 0)),
+              streakFreezes: Math.max(0, Math.min(5, Number(parsed.streakFreezes) || 1)),
+              lastCompletedDate: typeof parsed.lastCompletedDate === 'string' ? parsed.lastCompletedDate.slice(0, 10) : null,
+              completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays.filter(d => typeof d === 'string').slice(-365) : [],
+              todayDate: typeof parsed.todayDate === 'string' ? parsed.todayDate.slice(0, 10) : null,
+              todayXp: Math.max(0, Math.min(50000, Number(parsed.todayXp) || 0)),
+              srs: parsed.srs && typeof parsed.srs === 'object' && !Array.isArray(parsed.srs)
+                ? Object.fromEntries(Object.entries(parsed.srs).filter(([k]) => !['__proto__', 'constructor', 'prototype'].includes(k)))
+                : {},
+            };
+            persistProgress(restored);
+            copiedToast = `✓ Restored ${restored.streak}-day streak & ${restored.xp} XP!`;
+          } catch (err) {
+            copiedToast = `✗ Invalid Sync JSON: ${err.message}`;
+          }
           render();
         });
 

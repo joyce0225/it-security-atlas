@@ -134,25 +134,53 @@ function normalizeToSelf100(points) {
 }
 
 /**
- * Sync live Google Trends for all terms (or only missing terms when `missingOnly: true`)
- * using 3-tier anchor bridging. Gracefully preserves existing cached records on rate limits.
+ * Sync live Google Trends using 3-tier anchor bridging with scalable staleness prioritization:
+ *   - Priority 1: missing terms (never fetched or incomplete timeline)
+ *   - Priority 2: stale terms whose `fetchedAt` is older than `staleHours` (oldest first)
+ *   - Capped at `maxTermsPerRun` (e.g. 80 terms = 20 batches) so 500–1,000+ term catalogs never hit IP 429 walls.
  */
 export async function syncAllGoogleTrends(terms, {
   existingTrends = {},
   existingCalibration = null,
   missingOnly = false,
+  staleHours = 0,
+  maxTermsPerRun = 0,
   request = fetch,
   delayMs = 1100,
   retryBaseMs = 3500,
   onProgress = null,
 } = {}) {
   const results = { ...existingTrends };
-  const targetTerms = missingOnly
-    ? terms.filter(t => {
-        const cur = results[t.id];
-        return !(cur && Array.isArray(cur.timeline) && cur.timeline.length >= 20 && cur.source === 'google-trends-live');
-      })
-    : terms;
+  const nowMs = Date.now();
+  const staleThresholdMs = staleHours > 0 ? staleHours * 3600_000 : 0;
+
+  const isLiveValid = cur => Boolean(cur && Array.isArray(cur.timeline) && cur.timeline.length >= 20 && cur.source === 'google-trends-live');
+
+  let candidates;
+  if (missingOnly) {
+    candidates = terms.filter(t => !isLiveValid(results[t.id]));
+  } else if (staleThresholdMs > 0) {
+    const missing = [];
+    const stale = [];
+    for (const t of terms) {
+      const cur = results[t.id];
+      if (!isLiveValid(cur)) {
+        missing.push(t);
+      } else {
+        const ageMs = cur.fetchedAt ? (nowMs - Date.parse(cur.fetchedAt)) : Infinity;
+        if (!Number.isFinite(ageMs) || ageMs >= staleThresholdMs) {
+          stale.push({ term: t, ageMs: Number.isFinite(ageMs) ? ageMs : Infinity });
+        }
+      }
+    }
+    stale.sort((a, b) => b.ageMs - a.ageMs);
+    candidates = [...missing, ...stale.map(s => s.term)];
+  } else {
+    candidates = [...terms];
+  }
+
+  const targetTerms = maxTermsPerRun > 0 ? candidates.slice(0, maxTermsPerRun) : candidates;
+  const cacheReused = terms.length - targetTerms.length;
 
   const ANCHOR_HIGH = 'Kubernetes';
   const ANCHOR_MID = 'Zero Trust';
@@ -162,13 +190,15 @@ export async function syncAllGoogleTrends(terms, {
   let nicheToMidRatio = existingCalibration?.nicheToMidRatio || 0.14;
 
   if (targetTerms.length === 0) {
-    const totalLive = terms.filter(t => results[t.id]?.source === 'google-trends-live' && results[t.id]?.timeline?.length >= 20).length;
+    const totalLive = terms.filter(t => isLiveValid(results[t.id])).length;
     return {
       trends: results,
       stats: {
         total: terms.length,
         fetchedLive: totalLive,
         newlyFetched: 0,
+        cacheReused,
+        staleRemaining: 0,
         failed: 0,
         missingOnly,
         calibration: {
@@ -184,8 +214,8 @@ export async function syncAllGoogleTrends(terms, {
 
   const session = await createGoogleTrendsSession(request);
 
-  // Step 1: Calibrate tier bridges unless reusing fresh calibration during missing-only backfill
-  if (!missingOnly || !existingCalibration?.midToHighRatio) {
+  // Step 1: Calibrate tier bridges unless reusing fresh calibration during partial backfill/rolling pass
+  if ((!missingOnly && staleThresholdMs === 0) || !existingCalibration?.midToHighRatio) {
     const cal1 = await fetchMultilineBatch(session, [ANCHOR_HIGH, ANCHOR_MID], { retryBaseMs });
     if (cal1.ok) {
       const hMean = Math.max(1, meanComplete(cal1.seriesByKeyword[ANCHOR_HIGH]));
@@ -292,6 +322,8 @@ export async function syncAllGoogleTrends(terms, {
       total: terms.length,
       fetchedLive: totalLive,
       newlyFetched: fetchedCount,
+      cacheReused,
+      staleRemaining: Math.max(0, candidates.length - targetTerms.length),
       failed: failedCount,
       missingOnly,
       circuitBroken,

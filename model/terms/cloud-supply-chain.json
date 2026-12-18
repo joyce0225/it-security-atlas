@@ -1963,5 +1963,891 @@
         "source": "AWS Docs"
       }
     ]
+  },
+  {
+    "id": "crossplane-control-planes",
+    "name": "Crossplane (Kubernetes-Native Cloud Control Planes)",
+    "aliases": [
+      "Crossplane",
+      "Kubernetes IaC",
+      "XRD"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "advanced",
+    "glossary": "CNCF framework extending Kubernetes CRDs so platform teams expose secure-by-default cloud resources (RDS, S3, IAM) with continuous drift reconciliation.",
+    "trendKeyword": "Crossplane",
+    "trendTier": "niche",
+    "bridgeUrgency": 82,
+    "tags": [
+      "kubernetes",
+      "iac",
+      "idp",
+      "gitops"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Periodic Terraform runs leave drift between runs and force product engineers to wire low-level cloud security policies manually.",
+      "howItWorks": "Platform engineers compose golden cloud templates (Compositions/XRDs); Crossplane controllers continuously reconcile Kubernetes custom resources against live AWS/GCP/Azure APIs.",
+      "mentalModel": "[Dev Commits Simple Claim YAML] --> [Crossplane Composition (Hardened Defaults)] --(Continuous Reconcile)--> [Cloud API]",
+      "trustBoundary": "The Crossplane Provider cloud IAM role—compromising cluster RBAC over Crossplane CRDs grants cloud provisioning power."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overly broad ClusterAdmin IAM on Crossplane providers, or letting developers create raw Managed Resources bypassing golden Compositions.",
+      "abuseModes": [
+        "Privilege escalation by creating a raw AWS IAMRole Managed Resource when RBAC fails to restrict developers to golden Claims",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Crossplane enforcement boundaries"
+      ],
+      "telemetry": [
+        "Kubernetes API audit logs for Crossplane Claims/Compositions and CloudTrail events from Crossplane Provider roles",
+        "Crossplane structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are developers restricted strictly to golden Claims rather than raw cloud Managed Resources?",
+        "Are Provider cloud roles scoped per environment?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Giving a single Crossplane AWS provider AdministratorAccess across all production accounts.",
+      "securePattern": "Scope Crossplane ProviderConfigs per account/environment with permission boundaries and restrict developers via RBAC to curated golden Claims.",
+      "hardeningRules": [
+        "Isolate Crossplane management clusters from untrusted application workloads",
+        "Enforce Kyverno/OPA policies on Crossplane Claims before reconciliation"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: platform.example.org/v1alpha1\nkind: SecurePostgres\nmetadata:\n  name: billing-db\nspec:\n  encryption: kms\n  publicAccess: false"
+    },
+    "repos": [
+      {
+        "name": "crossplane/crossplane",
+        "url": "https://github.com/crossplane/crossplane",
+        "why": "CNCF open-source Kubernetes-native control plane framework"
+      },
+      {
+        "name": "opentofu/opentofu",
+        "url": "https://github.com/opentofu/opentofu",
+        "why": "Linux Foundation open-source declarative IaC engine"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Crossplane Concepts Documentation",
+        "url": "https://docs.crossplane.io/latest/"
+      },
+      {
+        "title": "Crossplane Architecture Overview",
+        "url": "https://www.crossplane.io/"
+      }
+    ],
+    "prerequisites": [
+      "kubernetes",
+      "iac-terraform",
+      "gitops"
+    ],
+    "related": [
+      "platform-engineering-idp",
+      "terraform-drift-detection",
+      "policy-as-code-opa"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "nix-nixos-reproducible",
+    "name": "Nix & NixOS (Content-Addressed Reproducible Builds)",
+    "aliases": [
+      "Nix",
+      "NixOS",
+      "Nix Flakes"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "advanced",
+    "glossary": "Purely functional package manager and Linux OS that hashes every build input (compilers, libs, flags) into immutable store paths for bit-for-bit reproducible environments.",
+    "trendKeyword": "NixOS",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "reproducible",
+      "supply-chain",
+      "linux"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Mutable package managers (apt/pip/npm) produce subtly different binaries across machines and make supply-chain tampering hard to verify.",
+      "howItWorks": "Evaluates declarative Nix expressions inside isolated build sandboxes (no network access!) outputting immutable /nix/store/<sha256>-name trees pinned via flake.lock.",
+      "mentalModel": "[flake.nix + flake.lock (Pinned SHA-256)] --> [Offline Build Sandbox] --> [/nix/store/<hash>-artifact]",
+      "trustBoundary": "Binary cache signing keys (substituters) and flake.lock dependency provenance."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Trusting unverified third-party binary caches (Cachix/substituters), or disabling the Nix build sandbox.",
+      "abuseModes": [
+        "Supply-chain poisoning via a compromised third-party binary substituter cache when trusted-public-keys is misconfigured",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Nix & NixOS enforcement boundaries"
+      ],
+      "telemetry": [
+        "flake.lock diff audits in CI and binary-cache signature verification checks",
+        "Nix & NixOS structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Is sandbox = true enforced on all Nix builders?",
+        "Which binary cache public keys are trusted in nix.conf?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Adding untrusted community binary caches to trusted-substituters on production build runners.",
+      "securePattern": "Pin every input in flake.lock, enforce sandbox = true, and sign internal binary caches with dedicated KMS/HSM keys.",
+      "hardeningRules": [
+        "Enforce sandbox = true and restrict trusted-users to dedicated CI builders",
+        "Audit flake.lock updates via PR review and OSV vulnerability checks"
+      ],
+      "snippetLang": "ini",
+      "snippet": "# /etc/nix/nix.conf\nsandbox = true\nrequire-sigs = true\ntrusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    },
+    "repos": [
+      {
+        "name": "NixOS/nix",
+        "url": "https://github.com/NixOS/nix",
+        "why": "Purely functional content-addressed package manager"
+      },
+      {
+        "name": "NixOS/nixpkgs",
+        "url": "https://github.com/NixOS/nixpkgs",
+        "why": "Largest declarative reproducible package collection"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Nix Reference Manual",
+        "url": "https://nix.dev/manual/nix/latest/"
+      },
+      {
+        "title": "NixOS Learning & Reproducible Infrastructure",
+        "url": "https://nixos.org/learn/"
+      }
+    ],
+    "prerequisites": [
+      "reproducible-builds",
+      "package-supply-chain",
+      "immutable-infrastructure"
+    ],
+    "related": [
+      "slsa",
+      "sbom",
+      "buildkit-layer-caching"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "karpenter-node-autoscaling",
+    "name": "Karpenter (Just-in-Time Kubernetes Node Provisioning)",
+    "aliases": [
+      "Karpenter",
+      "JIT Node Provisioning"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "glossary": "High-speed Kubernetes node autoscaler that provisions right-sized ephemeral compute nodes in seconds and continuously expires old nodes to enforce OS patching.",
+    "trendKeyword": "Karpenter",
+    "trendTier": "mid",
+    "bridgeUrgency": 81,
+    "tags": [
+      "kubernetes",
+      "autoscaling",
+      "patching",
+      "finops"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Long-lived static node groups accumulate drift, delay OS kernel patching, and waste cloud spend.",
+      "howItWorks": "Watches unschedulable pods directly, launches optimal EC2/cloud instances with pinned AMIs/IMDSv2 settings via EC2NodeClass, and rotates nodes automatically via expireAfter TTLs.",
+      "mentalModel": "[Pending Pod] --> [Karpenter NodePool (expireAfter: 72h + IMDSv2)] --> [Fresh Ephemeral Node]",
+      "trustBoundary": "Karpenter controller cloud IAM role (ec2:RunInstances + iam:PassRole) and NodePool AMI/userData templates."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unconstrained iam:PassRole allowing Karpenter to launch instances with admin roles, or unpinned AMI selectors pulling arbitrary images.",
+      "abuseModes": [
+        "Cloud privilege escalation if an attacker with K8s CRD write access modifies EC2NodeClass userData or instanceProfile",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Karpenter enforcement boundaries"
+      ],
+      "telemetry": [
+        "Karpenter node launch/expiration events and CloudTrail RunInstances audit logs",
+        "Karpenter structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do EC2NodeClasses enforce IMDSv2 hop-limit=1 and expireAfter <= 7d for automatic kernel patching?",
+        "Is Karpenter iam:PassRole scoped to one worker role?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Allowing developers to edit EC2NodeClass CRDs or omitting expireAfter so nodes stay unpatched for 6 months.",
+      "securePattern": "Lock EC2NodeClass edits to platform admins, enforce IMDSv2 hop-limit=1, pin verified Bottlerocket/AL2023 AMIs, and set expireAfter: 168h.",
+      "hardeningRules": [
+        "Set metadataOptions.httpTokens: required and httpPutResponseHopLimit: 1",
+        "Use expireAfter TTLs to guarantee continuous ephemeral node rotation"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: karpenter.k8s.aws/v1\nkind: EC2NodeClass\nspec:\n  metadataOptions:\n    httpTokens: required\n    httpPutResponseHopLimit: 1"
+    },
+    "repos": [
+      {
+        "name": "kubernetes-sigs/karpenter",
+        "url": "https://github.com/kubernetes-sigs/karpenter",
+        "why": "Kubernetes SIG Autoscaling just-in-time node provisioner"
+      },
+      {
+        "name": "aws/karpenter-provider-aws",
+        "url": "https://github.com/aws/karpenter-provider-aws",
+        "why": "AWS provider for Karpenter ephemeral node provisioning"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Karpenter Official Documentation",
+        "url": "https://karpenter.sh/docs/"
+      },
+      {
+        "title": "AWS EKS Best Practices: Node Security",
+        "url": "https://docs.aws.amazon.com/eks/latest/best-practices/security.html"
+      }
+    ],
+    "prerequisites": [
+      "kubernetes",
+      "immutable-infrastructure",
+      "finops-cloud-economics"
+    ],
+    "related": [
+      "talos-bottlerocket-os",
+      "ssrf-egress-control",
+      "iac-terraform"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "kyverno-admission-control",
+    "name": "Kyverno & ValidatingAdmissionPolicy (K8s Native Guardrails)",
+    "aliases": [
+      "Kyverno",
+      "ValidatingAdmissionPolicy",
+      "CEL Admission"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "glossary": "Kubernetes-native policy engines using declarative YAML (Kyverno) or in-API-server CEL expressions (ValidatingAdmissionPolicy) to verify Cosign signatures and block insecure pods before scheduling.",
+    "trendKeyword": "Kyverno",
+    "trendTier": "mid",
+    "bridgeUrgency": 88,
+    "tags": [
+      "kubernetes",
+      "policy-as-code",
+      "admission",
+      "sigstore"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Detecting privileged pods or unsigned images in SIEM after deployment is too late; admission control blocks violations deterministically at `kubectl apply`.",
+      "howItWorks": "Intercepts Kubernetes API Server AdmissionReview webhooks (or runs directly inside kube-apiserver via CEL) to validate, mutate, or verify OCI image attestations before etcd persistence.",
+      "mentalModel": "[kubectl apply / ArgoCD] --> [API Server + Kyverno/CEL Admission] --(Verify Sigstore + Non-Root)--> [Allow / Deny]",
+      "trustBoundary": "Cluster admission gate separating GitOps/CI manifests from live Kubernetes scheduling."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "failurePolicy: Ignore letting attackers bypass policies during webhook outage, or namespace exclusions left too broad.",
+      "abuseModes": [
+        "Deploying a hostPID privileged container into an excluded namespace or while an admission webhook is degraded",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Kyverno & ValidatingAdmissionPolicy enforcement boundaries"
+      ],
+      "telemetry": [
+        "PolicyReport CRDs, AdmissionReview denial metrics, and webhook latency alerts",
+        "Kyverno & ValidatingAdmissionPolicy structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are critical policies (no privileged, verify image signatures) set to Enforce with failurePolicy: Fail?",
+        "Which policies can move to built-in CEL ValidatingAdmissionPolicy?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Running all Kyverno policies permanently in Audit mode without ever switching critical security invariants to Enforce.",
+      "securePattern": "Enforce Pod Security Standards and Sigstore image verification at admission time with CI policy dry-runs (`kyverno apply`) on every PR.",
+      "hardeningRules": [
+        "Run `kyverno test` and `kyverno apply` in CI before GitOps merge",
+        "Use Kubernetes native CEL ValidatingAdmissionPolicy for zero-webhook latency"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: kyverno.io/v1\nkind: ClusterPolicy\nspec:\n  validationFailureAction: Enforce\n  rules:\n    - name: verify-sigstore-image\n      verifyImages:\n        - imageReferences: [\"ghcr.io/org/*\"]"
+    },
+    "repos": [
+      {
+        "name": "kyverno/kyverno",
+        "url": "https://github.com/kyverno/kyverno",
+        "why": "CNCF Kubernetes-native policy engine supporting YAML policies and Cosign verification"
+      },
+      {
+        "name": "open-policy-agent/gatekeeper",
+        "url": "https://github.com/open-policy-agent/gatekeeper",
+        "why": "OPA Rego admission controller for Kubernetes"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Kyverno Official Documentation",
+        "url": "https://kyverno.io/docs/"
+      },
+      {
+        "title": "Kubernetes ValidatingAdmissionPolicy (CEL)",
+        "url": "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/"
+      }
+    ],
+    "prerequisites": [
+      "kubernetes",
+      "policy-as-code-opa",
+      "sigstore"
+    ],
+    "related": [
+      "gitops",
+      "devsecops-paved-roads",
+      "container-registry"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "trivy-syft-grype-scanners",
+    "name": "Trivy, Syft & Grype (Container, IaC & SBOM Scanners)",
+    "aliases": [
+      "Trivy",
+      "Syft",
+      "Grype"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "foundational",
+    "glossary": "Fast open-source CLI scanners that generate CycloneDX/SPDX SBOMs (Syft) and scan container images, IaC, and lockfiles for CVEs, secrets, and misconfigs (Trivy/Grype).",
+    "trendKeyword": "Trivy",
+    "trendTier": "mid",
+    "bridgeUrgency": 87,
+    "tags": [
+      "sca",
+      "sbom",
+      "containers",
+      "devsecops"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Teams need one fast, CI-friendly binary to catch known vulnerabilities, leaked secrets, and Terraform/Dockerfile misconfigs before shipping.",
+      "howItWorks": "Unpacks OCI image layers and language lockfiles, inventories packages against OSV/NVD/vendor advisories (with VEX filtering), and emits SARIF reports directly into GitHub Security tab.",
+      "mentalModel": "[OCI Image / Repo] --> [Syft SBOM + Trivy/Grype DB] --(Filter via VEX/KEV)--> [SARIF PR Gate]",
+      "trustBoundary": "Build-time quality gate separating unvetted dependencies from production container registries."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Alert fatigue from blocking builds on unexploitable OS CVEs, or stale offline vulnerability databases missing zero-days.",
+      "abuseModes": [
+        "Developers bypassing noisy CI vulnerability gates by adding blanket `.trivyignore` wildcards",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Trivy, Syft & Grype enforcement boundaries"
+      ],
+      "telemetry": [
+        "SARIF findings trends, `.trivyignore` expiration reviews, and registry continuous rescan alerts",
+        "Trivy, Syft & Grype structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do our Trivy/Grype CI gates filter on `--ignore-unfixed` and prioritize CISA KEV / High EPSS?",
+        "Do we rescan already-deployed registry images nightly?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Failing every developer PR on 200 low-severity unfixable base-image CVEs until teams disable scanning.",
+      "securePattern": "Use minimal distroless base images, generate signed SBOMs via Syft, gate CI on fixable Critical/KEV CVEs + secrets, and continuously rescan deployed digests.",
+      "hardeningRules": [
+        "Gate CI strictly on secrets and fixable Critical/High CVEs (with VEX triage)",
+        "Continuously rescan deployed SBOMs nightly when new CVEs drop"
+      ],
+      "snippetLang": "bash",
+      "snippet": "trivy image --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 ghcr.io/org/app:$SHA"
+    },
+    "repos": [
+      {
+        "name": "aquasecurity/trivy",
+        "url": "https://github.com/aquasecurity/trivy",
+        "why": "All-in-one open-source vulnerability, misconfig, secret, and SBOM scanner"
+      },
+      {
+        "name": "anchore/syft",
+        "url": "https://github.com/anchore/syft",
+        "why": "Fast CLI library for generating CycloneDX and SPDX SBOMs"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Trivy Official Documentation",
+        "url": "https://trivy.dev/docs/latest/"
+      },
+      {
+        "title": "Anchore Syft & Grype Documentation",
+        "url": "https://github.com/anchore/grype"
+      }
+    ],
+    "prerequisites": [
+      "sbom",
+      "sast-dast-sca",
+      "containers-oci"
+    ],
+    "related": [
+      "openssf-osv-ecosystem",
+      "epss-kev-risk-prioritization",
+      "cicd-pipelines"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "dagger-hermetic-ci-pipelines",
+    "name": "Dagger (Containerized Programmable CI/CD Pipelines)",
+    "aliases": [
+      "Dagger",
+      "Programmable CI"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "glossary": "Programmable CI/CD engine running typed build/test/security pipelines inside isolated BuildKit containers so local runs match GitHub Actions identically.",
+    "trendKeyword": "Dagger CI",
+    "trendTier": "niche",
+    "bridgeUrgency": 78,
+    "tags": [
+      "cicd",
+      "buildkit",
+      "supply-chain"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Untestable 1,000-line YAML CI scripts cause brittle bash injection bugs, slow push-and-pray debugging, and CI vendor lock-in.",
+      "howItWorks": "Compiles Go/TypeScript/Python pipeline functions into a BuildKit DAG with explicit typed Secret handles (never printed to stdout) and content-addressed layer caching.",
+      "mentalModel": "[Typed TS/Go Pipeline] --> [Dagger Engine (BuildKit DAG + Secret Scrubbing)] --> [Same Run Local & CI]",
+      "trustBoundary": "Typed Secret handles and container isolation boundaries separating untrusted PR code from CI secrets."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Passing untrusted PR arguments into shell exec steps inside containers, or sharing mutable cache volumes across PR/main trust boundaries.",
+      "abuseModes": [
+        "Injecting malicious commands via unescaped PR title/branch parameters—prevented by typed API args instead of bash string interpolation",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Dagger enforcement boundaries"
+      ],
+      "telemetry": [
+        "OpenTelemetry traces automatically emitted for every Dagger pipeline step",
+        "Dagger structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are CI secrets passed via Dagger Secret objects (never plain env strings)?",
+        "Are PR caches isolated from release builds?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Interpolating `${{ github.event.pull_request.title }}` directly inside bash run blocks in YAML workflows.",
+      "securePattern": "Encapsulate build, test, and security gates in typed containerized modules with explicit Secret scrubbing and isolated release caches.",
+      "hardeningRules": [
+        "Pass secrets exclusively as opaque Secret references, never CLI flags",
+        "Run release signing outside untrusted PR execution contexts"
+      ],
+      "snippetLang": "typescript",
+      "snippet": "// Typed secret handling in Dagger TypeScript SDK\ncontainer.withSecretVariable(\"NPM_TOKEN\", npmToken).withExec([\"npm\", \"ci\"])"
+    },
+    "repos": [
+      {
+        "name": "dagger/dagger",
+        "url": "https://github.com/dagger/dagger",
+        "why": "Programmable container-native CI/CD engine built on BuildKit"
+      },
+      {
+        "name": "moby/buildkit",
+        "url": "https://github.com/moby/buildkit",
+        "why": "Concurrent, cache-efficient container build toolkit"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Dagger Official Documentation",
+        "url": "https://docs.dagger.io/"
+      },
+      {
+        "title": "GitHub Actions Security Hardening Guide",
+        "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+      }
+    ],
+    "prerequisites": [
+      "cicd-pipelines",
+      "buildkit-layer-caching",
+      "containers-oci"
+    ],
+    "related": [
+      "slsa",
+      "reproducible-builds",
+      "github-actions-oidc-hardening"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "backstage-developer-portal",
+    "name": "Backstage (Internal Developer Portal & Golden Templates)",
+    "aliases": [
+      "Backstage",
+      "IDP",
+      "Software Catalog"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "glossary": "CNCF open-source Internal Developer Portal providing a unified software catalog (service ownership) and Scaffolder templates with built-in security guardrails.",
+    "trendKeyword": "Backstage CNCF",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "idp",
+      "devsecops",
+      "ownership",
+      "catalog"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "During a 3 AM security incident, SOC analysts waste critical hours figuring out who owns an alerting microservice or exposed S3 bucket.",
+      "howItWorks": "Every repo ships a `catalog-info.yaml` declaring owner team, tier, dependencies, and APIs; Scaffolder templates mint new services pre-wired with CI gates, OIDC, OTel, and SBOMs.",
+      "mentalModel": "[catalog-info.yaml in Every Repo] --> [Backstage Catalog] --> [SOC Instant Owner Lookup + Paved-Road Templates]",
+      "trustBoundary": "Backstage Scaffolder GitHub/Cloud tokens that create new repositories and cloud resources."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overprivileged Scaffolder GitHub App tokens or outdated catalog ownership metadata pointing to disbanded teams.",
+      "abuseModes": [
+        "Abusing overly permissive Scaffolder templates to create repos with elevated org CI secrets",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Backstage enforcement boundaries"
+      ],
+      "telemetry": [
+        "Catalog ownership coverage %, TechInsights security scorecard compliance per team",
+        "Backstage structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does every production service and cloud resource map back to an active owner team in Backstage?",
+        "Do golden templates include security gates by default?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Tracking production service ownership in stale Confluence pages while every team invents bespoke insecure CI/Terraform setups.",
+      "securePattern": "Enforce `catalog-info.yaml` ownership metadata in CI and bake SAST, SBOM, OIDC, and non-root Dockerfiles into every Backstage Scaffolder template.",
+      "hardeningRules": [
+        "Require valid owner metadata in CI before production deploy",
+        "Expose Security Scorecards inside Backstage so teams see CVE/SLSA posture alongside uptime"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: backstage.io/v1alpha1\nkind: Component\nmetadata:\n  name: payments-api\nspec:\n  type: service\n  owner: team-payments\n  lifecycle: production"
+    },
+    "repos": [
+      {
+        "name": "backstage/backstage",
+        "url": "https://github.com/backstage/backstage",
+        "why": "CNCF open-source framework for building Internal Developer Portals"
+      },
+      {
+        "name": "argoproj/argo-cd",
+        "url": "https://github.com/argoproj/argo-cd",
+        "why": "GitOps continuous delivery often paired with Backstage catalogs"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Backstage Official Architecture Overview",
+        "url": "https://backstage.io/docs/overview/what-is-backstage"
+      },
+      {
+        "title": "CNCF Platforms White Paper",
+        "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/"
+      }
+    ],
+    "prerequisites": [
+      "platform-engineering-idp",
+      "devsecops-paved-roads",
+      "gitops"
+    ],
+    "related": [
+      "cicd-pipelines",
+      "api-shadow-drift-discovery",
+      "incident-response-forensics"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "cloud-iam-permission-boundaries",
+    "name": "Cloud Guardrails: AWS SCPs, Permission Boundaries & Org Policies",
+    "aliases": [
+      "AWS SCP",
+      "Permission Boundaries",
+      "GCP Org Policy"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "glossary": "Organization-level preventive guardrails that cap the maximum effective permissions of every account and IAM role—even if a local admin grants `*:*`.",
+    "trendKeyword": "AWS SCP",
+    "trendTier": "mid",
+    "bridgeUrgency": 89,
+    "tags": [
+      "iam",
+      "cloud",
+      "guardrails",
+      "governance"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Individual IAM policies drift rapidly across dozens of engineering teams; preventive org-wide guardrails make entire classes of cloud mistakes impossible.",
+      "howItWorks": "Effective cloud permission is the intersection of Organization SCP ∩ Resource Policy ∩ IAM Identity Policy ∩ Permission Boundary—an explicit Deny or missing SCP allow always wins.",
+      "mentalModel": "[Effective Access] = [Org SCP] ∩ [Permission Boundary] ∩ [Role IAM Policy]  (Explicit Deny ALWAYS Wins)",
+      "trustBoundary": "Multi-account management boundary preventing compromised workload admins from disabling CloudTrail, making S3 public, or leaving the Org."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Exceptions carved out too broadly in SCPs, or forgetting that SCPs do not apply to the AWS Management Account itself.",
+      "abuseModes": [
+        "Compromised account admin attempting to disable GuardDuty/CloudTrail or spin up GPUs in unmonitored regions—blocked hard by SCP",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Cloud Guardrails: AWS SCPs, Permission Boundaries & Org Policies enforcement boundaries"
+      ],
+      "telemetry": [
+        "CloudTrail AccessDenied events citing \"explicit deny in a service control policy\"",
+        "Cloud Guardrails: AWS SCPs, Permission Boundaries & Org Policies structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do our SCPs/Org Policies block disabling CloudTrail, public S3 ACLs, unapproved regions, and root user usage?",
+        "Are workloads prohibited in the Management Account?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Relying purely on detective CSPM alerts after someone makes an S3 bucket public or disables CloudTrail.",
+      "securePattern": "Enforce preventive SCPs / GCP Org Policies for non-negotiable invariants (CloudTrail lock, IMDSv2 required, public S3 block, region allowlist) via Terraform.",
+      "hardeningRules": [
+        "Run zero application workloads inside the AWS Management Account",
+        "Attach Permission Boundaries to any IAM role that can create other IAM roles"
+      ],
+      "snippetLang": "json",
+      "snippet": "{\n  \"Effect\": \"Deny\",\n  \"Action\": [\"cloudtrail:StopLogging\", \"cloudtrail:DeleteTrail\"],\n  \"Resource\": \"*\"\n}"
+    },
+    "repos": [
+      {
+        "name": "aws-samples/service-control-policy-examples",
+        "url": "https://github.com/aws-samples/service-control-policy-examples",
+        "why": "Official AWS library of preventive Service Control Policy guardrails"
+      },
+      {
+        "name": "cloud-custodian/cloud-custodian",
+        "url": "https://github.com/cloud-custodian/cloud-custodian",
+        "why": "CNCF multi-cloud governance and automated guardrail rules engine"
+      }
+    ],
+    "articles": [
+      {
+        "title": "AWS Organizations: Service Control Policies (SCPs)",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      },
+      {
+        "title": "Google Cloud Organization Policy Service",
+        "url": "https://cloud.google.com/resource-manager/docs/organization-policy/overview"
+      }
+    ],
+    "prerequisites": [
+      "multi-cloud-landing-zone",
+      "iam-rbac-abac",
+      "cnapp-cspm"
+    ],
+    "related": [
+      "cloud-cross-account-kms",
+      "policy-as-code-opa",
+      "iac-terraform"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "github-actions-oidc-hardening",
+    "name": "GitHub Actions OIDC, Runner Isolation & SHA Pinning",
+    "aliases": [
+      "GitHub Actions Security",
+      "Action SHA Pinning",
+      "pull_request_target"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "glossary": "Hardening CI/CD workflows by eliminating static cloud secrets via short-lived OIDC federation, pinning third-party actions to full 40-char commit SHAs, and preventing `pull_request_target` pwn requests.",
+    "trendKeyword": "GitHub Actions OIDC",
+    "trendTier": "mid",
+    "bridgeUrgency": 92,
+    "tags": [
+      "cicd",
+      "github-actions",
+      "oidc",
+      "supply-chain"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Compromised CI/CD actions (e.g., mutable `@v4` tag hijacks like tj-actions) and `pull_request_target` checkouts are the #1 modern software supply-chain entry vector.",
+      "howItWorks": "Workflows request a short-lived signed OIDC JWT scoped to exact `repo`, `ref` (e.g., `refs/heads/main`), and `environment`; cloud IAM trusts only that exact subject claim, while pinned commit SHAs freeze action code.",
+      "mentalModel": "[Pinned SHA Action] --(OIDC JWT sub=repo:org/app:ref:main)--> [AWS/GCP STS] --(15m Scoped Creds)--> [Deploy]",
+      "trustBoundary": "Fork pull-request untrusted code vs privileged workflow secrets, write tokens, and cloud deployment roles."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "`pull_request_target` checking out untrusted PR HEAD, mutable action tags (`@v3`), overly broad `GITHUB_TOKEN` write-all permissions, or persistent self-hosted runners.",
+      "abuseModes": [
+        "Tag-hijack attack pushing secret-stealing code to a popular third-party action’s `@v4` tag",
+        "Fork PR stealing production deploy secrets via `pull_request_target` + `actions/checkout` of PR code"
+      ],
+      "telemetry": [
+        "StepSecurity/eBPF egress logs from CI runners, OIDC STS AssumeRoleWithWebIdentity CloudTrail claims",
+        "GitHub Actions OIDC, Runner Isolation & SHA Pinning structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are all third-party actions pinned to full 40-char commit SHAs and audited by zizmor/scorecard?",
+        "Does every workflow set explicit minimal `permissions:`?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Storing static AWS_ACCESS_KEY_ID secrets in GitHub and referencing third-party actions by mutable `@main` or `@v3` tags.",
+      "securePattern": "Use OIDC federation bound to protected `environment` / `main` ref, set top-level `permissions: contents: read`, pin actions to full SHAs, and scan workflows with `zizmor`.",
+      "hardeningRules": [
+        "Never check out untrusted PR HEAD inside a `pull_request_target` workflow",
+        "Pin third-party actions to 40-char commit SHAs and enforce ephemeral runners"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "permissions:\n  contents: read\n  id-token: write\nsteps:\n  - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2"
+    },
+    "repos": [
+      {
+        "name": "zizmorcore/zizmor",
+        "url": "https://github.com/zizmorcore/zizmor",
+        "why": "Fast Rust static security analyzer for GitHub Actions workflows"
+      },
+      {
+        "name": "step-security/harden-runner",
+        "url": "https://github.com/step-security/harden-runner",
+        "why": "Runtime egress monitoring and firewalling for GitHub Actions runners"
+      }
+    ],
+    "articles": [
+      {
+        "title": "GitHub Docs: About Security Hardening with OpenID Connect",
+        "url": "https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect"
+      },
+      {
+        "title": "GitHub Security Lab: Keeping Your GitHub Actions Secure (Pwn Requests)",
+        "url": "https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/"
+      }
+    ],
+    "prerequisites": [
+      "cicd-pipelines",
+      "oidc",
+      "slsa"
+    ],
+    "related": [
+      "secrets-sprawl-ci-artifacts",
+      "buildkit-layer-caching",
+      "package-supply-chain"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "kubecost-cloud-attribution",
+    "name": "Kubernetes Multi-Tenant Quotas & Blast-Radius Controls",
+    "aliases": [
+      "ResourceQuota",
+      "LimitRange",
+      "PodDisruptionBudget"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "foundational",
+    "glossary": "Kubernetes scheduling controls (ResourceQuota, LimitRange, PriorityClass, PodDisruptionBudget) that prevent runaway workloads or cryptominers from starving critical production services.",
+    "trendKeyword": "Kubernetes ResourceQuota",
+    "trendTier": "niche",
+    "bridgeUrgency": 79,
+    "tags": [
+      "kubernetes",
+      "resilience",
+      "finops",
+      "availability"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "A single memory-leaking pod or cryptojacking container without quotas can trigger cluster-wide cascading OOM evictions and massive cloud bills.",
+      "howItWorks": "LimitRange injects default per-container CPU/RAM bounds; ResourceQuota caps total namespace compute/GPU/LoadBalancers; PodDisruptionBudgets preserve minimum availability during upgrades.",
+      "mentalModel": "[Namespace ResourceQuota (Max 16 CPU / 0 GPUs)] + [LimitRange Defaults] --> [Bounded Blast Radius]",
+      "trustBoundary": "Availability and economic blast-radius boundary between co-located cluster namespaces."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Cryptojacking pods consuming unbounded GPUs/CPUs, or missing PriorityClass letting batch jobs evict security/ingress controllers.",
+      "abuseModes": [
+        "Attacker scaling compromised deployment replicas to 100 to mine crypto or trigger denial-of-wallet autoscaling",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Kubernetes Multi-Tenant Quotas & Blast-Radius Controls enforcement boundaries"
+      ],
+      "telemetry": [
+        "OpenCost/Prometheus namespace CPU/GPU spend anomaly alerts and QuotaExceeded admission events",
+        "Kubernetes Multi-Tenant Quotas & Blast-Radius Controls structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does every non-system namespace enforce ResourceQuota and LimitRange?",
+        "Are GPU allocations restricted to approved ML namespaces?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Deploying pods with zero CPU/memory requests or limits in shared clusters with cluster autoscaling enabled.",
+      "securePattern": "Enforce per-namespace ResourceQuotas (explicitly capping GPUs/LoadBalancers), LimitRange defaults, and anomaly spend alerts via OpenCost.",
+      "hardeningRules": [
+        "Require ResourceQuota and LimitRange on every tenant namespace",
+        "Protect ingress and security DaemonSets with system-cluster-critical PriorityClass"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: v1\nkind: ResourceQuota\nspec:\n  hard:\n    limits.cpu: \"16\"\n    limits.memory: 32Gi\n    requests.nvidia.com/gpu: \"0\""
+    },
+    "repos": [
+      {
+        "name": "opencost/opencost",
+        "url": "https://github.com/opencost/opencost",
+        "why": "CNCF open-source real-time Kubernetes cost and resource monitor"
+      },
+      {
+        "name": "FairwindsOps/polaris",
+        "url": "https://github.com/FairwindsOps/polaris",
+        "why": "Kubernetes best-practice auditor for security and resource bounds"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Kubernetes Resource Quotas Documentation",
+        "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
+      },
+      {
+        "title": "Kubernetes Limit Ranges Documentation",
+        "url": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+      }
+    ],
+    "prerequisites": [
+      "kubernetes",
+      "finops-cloud-economics",
+      "cgroups-v2-resource-isolation"
+    ],
+    "related": [
+      "karpenter-node-autoscaling",
+      "chaos-resilience",
+      "kyverno-admission-control"
+    ],
+    "confusedWith": []
   }
 ]

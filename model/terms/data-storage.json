@@ -971,7 +971,7 @@
       },
       {
         "title": "NIST SP 800-122 Guide to Protecting PII",
-        "url": "https://csrc.nist.gov/pubs/sp/800/122/final",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf",
         "source": "NIST"
       }
     ]
@@ -1940,7 +1940,7 @@
     "articles": [
       {
         "title": "NIST SP 800-226: Evaluating Differential Privacy Guarantees",
-        "url": "https://csrc.nist.gov/pubs/sp/800/226/final",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-226.pdf",
         "source": "NIST"
       },
       {
@@ -1949,5 +1949,889 @@
         "source": "Harvard OpenDP"
       }
     ]
+  },
+  {
+    "id": "duckdb-embedded-olap",
+    "name": "DuckDB (In-Process Columnar Analytics & Parquet Forensics)",
+    "aliases": [
+      "DuckDB",
+      "Embedded OLAP"
+    ],
+    "layer": "data-storage",
+    "difficulty": "foundational",
+    "glossary": "Zero-server embedded columnar SQL engine (\"SQLite for analytics\") that queries gigabytes of Parquet, JSON, and S3 CloudTrail/SIEM logs directly in milliseconds.",
+    "trendKeyword": "DuckDB",
+    "trendTier": "mid",
+    "bridgeUrgency": 84,
+    "tags": [
+      "analytics",
+      "parquet",
+      "forensics",
+      "sql"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Incident responders and data engineers often need to query massive S3 Parquet/JSON log dumps instantly without spinning up a Spark or Snowflake cluster.",
+      "howItWorks": "Vectorized C++ execution engine runs directly inside your Python/Node/CLI process, streaming predicate-pushed Parquet slices straight from local disk or S3.",
+      "mentalModel": "[CLI / Python Process] --> [DuckDB Vectorized Engine] --(HTTP Range Pushdown)--> [S3 Parquet / CloudTrail Logs]",
+      "trustBoundary": "Unsigned community extensions, SSRF via httpfs queries on untrusted SQL, and local file read access (read_csv/read_text)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Exposing DuckDB SQL execution to untrusted users without enable_external_access=false allows reading /etc/passwd or calling 169.254.169.254 via httpfs.",
+      "abuseModes": [
+        "SQL injection into a DuckDB-backed analytics API reading local host files or cloud IMDS via read_blob/httpfs",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing DuckDB enforcement boundaries"
+      ],
+      "telemetry": [
+        "S3 access logs for forensic queries and extension installation audit checks",
+        "DuckDB structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "If DuckDB executes user-supplied queries, is enable_external_access=false and lock_configuration=true enforced?",
+        "Are unsigned extensions blocked?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Allowing user-supplied DuckDB SQL queries with default filesystem and httpfs network access enabled.",
+      "securePattern": "Lock down DuckDB with SET enable_external_access = false; SET allow_unsigned_extensions = false; SET lock_configuration = true; for multi-tenant workloads.",
+      "hardeningRules": [
+        "Disable external access and unsigned extensions before running untrusted SQL",
+        "Use DuckDB directly in IR playbooks to triage S3 CloudTrail/VPC Parquet dumps fast"
+      ],
+      "snippetLang": "sql",
+      "snippet": "SET allow_unsigned_extensions = false;\nSET enable_external_access = false;\nSET lock_configuration = true;"
+    },
+    "repos": [
+      {
+        "name": "duckdb/duckdb",
+        "url": "https://github.com/duckdb/duckdb",
+        "why": "In-process analytical SQL database engine"
+      },
+      {
+        "name": "apache/datafusion",
+        "url": "https://github.com/apache/datafusion",
+        "why": "Extensible Rust analytical query engine built on Apache Arrow"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Securing DuckDB Official Operations Manual",
+        "url": "https://duckdb.org/docs/stable/operations_manual/securing_duckdb/overview.html"
+      },
+      {
+        "title": "DuckDB Parquet Overview",
+        "url": "https://duckdb.org/docs/stable/data/parquet/overview.html"
+      }
+    ],
+    "prerequisites": [
+      "relational-sql",
+      "sqlite-local-first",
+      "data-lakehouse"
+    ],
+    "related": [
+      "clickhouse-security-lakes",
+      "apache-arrow-flight",
+      "object-storage-s3"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "postgresql-wal-pitr",
+    "name": "PostgreSQL WAL & Point-in-Time Recovery (PITR)",
+    "aliases": [
+      "PostgreSQL WAL",
+      "PITR",
+      "Write-Ahead Log"
+    ],
+    "layer": "data-storage",
+    "difficulty": "intermediate",
+    "glossary": "Append-only transaction journal (Write-Ahead Log) guaranteeing ACID durability and letting engineers rewind a compromised or corrupted database to the exact second before an attack.",
+    "trendKeyword": "PostgreSQL WAL",
+    "trendTier": "mid",
+    "bridgeUrgency": 84,
+    "tags": [
+      "postgresql",
+      "backup",
+      "ransomware",
+      "database"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Nightly snapshots lose up to 24 hours of transactions; continuous WAL archiving enables second-precision recovery from accidental DROP TABLE or ransomware.",
+      "howItWorks": "Every change is appended sequentially to 16MB WAL segments before modifying heap pages; tools like pgBackRest encrypt and ship WAL segments continuously to an immutable S3 bucket.",
+      "mentalModel": "[SQL Write] --> [Encrypted WAL Segment] --(Continuous Ship)--> [Immutable S3 Vault] --> [Rewind to T-1 Second]",
+      "trustBoundary": "WAL archive storage contains EVERY historical plaintext write (including deleted PII/secrets) and must be encrypted and WORM-protected."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unencrypted WAL archives leaking deleted rows, or writable archive buckets deleted by ransomware before encrypting the DB.",
+      "abuseModes": [
+        "Attacker purging pgBackRest S3 WAL repository right before issuing DROP DATABASE to prevent recovery",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing PostgreSQL WAL & Point-in-Time Recovery enforcement boundaries"
+      ],
+      "telemetry": [
+        "WAL archiving lag alerts, pgBackRest stanza verification tests, and S3 Object Lock audit logs",
+        "PostgreSQL WAL & Point-in-Time Recovery structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are WAL archives encrypted and stored in a cross-account WORM-locked bucket?",
+        "When did we last run an automated PITR restore drill?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Archiving PostgreSQL WAL files to a same-account S3 bucket writable by the database host with delete permissions.",
+      "securePattern": "Encrypt WAL archives with pgBackRest into a separate AWS account protected by S3 Object Lock Compliance Mode and run weekly automated restore drills.",
+      "hardeningRules": [
+        "Grant DB hosts append-only s3:PutObject on WAL archives—never s3:DeleteObjectVersion",
+        "Run automated periodic PITR restore verification in staging"
+      ],
+      "snippetLang": "ini",
+      "snippet": "# pgBackRest encrypted S3 repository with retention\n[global]\nrepo1-type=s3\nrepo1-cipher-type=aes-256-cbc\nrepo1-retention-full=14"
+    },
+    "repos": [
+      {
+        "name": "pgbackrest/pgbackrest",
+        "url": "https://github.com/pgbackrest/pgbackrest",
+        "why": "Enterprise encrypted PostgreSQL backup and PITR archiving tool"
+      },
+      {
+        "name": "cloudnative-pg/cloudnative-pg",
+        "url": "https://github.com/cloudnative-pg/cloudnative-pg",
+        "why": "Kubernetes operator automating PostgreSQL HA and WAL PITR"
+      }
+    ],
+    "articles": [
+      {
+        "title": "PostgreSQL Official Docs: Continuous Archiving and PITR",
+        "url": "https://www.postgresql.org/docs/current/continuous-archiving.html"
+      },
+      {
+        "title": "pgBackRest User Guide",
+        "url": "https://pgbackrest.org/user-guide.html"
+      }
+    ],
+    "prerequisites": [
+      "relational-sql",
+      "backup-immutability",
+      "object-storage-s3"
+    ],
+    "related": [
+      "encryption-envelope",
+      "multi-tenant-saas-isolation",
+      "incident-response-forensics"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "apache-iceberg-table-format",
+    "name": "Apache Iceberg & Open ACID Table Formats",
+    "aliases": [
+      "Apache Iceberg",
+      "Delta Lake",
+      "Open Table Format"
+    ],
+    "layer": "data-storage",
+    "difficulty": "intermediate",
+    "glossary": "Open metadata layer over object storage (S3/Parquet) adding ACID transactions, schema evolution, and time-travel snapshots across Spark, Trino, DuckDB, and Snowflake.",
+    "trendKeyword": "Apache Iceberg",
+    "trendTier": "mid",
+    "bridgeUrgency": 83,
+    "tags": [
+      "lakehouse",
+      "iceberg",
+      "data-governance"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Raw S3 Parquet folders lack atomic updates, consistent GDPR deletes, and unified cross-engine access governance.",
+      "howItWorks": "Maintains an immutable tree of metadata JSON files and manifest lists via a REST Catalog (Polaris/Unity/Glue); engines read snapshot pointers and vend scoped temporary storage credentials.",
+      "mentalModel": "[Query Engine] --(OIDC)--> [Iceberg REST Catalog (Credential Vending)] --(Scoped S3 Token)--> [Parquet Data Files]",
+      "trustBoundary": "REST Catalog credential vending boundary vs direct S3 bucket access bypassing table-level governance."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Direct S3 IAM permissions letting users bypass Iceberg catalog policies, or GDPR-deleted PII lingering in old time-travel snapshots.",
+      "abuseModes": [
+        "Reading PII rows deleted weeks ago by querying an old Iceberg snapshot_id before expire_snapshots ran",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Apache Iceberg & Open ACID Table Formats enforcement boundaries"
+      ],
+      "telemetry": [
+        "Iceberg REST Catalog audit logs and S3 access logs flagging non-catalog direct reads",
+        "Apache Iceberg & Open ACID Table Formats structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do users access Iceberg exclusively through catalog credential vending rather than direct S3 bucket IAM?",
+        "Are expire_snapshots jobs scheduled for GDPR retention?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Granting analysts broad s3:GetObject on the raw lakehouse bucket while assuming catalog-level ACLs protect restricted tables.",
+      "securePattern": "Lock raw S3 lakehouse buckets to the Iceberg REST Catalog role only, enforce credential vending, and schedule regular snapshot expiration + orphan file cleanup.",
+      "hardeningRules": [
+        "Block direct analyst S3 reads and require catalog vended short-lived credentials",
+        "Automate expire_snapshots and remove_orphan_files to honor retention/GDPR SLAs"
+      ],
+      "snippetLang": "sql",
+      "snippet": "CALL system.expire_snapshots(table => 'secops.events', older_than => TIMESTAMP '2026-11-01 00:00:00');"
+    },
+    "repos": [
+      {
+        "name": "apache/iceberg",
+        "url": "https://github.com/apache/iceberg",
+        "why": "Open ACID table format for massive analytic datasets"
+      },
+      {
+        "name": "apache/polaris",
+        "url": "https://github.com/apache/polaris",
+        "why": "Open-source Apache Iceberg REST Catalog with fine-grained RBAC"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Apache Iceberg Architecture Specification",
+        "url": "https://iceberg.apache.org/spec/"
+      },
+      {
+        "title": "Apache Polaris Iceberg Catalog Docs",
+        "url": "https://polaris.apache.org/"
+      }
+    ],
+    "prerequisites": [
+      "data-lakehouse",
+      "object-storage-s3"
+    ],
+    "related": [
+      "duckdb-embedded-olap",
+      "dspm",
+      "data-lineage-governance"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "nats-jetstream-messaging",
+    "name": "NATS JetStream (Zero-Trust Decentralized Pub/Sub & KV)",
+    "aliases": [
+      "NATS",
+      "NATS JetStream",
+      "NKeys"
+    ],
+    "layer": "data-storage",
+    "difficulty": "intermediate",
+    "glossary": "Ultra-lightweight CNCF messaging & streaming broker using Ed25519 NKeys and decentralized JWT accounts for multi-tenant isolation across cloud and edge.",
+    "trendKeyword": "NATS JetStream",
+    "trendTier": "niche",
+    "bridgeUrgency": 79,
+    "tags": [
+      "messaging",
+      "streaming",
+      "ed25519",
+      "edge"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Provides sub-millisecond pub/sub, durable JetStream streams, and multi-tenant isolation with a tiny Go binary compared to heavy JVM Kafka clusters.",
+      "howItWorks": "Uses cryptographic Ed25519 keypairs (NKeys) and signed Account/User JWTs scoping exact publish/subscribe subject wildcards (e.g., orders.us.>) without storing passwords on the server.",
+      "mentalModel": "[Service (Ed25519 NKey + Scoped JWT)] ==(TLS)==> [NATS JetStream Account Sandbox] --> [Isolated Subjects]",
+      "trustBoundary": "Account isolation boundary and subject wildcard ACLs (pub.allow / sub.allow) inside User JWTs."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overly broad wildcard subscriptions (> or *), unencrypted client ports, or leaked Operator/Account signing NKeys.",
+      "abuseModes": [
+        "Compromised microservice subscribing to > wildcard and eavesdropping on cross-service sensitive events",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing NATS JetStream enforcement boundaries"
+      ],
+      "telemetry": [
+        "NATS $SYS.ACCOUNT.*.EVENT.* auth errors, slow consumers, and subject permission violations",
+        "NATS JetStream structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are services separated into NATS Accounts with strict per-subject pub/sub allowlists?",
+        "Is TLS enforced on all client and leaf-node links?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Running a single unauthenticated default NATS cluster where every microservice can publish and subscribe to >.",
+      "securePattern": "Enable Decentralized JWT/NKey Auth with isolated Accounts per domain and least-privilege subject allowlists per service.",
+      "hardeningRules": [
+        "Never grant > wildcard publish or subscribe permissions to application services",
+        "Keep Operator NKey offline and use scoped Signing Keys for rotation"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Least-privilege NATS user JWT permissions\npub: { allow: [\"telemetry.ingest.>\"] }\nsub: { allow: [\"_INBOX.>\"] }"
+    },
+    "repos": [
+      {
+        "name": "nats-io/nats-server",
+        "url": "https://github.com/nats-io/nats-server",
+        "why": "CNCF high-performance Go server for NATS and JetStream"
+      },
+      {
+        "name": "nats-io/nsc",
+        "url": "https://github.com/nats-io/nsc",
+        "why": "CLI for managing decentralized NATS Operator, Account, and User JWTs"
+      }
+    ],
+    "articles": [
+      {
+        "title": "NATS Decentralized JWT Authentication & Authorization",
+        "url": "https://docs.nats.io/running-a-nats-service/configuration/securing_nats/auth_intro/jwt"
+      },
+      {
+        "title": "NATS JetStream Overview",
+        "url": "https://docs.nats.io/nats-concepts/jetstream"
+      }
+    ],
+    "prerequisites": [
+      "event-streaming-kafka",
+      "jwt",
+      "tls-13"
+    ],
+    "related": [
+      "multi-tenant-saas-isolation",
+      "edge-compute"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "searchable-fpe-encryption",
+    "name": "Format-Preserving Encryption (FPE) & Blind Indexing",
+    "aliases": [
+      "FPE",
+      "FF1",
+      "Blind Indexing",
+      "CipherSweet"
+    ],
+    "layer": "data-storage",
+    "difficulty": "advanced",
+    "glossary": "Techniques that encrypt sensitive columns (SSN, PAN, email) while preserving schema format (FPE) or enabling exact-match SQL lookups via keyed HMAC blind indexes without exposing plaintext.",
+    "trendKeyword": "Format preserving encryption",
+    "trendTier": "niche",
+    "bridgeUrgency": 81,
+    "tags": [
+      "cryptography",
+      "pii",
+      "database",
+      "dlp"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Encrypting PII at the application layer breaks SQL WHERE email = ? queries and legacy fixed-width column schemas.",
+      "howItWorks": "Stores AEAD-encrypted ciphertext alongside a separate truncated keyed-HMAC (or Argon2id) blind index column for equality lookups; FPE (NIST FF1) maps an N-digit input to an N-digit ciphertext.",
+      "mentalModel": "[Plaintext Email] --> [AEAD Ciphertext Column] + [Truncated HMAC(Key2, Email) Blind Index for SQL WHERE]",
+      "trustBoundary": "Application-layer encryption keys vs database admin/SQLi access—compromise of the DB alone yields zero plaintext."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Frequency analysis attacks on un-truncated or unsalted blind indexes for low-entropy fields (like gender or 4-digit PINs).",
+      "abuseModes": [
+        "Inferring common values from blind-index collisions when low-entropy columns are indexed without truncation/per-tenant keys",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Format-Preserving Encryption enforcement boundaries"
+      ],
+      "telemetry": [
+        "KMS decrypt/HMAC key usage spikes and abnormal bulk table scan alerts",
+        "Format-Preserving Encryption structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are blind index keys completely separate from AEAD encryption keys?",
+        "Have we avoided blind-indexing low-entropy fields?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Using deterministic AES-ECB or unsalted SHA-256(email) as a searchable encrypted index (trivially reversed via rainbow tables).",
+      "securePattern": "Use AEAD (AES-GCM/XChaCha20) for ciphertext + truncated keyed HMAC/PBKDF2 blind indexes via CipherSweet with distinct KMS-derived keys.",
+      "hardeningRules": [
+        "Never use plain SHA-256 or AES-ECB for searchable encryption",
+        "Use separate cryptographic keys for ciphertext and blind index columns"
+      ],
+      "snippetLang": "javascript",
+      "snippet": "// Blind index lookup pattern\nconst blindIdx = hmacSha256(blindKey, email.toLowerCase().trim()).subarray(0, 8);\n// SELECT ciphertext FROM users WHERE email_bidx = $1"
+    },
+    "repos": [
+      {
+        "name": "paragonie/ciphersweet",
+        "url": "https://github.com/paragonie/ciphersweet",
+        "why": "Audited searchable encryption & blind indexing library"
+      },
+      {
+        "name": "aws/aws-encryption-sdk-javascript",
+        "url": "https://github.com/aws/aws-encryption-sdk-javascript",
+        "why": "Client-side AEAD envelope encryption SDK"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Paragon Initiative: Designing Searchable Encryption with Blind Indexing",
+        "url": "https://paragonie.com/blog/2017/05/building-searchable-encrypted-databases-with-php-and-sql"
+      },
+      {
+        "title": "NIST SP 800-38G: Format-Preserving Encryption Modes",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf"
+      }
+    ],
+    "prerequisites": [
+      "encryption-envelope",
+      "dlp-tokenization",
+      "relational-sql"
+    ],
+    "related": [
+      "kms-secrets-vault",
+      "dspm",
+      "multi-tenant-saas-isolation"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "homomorphic-confidential-sql",
+    "name": "Homomorphic Encryption & Encrypted Compute (FHE)",
+    "aliases": [
+      "FHE",
+      "Homomorphic Encryption",
+      "Encrypted Compute"
+    ],
+    "layer": "data-storage",
+    "difficulty": "advanced",
+    "glossary": "Lattice-based cryptography enabling servers to compute mathematical functions directly on ciphertexts without ever possessing the decryption key.",
+    "trendKeyword": "Homomorphic encryption",
+    "trendTier": "mid",
+    "bridgeUrgency": 75,
+    "tags": [
+      "cryptography",
+      "fhe",
+      "privacy",
+      "post-quantum"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Protects ultra-sensitive data (healthcare genomics, cross-bank fraud scoring, private AI inference) during computation without trusting hardware TEEs or cloud operators.",
+      "howItWorks": "Encodes integers/vectors into noisy lattice ciphertexts (BFV/BGV/CKKS/TFHE) where ciphertext addition/multiplication mirrors plaintext math, refreshed via bootstrapping.",
+      "mentalModel": "[Client Encrypt(x)] --> [Untrusted Cloud Computes f(Enc(x))] --> [Client Decrypt -> Exact f(x)]",
+      "trustBoundary": "Pure mathematical confidentiality boundary—cloud server sees zero plaintext even under full root compromise."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "CKKS precision/noise leakage attacks if decrypted outputs are returned carelessly to attackers, or massive compute amplification DoS.",
+      "abuseModes": [
+        "Submitting adversarial ciphertexts to trigger CPU exhaustion DoS on expensive FHE bootstrapping endpoints",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Homomorphic Encryption & Encrypted Compute enforcement boundaries"
+      ],
+      "telemetry": [
+        "FHE job latency, memory ceilings, and per-tenant compute quotas",
+        "Homomorphic Encryption & Encrypted Compute structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does our use case genuinely require FHE math or is hardware TEE / differential privacy faster and simpler?",
+        "Are CKKS noise flooding mitigations applied?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Returning raw decrypted CKKS approximate values directly to untrusted callers without noise flooding (enabling key recovery attacks).",
+      "securePattern": "Use audited FHE libraries (TFHE-rs / OpenFHE) with strict input quotas, noise flooding for CKKS, and authenticated client keys.",
+      "hardeningRules": [
+        "Apply strict per-tenant CPU/memory timeouts around FHE evaluation",
+        "Follow OpenFHE/HomomorphicEncryption.org parameter standards (>= 128-bit security)"
+      ],
+      "snippetLang": "rust",
+      "snippet": "// Conceptual TFHE-rs encrypted addition\nlet enc_sum = &enc_a + &enc_b; // Server never holds client_key!"
+    },
+    "repos": [
+      {
+        "name": "zama-ai/tfhe-rs",
+        "url": "https://github.com/zama-ai/tfhe-rs",
+        "why": "Pure Rust Fully Homomorphic Encryption library for boolean & integer ops"
+      },
+      {
+        "name": "openfheorg/openfhe-development",
+        "url": "https://github.com/openfheorg/openfhe-development",
+        "why": "Open-source FHE library supporting BFV, BGV, CKKS, and FHEW/TFHE"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Homomorphic Encryption Security Standard",
+        "url": "https://homomorphicencryption.org/standard/"
+      },
+      {
+        "title": "Zama TFHE-rs Documentation",
+        "url": "https://docs.zama.ai/tfhe-rs"
+      }
+    ],
+    "prerequisites": [
+      "post-quantum-crypto",
+      "encryption-envelope",
+      "differential-privacy-federated"
+    ],
+    "related": [
+      "confidential-computing",
+      "zero-knowledge-proofs"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "redis-valkey-acl-isolation",
+    "name": "Valkey & Redis ACLs (RESP Protocol Hardening)",
+    "aliases": [
+      "Valkey",
+      "Redis ACL",
+      "RESP Hardening"
+    ],
+    "layer": "data-storage",
+    "difficulty": "foundational",
+    "glossary": "Linux Foundation open-source Redis fork (Valkey) and fine-grained command/key-prefix ACLs preventing unauthenticated RCE, Lua sandbox escapes, and cross-service cache poisoning.",
+    "trendKeyword": "Valkey",
+    "trendTier": "mid",
+    "bridgeUrgency": 85,
+    "tags": [
+      "cache",
+      "valkey",
+      "redis",
+      "ssrf"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Default Redis instances historically ran with zero auth and dangerous admin commands (CONFIG, SLAVEOF, EVAL), turning any SSRF or exposed TCP 6379 into instant RCE.",
+      "howItWorks": "ACL rules bind each microservice username to specific key prefixes (~app1:*) and command categories (+@read +@write -@dangerous), paired with TLS and protected-mode.",
+      "mentalModel": "[Service A (ACL User)] ==(TLS)==> [Valkey/Redis: Allow ~svcA:* ONLY, Deny CONFIG/DEBUG/FLUSHALL]",
+      "trustBoundary": "Per-service key-prefix and command ACL boundary inside shared in-memory caches."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Exposed port 6379, SSRF smuggling RESP commands over HTTP/gopher, or shared default user allowing cache poisoning of session keys.",
+      "abuseModes": [
+        "SSRF sending newline-delimited RESP commands to rewrite session/RBAC cache keys",
+        "Abusing CONFIG SET dir/dbfilename for host file write when admin commands are enabled"
+      ],
+      "telemetry": [
+        "ACL auth failure logs, slowlog spikes, and blocked dangerous command counters",
+        "Valkey & Redis ACLs structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Is the default Redis/Valkey user disabled (`user default off`) with per-service ACL key prefixes?",
+        "Are CONFIG, DEBUG, and FLUSHALL disabled?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Sharing a single passwordless or global-password Redis instance across authentication sessions and untrusted caching workloads.",
+      "securePattern": "Disable the default user, enforce TLS + per-service Valkey ACL key prefixes (~svc:*), and block @dangerous commands.",
+      "hardeningRules": [
+        "Set `user default off` and issue least-privilege per-service ACL users",
+        "Enable TLS and bind strictly to private subnet IPs (never 0.0.0.0 publicly)"
+      ],
+      "snippetLang": "text",
+      "snippet": "# valkey/redis users.acl\nuser default off\nuser session_svc on >$STRONG_PASS ~sess:* +@read +@write -@dangerous"
+    },
+    "repos": [
+      {
+        "name": "valkey-io/valkey",
+        "url": "https://github.com/valkey-io/valkey",
+        "why": "Linux Foundation open-source high-performance Redis-compatible KV store"
+      },
+      {
+        "name": "redis/redis",
+        "url": "https://github.com/redis/redis",
+        "why": "In-memory key-value data store"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Valkey Security & ACL Documentation",
+        "url": "https://valkey.io/topics/acl/"
+      },
+      {
+        "title": "Redis Security Architecture Guide",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/"
+      }
+    ],
+    "prerequisites": [
+      "in-memory-cache-redis",
+      "ssrf-egress-control"
+    ],
+    "related": [
+      "rate-limiting-token-bucket",
+      "multi-tenant-saas-isolation",
+      "tls-13"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "parquet-columnar-security",
+    "name": "Apache Parquet Modular Encryption & Column Security",
+    "aliases": [
+      "Parquet Encryption",
+      "Columnar Encryption"
+    ],
+    "layer": "data-storage",
+    "difficulty": "advanced",
+    "glossary": "Built-in Parquet file-format encryption protecting sensitive columns (e.g., PII) with distinct KMS keys while allowing analysts to query non-sensitive columns in the exact same file.",
+    "trendKeyword": "Apache Parquet",
+    "trendTier": "mid",
+    "bridgeUrgency": 78,
+    "tags": [
+      "parquet",
+      "lakehouse",
+      "encryption",
+      "data"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Encrypting an entire S3 bucket gives all-or-nothing access; teams need column-level cryptographic separation inside shared analytical datasets.",
+      "howItWorks": "Parquet Modular Encryption wraps individual column chunks and footers with distinct AES-GCM data encryption keys wrapped by KMS, enforcing key access per column.",
+      "mentalModel": "[Parquet File] -> [Public Metric Cols (Key A)] + [Encrypted PII Cols (Restricted KMS Key B)]",
+      "trustBoundary": "Per-column cryptographic boundary inside shared Parquet files stored on object storage."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Leaving plaintext PII in unencrypted Parquet footer statistics (min/max values!) or granting one role access to all column KMS keys.",
+      "abuseModes": [
+        "Inferring sensitive names/salaries from unencrypted Parquet column min/max statistics when footer encryption is disabled",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Apache Parquet Modular Encryption & Column Security enforcement boundaries"
+      ],
+      "telemetry": [
+        "KMS decrypt audit logs per restricted column key ARN",
+        "Apache Parquet Modular Encryption & Column Security structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do Parquet files containing PII encrypt both column pages AND footer min/max statistics?",
+        "Are column KMS keys separated by sensitivity tier?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Storing raw PII in plaintext Parquet files inside shared data-science buckets relying only on SQL views for masking.",
+      "securePattern": "Apply Parquet Modular Encryption (with encrypted footers) or tokenize PII before landing into analytical Parquet tables.",
+      "hardeningRules": [
+        "Always enable footer encryption alongside sensitive column encryption",
+        "Separate KMS key policies between general analytics and PII columns"
+      ],
+      "snippetLang": "properties",
+      "snippet": "# Spark Parquet Modular Encryption properties\nparquet.encryption.column.keys=pii_kms_key:ssn,email\nparquet.encryption.footer.key=footer_kms_key"
+    },
+    "repos": [
+      {
+        "name": "apache/parquet-format",
+        "url": "https://github.com/apache/parquet-format",
+        "why": "Official Apache Parquet format & Modular Encryption specification"
+      },
+      {
+        "name": "apache/arrow",
+        "url": "https://github.com/apache/arrow",
+        "why": "Cross-language columnar memory & Parquet read/write libraries"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Apache Parquet Modular Encryption Specification",
+        "url": "https://parquet.apache.org/docs/file-format/data-pages/encryption/"
+      },
+      {
+        "title": "Apache Arrow Parquet Documentation",
+        "url": "https://arrow.apache.org/docs/cpp/parquet.html"
+      }
+    ],
+    "prerequisites": [
+      "data-lakehouse",
+      "encryption-envelope",
+      "apache-arrow-flight"
+    ],
+    "related": [
+      "apache-iceberg-table-format",
+      "duckdb-embedded-olap",
+      "dlp-tokenization"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "backup-airgap-ransomware-recovery",
+    "name": "Cyber Recovery Vaults & Clean-Room Restoration",
+    "aliases": [
+      "Cyber Recovery Vault",
+      "Clean-Room Restore",
+      "Air-Gapped Backups"
+    ],
+    "layer": "data-storage",
+    "difficulty": "intermediate",
+    "glossary": "Logically air-gapped backup vaults governed by separate identity planes plus automated clean-room malware scanning so ransomware recovery does not re-infect production.",
+    "trendKeyword": "Cyber recovery vault",
+    "trendTier": "niche",
+    "bridgeUrgency": 87,
+    "tags": [
+      "ransomware",
+      "backup",
+      "resilience",
+      "ir"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Modern ransomware groups spend weeks compromising AD/cloud admin accounts to wipe backups AND plant persistence inside backup snapshots before detonation.",
+      "howItWorks": "Replicates WORM-locked backups into an isolated vault account with separate IdP/MFA quorum, then restores into an isolated clean-room VPC scanned for persistence/IOCs prior to production cutover.",
+      "mentalModel": "[Prod Account] --(One-Way Push + WORM)--> [Isolated Vault (Separate IdP)] --> [Clean-Room Scan] --> [Clean Prod]",
+      "trustBoundary": "Identity and administrative separation between production cloud/AD admins and the recovery vault."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Shared Entra ID/AWS Organization root between prod and backup accounts, or restoring infected VM images containing dormant webshells.",
+      "abuseModes": [
+        "Attacker compromising prod SSO admin and deleting vault policies when the vault shares the same IdP",
+        "Re-triggering ransomware from a pre-infected golden snapshot"
+      ],
+      "telemetry": [
+        "Backup job anomaly alerts (sudden entropy/change-rate spikes signaling active encryption), clean-room scan logs",
+        "Cyber Recovery Vaults & Clean-Room Restoration structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "If our primary AWS Org/Entra tenant were totally compromised, could the attacker touch our backup vault?",
+        "How fast can we restore Tier-0 AD/databases into a clean room?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Managing backup vault deletion policies with the exact same Domain Admin / Cloud Admin SSO group that manages production.",
+      "securePattern": "Enforce separate vault identity + hardware MFA quorum, WORM Compliance Lock, and quarterly timed clean-room restore drills.",
+      "hardeningRules": [
+        "Isolate vault administration from production AD/IdP completely",
+        "Scan restored OS/data snapshots in an isolated clean room before reconnecting networking"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# AWS Backup Vault Lock (Compliance Mode — immutable even for root)\naws backup put-backup-vault-lock-configuration --backup-vault-name prod-vault --min-retention-days 30 --changeable-for-days 3"
+    },
+    "repos": [
+      {
+        "name": "restic/restic",
+        "url": "https://github.com/restic/restic",
+        "why": "Fast, authenticated, encrypted open-source backup tool supporting append-only repos"
+      },
+      {
+        "name": "vmware-tanzu/velero",
+        "url": "https://github.com/vmware-tanzu/velero",
+        "why": "Kubernetes cluster backup, disaster recovery, and clean-room migration tool"
+      }
+    ],
+    "articles": [
+      {
+        "title": "CISA #StopRansomware Guide (Immutable & Offline Backups)",
+        "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+      },
+      {
+        "title": "AWS Backup Vault Lock Compliance Mode",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+      }
+    ],
+    "prerequisites": [
+      "backup-immutability",
+      "object-storage-s3",
+      "incident-response-forensics"
+    ],
+    "related": [
+      "postgresql-wal-pitr",
+      "cloud-cross-account-kms",
+      "chaos-resilience"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "data-classification-pii-discovery",
+    "name": "Automated PII Classification & Schema Governance",
+    "aliases": [
+      "PII Discovery",
+      "Data Classification",
+      "Presidio"
+    ],
+    "layer": "data-storage",
+    "difficulty": "foundational",
+    "glossary": "CI/CD and runtime scanners that automatically tag sensitive columns (PII, PCI, PHI, secrets) across schemas, logs, and LLM prompts before data leaks downstream.",
+    "trendKeyword": "PII detection",
+    "trendTier": "mid",
+    "bridgeUrgency": 85,
+    "tags": [
+      "pii",
+      "dspm",
+      "dlp",
+      "governance"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Engineers routinely log request bodies or copy prod tables into analytics/RAG stores without realizing a column contains SSNs, emails, or tokens.",
+      "howItWorks": "Combines regex/checksum validators (Luhn, IBAN), NER NLP models (Microsoft Presidio), and schema annotations (protobuf/OpenAPI tags) to classify and redact sensitive fields automatically.",
+      "mentalModel": "[Raw Schema / Log / Prompt] --> [NER + Schema Classifier (Presidio)] --> [Tag/Redact PII Before Storage/LLM]",
+      "trustBoundary": "Ingress boundary preventing untagged sensitive data from entering logs, data lakes, and LLM contexts."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "False negatives on custom internal IDs/PII formats, or logging raw HTTP bodies before redaction middleware runs.",
+      "abuseModes": [
+        "Accidental PII leakage into Splunk/Datadog logs, public Sentry issues, or shared RAG vector indexes",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Automated PII Classification & Schema Governance enforcement boundaries"
+      ],
+      "telemetry": [
+        "Unclassified sensitive column alerts in CI PR diffs and log-redaction hit counts",
+        "Automated PII Classification & Schema Governance structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do our OpenAPI/Protobuf schemas annotate PII fields so loggers redact them automatically?",
+        "Are prod-to-dev DB copies scrubbed in CI?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Logging JSON.stringify(req.body) in error handlers and trusting manual spreadsheets to track where PII lives.",
+      "securePattern": "Require schema-level sensitivity annotations, run automated PII/secret redaction in structured loggers, and scan data stores continuously.",
+      "hardeningRules": [
+        "Enforce allowlist field logging instead of dumping entire request objects",
+        "Scan S3/DB/RAG corpora continuously with Presidio or DSPM"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Structured logger redaction config (Pino)\nredact: [\"req.headers.authorization\", \"req.body.password\", \"*.ssn\", \"*.creditCard\"]"
+    },
+    "repos": [
+      {
+        "name": "microsoft/presidio",
+        "url": "https://github.com/microsoft/presidio",
+        "why": "Open-source PII detection and anonymization engine for text and images"
+      },
+      {
+        "name": "open-metadata/OpenMetadata",
+        "url": "https://github.com/open-metadata/OpenMetadata",
+        "why": "Unified metadata, data classification, and lineage governance platform"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Microsoft Presidio PII Analyzer Documentation",
+        "url": "https://microsoft.github.io/presidio/"
+      },
+      {
+        "title": "OWASP Logging Cheat Sheet (Preventing Sensitive Data Leakage)",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      }
+    ],
+    "prerequisites": [
+      "dspm",
+      "dlp-tokenization",
+      "data-lineage-governance"
+    ],
+    "related": [
+      "opentelemetry",
+      "ai-gateway-guardrails",
+      "rag"
+    ],
+    "confusedWith": []
   }
 ]

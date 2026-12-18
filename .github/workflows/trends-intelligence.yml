@@ -2,18 +2,24 @@ name: Refresh Google Trends & Tech News Intelligence
 
 on:
   schedule:
-    # Daily refresh at 02:17 UTC (modeled on Javis603/token-monitor's model-intelligence.yml)
-    - cron: '17 2 * * *'
+    # Scalable rolling sync every 6 hours (refreshes missing + oldest stale terms under rate-limit cliff)
+    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Trends sync mode (missing-only or full)'
+        description: 'Sync mode: rolling (scalable staleness queue), missing-only, or full'
         required: false
-        default: 'missing-only'
+        default: 'rolling'
         type: choice
         options:
+          - rolling
           - missing-only
           - full
+      budget:
+        description: 'Max Google Trends terms to refresh per run (rolling mode, e.g. 80 = 20 batches)'
+        required: false
+        default: '80'
+        type: string
 
 permissions:
   contents: write
@@ -33,14 +39,18 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - name: Sync live Google Trends, HN, Security/Tech RSS & GitHub metadata
+      - name: Run scalable staleness-prioritized intelligence sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ "${{ github.event.inputs.mode }}" = "missing-only" ]; then
+          MODE="${{ github.event.inputs.mode || 'rolling' }}"
+          BUDGET="${{ github.event.inputs.budget || '80' }}"
+          if [ "$MODE" = "missing-only" ]; then
             node scripts/sync-intelligence.mjs --missing-only --delay-ms=2200
+          elif [ "$MODE" = "full" ]; then
+            node scripts/sync-intelligence.mjs --delay-ms=2000 --force-repos
           else
-            node scripts/sync-intelligence.mjs --delay-ms=2000
+            node scripts/sync-intelligence.mjs --budget="$BUDGET" --stale-hours=24 --repo-ttl-hours=48 --hn-ttl-hours=12 --delay-ms=2200
           fi
       - name: Regenerate layered READMEs, posters & deterministic quality gate
         run: |

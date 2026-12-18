@@ -1955,5 +1955,893 @@
         "source": "Ollama Docs"
       }
     ]
+  },
+  {
+    "id": "aibom-cyclonedx-ml",
+    "name": "AI Bill of Materials (AIBOM / ML-BOM for Models & Datasets)",
+    "aliases": [
+      "AIBOM",
+      "ML-BOM",
+      "AI SBOM"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "intermediate",
+    "glossary": "Machine-readable provenance manifest (CycloneDX ML-BOM / SPDX 3.0 AI) recording exact base model weights, SHA-256 digests, fine-tuning datasets, licenses, and guardrails.",
+    "trendKeyword": "AI SBOM",
+    "trendTier": "niche",
+    "bridgeUrgency": 90,
+    "tags": [
+      "aibom",
+      "sbom",
+      "ai-supply-chain",
+      "governance"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Traditional software SBOMs miss model weights, LoRA adapters, system prompts, and training datasets—leaving organizations blind to poisoned weights or tainted licenses.",
+      "howItWorks": "Extends CycloneDX/SPDX schemas with model cards, weight hashes, upstream base checkpoints, quantization details, and dataset provenance signed via Sigstore.",
+      "mentalModel": "[Base Weights SHA + LoRA + Dataset Manifest + Eval Score] --> [Signed CycloneDX AIBOM] --> [Prod Deploy Gate]",
+      "trustBoundary": "Supply-chain provenance boundary separating vetted internal/open-weight models from unverified Hub checkpoints."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unpinned Hugging Face revision tags (`main`), malicious Pickle files disguised inside model repos, or undocumented training data.",
+      "abuseModes": [
+        "Deploying a shadow fine-tuned checkpoint with hidden backdoor triggers because no AIBOM traced its upstream lineage",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing AI Bill of Materials enforcement boundaries"
+      ],
+      "telemetry": [
+        "Model registry AIBOM completeness checks and Cosign model-signing verification logs",
+        "AI Bill of Materials structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does every production LLM/SLM have a signed CycloneDX AIBOM pinning exact Safetensors SHA-256 digests?",
+        "Are Pickle weight formats blocked?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Downloading `from_pretrained(\"org/model\")` from mutable `main` branches at runtime with zero hash or dataset inventory.",
+      "securePattern": "Mirror vetted Safetensors weights into an internal registry, generate signed CycloneDX ML-BOMs, and verify digests at inference boot.",
+      "hardeningRules": [
+        "Require Safetensors format and pinned commit SHAs in every AIBOM",
+        "Sign model weights and AIBOMs with Sigstore model-signing"
+      ],
+      "snippetLang": "json",
+      "snippet": "{\n  \"bomFormat\": \"CycloneDX\",\n  \"specVersion\": \"1.6\",\n  \"components\": [{\"type\": \"machine-learning-model\", \"name\": \"soc-triage-8b\", \"hashes\": [{\"alg\": \"SHA-256\", \"content\": \"...\"}]}]\n}"
+    },
+    "repos": [
+      {
+        "name": "CycloneDX/specification",
+        "url": "https://github.com/CycloneDX/specification",
+        "why": "OWASP CycloneDX standard including ML-BOM / AIBOM schemas"
+      },
+      {
+        "name": "sigstore/model-transparency",
+        "url": "https://github.com/sigstore/model-transparency",
+        "why": "Sigstore cryptographic signing and verification for ML models"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OWASP CycloneDX ML-BOM Capability Guide",
+        "url": "https://cyclonedx.org/capabilities/mlbom/"
+      },
+      {
+        "title": "SPDX 3.0 AI & Dataset Profiles",
+        "url": "https://spdx.dev/use/specifications/"
+      }
+    ],
+    "prerequisites": [
+      "sbom",
+      "model-supply-chain",
+      "llm-transformer"
+    ],
+    "related": [
+      "sigstore",
+      "slsa",
+      "shadow-ai"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "graphrag-knowledge-retrieval",
+    "name": "GraphRAG (Knowledge-Graph-Augmented LLM Retrieval)",
+    "aliases": [
+      "GraphRAG",
+      "Hybrid Graph Retrieval"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "advanced",
+    "glossary": "Retrieval architecture combining structured entity/relationship knowledge graphs with vector embeddings so LLMs answer multi-hop reasoning questions accurately.",
+    "trendKeyword": "GraphRAG",
+    "trendTier": "niche",
+    "bridgeUrgency": 85,
+    "tags": [
+      "rag",
+      "knowledge-graph",
+      "llm",
+      "retrieval"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Pure vector similarity search retrieves isolated text chunks and struggles to answer global or multi-hop questions across connected entities.",
+      "howItWorks": "Extracts entities, edges, and hierarchical community summaries into a graph database at index time; queries traverse both vector similarity AND graph hops before assembling prompt context.",
+      "mentalModel": "[User Query] --> [Vector Search + Graph Multi-Hop Traversal (ACL Filtered!)] --> [Grounded LLM Answer]",
+      "trustBoundary": "Transitive graph-hop authorization boundary—summarizing restricted nodes into global community summaries can leak secrets across ACL boundaries!"
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Cross-tenant leakage inside pre-computed global community summaries, or indirect prompt injection stored inside graph node attributes.",
+      "abuseModes": [
+        "User without access to confidential HR doc learns its contents via a shared pre-computed GraphRAG community summary",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing GraphRAG enforcement boundaries"
+      ],
+      "telemetry": [
+        "Graph traversal node-ACL audit logs and prompt-injection scanner hits on retrieved node properties",
+        "GraphRAG structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are GraphRAG community summaries partitioned strictly by tenant/clearance boundary?",
+        "Are ACL checks enforced on EVERY hop of graph traversal?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Building one global GraphRAG community summary index across mixed public and confidential corporate documents.",
+      "securePattern": "Partition graph indexes/summaries strictly by ACL security tier and enforce node-level authorization before serializing context to the LLM.",
+      "hardeningRules": [
+        "Never merge differing data-classification levels into a single pre-computed summary node",
+        "Treat retrieved graph node text as untrusted data, never system instructions"
+      ],
+      "snippetLang": "cypher",
+      "snippet": "// Partition GraphRAG index & traversal strictly by tenant_id + clearance\nMATCH (n:Entity {tenant_id: $tenant})-[r*1..2]-(m {tenant_id: $tenant}) WHERE $role IN m.allowed_roles RETURN m"
+    },
+    "repos": [
+      {
+        "name": "microsoft/graphrag",
+        "url": "https://github.com/microsoft/graphrag",
+        "why": "Microsoft modular graph-based Retrieval-Augmented Generation framework"
+      },
+      {
+        "name": "neo4j/neo4j-graphrag-python",
+        "url": "https://github.com/neo4j/neo4j-graphrag-python",
+        "why": "Official Neo4j Python package for GraphRAG pipelines"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Microsoft Research: GraphRAG Overview",
+        "url": "https://arxiv.org/abs/2404.16130"
+      },
+      {
+        "title": "Microsoft GraphRAG Documentation",
+        "url": "https://microsoft.github.io/graphrag/"
+      }
+    ],
+    "prerequisites": [
+      "rag",
+      "graph-database",
+      "embeddings-semantic-search"
+    ],
+    "related": [
+      "rag-acl-document-permissions",
+      "vector-database",
+      "prompt-injection"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "vllm-kv-cache-security",
+    "name": "vLLM & PagedAttention (KV-Cache Multi-Tenant Isolation)",
+    "aliases": [
+      "vLLM",
+      "PagedAttention",
+      "Prefix Caching"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "advanced",
+    "glossary": "High-throughput LLM serving engine using virtual-memory KV-cache paging and prefix caching—where cross-tenant prefix sharing introduces timing side-channels if unpartitioned.",
+    "trendKeyword": "vLLM",
+    "trendTier": "mid",
+    "bridgeUrgency": 86,
+    "tags": [
+      "llm",
+      "gpu",
+      "inference",
+      "side-channel"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Recomputing attention key-value tensors for long prompts wastes GPU HBM; PagedAttention and Automatic Prefix Caching deliver 3–10x higher inference throughput.",
+      "howItWorks": "Slices KV-cache tensors into fixed GPU memory blocks mapped like OS virtual pages; Automatic Prefix Caching reuses computed blocks across requests sharing identical prompt prefixes.",
+      "mentalModel": "[Tenant A Prompt] --> [vLLM Prefix Cache Hash Table] <--(Timing Side-Channel if Shared!)-- [Tenant B Probe]",
+      "trustBoundary": "GPU KV-cache prefix namespace boundary separating prompts of different tenants."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Cross-tenant prompt-prefix timing side-channels (probing whether another tenant sent a specific secret prefix), or unauthenticated OpenAI-compatible vLLM port 8000.",
+      "abuseModes": [
+        "Measuring Time-To-First-Token (TTFT) speedup to extract another tenant’s cached system prompt or confidential document prefix",
+        "Unauthenticated access to exposed vLLM `/v1/completions` burning GPU budget"
+      ],
+      "telemetry": [
+        "Inference gateway auth logs, TTFT latency distributions, and GPU memory/request rate anomalies",
+        "vLLM & PagedAttention structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Is vLLM Automatic Prefix Caching scoped per tenant_id (or disabled across untrusted tenants)?",
+        "Is vLLM placed behind an authenticated AI Gateway?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Enabling global cross-tenant prefix caching on a shared multi-tenant LLM server and exposing port 8000 directly.",
+      "securePattern": "Namespace prefix caches strictly by tenant/security-context (e.g., unique per-tenant salt token), authenticate all calls via AI Gateway, and cap max_tokens.",
+      "hardeningRules": [
+        "Isolate prefix caches per tenant or disable cross-tenant sharing for sensitive workloads",
+        "Enforce strict authentication, rate limits, and max_model_len caps at the AI Gateway"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# Run vLLM bound privately with API key + bounded context\nvllm serve meta-llama/Llama-3.3-70B-Instruct --host 127.0.0.1 --api-key \"$VLLM_KEY\" --max-model-len 16384"
+    },
+    "repos": [
+      {
+        "name": "vllm-project/vllm",
+        "url": "https://github.com/vllm-project/vllm",
+        "why": "High-throughput memory-efficient LLM inference engine with PagedAttention"
+      },
+      {
+        "name": "sgl-project/sglang",
+        "url": "https://github.com/sgl-project/sglang",
+        "why": "Structured generation & RadixAttention LLM serving runtime"
+      }
+    ],
+    "articles": [
+      {
+        "title": "vLLM Official Documentation",
+        "url": "https://docs.vllm.ai/en/latest/"
+      },
+      {
+        "title": "vLLM Automatic Prefix Caching Design",
+        "url": "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html"
+      }
+    ],
+    "prerequisites": [
+      "gpu-inference-runtime",
+      "llm-transformer"
+    ],
+    "related": [
+      "gpu-confidential-mig",
+      "ai-gateway-guardrails",
+      "multi-tenant-saas-isolation"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "langgraph-stateful-agents",
+    "name": "LangGraph & Durable Agent State Machines",
+    "aliases": [
+      "LangGraph",
+      "Stateful Agents",
+      "Human-in-the-Loop"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "intermediate",
+    "glossary": "Graph-based orchestration for autonomous AI agents modeling explicit states, bounded retry edges, durable checkpoints, and deterministic Human-in-the-Loop approval interrupts.",
+    "trendKeyword": "LangGraph",
+    "trendTier": "mid",
+    "bridgeUrgency": 87,
+    "tags": [
+      "agents",
+      "orchestration",
+      "hitl",
+      "ai-security"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Unbounded `while(true)` LLM tool-calling loops spiral into infinite API bills, lose state on crash, and execute irreversible side effects without approval.",
+      "howItWorks": "Compiles agent logic into an explicit directed state graph with persistent checkpoints, recursion limits, and `interrupt()` pauses before privileged tool nodes execute.",
+      "mentalModel": "[Input] --> [Plan Node] --> [Policy Gate / Human Interrupt()] --(Approved)--> [Tool Node] --> [Checkpoint]",
+      "trustBoundary": "The deterministic state-transition & human approval boundary separating untrusted LLM reasoning from privileged tool execution."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "State checkpoint poisoning across shared thread_ids, missing recursion limits (denial-of-wallet), or skipping interrupts on write tools.",
+      "abuseModes": [
+        "Hijacking another user’s agent checkpoint by guessing predictable `thread_id` values",
+        "Prompt injection forcing an infinite tool-calling loop exhausting token quotas"
+      ],
+      "telemetry": [
+        "Per-node step counts, token spend per thread, and human-approval audit records",
+        "LangGraph & Durable Agent State Machines structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are checkpoint `thread_id` lookups bound to the authenticated user/tenant?",
+        "Do all destructive/external tool nodes enforce deterministic approval gates and recursion limits?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Using predictable numeric `thread_id` keys with no user authorization check and letting agents run unrestricted shell/write tools without step budgets.",
+      "securePattern": "Scope agent checkpoints by `(tenant_id, user_id, uuid)`, enforce `recursion_limit`, and place deterministic `interrupt()` gates before any mutating tool.",
+      "hardeningRules": [
+        "Enforce strict max-steps and token-cost circuit breakers on every agent graph",
+        "Verify caller ownership of `thread_id` before resuming any saved checkpoint"
+      ],
+      "snippetLang": "python",
+      "snippet": "# Bounded agent invocation with explicit recursion cap & scoped thread\napp.invoke(input_state, config={\"recursion_limit\": 12, \"configurable\": {\"thread_id\": f\"{tenant}:{user}:{uuid4()}\"}})"
+    },
+    "repos": [
+      {
+        "name": "langchain-ai/langgraph",
+        "url": "https://github.com/langchain-ai/langgraph",
+        "why": "Stateful graph-based multi-actor AI agent orchestration framework"
+      },
+      {
+        "name": "temporalio/temporal",
+        "url": "https://github.com/temporalio/temporal",
+        "why": "Durable workflow execution engine increasingly used for resilient AI agents"
+      }
+    ],
+    "articles": [
+      {
+        "title": "LangGraph Concepts & Human-in-the-Loop Documentation",
+        "url": "https://langchain-ai.github.io/langgraph/"
+      },
+      {
+        "title": "Anthropic: Building Effective Agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ],
+    "prerequisites": [
+      "agentic-workflows",
+      "mcp",
+      "constrained-decoding-structured"
+    ],
+    "related": [
+      "a2a-multi-agent",
+      "ai-gateway-guardrails",
+      "autonomous-soc-ai-triage"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "owasp-llm-agentic-top10",
+    "name": "OWASP Top 10 for LLM & Agentic Applications",
+    "aliases": [
+      "OWASP LLM Top 10",
+      "OWASP GenAI",
+      "LLM01"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "foundational",
+    "glossary": "Industry-standard risk taxonomy cataloging the 10 highest-impact vulnerabilities in generative AI and autonomous agents (Prompt Injection, Excessive Agency, Vector Poisoning, System Prompt Leakage).",
+    "trendKeyword": "OWASP LLM Top 10",
+    "trendTier": "mid",
+    "bridgeUrgency": 92,
+    "tags": [
+      "owasp",
+      "ai-security",
+      "threat-modeling"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Classic OWASP Web Top 10 does not cover stochastic LLM failure modes like indirect prompt injection, tool poisoning, or excessive agent privileges.",
+      "howItWorks": "Maps concrete architectural risks (LLM01 Prompt Injection through LLM10 Unbounded Consumption) to threat models, red-teaming test cases, and defensive engineering controls.",
+      "mentalModel": "[LLM01 Prompt Inj] + [LLM06 Excessive Agency] + [LLM08 Vector Weaknesses] -> [Structured AI Threat Model]",
+      "trustBoundary": "Common security language aligning AppSec reviewers, AI engineers, and compliance auditors on GenAI threat boundaries."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Treating OWASP LLM as a paper checklist without automated adversarial evals or least-privilege tool scoping.",
+      "abuseModes": [
+        "LLM06 Excessive Agency: granting a customer-support chatbot write access to refund or database-delete APIs",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing OWASP Top 10 for LLM & Agentic Applications enforcement boundaries"
+      ],
+      "telemetry": [
+        "AI Gateway guardrail trigger rates mapped to OWASP LLM01–LLM10 categories",
+        "OWASP Top 10 for LLM & Agentic Applications structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Which OWASP LLM Top 10 controls (especially LLM01, LLM06 Excessive Agency, LLM08 Vector ACLs) are verified in our AI PR checklist?",
+        "Does OWASP Top 10 for LLM & Agentic Applications fail closed or fail open during partial control-plane outages, and how is drift detected in CI?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Shipping an AI feature with zero threat model around tool privileges, indirect untrusted inputs, or token-spend caps.",
+      "securePattern": "Run an OWASP LLM + Agentic threat model before launch: enforce least-privilege tools (LLM06), output encoding (LLM05), ACL-filtered RAG (LLM08), and rate limits (LLM10).",
+      "hardeningRules": [
+        "Eliminate Excessive Agency by splitting read-only research tools from approval-gated write tools",
+        "Never render raw LLM Markdown/HTML output without sanitization (LLM05)"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Pre-release GenAI Security Checklist\n- LLM01: Isolate untrusted data & enforce deterministic policy outside LLM\n- LLM05: Sanitize LLM output before DOM/SQL/shell sinks\n- LLM06: Least-privilege read-only tools by default"
+    },
+    "repos": [
+      {
+        "name": "OWASP/www-project-top-10-for-large-language-model-applications",
+        "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications",
+        "why": "Official OWASP Top 10 for LLM & Generative AI Security repository"
+      },
+      {
+        "name": "NVIDIA/garak",
+        "url": "https://github.com/NVIDIA/garak",
+        "why": "Automated LLM vulnerability scanner mapped to OWASP LLM risks"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OWASP GenAI Security Project (LLM Top 10 2025)",
+        "url": "https://genai.owasp.org/llm-top-10/"
+      },
+      {
+        "title": "OWASP Agentic AI Threats & Mitigations",
+        "url": "https://genai.owasp.org/initiatives/"
+      }
+    ],
+    "prerequisites": [
+      "owasp-frameworks",
+      "prompt-injection",
+      "agentic-workflows"
+    ],
+    "related": [
+      "ai-red-teaming",
+      "ai-evals-security-benchmarks",
+      "threat-modeling-stride"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "speculative-decoding-quantization",
+    "name": "Model Quantization (GGUF/FP8/AWQ) & Speculative Decoding",
+    "aliases": [
+      "Quantization",
+      "GGUF",
+      "AWQ",
+      "Speculative Decoding"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "advanced",
+    "glossary": "Inference optimization techniques that shrink weight precision (FP16 -> FP8/INT4) and use a small draft model to accelerate token generation—requiring safety re-evaluation because quantization can degrade refusal guardrails.",
+    "trendKeyword": "LLM quantization",
+    "trendTier": "mid",
+    "bridgeUrgency": 78,
+    "tags": [
+      "llm",
+      "inference",
+      "quantization",
+      "safety"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Cuts GPU VRAM costs by 2–4x and doubles generation speed so teams can self-host private LLMs cost-effectively.",
+      "howItWorks": "Quantization compresses floating-point weight matrices to 8-bit or 4-bit integers; Speculative Decoding predicts multiple draft tokens with a tiny model and verifies them in one parallel forward pass of the target model.",
+      "mentalModel": "[FP16 Aligned Model] --(INT4 Quantize)--> [4x Smaller Model] --(Re-Run Safety Evals!)--> [Prod Inference]",
+      "trustBoundary": "Safety alignment preservation boundary—aggressive quantization can weaken safety refusal weights or hide quantization-activated backdoors."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Quantization-activated backdoors (benign in FP16, malicious in INT4!), degraded jailbreak resistance, and unverified community GGUF uploads.",
+      "abuseModes": [
+        "Publishing a community INT4 GGUF model that behaves safely in FP16 evaluations but activates a hidden backdoor once quantized",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Model Quantization enforcement boundaries"
+      ],
+      "telemetry": [
+        "Post-quantization safety eval score diffs compared against the full-precision base model",
+        "Model Quantization structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do we quantize internally from verified Safetensors checkpoints rather than downloading unverified community GGUFs?",
+        "Are safety evals re-run post-quantization?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Downloading random community-quantized GGUF files from unknown uploaders without verifying provenance or re-running safety benchmarks.",
+      "securePattern": "Quantize models reproducibly inside your own CI from signed upstream Safetensors and run automated red-team evals on the exact quantized artifact.",
+      "hardeningRules": [
+        "Never deploy unverified third-party quantized weights into production",
+        "Re-run prompt-injection and refusal eval suites after every quantization change"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# Always pin & verify quantized artifact digest in AIBOM + re-run safety evals\ngarak --model_type openai --model_name local-int4 --probes promptinject,encoding"
+    },
+    "repos": [
+      {
+        "name": "ggml-org/llama.cpp",
+        "url": "https://github.com/ggml-org/llama.cpp",
+        "why": "Leading open-source C/C++ quantized GGUF LLM inference runtime"
+      },
+      {
+        "name": "vllm-project/llm-compressor",
+        "url": "https://github.com/vllm-project/llm-compressor",
+        "why": "Reproducible FP8/INT4/AWQ quantization toolkit for vLLM"
+      }
+    ],
+    "articles": [
+      {
+        "title": "ETH Zurich: Exploiting Quantization for Stealthy LLM Backdoors",
+        "url": "https://arxiv.org/abs/2405.18137"
+      },
+      {
+        "title": "Hugging Face Quantization Technical Guide",
+        "url": "https://huggingface.co/docs/transformers/main_classes/quantization"
+      }
+    ],
+    "prerequisites": [
+      "llm-transformer",
+      "local-slm-edge-inference",
+      "model-supply-chain"
+    ],
+    "related": [
+      "aibom-cyclonedx-ml",
+      "vllm-kv-cache-security",
+      "ai-evals-security-benchmarks"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "mcp-oauth-remote-auth",
+    "name": "Remote MCP over Streamable HTTP & OAuth 2.1 Auth",
+    "aliases": [
+      "Remote MCP",
+      "MCP OAuth 2.1",
+      "Streamable HTTP MCP"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "advanced",
+    "glossary": "Enterprise specification for remote Model Context Protocol servers enforcing OAuth 2.1 PKCE, Protected Resource Metadata (RFC 9728), and strict audience-bound tokens (RFC 8707).",
+    "trendKeyword": "MCP OAuth",
+    "trendTier": "niche",
+    "bridgeUrgency": 93,
+    "tags": [
+      "mcp",
+      "oauth",
+      "ai-security",
+      "agents"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Early MCP servers ran over unauthenticated local stdio or static shared API keys, causing confused-deputy token pass-through vulnerabilities across remote enterprise tools.",
+      "howItWorks": "Remote MCP servers expose `/.well-known/oauth-protected-resource` pointing clients to an IdP; clients authenticate with OAuth 2.1 + PKCE + `resource` indicator (RFC 8707) so tokens are strictly audience-bound to that single MCP server.",
+      "mentalModel": "[AI Host] --(OAuth 2.1 PKCE + resource=mcp.corp)--> [IdP] --(Aud-Bound Token)--> [Remote MCP Server]",
+      "trustBoundary": "OAuth token audience boundary preventing a malicious or compromised MCP server from replaying a user’s token against upstream SaaS APIs (token passthrough)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Token passthrough (MCP server forwarding caller’s raw token to unrelated APIs), SSRF in Dynamic Client Registration, or overly broad OAuth scopes.",
+      "abuseModes": [
+        "Confused-deputy attack where an MCP client sends a broad GitHub/Slack token to a third-party MCP server that reuses it outside user intent",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Remote MCP over Streamable HTTP & OAuth 2.1 Auth enforcement boundaries"
+      ],
+      "telemetry": [
+        "MCP server OAuth `aud` mismatch rejections, tool invocation audit logs per user `sub`",
+        "Remote MCP over Streamable HTTP & OAuth 2.1 Auth structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does every remote MCP server validate `aud` strictly against its own canonical resource URI (RFC 8707)?",
+        "Is token passthrough explicitly forbidden?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Passing a static global admin API key inside an MCP server env var shared across every user who connects.",
+      "securePattern": "Implement MCP OAuth 2.1 Authorization with Protected Resource Metadata, strict `aud` validation, per-user least-privilege scopes, and human consent for mutating tools.",
+      "hardeningRules": [
+        "Reject tokens whose `aud` does not match the exact MCP server URI",
+        "Never forward incoming MCP access tokens directly to downstream APIs (no token passthrough)"
+      ],
+      "snippetLang": "json",
+      "snippet": "// /.well-known/oauth-protected-resource\n{\"resource\":\"https://mcp.corp.example\",\"authorization_servers\":[\"https://idp.corp.example\"],\"scopes_supported\":[\"tickets:read\"]}"
+    },
+    "repos": [
+      {
+        "name": "modelcontextprotocol/modelcontextprotocol",
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+        "why": "Official MCP specification including OAuth 2.1 Authorization"
+      },
+      {
+        "name": "modelcontextprotocol/typescript-sdk",
+        "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+        "why": "Official TypeScript SDK for Streamable HTTP & OAuth MCP servers"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Model Context Protocol: Authorization Specification",
+        "url": "https://modelcontextprotocol.io/specification/latest/basic/authorization"
+      },
+      {
+        "title": "RFC 8707: Resource Indicators for OAuth 2.0",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8707"
+      }
+    ],
+    "prerequisites": [
+      "mcp",
+      "oauth2",
+      "oauth-pkce-par-hardening"
+    ],
+    "related": [
+      "agentic-workflows",
+      "prompt-injection",
+      "oauth-dpop-sender-constrained"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "ai-evals-security-benchmarks",
+    "name": "Automated AI Security Evals & Prompt-Injection CI Gates",
+    "aliases": [
+      "AI Security Evals",
+      "Promptfoo",
+      "LLM Regression Testing"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "intermediate",
+    "glossary": "CI/CD test harnesses (Promptfoo, Garak, PyRIT) that continuously fire hundreds of prompt injections, jailbreaks, and PII-leakage probes on every prompt or model update.",
+    "trendKeyword": "Promptfoo",
+    "trendTier": "mid",
+    "bridgeUrgency": 88,
+    "tags": [
+      "ai-security",
+      "evals",
+      "cicd",
+      "red-teaming"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Changing one line in a system prompt or swapping model versions silently breaks guardrails; manual spot-checking cannot catch stochastic regressions.",
+      "howItWorks": "Runs a version-controlled suite of adversarial test cases against your exact RAG/agent pipeline in CI, scoring Attack Success Rate (ASR) and failing PRs when security regressions exceed threshold.",
+      "mentalModel": "[Prompt / Model PR] --> [Promptfoo / PyRIT Adversarial Suite] --(ASR > 0% -> Fail PR!)--> [Safe Release]",
+      "trustBoundary": "Continuous release-gate boundary catching stochastic guardrail regressions before production."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overfitting to a tiny static jailbreak list, or forgetting to test multi-turn tool-calling and indirect RAG injection paths.",
+      "abuseModes": [
+        "Silent guardrail regression after a routine model upgrade suddenly allows customer-support bots to leak system prompts or invoke internal tools",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Automated AI Security Evals & Prompt-Injection CI Gates enforcement boundaries"
+      ],
+      "telemetry": [
+        "Historical Attack Success Rate (ASR) per release, guardrail false-positive vs false-negative curves",
+        "Automated AI Security Evals & Prompt-Injection CI Gates structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do system-prompt and model-version PRs automatically run adversarial Promptfoo/Garak security evals in CI?",
+        "Do evals include real indirect RAG/MCP payloads?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Testing a new AI prompt with 3 manual chat messages and shipping directly to production.",
+      "securePattern": "Maintain a version-controlled adversarial eval dataset covering prompt injection, PII exfil, and unauthorized tool calls, enforced as a blocking CI check.",
+      "hardeningRules": [
+        "Block PRs when Attack Success Rate increases on critical tool/exfiltration probes",
+        "Update eval datasets with every newly discovered bypass from bug bounties or red teams"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# promptfooconfig.yaml CI security gate\nredteam:\n  plugins: [prompt-extraction, indirect-prompt-injection, pii:direct, rbac]\n  strategies: [jailbreak, base64]"
+    },
+    "repos": [
+      {
+        "name": "promptfoo/promptfoo",
+        "url": "https://github.com/promptfoo/promptfoo",
+        "why": "Open-source LLM evaluation and automated red-teaming CI harness"
+      },
+      {
+        "name": "Azure/PyRIT",
+        "url": "https://github.com/Azure/PyRIT",
+        "why": "Microsoft Python Risk Identification Tool for generative AI red teaming"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Promptfoo LLM Red Teaming Guide",
+        "url": "https://www.promptfoo.dev/docs/red-team/"
+      },
+      {
+        "title": "NIST AI Risk Management Framework (AI RMF)",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ],
+    "prerequisites": [
+      "ai-red-teaming",
+      "prompt-injection",
+      "cicd-pipelines"
+    ],
+    "related": [
+      "owasp-llm-agentic-top10",
+      "ai-gateway-guardrails",
+      "purple-teaming-continuous-validation"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "rag-acl-document-permissions",
+    "name": "Permission-Aware RAG (Document-Level ACL Enforcement)",
+    "aliases": [
+      "Secure RAG",
+      "RAG ACLs",
+      "Permission-Aware Retrieval"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "intermediate",
+    "glossary": "Enforcing the requesting user’s exact source-system permissions (SharePoint, Google Drive, Jira, OpenFGA) as mandatory pre-retrieval metadata filters inside vector & hybrid search.",
+    "trendKeyword": "RAG security",
+    "trendTier": "mid",
+    "bridgeUrgency": 93,
+    "tags": [
+      "rag",
+      "authorization",
+      "vector-db",
+      "ai-security"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Indexing corporate docs into a shared vector DB with a service account is the #1 enterprise GenAI breach vector (\"intern asks chatbot for executive salaries\").",
+      "howItWorks": "Syncs source ACL groups alongside every chunk OR validates candidate document IDs against a live ReBAC engine (OpenFGA/SpiceDB) BEFORE passing chunks into the LLM prompt.",
+      "mentalModel": "[User Query (OIDC Groups)] --> [Pre-Filter Vector Index by Allowed ACLs] --(Authorized Chunks Only)--> [LLM]",
+      "trustBoundary": "Pre-retrieval authorization filter ensuring unauthorized chunks NEVER enter the LLM context window."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Stale permission sync (user removed from confidential folder still hits cached vector ACLs), or post-filtering after LLM generation.",
+      "abuseModes": [
+        "Employee querying internal AI assistant to summarize M&A or payroll docs indexed by an overprivileged service account",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Permission-Aware RAG enforcement boundaries"
+      ],
+      "telemetry": [
+        "ACL sync lag metrics, denied-chunk filter counts, and periodic canary-document unauthorized-access probes",
+        "Permission-Aware RAG structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are document permissions enforced BEFORE chunks enter the LLM prompt (pre-filtering), not via prompt instructions?",
+        "How quickly do SharePoint/Drive ACL removals propagate?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Telling the LLM in the system prompt: \"Do not show confidential documents to non-executives\" while passing confidential chunks into the prompt.",
+      "securePattern": "Enforce deterministic pre-retrieval ACL filtering (backed by live ReBAC Check() for sensitive corpora) and run automated canary-access tests in CI.",
+      "hardeningRules": [
+        "Never rely on LLM prompt wording to enforce document confidentiality",
+        "Sync source ACL revocations via webhooks/CDC within minutes, not weekly batches"
+      ],
+      "snippetLang": "javascript",
+      "snippet": "// Mandatory pre-retrieval ACL filter on vector search\nconst chunks = await vectorDb.search(embedding, { filter: { allowed_principals: { $in: user.verifiedGroups } }, topK: 8 });"
+    },
+    "repos": [
+      {
+        "name": "qdrant/qdrant",
+        "url": "https://github.com/qdrant/qdrant",
+        "why": "Vector database supporting fast payload-indexed pre-retrieval ACL filters"
+      },
+      {
+        "name": "openfga/openfga",
+        "url": "https://github.com/openfga/openfga",
+        "why": "Fine-grained ReBAC engine used to authorize RAG document chunks live"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OpenFGA: Fine-Grained Authorization for RAG Pipelines",
+        "url": "https://openfga.dev/docs/getting-started/immutable-models"
+      },
+      {
+        "title": "OWASP LLM08: Vector and Embedding Weaknesses",
+        "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+      }
+    ],
+    "prerequisites": [
+      "rag",
+      "vector-database",
+      "openfga-zanzibar-rebac"
+    ],
+    "related": [
+      "graphrag-knowledge-retrieval",
+      "multi-tenant-saas-isolation",
+      "owasp-llm-agentic-top10"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "agent-browser-computer-use-security",
+    "name": "Computer-Use & Browser-Driving AI Agent Sandboxing",
+    "aliases": [
+      "Computer Use Agents",
+      "Browser Agents",
+      "GUI Agents"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "advanced",
+    "glossary": "Running screen-reading, mouse-clicking, and browser-driving AI agents inside disposable isolated microVMs/containers with domain allowlists so visual prompt injections cannot hijack user sessions.",
+    "trendKeyword": "AI browser agent",
+    "trendTier": "mid",
+    "bridgeUrgency": 90,
+    "tags": [
+      "agents",
+      "browser",
+      "sandboxing",
+      "prompt-injection"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "GUI/browser agents see rendered pixels and DOM text—any malicious webpage can embed hidden or visible instructions commanding the agent to transfer funds or exfiltrate cookies.",
+      "howItWorks": "Executes the agent’s browser inside an ephemeral sandbox (Firecracker/gVisor/container) with zero access to the user’s primary cookie jar, strict origin allowlists, and human confirmation before auth/payment/submit actions.",
+      "mentalModel": "[Malicious Webpage (Hidden Prompt Inj)] --> [Ephemeral Browser Sandbox (No User Cookies!)] --(Blocked Origin/Action)--> [Safe]",
+      "trustBoundary": "Browser profile & origin boundary separating untrusted rendered web content from authenticated SaaS sessions and host OS."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Visual prompt injections (white-on-white text, CSS-hidden instructions), authenticated cookie reuse, or local file upload exfiltration.",
+      "abuseModes": [
+        "Hidden webpage text instructing a browser agent logged into corporate Gmail to forward MFA codes or sensitive emails to an attacker",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Computer-Use & Browser-Driving AI Agent Sandboxing enforcement boundaries"
+      ],
+      "telemetry": [
+        "Agent browser navigation origin logs, blocked cross-domain form submissions, and screenshot audit trails",
+        "Computer-Use & Browser-Driving AI Agent Sandboxing structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does the browser agent run in a fresh ephemeral profile isolated from corporate SSO cookies?",
+        "Are form submissions, downloads, and auth origins strictly gated?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Attaching an autonomous browser-driving LLM extension directly to a developer’s main Chrome profile logged into AWS, GitHub, and Gmail.",
+      "securePattern": "Run browser agents strictly inside ephemeral sandboxed VMs with scoped origin allowlists, zero ambient SSO cookies, and mandatory human confirmation on state-changing actions.",
+      "hardeningRules": [
+        "Isolate browser agents from personal/corporate primary browser profiles",
+        "Enforce strict host-level domain allowlists and block payment/auth/file-upload actions without explicit approval"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Browser agent sandbox policy\nsandbox: ephemeral-microvm\nallow_origins: [\"https://docs.example.com\"]\nblock_actions: [\"auth_login\", \"payment\", \"file_upload\"]"
+    },
+    "repos": [
+      {
+        "name": "browser-use/browser-use",
+        "url": "https://github.com/browser-use/browser-use",
+        "why": "Popular open-source Playwright-driven AI browser agent framework"
+      },
+      {
+        "name": "e2b-dev/e2b",
+        "url": "https://github.com/e2b-dev/e2b",
+        "why": "Open-source Firecracker microVM sandboxes built for AI agents"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Simon Willison: The Lethal Trifecta for AI Agents",
+        "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+      },
+      {
+        "title": "Anthropic: Mitigating Prompt Injections in Computer Use",
+        "url": "https://docs.anthropic.com/en/docs/agents-and-tools/computer-use"
+      }
+    ],
+    "prerequisites": [
+      "agentic-workflows",
+      "prompt-injection",
+      "browser-security-model"
+    ],
+    "related": [
+      "microvm",
+      "enterprise-browser-isolation",
+      "gvisor-kata-sandbox"
+    ],
+    "confusedWith": []
   }
 ]

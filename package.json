@@ -1,6 +1,6 @@
 {
   "name": "it-security-atlas",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "First-principles IT & Security Knowledge Atlas with live Google Trends heat rankings, dual-lens Security↔Engineer explanations, verified repos, layered model artifacts, and a modular mono-plugin harness.",
   "type": "module",
   "private": false,
@@ -38,9 +38,10 @@
     "verify:plugins": "node scripts/verify-plugins.mjs",
     "test:gate": "node scripts/deterministic-gate.mjs",
     "audit:coverage": "node scripts/audit-coverage.mjs",
+    "audit:self": "node scripts/self-improve-audit.mjs",
     "autoloop": "node scripts/autoloop-runner.mjs",
     "verify": "npm run lint && npm run typecheck && npm test && npm run verify:plugins && npm run test:gate",
-    "verify:all": "npm run verify && npm run build && npm run audit:coverage"
+    "verify:all": "npm run verify && npm run build && npm run audit:coverage && npm run audit:self"
   },
   "keywords": [
     "cybersecurity",

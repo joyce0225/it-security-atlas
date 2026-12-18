@@ -1,0 +1,38 @@
+{
+  "atlasApi": 1,
+  "id": "security-playground",
+  "name": "Interactive Security Lab (JWT · SSRF · CSP · MCP)",
+  "version": "1.0.0",
+  "description": "100% client-side & Node-testable interactive security workbench: decode/audit JWTs, normalize SSRF IP obfuscation, grade CSP/CORS headers, and scan MCP/RAG prompts for tool poisoning.",
+  "kind": "surface",
+  "author": "joyce0225",
+  "icon": "flask",
+  "order": 10,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "security-lab"
+  ],
+  "permissions": [
+    "data:read",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "security-lab",
+      "title": "Sec Lab",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

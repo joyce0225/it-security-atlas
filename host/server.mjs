@@ -36,21 +36,41 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+const SECURITY_HEADERS = Object.freeze({
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+});
+
 async function readJsonBody(req, maxBytes = 1024 * 512) {
   const chunks = [];
   let total = 0;
   for await (const chunk of req) {
     total += chunk.length;
-    if (total > maxBytes) throw new Error('Request payload too large');
+    if (total > maxBytes) {
+      const err = new Error('Request payload too large');
+      err.statusCode = 413;
+      throw err;
+    }
     chunks.push(chunk);
   }
   const text = Buffer.concat(chunks).toString('utf8').trim();
-  return text ? JSON.parse(text) : {};
+  if (!text) return {};
+  try {
+    return JSON.parse(text);
+  } catch {
+    const err = new Error('Invalid JSON payload');
+    err.statusCode = 400;
+    throw err;
+  }
 }
 
 function sendJson(res, status, data) {
   const body = JSON.stringify(data);
   res.writeHead(status, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
   });
@@ -65,6 +85,7 @@ export async function startHubServer({
   dbPath = path.join(dataDir, 'atlas.db'),
   siteDir = path.join(repoRoot, '_site'),
 } = {}) {
+  const normalizedSiteDir = path.resolve(siteDir);
   const store = createAtlasStore(dbPath);
   const eventBus = createEventBus({
     onError: (err, entry) => console.error(`[eventBus:${entry.event}]`, err.message),
@@ -107,8 +128,20 @@ export async function startHubServer({
 
   const server = http.createServer(async (req, res) => {
     try {
-      const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-      const pathname = decodeURIComponent(url.pathname);
+      const rawUrl = String(req.url || '/');
+      if (/(?:^|[\\/])\.\.(?:[\\/?#]|$)|%2e%2e|%5c|\\|%00/i.test(rawUrl)) {
+        return sendJson(res, 403, { error: 'Forbidden path' });
+      }
+      const url = new URL(rawUrl, `http://${req.headers.host || 'localhost'}`);
+      let pathname;
+      try {
+        pathname = decodeURIComponent(url.pathname);
+      } catch {
+        return sendJson(res, 400, { error: 'Malformed URI path' });
+      }
+      if (pathname.includes('\0') || pathname.split('/').includes('..')) {
+        return sendJson(res, 403, { error: 'Forbidden path' });
+      }
 
       // API Routes
       if (pathname === '/api/health' && req.method === 'GET') {
@@ -184,6 +217,7 @@ export async function startHubServer({
 
       if (pathname === '/api/events' && req.method === 'GET') {
         res.writeHead(200, {
+          ...SECURITY_HEADERS,
           'Content-Type': 'text/event-stream',
           'Cache-Control': 'no-cache',
           Connection: 'keep-alive',
@@ -194,11 +228,11 @@ export async function startHubServer({
         return;
       }
 
-      // Static site delivery from `_site/`
+      // Static site delivery from `_site/` (strict separator-guarded path confinement)
       if (req.method === 'GET' || req.method === 'HEAD') {
         const relPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-        const resolved = path.resolve(siteDir, relPath);
-        if (!resolved.startsWith(siteDir)) {
+        const resolved = path.resolve(normalizedSiteDir, relPath);
+        if (resolved !== normalizedSiteDir && !resolved.startsWith(normalizedSiteDir + path.sep)) {
           return sendJson(res, 403, { error: 'Forbidden' });
         }
         try {
@@ -208,17 +242,17 @@ export async function startHubServer({
           const ext = path.extname(filePath).toLowerCase();
           if (ext === '.html') {
             const injected = content.toString('utf8').replace('</head>', '<script>window.__ATLAS_HUB__=true;</script></head>');
-            res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] });
+            res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': MIME_TYPES[ext] });
             return res.end(req.method === 'HEAD' ? undefined : injected);
           }
-          res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+          res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
           return res.end(req.method === 'HEAD' ? undefined : content);
         } catch {
           // SPA fallback to index.html
           try {
-            const indexHtml = (await fs.readFile(path.join(siteDir, 'index.html'), 'utf8'))
+            const indexHtml = (await fs.readFile(path.join(normalizedSiteDir, 'index.html'), 'utf8'))
               .replace('</head>', '<script>window.__ATLAS_HUB__=true;</script></head>');
-            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+            res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': 'text/html; charset=utf-8' });
             return res.end(indexHtml);
           } catch {
             return sendJson(res, 404, { error: 'Static site not built yet. Run `npm run build:site` first.' });
@@ -228,7 +262,8 @@ export async function startHubServer({
 
       sendJson(res, 404, { error: 'Not found' });
     } catch (err) {
-      sendJson(res, 500, { error: err.message });
+      const code = Number(err?.statusCode) || 500;
+      sendJson(res, code, { error: err.message });
     }
   });
 
@@ -241,6 +276,7 @@ export async function startHubServer({
     sseClients.clear();
     await pluginRuntime.disposeAll();
     store.close();
+    server.closeAllConnections?.();
     await new Promise(resolve => server.close(resolve));
   }
 

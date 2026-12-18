@@ -23,13 +23,15 @@ export function generateExport(ds, { format = 'glossary-md', layer = 'all', lens
       const r = rankMap.get(t.id);
       const l = layerMap.get(t.layer);
       const repo = t.repos?.[0];
-      const safeGloss = t.glossary.replaceAll('|', '\\|');
-      lines.push(`| #${r?.rank ?? '-'} (${r?.tier ?? ''}) | **${t.name}** | ${l?.shortName || t.layer} | ${safeGloss} | ${repo ? `[${repo.name}](${repo.url})` : '—'} |`);
+      const safeName = String(t.name || '').replaceAll('|', '\\|').replace(/\s+/g, ' ').trim();
+      const safeGloss = String(t.glossary || '').replaceAll('|', '\\|').replace(/\s+/g, ' ').trim();
+      lines.push(`| #${r?.rank ?? '-'} (${r?.tier ?? ''}) | **${safeName}** | ${l?.shortName || t.layer} | ${safeGloss} | ${repo ? `[${repo.name}](${repo.url})` : '—'} |`);
     }
     return { filename: 'IT-SECURITY-GLOSSARY.md', mime: 'text/markdown', content: lines.join('\n') + '\n' };
   }
 
   if (format === 'anki-tsv') {
+    const cleanTsv = s => String(s ?? '').replace(/[\t\r\n]+/g, ' ').trim();
     const rows = ['#separator:tab', '#html:false', '#tags column:3'];
     for (const t of terms) {
       const front = `[${layerMap.get(t.layer)?.shortName || t.layer}] ${t.name} — What is it, where is its trust boundary, and how do Security & Engineers handle it?`;
@@ -39,8 +41,9 @@ export function generateExport(ds, { format = 'glossary-md', layer = 'all', lens
       ];
       if (lens !== 'engineer') parts.push(`SECURITY ANALYST: ${t.forSecurityAnalysts.abuseModes[0]}`);
       if (lens !== 'security') parts.push(`ENGINEER FIX: ${t.forEngineers.securePattern}`);
-      const back = parts.join(' || ').replaceAll('\t', ' ').replaceAll('\n', ' ');
-      rows.push(`${front.replaceAll('\t', ' ')}\t${back}\t${t.layer} ${(t.tags || []).slice(0, 3).join(' ')}`);
+      const back = cleanTsv(parts.join(' || '));
+      const tags = cleanTsv(`${t.layer} ${(t.tags || []).slice(0, 3).join(' ')}`);
+      rows.push(`${cleanTsv(front)}\t${back}\t${tags}`);
     }
     return { filename: 'it-security-atlas-anki.tsv', mime: 'text/tab-separated-values', content: rows.join('\n') + '\n' };
   }

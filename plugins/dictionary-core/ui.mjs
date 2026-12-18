@@ -42,9 +42,11 @@ export function activate(ctx) {
         mode: 'explorer',
         layer: 'all',
         difficulty: 'all',
+        masteryFilter: 'all',
         sortBy: 'heat',
         query: '',
         selectedId: initialContext.params?.termId || null,
+        lastAction: null,
       };
 
       const root = document.createElement('div');
@@ -61,15 +63,24 @@ export function activate(ctx) {
               <option value="intermediate">Intermediate</option>
               <option value="advanced">Advanced</option>
             </select>
+            <select class="dic-select" data-filter="mastery" aria-label="Filter by mastery">
+              <option value="all">All Mastery</option>
+              <option value="unread">○ Unread</option>
+              <option value="learning">📖 Learning</option>
+              <option value="mastered">✓ Mastered</option>
+            </select>
             <select class="dic-select" data-filter="sortBy" aria-label="Sort dictionary">
               <option value="heat">Sort: Heat Rank</option>
               <option value="velocity">Sort: 90d Velocity</option>
               <option value="alpha">Sort: A → Z</option>
             </select>
           </div>
-          <div class="dic-mode-toggle">
-            <button class="is-active" data-mode="explorer">Mechanism Explorer</button>
-            <button data-mode="glossary">Brief A–Z Glossary</button>
+          <div class="dic-controls-right">
+            <span class="dic-mastery-summary" aria-live="polite"></span>
+            <div class="dic-mode-toggle">
+              <button class="is-active" data-mode="explorer">Mechanism Explorer</button>
+              <button data-mode="glossary">Brief A–Z Glossary</button>
+            </div>
           </div>
         </div>
         <div class="dic-body"></div>
@@ -79,7 +90,9 @@ export function activate(ctx) {
       const searchEl = root.querySelector('.dic-search');
       const layerSel = root.querySelector('[data-filter="layer"]');
       const diffSel = root.querySelector('[data-filter="difficulty"]');
+      const masterySel = root.querySelector('[data-filter="mastery"]');
       const sortSel = root.querySelector('[data-filter="sortBy"]');
+      const masterySummaryEl = root.querySelector('.dic-mastery-summary');
       const bodyEl = root.querySelector('.dic-body');
 
       function populateLayerSelect() {
@@ -90,12 +103,21 @@ export function activate(ctx) {
         layerSel.value = state.layer;
       }
 
+      function updateMasterySummary() {
+        const vals = Object.values(state.bookmarks || {});
+        const mastered = vals.filter(b => b?.mastery === 'mastered').length;
+        const learning = vals.filter(b => b?.mastery === 'learning').length;
+        const total = state.dataset?.terms?.length || 0;
+        masterySummaryEl.innerHTML = `<span class="dic-sum-mastered">✓ ${mastered}/${total}</span> · <span class="dic-sum-learning">📖 ${learning}</span>`;
+      }
+
       searchEl.addEventListener('input', e => {
         state.query = e.target.value;
         renderBody();
       });
       layerSel.addEventListener('change', e => { state.layer = e.target.value; renderBody(); });
       diffSel.addEventListener('change', e => { state.difficulty = e.target.value; renderBody(); });
+      masterySel.addEventListener('change', e => { state.masteryFilter = e.target.value; renderBody(); });
       sortSel.addEventListener('change', e => { state.sortBy = e.target.value; renderBody(); });
 
       root.querySelectorAll('[data-mode]').forEach(btn => {
@@ -114,6 +136,10 @@ export function activate(ctx) {
         const list = ds.terms.filter(t => {
           if (state.layer !== 'all' && t.layer !== state.layer) return false;
           if (state.difficulty !== 'all' && t.difficulty !== state.difficulty) return false;
+          if (state.masteryFilter !== 'all') {
+            const tm = state.bookmarks[t.id]?.mastery || 'unread';
+            if (tm !== state.masteryFilter) return false;
+          }
           if (q) {
             const hay = [
               t.name, t.id, ...(t.aliases || []), ...(t.tags || []), t.glossary,
@@ -134,6 +160,12 @@ export function activate(ctx) {
         return list;
       }
 
+      const MASTERY_META = {
+        unread: { icon: '○', label: 'Unread' },
+        learning: { icon: '📖', label: 'Learning' },
+        mastered: { icon: '✓', label: 'Mastered' },
+      };
+
       function renderDetail(term, ds) {
         if (!term) return `<div class="dic-empty">Select a term to inspect its first-principles mechanism.</div>`;
         const layer = ds.layers.find(l => l.id === term.layer);
@@ -146,28 +178,54 @@ export function activate(ctx) {
         const showSec = state.lens === 'both' || state.lens === 'security';
         const showEng = state.lens === 'both' || state.lens === 'engineer';
         const relatedNews = (ds.news || []).filter(n => (n.linkedTerms || []).includes(term.id)).slice(0, 3);
+        const justUpdated = state.lastAction && state.lastAction.termId === term.id ? state.lastAction : null;
+        const xpNote = justUpdated?.xpDelta > 0 ? ` · <strong>+${justUpdated.xpDelta} XP earned!</strong>` : '';
+
+        const masteryBanner = mastery === 'mastered'
+          ? `<div class="dic-mastery-banner is-mastered" role="status">
+              <span>✓ <strong>Mastered</strong>${xpNote} — counted toward Layer Mastery Rings, Daily Quest badges &amp; Study Tracks.</span>
+              <button class="dic-banner-link" data-open-quest>View Mastery Rings →</button>
+            </div>`
+          : mastery === 'learning'
+            ? `<div class="dic-mastery-banner is-learning" role="status">
+                <span>📖 <strong>In Learning Queue</strong>${xpNote} — prioritized in your Daily Quest &amp; Spaced-Repetition Flashcards.</span>
+                <button class="dic-banner-link" data-open-quest>Practice Now →</button>
+              </div>`
+            : justUpdated
+              ? `<div class="dic-mastery-banner is-unread" role="status">
+                  <span>○ Reset to <strong>Unread</strong> — removed from active mastery &amp; learning counts.</span>
+                </div>`
+              : '';
 
         return `
-          <article class="dic-detail">
+          <article class="dic-detail" data-mastery="${esc(mastery)}">
             <header class="dic-detail-head">
               <div>
                 <div class="dic-badges">
                   <span class="dic-layer-chip" style="--lc:${layer?.colorDark || '#5b9dff'}">${esc(layer?.name || term.layer)}</span>
                   <span class="dic-chip">${esc(term.difficulty)}</span>
                   ${rank ? `<span class="dic-chip tier-${rank.tier.toLowerCase()}">#${rank.rank} · ${rank.tier} (${rank.composite}/100)</span>` : ''}
+                  ${mastery === 'mastered' ? '<span class="dic-badge-mastered">✓ Mastered</span>' : ''}
+                  ${mastery === 'learning' ? '<span class="dic-badge-learning">📖 Learning</span>' : ''}
                 </div>
                 <h2>${esc(term.name)}</h2>
                 ${term.aliases?.length ? `<div class="dic-aliases">Also known as: ${term.aliases.map(a => `<code>${esc(a)}</code>`).join(' ')}</div>` : ''}
               </div>
               <div class="dic-mastery-box">
                 <label class="dic-muted">Mastery:</label>
-                <div class="dic-seg">
+                <div class="dic-seg" role="group" aria-label="Term mastery status">
                   ${['unread', 'learning', 'mastered'].map(m => `
-                    <button class="${mastery === m ? 'is-active' : ''}" data-set-mastery="${m}">${m}</button>
+                    <button
+                      type="button"
+                      class="${mastery === m ? 'is-active' : ''}"
+                      aria-pressed="${mastery === m ? 'true' : 'false'}"
+                      data-set-mastery="${m}"
+                    >${MASTERY_META[m].icon} ${MASTERY_META[m].label}</button>
                   `).join('')}
                 </div>
               </div>
             </header>
+            ${masteryBanner}
 
             <section class="dic-glossary-banner">
               <div class="dic-sec-label">Brief Glossary</div>
@@ -320,6 +378,7 @@ export function activate(ctx) {
       function renderBody() {
         const ds = state.dataset;
         if (!ds) return;
+        updateMasterySummary();
         const filtered = filterTerms();
         const rankMap = new Map(ds.rankings.map(r => [r.termId, r]));
         const layerMap = new Map(ds.layers.map(l => [l.id, l]));
@@ -333,15 +392,23 @@ export function activate(ctx) {
           <div class="dic-glossary-table-wrap">
             <table class="dic-glossary-table">
               <thead>
-                <tr><th>Term</th><th>Layer</th><th>Heat</th><th>Brief Glossary Definition</th><th>Top Repo</th></tr>
+                <tr><th>Term</th><th>Mastery</th><th>Layer</th><th>Heat</th><th>Brief Glossary Definition</th><th>Top Repo</th></tr>
               </thead>
               <tbody>
                 ${filtered.map(t => {
                   const r = rankMap.get(t.id);
                   const l = layerMap.get(t.layer);
+                  const bm = state.bookmarks[t.id];
+                  const m = bm?.mastery || 'unread';
+                  const mBadge = m === 'mastered'
+                    ? '<span class="dic-badge-mastered">✓ Mastered</span>'
+                    : m === 'learning'
+                      ? '<span class="dic-badge-learning">📖 Learning</span>'
+                      : '<span class="dic-muted">○ Unread</span>';
                   const repo = t.repos?.[0];
                   return `<tr data-glossary-open="${esc(t.id)}">
                     <td><strong>${esc(t.name)}</strong><div class="dic-muted">${(t.aliases || []).slice(0, 3).join(', ')}</div></td>
+                    <td>${mBadge}</td>
                     <td><span class="dic-layer-chip" style="--lc:${l?.colorDark || '#5b9dff'}">${esc(l?.shortName || t.layer)}</span></td>
                     <td class="dic-mono">#${r?.rank ?? '-'} (${r?.composite ?? '-'})</td>
                     <td>${esc(t.glossary)}</td>
@@ -355,15 +422,20 @@ export function activate(ctx) {
           <div class="dic-split">
             <aside class="dic-list" aria-label="Terms list">
               <div class="dic-list-count">${filtered.length} terms shown</div>
-              ${filtered.map(t => {
+              ${filtered.length === 0 ? `<div class="dic-empty" style="padding:14px;font-size:12px;">No terms match current filter.</div>` : filtered.map(t => {
                 const r = rankMap.get(t.id);
                 const l = layerMap.get(t.layer);
                 const bm = state.bookmarks[t.id];
+                const indicator = bm?.mastery === 'mastered'
+                  ? '<span class="dic-done" title="Mastered">✓</span>'
+                  : bm?.mastery === 'learning'
+                    ? '<span class="dic-learning" title="Learning">📖</span>'
+                    : '';
                 return `<button class="dic-item ${t.id === state.selectedId ? 'is-selected' : ''}" data-select-term="${esc(t.id)}">
                   <div class="dic-item-top">
                     <span class="dic-item-dot" style="background:${l?.colorDark || '#5b9dff'}"></span>
                     <strong>${esc(t.name)}</strong>
-                    ${bm?.mastery === 'mastered' ? '<span class="dic-done" title="Mastered">✓</span>' : ''}
+                    ${indicator}
                   </div>
                   <div class="dic-item-sub">
                     <span>#${r?.rank ?? '-'} · ${r?.tier || ''}</span>
@@ -401,10 +473,16 @@ export function activate(ctx) {
         bodyEl.querySelectorAll('[data-set-mastery]').forEach(btn => {
           btn.addEventListener('click', async () => {
             const mastery = btn.dataset.setMastery;
-            const saved = await ctx.host?.call?.('setBookmark', { termId: state.selectedId, mastery });
-            state.bookmarks = { ...state.bookmarks, [state.selectedId]: saved || { termId: state.selectedId, mastery } };
+            const termId = state.selectedId;
+            const saved = await ctx.host?.call?.('setBookmark', { termId, mastery, termName: selectedTerm?.name });
+            state.bookmarks = { ...state.bookmarks, [termId]: saved || { termId, mastery } };
+            state.lastAction = { termId, mastery, xpDelta: saved?.xpDelta || 0, at: Date.now() };
             renderBody();
           });
+        });
+
+        bodyEl.querySelectorAll('[data-open-quest]').forEach(btn => {
+          btn.addEventListener('click', () => ctx.navigate?.('daily-quest'));
         });
 
         const copyBtn = bodyEl.querySelector('[data-copy-snippet]');
@@ -421,7 +499,7 @@ export function activate(ctx) {
         const noteSaveBtn = bodyEl.querySelector('.dic-note-save');
         noteSaveBtn?.addEventListener('click', async () => {
           const noteVal = bodyEl.querySelector('.dic-note-input')?.value || '';
-          const saved = await ctx.host?.call?.('setBookmark', { termId: state.selectedId, note: noteVal });
+          const saved = await ctx.host?.call?.('setBookmark', { termId: state.selectedId, note: noteVal, termName: selectedTerm?.name });
           state.bookmarks = { ...state.bookmarks, [state.selectedId]: saved || { ...(state.bookmarks[state.selectedId] || {}), note: noteVal } };
           noteSaveBtn.textContent = 'Saved ✓';
           setTimeout(() => { noteSaveBtn.textContent = 'Save Note'; }, 1400);

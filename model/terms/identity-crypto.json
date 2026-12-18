@@ -1843,7 +1843,7 @@
       },
       {
         "title": "NIST SP 800-57 Part 1 Rev 5: Key Management Guidance",
-        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
         "source": "NIST"
       }
     ]
@@ -1945,5 +1945,897 @@
         "source": "Yubico Docs"
       }
     ]
+  },
+  {
+    "id": "openfga-zanzibar-rebac",
+    "name": "OpenFGA & Google Zanzibar (Relationship-Based Access Control)",
+    "aliases": [
+      "OpenFGA",
+      "Zanzibar",
+      "SpiceDB",
+      "ReBAC"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "glossary": "Graph-based fine-grained authorization engines modeling permissions as subject-relation-object tuples (e.g., user:alice is editor of doc:42) to eliminate BOLA/IDOR.",
+    "trendKeyword": "OpenFGA",
+    "trendTier": "niche",
+    "bridgeUrgency": 88,
+    "tags": [
+      "authorization",
+      "rebac",
+      "bola",
+      "identity"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Coarse RBAC roles (admin/user) fail on nested folders, shared workspaces, and multi-tenant documents—leading to ad-hoc SQL checks and BOLA leaks.",
+      "howItWorks": "Stores relationship tuples in a consistent graph store and evaluates recursive Check(user, relation, object) queries in milliseconds with Zookie consistency tokens.",
+      "mentalModel": "[API Handler] --(Check: user:alice -> can_edit -> doc:99?)--> [OpenFGA / SpiceDB Tuple Graph] --> [Allow/Deny]",
+      "trustBoundary": "Object-level authorization boundary separating authenticated users from specific resource instances."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Stale tuple deletion (revoked team members retaining indirect access), missing Check() on secondary API endpoints, or inconsistent caches.",
+      "abuseModes": [
+        "Accessing another tenant’s document when an endpoint skips Check() or forgets to delete parent-group tuples on offboarding",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing OpenFGA & Google Zanzibar enforcement boundaries"
+      ],
+      "telemetry": [
+        "Authorization denial spikes by user/object type",
+        "Tuple write/delete audit trail"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does every object-reading and mutating route call a centralized ReBAC Check() middleware?",
+        "Are relationship tuples cleaned up atomically on user removal?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Scattering custom if (user.role === \"admin\" || doc.ownerId === user.id) checks inconsistently across 50 controllers.",
+      "securePattern": "Centralize fine-grained object authorization in OpenFGA/SpiceDB with declarative schema tests in CI.",
+      "hardeningRules": [
+        "Write unit/CI assertions verifying cross-tenant Check() returns false for every relation",
+        "Enforce Check() in shared API middleware rather than optional handler code"
+      ],
+      "snippetLang": "text",
+      "snippet": "model\n  schema 1.1\ntype user\ntype document\n  relations\n    define owner: [user]\n    define viewer: [user] or owner"
+    },
+    "repos": [
+      {
+        "name": "openfga/openfga",
+        "url": "https://github.com/openfga/openfga",
+        "why": "CNCF Zanzibar-inspired fine-grained ReBAC authorization engine"
+      },
+      {
+        "name": "authzed/spicedb",
+        "url": "https://github.com/authzed/spicedb",
+        "why": "Open-source Google Zanzibar permissions database"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OpenFGA Fine-Grained Authorization Concepts",
+        "url": "https://openfga.dev/docs/concepts"
+      },
+      {
+        "title": "Google Research: Zanzibar Global Authorization System",
+        "url": "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/"
+      }
+    ],
+    "prerequisites": [
+      "iam-rbac-abac",
+      "rest-openapi",
+      "multi-tenant-saas-isolation"
+    ],
+    "related": [
+      "policy-as-code-opa",
+      "oauth2",
+      "bola-idor-object-authorization"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "openbao-external-secrets",
+    "name": "OpenBao & External Secrets Operator (Open-Source Vault)",
+    "aliases": [
+      "OpenBao",
+      "External Secrets",
+      "ESO"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "glossary": "Linux Foundation open-source secrets engine (Vault fork) paired with Kubernetes External Secrets Operator for dynamic short-lived credentials and zero static Git secrets.",
+    "trendKeyword": "OpenBao",
+    "trendTier": "niche",
+    "bridgeUrgency": 84,
+    "tags": [
+      "secrets",
+      "vault",
+      "kubernetes",
+      "identity"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Teams need an open-source, community-governed secrets manager that issues short-lived dynamic DB/cloud creds instead of static K8s Secrets checked into Git.",
+      "howItWorks": "Workloads authenticate via Kubernetes JWT/OIDC or SPIFFE to OpenBao, which dynamically mints TTL-bound database/cloud leases; ESO syncs external secrets cleanly into cluster memory.",
+      "mentalModel": "[K8s Pod (OIDC Token)] --> [OpenBao / ESO] --(15m Dynamic Lease)--> [PostgreSQL / AWS]",
+      "trustBoundary": "Unseal root custody and workload authentication role mapping inside the secrets control plane."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overly broad Kubernetes auth roles allowing any namespace to read prod paths, or unencrypted etcd backing K8s Secrets.",
+      "abuseModes": [
+        "Lateral secret harvesting when a dev pod’s ServiceAccount binds to a wildcard OpenBao policy",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing OpenBao & External Secrets Operator enforcement boundaries"
+      ],
+      "telemetry": [
+        "OpenBao audit device logs (every secret read, lease creation, and auth failure)",
+        "OpenBao & External Secrets Operator structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are OpenBao/Vault policies scoped to exact namespace + ServiceAccount pairs?",
+        "Are database credentials dynamically leased with short TTLs?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Storing static shared root database passwords in base64-encoded Kubernetes Secret manifests inside Git.",
+      "securePattern": "Use OpenBao dynamic secret engines with OIDC/K8s ServiceAccount auth and encrypt Kubernetes etcd at rest via KMS.",
+      "hardeningRules": [
+        "Enable mandatory audit logging on OpenBao before production use",
+        "Use short TTL dynamic leases instead of static KV secrets wherever supported"
+      ],
+      "snippetLang": "hcl",
+      "snippet": "path \"database/creds/payments-ro\" {\n  capabilities = [\"read\"]\n}"
+    },
+    "repos": [
+      {
+        "name": "openbao/openbao",
+        "url": "https://github.com/openbao/openbao",
+        "why": "Linux Foundation open-source secrets management system"
+      },
+      {
+        "name": "external-secrets/external-secrets",
+        "url": "https://github.com/external-secrets/external-secrets",
+        "why": "Kubernetes operator syncing external secrets stores cleanly"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OpenBao Official Documentation",
+        "url": "https://openbao.org/docs/"
+      },
+      {
+        "title": "External Secrets Operator Documentation",
+        "url": "https://external-secrets.io/latest/"
+      }
+    ],
+    "prerequisites": [
+      "kms-secrets-vault",
+      "encryption-envelope",
+      "zero-downtime-key-rotation"
+    ],
+    "related": [
+      "non-human-identity",
+      "spiffe-spire",
+      "kubernetes"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "oauth-pkce-par-hardening",
+    "name": "OAuth 2.1 PKCE & Pushed Authorization Requests (PAR)",
+    "aliases": [
+      "PKCE",
+      "PAR",
+      "RFC 7636",
+      "RFC 9126"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "glossary": "OAuth 2.1 mandatory defenses binding authorization codes to per-flow SHA-256 verifiers (PKCE) and pushing auth parameters over an authenticated back-channel (PAR).",
+    "trendKeyword": "OAuth PKCE",
+    "trendTier": "mid",
+    "bridgeUrgency": 87,
+    "tags": [
+      "oauth",
+      "identity",
+      "appsec"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Classic browser OAuth redirects exposed authorization codes and mutable query parameters (scope, redirect_uri) to malicious browser extensions, logs, and mobile URI hijackers.",
+      "howItWorks": "The client generates a random code_verifier, sends its S256 hash (code_challenge) via a direct authenticated POST to /par, receives an opaque request_uri, and proves possession of code_verifier when redeeming the code.",
+      "mentalModel": "[Client] --(Back-Channel POST /par + S256 Hash)--> [IdP] --(request_uri)--> [Browser Auth] --(Verify code_verifier)--> [Token]",
+      "trustBoundary": "Front-channel browser redirect boundary protecting authorization codes from interception and parameter tampering."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Allowing PKCE downgrade (accepting requests without code_challenge or with plain method), or unvalidated redirect_uri wildcards.",
+      "abuseModes": [
+        "Malicious mobile app registering a custom URI scheme to intercept an authorization code—neutralized by mandatory S256 PKCE",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing OAuth 2.1 PKCE & Pushed Authorization Requests enforcement boundaries"
+      ],
+      "telemetry": [
+        "IdP authorization failures for missing PKCE, S256 mismatch, or invalid redirect_uri",
+        "OAuth 2.1 PKCE & Pushed Authorization Requests structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does our IdP enforce PKCE S256 strictly for ALL clients (both public SPAs and confidential backends)?",
+        "Is Implicit grant completely disabled?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Using OAuth 2.0 Implicit flow (response_type=token) or making PKCE optional at the authorization server.",
+      "securePattern": "Enforce OAuth 2.1 Authorization Code + mandatory S256 PKCE + PAR with exact-match redirect_uri allowlists.",
+      "hardeningRules": [
+        "Reject code_challenge_method=plain and require S256 unconditionally",
+        "Disable legacy Implicit and Resource Owner Password grants"
+      ],
+      "snippetLang": "javascript",
+      "snippet": "// S256 PKCE challenge generation (WebCrypto)\nconst digest = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(codeVerifier));"
+    },
+    "repos": [
+      {
+        "name": "ory/hydra",
+        "url": "https://github.com/ory/hydra",
+        "why": "Open-source OAuth 2.1 and OIDC server supporting PKCE and PAR"
+      },
+      {
+        "name": "panva/oauth4webapi",
+        "url": "https://github.com/panva/oauth4webapi",
+        "why": "Spec-compliant OAuth 2 / OIDC client enforcing PKCE & PAR"
+      }
+    ],
+    "articles": [
+      {
+        "title": "RFC 7636: Proof Key for Code Exchange (PKCE)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7636"
+      },
+      {
+        "title": "RFC 9126: OAuth 2.0 Pushed Authorization Requests (PAR)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9126"
+      }
+    ],
+    "prerequisites": [
+      "oauth2",
+      "oidc"
+    ],
+    "related": [
+      "oauth-dpop-sender-constrained",
+      "oauth-device-code-phishing",
+      "jwt"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "scim-identity-provisioning",
+    "name": "SCIM 2.0 (Automated Joiner-Mover-Leaver Lifecycle)",
+    "aliases": [
+      "SCIM",
+      "SCIM 2.0",
+      "Identity Provisioning"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "foundational",
+    "glossary": "REST API standard (RFC 7644) allowing Identity Providers (Okta, Entra ID) to automatically create, update group roles, and instantly deprovision users across SaaS apps.",
+    "trendKeyword": "SCIM provisioning",
+    "trendTier": "mid",
+    "bridgeUrgency": 85,
+    "tags": [
+      "iam",
+      "saas",
+      "offboarding",
+      "identity"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Without automated offboarding, terminated employees retain active API tokens, SSH keys, and SaaS logins for weeks or months (\"orphan accounts\").",
+      "howItWorks": "The IdP calls standardized /scim/v2/Users and /scim/v2/Groups REST endpoints whenever HR marks an employee hired, transferred, or terminated.",
+      "mentalModel": "[HR System] --> [Okta / Entra ID] --(PATCH /scim/v2/Users active:false)--> [SaaS App Revokes Sessions & Keys]",
+      "trustBoundary": "The SCIM bearer token / OAuth boundary controlling who can create admin accounts and deactivate users."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Long-lived static SCIM bearer tokens leaked in logs, or SaaS apps marking active=false without revoking active JWTs/PATs.",
+      "abuseModes": [
+        "Ex-employee continuing to access production SaaS via personal API token because SCIM deactivation only blocked web login",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing SCIM 2.0 enforcement boundaries"
+      ],
+      "telemetry": [
+        "SCIM provisioning audit events and reconciliation mismatch reports between HR/IdP and SaaS apps",
+        "SCIM 2.0 structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "When our SCIM endpoint receives active=false, does it immediately revoke ALL refresh tokens, sessions, and API keys?",
+        "Is the SCIM token rotated regularly?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Deactivating only password login on SCIM disable while leaving active sessions and personal API tokens valid.",
+      "securePattern": "Bind SCIM active=false directly to global session/token revocation and run nightly IdP-to-app entitlement reconciliation.",
+      "hardeningRules": [
+        "Revoke all refresh tokens, sessions, and PATs synchronously on SCIM active=false",
+        "Protect SCIM endpoints with OAuth client credentials or IP-restricted short-lived tokens"
+      ],
+      "snippetLang": "json",
+      "snippet": "// SCIM 2.0 deprovisioning payload\n{\"schemas\":[\"urn:ietf:params:scim:api:messages:2.0:PatchOp\"],\"Operations\":[{\"op\":\"replace\",\"path\":\"active\",\"value\":false}]}"
+    },
+    "repos": [
+      {
+        "name": "elimity-com/scim",
+        "url": "https://github.com/elimity-com/scim",
+        "why": "Go SCIM 2.0 server library implementing RFC 7643/7644"
+      },
+      {
+        "name": "yaal-coop/scim2-models",
+        "url": "https://github.com/yaal-coop/scim2-models",
+        "why": "RFC 7643/7644 Pydantic SCIM 2.0 schema models and validator for identity provisioning pipelines"
+      }
+    ],
+    "articles": [
+      {
+        "title": "RFC 7644: System for Cross-domain Identity Management (SCIM) Protocol",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7644"
+      },
+      {
+        "title": "Microsoft Entra ID SCIM Provisioning Overview",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups"
+      }
+    ],
+    "prerequisites": [
+      "oidc",
+      "saml",
+      "entra-id-active-directory"
+    ],
+    "related": [
+      "iam-rbac-abac",
+      "non-human-identity",
+      "pam-jit"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "adcs-certificate-abuse",
+    "name": "Active Directory Certificate Services (ADCS & ESC1–ESC8)",
+    "aliases": [
+      "ADCS",
+      "Certipy",
+      "ESC1",
+      "ESC8"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "glossary": "Microsoft enterprise PKI integrated with Active Directory where misconfigured certificate templates allow any low-privileged domain user to mint Domain Admin Kerberos/NTLM credentials.",
+    "trendKeyword": "ADCS security",
+    "trendTier": "niche",
+    "bridgeUrgency": 88,
+    "tags": [
+      "active-directory",
+      "pki",
+      "kerberos",
+      "identity"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Enterprises use ADCS to issue machine/user TLS, Wi-Fi, and smartcard certificates automatically at scale.",
+      "howItWorks": "Domain-joined hosts request X.509 certs from Certificate Templates; if a template allows Client Authentication EKU AND caller-supplied Subject Alternative Names (ESC1), any user can request a cert for Administrator@corp.",
+      "mentalModel": "[Low-Priv User] --(Request ESC1 Template w/ SAN=DomainAdmin)--> [ADCS CA] --(Signed Cert)--> [PKINIT Kerberos TGT as DA!]",
+      "trustBoundary": "Certificate template enrollment ACLs and CA HTTP/RPC enrollment endpoints granting domain-wide identity."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "ESC1 (enrollee-supplies-subject), ESC4 (writable templates), ESC8 (unprotected HTTP NTLM relay to /certsrv).",
+      "abuseModes": [
+        "Instant Domain Admin escalation in < 30 seconds via Certipy ESC1 or NTLM relay to HTTP Web Enrollment (ESC8)",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Active Directory Certificate Services enforcement boundaries"
+      ],
+      "telemetry": [
+        "Windows Event IDs 4886, 4887 (cert issued), 4898/4899 (template modified), and PKINIT Event 4768",
+        "Active Directory Certificate Services structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Have we audited all ADCS templates with Certipy/Locksmith for ESC1–ESC15?",
+        "Is HTTP Web Enrollment (/certsrv) disabled or EPA/HTTPS enforced?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Leaving legacy ADCS templates with CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT enabled alongside Client Authentication EKU.",
+      "securePattern": "Audit ADCS continuously, disable enrollee-supplied SAN on auth templates, require CA manager approval, and enforce Extended Protection for Authentication (EPA).",
+      "hardeningRules": [
+        "Remove Client Authentication EKU from any template permitting enrollee-supplied SANs",
+        "Disable legacy HTTP /certsrv web enrollment or require HTTPS + EPA"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# Audit ADCS templates for ESC1-ESC15 misconfigurations\ncertiPy find -u audit@corp.local -dc-ip 10.0.0.10 -vulnerable"
+    },
+    "repos": [
+      {
+        "name": "ly4k/Certipy",
+        "url": "https://github.com/ly4k/Certipy",
+        "why": "Security auditing tool for Active Directory Certificate Services"
+      },
+      {
+        "name": "JakeHildreth/Locksmith",
+        "url": "https://github.com/JakeHildreth/Locksmith",
+        "why": "Automated PowerShell scanner and remediation tool for Active Directory Certificate Services (ADCS) ESC1-ESC8 flaws"
+      }
+    ],
+    "articles": [
+      {
+        "title": "SpecterOps: Certified Pre-Owned (ADCS Abuse Whitepaper)",
+        "url": "https://posts.specterops.io/certified-pre-owned-d95910965cd6"
+      },
+      {
+        "title": "Microsoft Guidance: Hardening Active Directory Certificate Services",
+        "url": "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf"
+      }
+    ],
+    "prerequisites": [
+      "pki-x509",
+      "entra-id-active-directory",
+      "ntlm-deprecation-kerberos"
+    ],
+    "related": [
+      "bloodhound-attack-path-mgmt",
+      "pam-jit"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "hsm-fips-key-custody",
+    "name": "Hardware Security Modules (HSM & FIPS 140-3 Root Custody)",
+    "aliases": [
+      "HSM",
+      "CloudHSM",
+      "PKCS#11",
+      "FIPS 140-3"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "glossary": "Tamper-resistant cryptographic hardware appliances that generate, store, and execute private-key operations inside silicon so raw key material can never be exported.",
+    "trendKeyword": "Hardware Security Module",
+    "trendTier": "mid",
+    "bridgeUrgency": 80,
+    "tags": [
+      "cryptography",
+      "hsm",
+      "kms",
+      "hardware"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Software private keys stored on disk or in RAM can be silently copied by any host compromise or memory dump.",
+      "howItWorks": "Clients invoke cryptographic operations (Sign, Decrypt, Unwrap) via PKCS#11 / KMIP / Cloud KMS APIs; the HSM executes math inside FIPS 140-3 Level 3 physical security boundaries and zeroizes keys on tamper.",
+      "mentalModel": "[App / CA] --(PKCS#11 Sign(Hash))--> [FIPS 140-3 HSM Silicon (Non-Exportable Key)] --> [Signature Only]",
+      "trustBoundary": "Physical and logical boundary keeping root CA, signing, and KMS master keys non-exportable."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overly permissive signing oracle access (attacker cannot steal the key, but can make the HSM sign malicious artifacts!).",
+      "abuseModes": [
+        "Abusing an authenticated CI/CD signing oracle to make an HSM sign a backdoored release binary without ever extracting the key",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Hardware Security Modules enforcement boundaries"
+      ],
+      "telemetry": [
+        "HSM cryptographic operation logs, m-of-n quorum approvals, and signing-rate anomaly alerts",
+        "Hardware Security Modules structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are Root CA and code-signing keys non-exportable inside FIPS 140-3 Level 3 HSMs?",
+        "Does signing require multi-party approval or SLSA provenance?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Storing root CA or production code-signing private keys as password-protected .pfx files in S3 or CI variables.",
+      "securePattern": "Generate root/signing keys inside CloudHSM/KMS-HSM with non-exportable attributes and gate every Sign() call on verified OIDC/quorum policy.",
+      "hardeningRules": [
+        "Mark all HSM keys CKA_EXTRACTABLE=FALSE and CKA_SENSITIVE=TRUE",
+        "Enforce m-of-n quorum and rate limits on signing oracles"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# AWS KMS HSM-backed signing key origin\nOrigin: AWS_CLOUDHSM\nKeyUsage: SIGN_VERIFY\nKeySpec: ECC_NIST_P256"
+    },
+    "repos": [
+      {
+        "name": "softhsm/SoftHSMv2",
+        "url": "https://github.com/softhsm/SoftHSMv2",
+        "why": "Software PKCS#11 HSM implementation for testing cryptographic workflows"
+      },
+      {
+        "name": "ThalesGroup/crypto11",
+        "url": "https://github.com/ThalesGroup/crypto11",
+        "why": "Go crypto.Signer integration with PKCS#11 HSMs"
+      }
+    ],
+    "articles": [
+      {
+        "title": "NIST FIPS 140-3 Security Requirements for Cryptographic Modules",
+        "url": "https://csrc.nist.gov/publications/detail/fips/140/3/final"
+      },
+      {
+        "title": "AWS CloudHSM Architecture & Security",
+        "url": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+      }
+    ],
+    "prerequisites": [
+      "kms-secrets-vault",
+      "pki-x509",
+      "encryption-envelope"
+    ],
+    "related": [
+      "hardware-security-keys-piv",
+      "firmware-uefi-tpm",
+      "sigstore"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "keycloak-dex-idp-federation",
+    "name": "Keycloak & Dex (Self-Hosted OIDC/SAML Identity Federation)",
+    "aliases": [
+      "Keycloak",
+      "Dex",
+      "Open-Source IdP"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "glossary": "Open-source identity brokers and IdPs that bridge enterprise directories (LDAP/SAML/GitHub/Entra) into standardized OIDC/OAuth 2.1 tokens for internal apps and Kubernetes.",
+    "trendKeyword": "Keycloak",
+    "trendTier": "mid",
+    "bridgeUrgency": 83,
+    "tags": [
+      "oidc",
+      "saml",
+      "idp",
+      "federation"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Internal tools, air-gapped environments, and SaaS platforms need full OIDC/WebAuthn/RBAC federation without per-seat vendor lock-in.",
+      "howItWorks": "Acts as a federated Authorization Server issuing signed JWTs/OIDC ID tokens while brokering upstream logins, MFA challenges, and fine-grained realm/client policies.",
+      "mentalModel": "[Enterprise IdP / LDAP] --> [Keycloak / Dex Broker] --(OIDC JWT + Groups)--> [K8s / Internal Apps]",
+      "trustBoundary": "Admin realm (/admin), client redirect_uri registry, and upstream identity claim mapping."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Publicly exposed Keycloak Admin Console, wildcard client redirect URIs, or unverified email auto-linking across upstream IdPs.",
+      "abuseModes": [
+        "Account takeover via pre-hijacking unverified email addresses across federated IdPs",
+        "Admin console credential stuffing when exposed on the public Internet"
+      ],
+      "telemetry": [
+        "Keycloak Admin Events, Login Error bursts, and unexpected client secret/redirect changes",
+        "Keycloak & Dex structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Is the Keycloak /admin console restricted to internal VPN/ZTNA access?",
+        "Are client redirect_uris exact-matched with zero wildcards?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Exposing Keycloak admin UI publicly on the same hostname as user login with wildcard * redirect URIs.",
+      "securePattern": "Isolate admin endpoints on a private hostname, enforce WebAuthn/MFA on all admin realms, and require verified email claims on federation.",
+      "hardeningRules": [
+        "Bind KC_HOSTNAME_ADMIN to a private internal host unreachable from the Internet",
+        "Enable brute-force detection and strict PKCE S256 on every OIDC client"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# Keycloak production hardening env vars\nKC_HOSTNAME_ADMIN=https://admin-idp.internal\nKC_HTTP_ENABLED=false\nKC_PROXY_HEADERS=xforwarded"
+    },
+    "repos": [
+      {
+        "name": "keycloak/keycloak",
+        "url": "https://github.com/keycloak/keycloak",
+        "why": "CNCF open-source Identity and Access Management server"
+      },
+      {
+        "name": "dexidp/dex",
+        "url": "https://github.com/dexidp/dex",
+        "why": "CNCF lightweight federated OIDC identity provider for Kubernetes"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Keycloak Server Securing & Production Guide",
+        "url": "https://www.keycloak.org/server/configuration-production"
+      },
+      {
+        "title": "Dex Federated OpenID Connect Documentation",
+        "url": "https://dexidp.io/docs/"
+      }
+    ],
+    "prerequisites": [
+      "oidc",
+      "oauth2",
+      "saml"
+    ],
+    "related": [
+      "passkeys-webauthn",
+      "scim-identity-provisioning",
+      "oauth-pkce-par-hardening"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "ssh-certificates-short-lived",
+    "name": "Short-Lived SSH Certificates (Teleport / Smallstep)",
+    "aliases": [
+      "SSH Certificates",
+      "Teleport",
+      "Smallstep"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "glossary": "Replacing static ~/.ssh/authorized_keys files with short-lived (1–8 hour) CA-signed SSH certificates minted after OIDC + MFA login.",
+    "trendKeyword": "SSH certificates",
+    "trendTier": "mid",
+    "bridgeUrgency": 86,
+    "tags": [
+      "ssh",
+      "pam",
+      "pki",
+      "zero-trust"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Static SSH keypairs never expire, get copied across laptops, and are nearly impossible to revoke across thousands of servers during offboarding.",
+      "howItWorks": "Servers trust a single SSH User CA public key (TrustedUserCAKeys); engineers authenticate via OIDC/Passkey to receive an 8-hour signed SSH certificate containing allowed principals and session recording metadata.",
+      "mentalModel": "[Engineer (OIDC + Passkey)] --> [SSH CA (Teleport/Smallstep)] --(8h Signed SSH Cert)--> [Linux Host Trusts CA]",
+      "trustBoundary": "SSH Certificate Authority signing policy and server TrustedUserCAKeys principal mapping."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overly broad principals (root), long certificate TTLs (>24h), or leaving static authorized_keys enabled alongside CA auth.",
+      "abuseModes": [
+        "Attacker pivoting using forgotten static ~/.ssh/authorized_keys left behind after migrating to SSH certificates",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Short-Lived SSH Certificates enforcement boundaries"
+      ],
+      "telemetry": [
+        "SSH CA certificate issuance logs (cert serial, OIDC identity, principals) + full terminal session recordings",
+        "Short-Lived SSH Certificates structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are static ~/.ssh/authorized_keys completely disabled via AuthorizedKeysFile none?",
+        "What is the max TTL of issued SSH certs?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Distributing shared static PEM private keys (prod-key.pem) across engineering laptops and Slack.",
+      "securePattern": "Issue short-lived (1–8h) OIDC-authenticated SSH certificates via Teleport/Smallstep/Vault and disable static authorized_keys.",
+      "hardeningRules": [
+        "Set AuthorizedKeysFile none in sshd_config once SSH CA is rolled out",
+        "Cap SSH cert validity to <= 8 hours and bind principals to least-privilege groups"
+      ],
+      "snippetLang": "text",
+      "snippet": "# /etc/ssh/sshd_config\nTrustedUserCAKeys /etc/ssh/user_ca.pub\nAuthorizedKeysFile none\nPasswordAuthentication no"
+    },
+    "repos": [
+      {
+        "name": "gravitational/teleport",
+        "url": "https://github.com/gravitational/teleport",
+        "why": "Identity-native infrastructure access with short-lived SSH/K8s/DB certificates"
+      },
+      {
+        "name": "smallstep/certificates",
+        "url": "https://github.com/smallstep/certificates",
+        "why": "Open-source ACME & OIDC short-lived X.509/SSH CA"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Smallstep: If You’re Not Using SSH Certificates You’re Doing SSH Wrong",
+        "url": "https://smallstep.com/blog/use-ssh-certificates/"
+      },
+      {
+        "title": "Teleport SSH Certificate Architecture",
+        "url": "https://goteleport.com/blog/ssh-certificates/"
+      }
+    ],
+    "prerequisites": [
+      "pki-x509",
+      "pam-jit",
+      "oidc"
+    ],
+    "related": [
+      "passkeys-webauthn",
+      "tailscale-headscale-overlay",
+      "hardware-security-keys-piv"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "verifiable-credentials-did",
+    "name": "Decentralized Identifiers (DIDs) & Verifiable Credentials",
+    "aliases": [
+      "Verifiable Credentials",
+      "DID",
+      "W3C VC",
+      "SD-JWT"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "glossary": "W3C cryptographic standards enabling users and organizations to present tamper-evident, selective-disclosure identity claims (e.g., age >= 18 or license status) without phone-home tracking by the issuer.",
+    "trendKeyword": "Verifiable Credentials",
+    "trendTier": "niche",
+    "bridgeUrgency": 76,
+    "tags": [
+      "cryptography",
+      "identity",
+      "privacy",
+      "w3c"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Traditional OIDC federation forces the IdP to observe every relying party a user visits and over-shares entire identity profiles.",
+      "howItWorks": "An Issuer cryptographically signs a Verifiable Credential (SD-JWT or BBS+ signature) held in the user’s Wallet; the Holder presents only selective claims + holder key-binding proof directly to the Verifier.",
+      "mentalModel": "[Issuer] --(Signed VC)--> [Holder Wallet] --(Selective Disclosure Proof)--> [Verifier (Checks Issuer Key)]",
+      "trustBoundary": "Issuer trust registry, holder device key binding, and revocation status list integrity."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unchecked issuer trust lists, replay of credentials without holder binding nonce, or correlation across presentations.",
+      "abuseModes": [
+        "Replaying a stolen Verifiable Credential when the verifier fails to check holder key-binding (kb-jwt) and fresh nonce",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Decentralized Identifiers enforcement boundaries"
+      ],
+      "telemetry": [
+        "Verifier signature validation failures, expired status-list checks, and untrusted issuer rejections",
+        "Decentralized Identifiers structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does the verifier enforce holder key binding + fresh challenge nonce on every VP presentation?",
+        "How are revoked credentials checked?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Accepting self-asserted DID documents without validating the Issuer against a curated trust registry.",
+      "securePattern": "Use SD-JWT VC / OpenID4VP with mandatory holder key-binding, fresh verifiers’ nonces, and pinned issuer trust anchors.",
+      "hardeningRules": [
+        "Always validate issuer trust chain and credential revocation status list",
+        "Require holder proof-of-possession bound to a fresh verifier nonce"
+      ],
+      "snippetLang": "javascript",
+      "snippet": "// OpenID4VP presentation verification checklist\nverify({ trustedIssuers, requireKeyBinding: true, expectedNonce, checkStatusList: true });"
+    },
+    "repos": [
+      {
+        "name": "openwallet-foundation/acapy",
+        "url": "https://github.com/openwallet-foundation/acapy",
+        "why": "OpenWallet Foundation Verifiable Credential agent framework"
+      },
+      {
+        "name": "w3c/vc-data-model",
+        "url": "https://github.com/w3c/vc-data-model",
+        "why": "W3C Verifiable Credentials Data Model specification"
+      }
+    ],
+    "articles": [
+      {
+        "title": "W3C Verifiable Credentials Data Model 2.0",
+        "url": "https://www.w3.org/TR/vc-data-model-2.0/"
+      },
+      {
+        "title": "IETF SD-JWT Selective Disclosure Specification",
+        "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-selective-disclosure-jwt/"
+      }
+    ],
+    "prerequisites": [
+      "pki-x509",
+      "jwt",
+      "zero-knowledge-proofs"
+    ],
+    "related": [
+      "oidc",
+      "passkeys-webauthn",
+      "oauth-dpop-sender-constrained"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "threshold-signatures-mpc",
+    "name": "Threshold Cryptography & MPC Key Custody",
+    "aliases": [
+      "MPC",
+      "Threshold Signatures",
+      "FROST",
+      "TSS"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "glossary": "Cryptographic protocols (e.g., FROST, Shamir TSS) that split signing authority across n independent parties so any t-of-n quorum can sign without ever reconstructing the full private key.",
+    "trendKeyword": "Threshold cryptography",
+    "trendTier": "niche",
+    "bridgeUrgency": 77,
+    "tags": [
+      "cryptography",
+      "mpc",
+      "custody",
+      "signing"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Eliminates single points of compromise in high-value signing (treasury custody, software release roots, KMS master keys).",
+      "howItWorks": "Distributed Key Generation (DKG) produces secret shares on isolated nodes; to sign a message, t nodes jointly compute partial signatures that combine into one standard Schnorr/EdDSA/ECDSA signature.",
+      "mentalModel": "[Node 1 Share] + [Node 2 Share] + [Node 3 Share] --(2-of-3 Protocol, Never Combine Secret!)--> [Standard Signature]",
+      "trustBoundary": "Corrupting fewer than t independent share-holders reveals zero information about the private key."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Co-locating all t shares in the same cloud account/admin domain (defeating independence!), or unauthenticated DKG/signing policy bypass.",
+      "abuseModes": [
+        "Compromising the single CI orchestrator that automatically triggers all t-of-n MPC signers without independent policy validation",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Threshold Cryptography & MPC Key Custody enforcement boundaries"
+      ],
+      "telemetry": [
+        "Per-node independent policy verification logs and quorum signing audit trails",
+        "Threshold Cryptography & MPC Key Custody structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are MPC share nodes operated across independent cloud/hardware trust domains?",
+        "Does each signer independently verify transaction/release policy?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Running all 3-of-5 MPC signer nodes inside the exact same Kubernetes cluster with the same IAM admin.",
+      "securePattern": "Separate MPC nodes across distinct fault/admin domains with independent policy engines validating every signing request.",
+      "hardeningRules": [
+        "Never co-locate a quorum of shares under one root IAM principal",
+        "Enforce independent policy verification on every participating signer node"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# 2-of-3 FROST threshold signing policy\nthreshold: 2\nparticipants: [aws-enclave-1, gcp-hsm-2, onprem-yubihsm-3]"
+    },
+    "repos": [
+      {
+        "name": "ZcashFoundation/frost",
+        "url": "https://github.com/ZcashFoundation/frost",
+        "why": "Audited Rust implementation of FROST Schnorr threshold signatures"
+      },
+      {
+        "name": "bnb-chain/tss-lib",
+        "url": "https://github.com/bnb-chain/tss-lib",
+        "why": "Multi-party Threshold Signature Scheme library in Go"
+      }
+    ],
+    "articles": [
+      {
+        "title": "RFC 9591: Two-Round Threshold Schnorr Signatures with FROST",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9591"
+      },
+      {
+        "title": "NIST Multi-Party Threshold Cryptography Project",
+        "url": "https://en.wikipedia.org/wiki/Threshold_cryptosystem"
+      }
+    ],
+    "prerequisites": [
+      "pki-x509",
+      "hsm-fips-key-custody"
+    ],
+    "related": [
+      "zero-knowledge-proofs",
+      "post-quantum-crypto",
+      "sigstore"
+    ],
+    "confusedWith": []
   }
 ]

@@ -1942,5 +1942,889 @@
         "source": "OWASP"
       }
     ]
+  },
+  {
+    "id": "istio-ambient-mesh",
+    "name": "Istio Ambient Mesh (Sidecarless ztunnel L4/L7)",
+    "aliases": [
+      "Ambient Mesh",
+      "ztunnel",
+      "Sidecarless Service Mesh"
+    ],
+    "layer": "network-transport",
+    "difficulty": "advanced",
+    "glossary": "Sidecarless service mesh architecture separating node-level L4 mTLS (ztunnel in Rust) from optional L7 waypoint Envoy proxies.",
+    "trendKeyword": "Istio Ambient",
+    "trendTier": "niche",
+    "bridgeUrgency": 85,
+    "tags": [
+      "service-mesh",
+      "mtls",
+      "kubernetes"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Injecting an Envoy sidecar into every pod multiplies memory overhead, slows startups, and breaks jobs/init containers.",
+      "howItWorks": "A shared per-node Rust proxy (ztunnel) wraps pod traffic into HBONE (HTTP/2 CONNECT mTLS) tunnels using SPIFFE workload certs; L7 policies opt into shared namespace Waypoint proxies.",
+      "mentalModel": "[Pod A] --> [Node ztunnel (Rust L4 mTLS)] ==(HBONE)==> [Waypoint Envoy (L7)] --> [Pod B]",
+      "trustBoundary": "Node-level ztunnel socket interception and SPIFFE identity attestation boundary."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Compromise of shared node ztunnel affects co-located pods; misconfigured L4-only vs L7 waypoint policies.",
+      "abuseModes": [
+        "Assuming L7 HTTP path restrictions apply when a namespace has no Waypoint proxy deployed",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Istio Ambient Mesh enforcement boundaries"
+      ],
+      "telemetry": [
+        "ztunnel HBONE mTLS connection logs",
+        "Waypoint Envoy L7 access logs and RBAC denials"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Which namespaces enforce STRICT mTLS via ztunnel and which require L7 Waypoint proxies?",
+        "Are AuthorizationPolicies tested for deny-by-default?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Attaching L7 HTTP method/path AuthorizationPolicies to pods without deploying a Waypoint proxy.",
+      "securePattern": "Enforce mesh-wide STRICT mTLS via ztunnel and deploy per-namespace Waypoint proxies wherever L7 policy is required.",
+      "hardeningRules": [
+        "Set PeerAuthentication mode: STRICT cluster-wide",
+        "Validate L7 AuthorizationPolicy targets bind to an active Waypoint"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: security.istio.io/v1\nkind: PeerAuthentication\nspec:\n  mtls:\n    mode: STRICT"
+    },
+    "repos": [
+      {
+        "name": "istio/istio",
+        "url": "https://github.com/istio/istio",
+        "why": "Leading CNCF service mesh supporting Ambient sidecarless mode"
+      },
+      {
+        "name": "istio/ztunnel",
+        "url": "https://github.com/istio/ztunnel",
+        "why": "Memory-safe Rust L4 node proxy powering Istio Ambient mTLS"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Istio Ambient Mode Architecture",
+        "url": "https://istio.io/latest/docs/ambient/overview/"
+      },
+      {
+        "title": "Istio Security Concepts",
+        "url": "https://istio.io/latest/docs/concepts/security/"
+      }
+    ],
+    "prerequisites": [
+      "service-mesh",
+      "mtls",
+      "kubernetes"
+    ],
+    "related": [
+      "spiffe-spire",
+      "cni-cilium",
+      "kubernetes-gateway-api"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "tailscale-headscale-overlay",
+    "name": "Tailscale & Headscale (WireGuard + DERP Mesh Overlays)",
+    "aliases": [
+      "Tailscale",
+      "Headscale",
+      "Tailnet"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "glossary": "Identity-aware peer-to-peer WireGuard mesh overlay that traverses NAT automatically and enforces declarative ACLs without opening inbound firewall ports.",
+    "trendKeyword": "Tailscale",
+    "trendTier": "mid",
+    "bridgeUrgency": 87,
+    "tags": [
+      "wireguard",
+      "ztna",
+      "vpn",
+      "mesh"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Traditional hub-and-spoke VPNs bottleneck traffic, expose public concentrators to CVEs, and grant flat L3 subnet access.",
+      "howItWorks": "A coordination server distributes WireGuard public keys and IdP-backed ACLs; nodes punch direct peer-to-peer UDP tunnels (falling back to encrypted DERP relays when needed).",
+      "mentalModel": "[Laptop (OIDC)] <--(E2E WireGuard P2P / DERP Relay)--> [Prod Bastion (Zero Inbound Ports)]",
+      "trustBoundary": "Control-plane key distribution (protected via Tailnet Lock) and per-identity ACL policy grants."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overly permissive default allow-all ACLs, reusable auth keys leaked in CI, or unmanaged personal devices joining the tailnet.",
+      "abuseModes": [
+        "Lateral movement across every tagged server when default *:* ACL rule is left untouched",
+        "Attacker enrolling rogue node with a leaked non-ephemeral reusable auth key"
+      ],
+      "telemetry": [
+        "Tailnet network flow logs, node enrollment & key expiry audit events",
+        "Tailscale & Headscale structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Have we removed the default allow-all ACL rule and enabled device approval + key expiry?",
+        "Is Tailnet Lock enabled?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Leaving the default allow-all policy active and baking long-lived reusable auth keys into AMIs.",
+      "securePattern": "Enforce least-privilege tag-based ACL grants, require IdP SSO + device approval, use ephemeral OAuth client tags, and enable Tailnet Lock.",
+      "hardeningRules": [
+        "Replace default allow-all ACL with explicit role-to-tag grants",
+        "Use ephemeral short-lived keys for CI/containers and set short key expiry"
+      ],
+      "snippetLang": "json",
+      "snippet": "{\n  \"acls\": [\n    { \"action\": \"accept\", \"src\": [\"group:sre\"], \"dst\": [\"tag:prod-db:5432\"] }\n  ]\n}"
+    },
+    "repos": [
+      {
+        "name": "tailscale/tailscale",
+        "url": "https://github.com/tailscale/tailscale",
+        "why": "Open-source WireGuard mesh client and identity overlay tools"
+      },
+      {
+        "name": "juanfont/headscale",
+        "url": "https://github.com/juanfont/headscale",
+        "why": "Self-hosted open-source Tailscale coordination control server"
+      }
+    ],
+    "articles": [
+      {
+        "title": "How Tailscale Works (NAT Traversal & WireGuard)",
+        "url": "https://tailscale.com/blog/how-tailscale-works"
+      },
+      {
+        "title": "Tailscale Security Architecture",
+        "url": "https://tailscale.com/security"
+      }
+    ],
+    "prerequisites": [
+      "wireguard-mesh-vpn",
+      "ztna",
+      "oidc"
+    ],
+    "related": [
+      "sase",
+      "pam-jit",
+      "mtls"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "dns-over-https-tls",
+    "name": "DoH & DoT (Encrypted DNS & Telemetry Blind Spots)",
+    "aliases": [
+      "DoH",
+      "DoT",
+      "DNS over HTTPS",
+      "DNS over TLS"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "glossary": "Protocols that wrap DNS queries inside HTTPS (TCP 443) or TLS (TCP 853) to stop ISP eavesdropping—while also blinding traditional UDP-53 network security monitors.",
+    "trendKeyword": "DNS over HTTPS",
+    "trendTier": "mid",
+    "bridgeUrgency": 84,
+    "tags": [
+      "dns",
+      "tls",
+      "visibility",
+      "c2"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Plaintext UDP port 53 DNS leaks every visited hostname to on-path observers and allows silent DNS hijacking.",
+      "howItWorks": "Clients resolve domains over encrypted HTTPS GET/POST to resolvers like 1.1.1.1/dns-query or dedicated TLS port 853 rather than plaintext UDP/53.",
+      "mentalModel": "[Endpoint / Malware] ==(HTTPS 443 /dns-query)==> [External DoH Resolver] (Bypasses Local UDP/53 Firewall!)",
+      "trustBoundary": "DNS resolution privacy vs enterprise egress visibility and C2 exfiltration detection."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Malware using hardcoded public DoH endpoints to evade corporate DNS sinkholes and exfiltrate data.",
+      "abuseModes": [
+        "C2 beacons tunneling commands over external DoH resolvers bypassing corporate DNS firewalling",
+        "Shadow browser DoH bypassing internal split-horizon DNS"
+      ],
+      "telemetry": [
+        "Endpoint EDR DNS API events (OS resolver level)",
+        "SNI/IP egress blocks on known public DoH providers"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do corporate endpoints route encrypted DNS exclusively to our internal enterprise resolver?",
+        "Are external DoH resolvers blocked at egress?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Relying solely on passive UDP/53 network taps for C2 detection while endpoints freely use external DoH.",
+      "securePattern": "Enforce managed enterprise DoH/DoT resolvers via MDM/browser policy and collect DNS telemetry at both resolver and EDR layers.",
+      "hardeningRules": [
+        "Block unauthorized public DoH endpoints at egress proxy/firewall",
+        "Configure OS/browser MDM policies to use managed enterprise encrypted DNS"
+      ],
+      "snippetLang": "json",
+      "snippet": "# Example Chrome/Edge enterprise policy forcing managed DNS\n{\"DnsOverHttpsMode\": \"secure\", \"DnsOverHttpsTemplates\": \"https://dns.corp.internal/dns-query\"}"
+    },
+    "repos": [
+      {
+        "name": "coredns/coredns",
+        "url": "https://github.com/coredns/coredns",
+        "why": "CNCF DNS server supporting DoH, DoT, and Kubernetes service discovery"
+      },
+      {
+        "name": "AdguardTeam/dnsproxy",
+        "url": "https://github.com/AdguardTeam/dnsproxy",
+        "why": "Lightweight DNS proxy supporting DoH, DoT, DoQ, and DNSCrypt"
+      }
+    ],
+    "articles": [
+      {
+        "title": "RFC 8484: DNS Queries over HTTPS (DoH)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8484"
+      },
+      {
+        "title": "Cloudflare Learning: What is DNS over HTTPS?",
+        "url": "https://www.cloudflare.com/learning/dns/dns-over-https/"
+      }
+    ],
+    "prerequisites": [
+      "dns-dnssec",
+      "tls-13"
+    ],
+    "related": [
+      "ztna",
+      "edr-xdr",
+      "packet-capture-zeek-suricata"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "bgp-rpki-roa-routing",
+    "name": "RPKI & ROA (Cryptographic BGP Route Origin Validation)",
+    "aliases": [
+      "RPKI",
+      "ROA",
+      "Route Origin Validation"
+    ],
+    "layer": "network-transport",
+    "difficulty": "advanced",
+    "glossary": "Public-key infrastructure operated by Regional Internet Registries allowing BGP routers to cryptographically verify which Autonomous System is authorized to announce an IP prefix.",
+    "trendKeyword": "RPKI BGP",
+    "trendTier": "niche",
+    "bridgeUrgency": 78,
+    "tags": [
+      "bgp",
+      "routing",
+      "pki",
+      "internet"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Classic BGP operates purely on trust; any misconfigured or malicious ASN can hijack IP blocks worldwide in seconds.",
+      "howItWorks": "IP holders sign Route Origin Authorizations (ROAs) mapping prefix + maxLength -> Origin ASN; edge routers fetch validated caches via RTR protocol and drop RPKI-Invalid announcements.",
+      "mentalModel": "[RIR Signed ROA] --> [RPKI Validator] --(RTR)--> [Edge Router: Drop RPKI-Invalid BGP Announcements]",
+      "trustBoundary": "Inter-domain Internet routing plane between Autonomous Systems."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Missing ROAs leaving corporate IP ranges hijackable, or overly broad maxLength allowing sub-prefix hijacks.",
+      "abuseModes": [
+        "BGP sub-prefix hijack redirecting TLS ACME validation or crypto/banking traffic to an attacker ASN",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing RPKI & ROA enforcement boundaries"
+      ],
+      "telemetry": [
+        "BGP route monitor alerts (RIPEstat / Cloudflare Radar)",
+        "RPKI validator sync health"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are RPKI ROAs published with exact maxLength for all our public IPv4/IPv6 prefixes?",
+        "Do our transit providers drop RPKI-Invalid routes?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Announcing public IP space with no RPKI ROAs or setting maxLength=/24 on a /16 without announcing /24s.",
+      "securePattern": "Publish strict minimal-maxLength ROAs at ARIN/RIPE/APNIC and enforce RPKI-Invalid drop policies on all peering edges.",
+      "hardeningRules": [
+        "Sign ROAs matching exact announced prefix lengths",
+        "Monitor continuous BGP origin changes via external route collectors"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Example minimal ROA specification\nprefix: 203.0.113.0/24\nmaxLength: 24\nasn: AS64512"
+    },
+    "repos": [
+      {
+        "name": "NLnetLabs/routinator",
+        "url": "https://github.com/NLnetLabs/routinator",
+        "why": "Memory-safe Rust RPKI Relying Party validator"
+      },
+      {
+        "name": "cloudflare/cfrpki",
+        "url": "https://github.com/cloudflare/cfrpki",
+        "why": "Cloudflare RPKI validator and RTR server suite"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Cloudflare: Is BGP Safe Yet? (RPKI Guide)",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-rpki/"
+      },
+      {
+        "title": "RFC 6811: BGP Prefix Origin Validation",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6811"
+      }
+    ],
+    "prerequisites": [
+      "bgp-anycast",
+      "pki-x509"
+    ],
+    "related": [
+      "dns-dnssec",
+      "cdn-ddos",
+      "acme-cert-manager-automation"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "acme-cert-manager-automation",
+    "name": "ACME & cert-manager (Automated Short-Lived TLS Issuance)",
+    "aliases": [
+      "ACME",
+      "cert-manager",
+      "Let's Encrypt"
+    ],
+    "layer": "network-transport",
+    "difficulty": "foundational",
+    "glossary": "Automated certificate lifecycle protocol (RFC 8555) and Kubernetes controller that prove domain ownership and rotate short-lived TLS certificates automatically.",
+    "trendKeyword": "cert-manager",
+    "trendTier": "mid",
+    "bridgeUrgency": 85,
+    "tags": [
+      "tls",
+      "pki",
+      "automation",
+      "kubernetes"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Manual 1-year certificate renewals cause high-severity outages, encourage key reuse, and block rapid revocation after key compromise.",
+      "howItWorks": "An ACME client proves domain control via HTTP-01 (/.well-known/acme-challenge) or DNS-01 TXT record, receives a signed X.509 cert, and renews it automatically before expiry.",
+      "mentalModel": "[cert-manager] --(DNS-01 / HTTP-01 Proof)--> [ACME CA] --(Short-Lived Cert)--> [K8s TLS Secret]",
+      "trustBoundary": "Domain control validation (DNS API tokens / HTTP challenge endpoint) governing who can mint trusted certs."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overprivileged DNS-01 IAM tokens able to edit entire DNS zones, or dangling DNS CNAMEs letting attackers mint valid certs.",
+      "abuseModes": [
+        "Subdomain takeover + HTTP-01 ACME issuance creating valid trusted HTTPS phishing sites on your domain",
+        "Leaked DNS-01 API token hijacking apex DNS records"
+      ],
+      "telemetry": [
+        "Certificate Transparency (CT) log monitors alerting on unexpected certs for *.yourdomain.com",
+        "ACME & cert-manager structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are DNS CAA records restricting which CAs can issue for our domains?",
+        "Do we monitor Certificate Transparency logs for unauthorized issuance?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Granting cert-manager full Route53/Cloudflare zone-wide edit permissions and ignoring Certificate Transparency logs.",
+      "securePattern": "Scope DNS-01 permissions to a dedicated _acme-challenge CNAME delegation zone, publish CAA records, and monitor CT logs.",
+      "hardeningRules": [
+        "Publish DNS CAA records pinned to approved CAs and account URI",
+        "Alert on every new Certificate Transparency entry for corporate domains"
+      ],
+      "snippetLang": "text",
+      "snippet": "; DNS CAA record restricting issuance\nexample.com. IN CAA 0 issue \"letsencrypt.org; validationmethods=dns-01\""
+    },
+    "repos": [
+      {
+        "name": "cert-manager/cert-manager",
+        "url": "https://github.com/cert-manager/cert-manager",
+        "why": "CNCF Kubernetes X.509 certificate lifecycle controller"
+      },
+      {
+        "name": "letsencrypt/boulder",
+        "url": "https://github.com/letsencrypt/boulder",
+        "why": "ACME Certificate Authority implementation powering Let’s Encrypt"
+      }
+    ],
+    "articles": [
+      {
+        "title": "RFC 8555: Automatic Certificate Management Environment (ACME)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8555"
+      },
+      {
+        "title": "cert-manager Security & DNS-01 Best Practices",
+        "url": "https://cert-manager.io/docs/configuration/acme/dns01/"
+      }
+    ],
+    "prerequisites": [
+      "pki-x509",
+      "tls-13",
+      "dns-dnssec"
+    ],
+    "related": [
+      "kubernetes",
+      "zero-downtime-key-rotation",
+      "external-attack-surface-easm"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "dmarc-dkim-spf-email",
+    "name": "SPF, DKIM & DMARC (Cryptographic Email Domain Auth)",
+    "aliases": [
+      "DMARC",
+      "DKIM",
+      "SPF"
+    ],
+    "layer": "network-transport",
+    "difficulty": "foundational",
+    "glossary": "DNS-published email authentication triad that verifies sending IP authorization (SPF), cryptographic message signatures (DKIM), and domain alignment/rejection policy (DMARC).",
+    "trendKeyword": "DMARC",
+    "trendTier": "mid",
+    "bridgeUrgency": 86,
+    "tags": [
+      "email",
+      "dns",
+      "phishing",
+      "cryptography"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "SMTP was designed without sender verification, allowing anyone on the Internet to spoof emails from ceo@yourcompany.com.",
+      "howItWorks": "SPF lists authorized sender IPs in DNS; DKIM signs email headers/body with a domain private key verified via DNS public key; DMARC requires SPF or DKIM alignment with the visible From: domain and sets p=reject.",
+      "mentalModel": "[Sender Mail Server] --(DKIM Sig + Authorized IP)--> [Receiver Checks DNS SPF/DKIM/DMARC] --> [Deliver / Reject]",
+      "trustBoundary": "Domain-level sender authenticity preventing exact-domain phishing and business email compromise (BEC)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "DMARC stuck in p=none monitoring forever, SPF >10 DNS lookup limit causing permerror, or unused parked domains without reject policies.",
+      "abuseModes": [
+        "Exact-domain CEO fraud spoofing on domains with DMARC p=none",
+        "Abusing shared SaaS mailer included in SPF when DKIM alignment is missing"
+      ],
+      "telemetry": [
+        "DMARC RUA aggregate XML reports and forensic failure alerts",
+        "SPF, DKIM & DMARC structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Are all active AND parked corporate domains set to DMARC p=reject?",
+        "Is our SPF record cleanly under the 10-DNS-lookup limit?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Publishing v=DMARC1; p=none for years without enforcing p=reject or protecting parked domains.",
+      "securePattern": "Sign all outbound transactional/SaaS mail with dedicated 2048-bit DKIM keys, enforce DMARC p=reject, and set v=spf1 -all on non-sending domains.",
+      "hardeningRules": [
+        "Enforce p=reject; sp=reject across primary and parked domains",
+        "Rotate 2048-bit DKIM selectors regularly and audit third-party SPF includes"
+      ],
+      "snippetLang": "text",
+      "snippet": "_dmarc.example.com. IN TXT \"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:dmarc@example.com\""
+    },
+    "repos": [
+      {
+        "name": "domainaware/parsedmarc",
+        "url": "https://github.com/domainaware/parsedmarc",
+        "why": "Open-source DMARC aggregate/forensic report parser and analyzer"
+      },
+      {
+        "name": "stalwartlabs/mail-server",
+        "url": "https://github.com/stalwartlabs/mail-server",
+        "why": "Modern Rust mail server with built-in DMARC, DKIM, SPF, and ARC"
+      }
+    ],
+    "articles": [
+      {
+        "title": "RFC 7489: Domain-based Message Authentication (DMARC)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7489"
+      },
+      {
+        "title": "Cloudflare: What is DMARC, DKIM, and SPF?",
+        "url": "https://www.cloudflare.com/learning/dns/dns-records/dns-dmarc-record/"
+      }
+    ],
+    "prerequisites": [
+      "dns-dnssec",
+      "pki-x509"
+    ],
+    "related": [
+      "oauth-device-code-phishing",
+      "external-attack-surface-easm"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "rate-limiting-token-bucket",
+    "name": "Distributed Rate Limiting (Token Bucket & Quota Control)",
+    "aliases": [
+      "Rate Limiting",
+      "Token Bucket",
+      "API Throttling"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "glossary": "Traffic control algorithms (token bucket, leaky bucket, GCRA) enforced at gateways and application keys to block credential stuffing, scraping, and L7 resource exhaustion.",
+    "trendKeyword": "Rate limiting",
+    "trendTier": "mid",
+    "bridgeUrgency": 84,
+    "tags": [
+      "api",
+      "ddos",
+      "brute-force",
+      "resilience"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Unbounded APIs allow attackers to brute-force OTPs/passwords, drain LLM token budgets, or starve database connections with a few concurrent clients.",
+      "howItWorks": "Tracks per-identity/IP/route consumption atomically in an in-memory store (Redis/Valkey Lua script or Envoy RLS) and rejects excess calls with HTTP 429 + Retry-After.",
+      "mentalModel": "[Client Call] --> [Gateway Rate Limiter (Identity + IP + Cost Key)] --> [Redis Atomic Bucket] --> [Allow / 429]",
+      "trustBoundary": "Resource fairness boundary between unauthenticated/tenant traffic and expensive backend compute."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Spoofable X-Forwarded-For headers bypassing IP limits, race conditions (non-atomic read-then-write), or IP-only limits bypassed by botnets.",
+      "abuseModes": [
+        "Rotating X-Forwarded-For headers to bypass naive IP rate limiters",
+        "Distributed credential stuffing across 10,000 residential proxy IPs targeting one user account"
+      ],
+      "telemetry": [
+        "HTTP 429 spike alerts grouped by account_id, API key, ASN, and route",
+        "Distributed Rate Limiting structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Do auth endpoints rate-limit by BOTH normalized client IP AND target account/email?",
+        "Are rate-limit increments executed atomically?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Rate limiting only by raw X-Forwarded-For IP header without trusting only the immediate reverse proxy hop.",
+      "securePattern": "Enforce multi-dimensional atomic rate limits (account + tenant + verified client IP + GraphQL/LLM token cost) using atomic Redis Lua/GCRA.",
+      "hardeningRules": [
+        "Key login/OTP limits on target username/account as well as verified IP",
+        "Enforce cost-based quotas on expensive search, export, and LLM routes"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Envoy / API Gateway per-account + per-IP rate limit dimensions\nrate_limits:\n  - key: auth_account_id\n    limit: 5_per_15m\n  - key: verified_client_ip\n    limit: 30_per_1m"
+    },
+    "repos": [
+      {
+        "name": "envoyproxy/ratelimit",
+        "url": "https://github.com/envoyproxy/ratelimit",
+        "why": "Production Go/gRPC distributed rate limiting service for Envoy"
+      },
+      {
+        "name": "redis/redis",
+        "url": "https://github.com/redis/redis",
+        "why": "In-memory store commonly used for atomic Lua token-bucket limiters"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Stripe Engineering: Scaling Your API with Rate Limiters",
+        "url": "https://stripe.com/blog/rate-limiters"
+      },
+      {
+        "title": "Cloudflare: What is Rate Limiting?",
+        "url": "https://www.cloudflare.com/learning/bots/what-is-rate-limiting/"
+      }
+    ],
+    "prerequisites": [
+      "api-gateway",
+      "in-memory-cache-redis"
+    ],
+    "related": [
+      "waf",
+      "cdn-ddos",
+      "graphql"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "nat-traversal-stun-turn",
+    "name": "NAT Traversal, STUN & TURN Relay Trust Boundaries",
+    "aliases": [
+      "STUN",
+      "TURN",
+      "ICE NAT Traversal"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "glossary": "Protocols that discover public IP mappings (STUN), negotiate peer connectivity (ICE), and relay media/packets (TURN) across strict enterprise NATs and firewalls.",
+    "trendKeyword": "TURN server",
+    "trendTier": "niche",
+    "bridgeUrgency": 77,
+    "tags": [
+      "networking",
+      "webrtc",
+      "ssrf",
+      "nat"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Most endpoints sit behind stateful NATs/firewalls that block unsolicited inbound packets, preventing direct peer-to-peer calls or overlays.",
+      "howItWorks": "Clients ask STUN for their reflexive public IP:port, test candidate pairs via ICE, and fall back to an authenticated TURN relay when symmetric NAT blocks direct UDP.",
+      "mentalModel": "[Peer A (NAT)] <--(ICE / STUN Discovery)--> [TURN Relay] <--(Relayed UDP/TLS)--> [Peer B (NAT)]",
+      "trustBoundary": "The TURN relay forwarding boundary—an open or unhardened TURN server acts as an internal-network SSRF proxy."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "TURN servers allowed to relay traffic to 127.0.0.1, 169.254.169.254, or private RFC1918 cloud subnets.",
+      "abuseModes": [
+        "Abusing misconfigured coturn relays to reach internal cloud metadata or private VPC databases (TURN SSRF)",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing NAT Traversal, STUN & TURN Relay Trust Boundaries enforcement boundaries"
+      ],
+      "telemetry": [
+        "TURN allocation logs flagging denied peer IPs in RFC1918/loopback ranges",
+        "NAT Traversal, STUN & TURN Relay Trust Boundaries structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does our TURN server explicitly deny all RFC1918, loopback, and link-local peer IP ranges?",
+        "Are TURN credentials short-lived HMAC tokens?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Running coturn inside a VPC with default denied-peer-ip unset and static long-lived usernames/passwords.",
+      "securePattern": "Run TURN in an isolated DMZ VPC, configure explicit denied-peer-ip blocks for all private/metadata CIDRs, and issue ephemeral HMAC credentials.",
+      "hardeningRules": [
+        "Explicitly block 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 169.254.0.0/16 in coturn",
+        "Use time-limited TURN REST HMAC secrets"
+      ],
+      "snippetLang": "ini",
+      "snippet": "# coturn SSRF hardening\nno-loopback-peers\nno-multicast-peers\ndenied-peer-ip=10.0.0.0-10.255.255.255\ndenied-peer-ip=169.254.0.0-169.254.255.255"
+    },
+    "repos": [
+      {
+        "name": "coturn/coturn",
+        "url": "https://github.com/coturn/coturn",
+        "why": "Widely deployed open-source STUN/TURN server"
+      },
+      {
+        "name": "pion/turn",
+        "url": "https://github.com/pion/turn",
+        "why": "Memory-safe Go TURN server and client toolkit"
+      }
+    ],
+    "articles": [
+      {
+        "title": "RFC 8656: Traversal Using Relays around NAT (TURN)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8656"
+      },
+      {
+        "title": "WebRTC Security Architecture (RFC 8827)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8827"
+      }
+    ],
+    "prerequisites": [
+      "webrtc-realtime-security",
+      "ssrf-egress-control"
+    ],
+    "related": [
+      "tailscale-headscale-overlay",
+      "wireguard-mesh-vpn"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "network-segmentation-microseg",
+    "name": "Workload Microsegmentation (Zero-Trust East-West Policy)",
+    "aliases": [
+      "Microsegmentation",
+      "East-West Segmentation",
+      "NetworkPolicy"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "glossary": "Enforcing identity-based deny-by-default network policies between individual workloads so a single compromised service cannot scan or pivot across the internal VPC.",
+    "trendKeyword": "Microsegmentation",
+    "trendTier": "mid",
+    "bridgeUrgency": 88,
+    "tags": [
+      "zero-trust",
+      "networking",
+      "kubernetes",
+      "lateral-movement"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Flat VPCs and default-open Kubernetes clusters let an attacker with one web-pod shell immediately reach internal databases, caches, and admin dashboards.",
+      "howItWorks": "Replaces brittle IP-subnet VLAN ACLs with identity/label-driven host firewalls (Cilium eBPF, Kubernetes NetworkPolicies, cloud Security Groups) enforcing explicit ingress and egress allowlists.",
+      "mentalModel": "[Frontend Pod] --(Allow TCP 443 ONLY)--> [API Pod] --(Allow TCP 5432 ONLY)--> [DB]  (All Other East-West = DROP)",
+      "trustBoundary": "East-west inter-workload network boundary containing blast radius after initial foothold."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Default-allow Kubernetes namespaces, missing egress policies allowing C2/exfiltration, or stale broad security group rules (0.0.0.0/0).",
+      "abuseModes": [
+        "Internal port scanning and lateral pivoting from a compromised frontend container to Redis/Ray/Postgres",
+        "Unrestricted outbound data exfiltration over raw TCP"
+      ],
+      "telemetry": [
+        "Cilium Hubble dropped-flow alerts and VPC Flow Log unexpected east-west port connections",
+        "Workload Microsegmentation structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does every production namespace start with a default-deny ingress AND egress NetworkPolicy?",
+        "Are east-west flows validated in staging before cutover?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Assuming a private VPC subnet is trusted and allowing all-to-all internal east-west traffic.",
+      "securePattern": "Apply default-deny ingress/egress NetworkPolicies per namespace and allow only explicitly documented service-to-service labels and ports.",
+      "hardeningRules": [
+        "Deploy default-deny ingress and egress policies in every cluster namespace",
+        "Monitor dropped flows via Hubble/VPC Flow Logs for lateral movement scans"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-all\nspec:\n  podSelector: {}\n  policyTypes: [\"Ingress\", \"Egress\"]"
+    },
+    "repos": [
+      {
+        "name": "cilium/cilium",
+        "url": "https://github.com/cilium/cilium",
+        "why": "eBPF identity-aware CNI and L3/L4/L7 microsegmentation"
+      },
+      {
+        "name": "projectcalico/calico",
+        "url": "https://github.com/projectcalico/calico",
+        "why": "Kubernetes and host workload network policy enforcement"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Kubernetes Network Policies Official Guide",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      },
+      {
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://csrc.nist.gov/publications/detail/sp/800-207/final"
+      }
+    ],
+    "prerequisites": [
+      "kubernetes",
+      "cni-cilium",
+      "ztna"
+    ],
+    "related": [
+      "service-mesh",
+      "ssrf-egress-control",
+      "istio-ambient-mesh"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "packet-capture-zeek-suricata",
+    "name": "Zeek & Suricata (Network Metadata & IDS/IPS Inspection)",
+    "aliases": [
+      "Zeek",
+      "Suricata",
+      "NSM",
+      "Network IDS"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "glossary": "Open-source network security monitors that extract structured protocol logs (Zeek) and match packet payloads against threat signatures (Suricata) at line rate.",
+    "trendKeyword": "Suricata",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "nsm",
+      "ids",
+      "secops",
+      "telemetry"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Endpoints can be tampered with or lack EDR agents (IoT, network appliances, unmanaged servers); network metadata provides ground-truth visibility on the wire.",
+      "howItWorks": "Passive SPAN/TAP mirrors or cloud traffic mirroring feed packets into Zeek (emitting conn.log, dns.log, tls.log, JA4 fingerprints) and Suricata (evaluating Emerging Threats rules).",
+      "mentalModel": "[Network TAP / VPC Mirror] --> [Zeek (Structured conn/dns/tls Logs) + Suricata (Signature Alerts)] --> [SIEM]",
+      "trustBoundary": "Wire-level observation boundary catching unmanaged assets, C2 beacons, and anomalous lateral flows."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "TLS 1.3 encryption hiding payload signatures, asymmetric routing dropping half of TCP streams, or unmonitored cloud egress.",
+      "abuseModes": [
+        "C2 beacons blending into TLS 1.3 traffic—detected via Zeek JA4 client fingerprints and periodic beaconing intervals",
+        "Control-plane misconfiguration or unmonitored fallback path bypassing Zeek & Suricata enforcement boundaries"
+      ],
+      "telemetry": [
+        "Zeek conn.log, dns.log, ssl.log, x509.log",
+        "Suricata eve.json alerts"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "Is VPC Traffic Mirroring or eBPF network flow logging enabled on egress gateways?",
+        "Do we log TLS SNI and JA4 fingerprints?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Expecting signature-only IDS rules to inspect encrypted TLS 1.3 payloads without metadata/JA4 behavioral hunting.",
+      "securePattern": "Pair Zeek structured metadata + JA4 fingerprinting with Suricata alerts and ship directly into ClickHouse/SIEM.",
+      "hardeningRules": [
+        "Collect Zeek conn/dns/ssl metadata alongside Suricata eve.json",
+        "Alert on long-lived connections, beaconing jitter, and rare JA4 hashes"
+      ],
+      "snippetLang": "text",
+      "snippet": "# Suricata rule matching suspicious outbound metadata access\nalert http any any -> 169.254.169.254 any (msg:\"Cloud IMDS Access\"; sid:1000001; rev:1;)"
+    },
+    "repos": [
+      {
+        "name": "zeek/zeek",
+        "url": "https://github.com/zeek/zeek",
+        "why": "Industry-standard open-source network security monitoring framework"
+      },
+      {
+        "name": "OISF/suricata",
+        "url": "https://github.com/OISF/suricata",
+        "why": "High-performance open-source IDS, IPS, and NSM engine"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Zeek Official Documentation",
+        "url": "https://docs.zeek.org/en/master/"
+      },
+      {
+        "title": "Suricata User Guide",
+        "url": "https://docs.suricata.io/en/latest/"
+      }
+    ],
+    "prerequisites": [
+      "tls-13",
+      "dns-dnssec",
+      "siem-soar"
+    ],
+    "related": [
+      "dns-over-https-tls",
+      "clickhouse-security-lakes",
+      "incident-response-forensics"
+    ],
+    "confusedWith": []
   }
 ]

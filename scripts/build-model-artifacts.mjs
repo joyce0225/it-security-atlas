@@ -63,7 +63,7 @@ function renderPosterSvg(ds, theme) {
 
   const W = 1600;
   const headerH = 148;
-  const bandH = 186;
+  const bandH = 262;
   const gap = 14;
   const footerH = 74;
   const H = headerH + ds.layers.length * (bandH + gap) + footerH;
@@ -76,8 +76,8 @@ function renderPosterSvg(ds, theme) {
       .filter(t => t.layer === layer.id)
       .sort((a, b) => (rankMap.get(b.id)?.composite ?? 0) - (rankMap.get(a.id)?.composite ?? 0));
 
-    // Render 4 rows x 5 columns of crisp term chips (up to 20 terms per layer = 140 total)
-    const chips = terms.slice(0, 20).map((t, i) => {
+    // Render 6 rows x 5 columns of crisp term chips (up to 30 terms per layer = 210 total)
+    const chips = terms.slice(0, 30).map((t, i) => {
       const col = i % 5;
       const row = Math.floor(i / 5);
       const cx = 390 + col * 234;
@@ -114,7 +114,7 @@ function renderPosterSvg(ds, theme) {
 `;
 }
 
-function renderArchitectureSvg(termCount = 140) {
+function renderArchitectureSvg(termCount = 210) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-label="IT &amp; Security Atlas Mono-Plugin Architecture">
   <defs>
     <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
@@ -128,8 +128,8 @@ function renderArchitectureSvg(termCount = 140) {
   <rect width="1200" height="540" rx="18" fill="#07080b"/>
   <rect x="1" y="1" width="1198" height="538" rx="17" fill="none" stroke="rgba(255,255,255,0.12)"/>
 
-  <text x="40" y="46" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700" fill="#22d3ee">MONO-PLUGIN HARNESS ARCHITECTURE (atlasApi: 1)</text>
-  <text x="40" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#f4f8ff">Single-Source Model + Zero-Dep Kernel + 8 Swappable Plugins + Playwright Gate</text>
+  <text x="40" y="46" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700" fill="#22d3ee">MONO-PLUGIN HARNESS ARCHITECTURE (atlasApi: 1 · v3.0)</text>
+  <text x="40" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#f4f8ff">Single-Source Model + Zero-Dep Kernel + 10 Swappable Plugins + Self-Audit Gate</text>
 
   <!-- Column 1: Single Source & Live Sources -->
   <rect x="40" y="110" width="245" height="178" rx="12" fill="#12161f" stroke="#a78bfa" stroke-opacity="0.55"/>
@@ -137,17 +137,17 @@ function renderArchitectureSvg(termCount = 140) {
   <text x="58" y="164" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f4f8ff">model/atlas.json</text>
   <text x="58" y="186" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• 7 First-Principles Layers</text>
   <text x="58" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• ${termCount} Dual-Lens Terms</text>
-  <text x="58" y="226" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• 275+ Verified GitHub Repos</text>
-  <text x="58" y="246" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• 275+ Verified Articles</text>
+  <text x="58" y="226" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• 330+ Verified GitHub Repos</text>
+  <text x="58" y="246" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• 380+ Verified Articles</text>
   <text x="58" y="266" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• Generates layers/ &amp; poster/</text>
 
   <rect x="40" y="310" width="245" height="184" rx="12" fill="#12161f" stroke="#fb923c" stroke-opacity="0.55"/>
-  <text x="58" y="338" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fb923c">2. AUTOLOOP &amp; INTEL SYNC</text>
-  <text x="58" y="364" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f4f8ff">data/snapshots/v1.json</text>
-  <text x="58" y="386" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• Google Trends (3-Tier Bridge)</text>
-  <text x="58" y="406" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• Hacker News 30d Velocity</text>
-  <text x="58" y="426" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• CISA / Bleeping / Cloud RSS</text>
-  <text x="58" y="446" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• Playwright E2E + c8 Coverage</text>
+  <text x="58" y="338" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#fb923c">2. SCALABLE SYNC &amp; INGEST</text>
+  <text x="58" y="364" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f4f8ff">6h Rolling + Open Discovery</text>
+  <text x="58" y="386" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• Google Trends (Budget Queue)</text>
+  <text x="58" y="406" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• 48h GitHub / 12h HN TTL Cache</text>
+  <text x="58" y="426" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• Open-World Term Auto-Ingest</text>
+  <text x="58" y="446" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• workflow_run Pages Auto-Deploy</text>
   <text x="58" y="466" font-family="system-ui, sans-serif" font-size="12" fill="#9aa7b8">• scripts/autoloop-runner.mjs</text>
 
   <!-- Column 2: Zero-Dep Kernel & Protocol -->
@@ -160,7 +160,7 @@ function renderArchitectureSvg(termCount = 140) {
 
   <rect x="365" y="238" width="210" height="44" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
   <text x="377" y="258" font-family="ui-monospace, monospace" font-size="11.5" fill="#f4f8ff">node:sqlite (DatabaseSync)</text>
-  <text x="377" y="274" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">Snapshots, Bookmarks, Notes</text>
+  <text x="377" y="274" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">Bookmarks, Notes &amp; Quest XP</text>
 
   <rect x="365" y="294" width="210" height="44" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
   <text x="377" y="314" font-family="ui-monospace, monospace" font-size="11.5" fill="#f4f8ff">protocol/plugin-contract</text>
@@ -168,35 +168,39 @@ function renderArchitectureSvg(termCount = 140) {
 
   <rect x="365" y="350" width="210" height="44" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
   <text x="377" y="370" font-family="ui-monospace, monospace" font-size="11.5" fill="#f4f8ff">host/server.mjs (HTTP+SSE)</text>
-  <text x="377" y="386" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">Local-First Hub + RPC Runtime</text>
+  <text x="377" y="386" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">Hardened Headers + Local RPC</text>
 
   <rect x="365" y="408" width="210" height="66" rx="8" fill="rgba(52,211,153,0.1)" stroke="rgba(52,211,153,0.4)"/>
-  <text x="377" y="430" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#34d399">Deterministic Gate + Audit</text>
-  <text x="377" y="447" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">lint · tsc · c8 · verify:plugins</text>
-  <text x="377" y="463" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">Playwright Dual-Mode + V8 Cov</text>
+  <text x="377" y="430" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#34d399">Deterministic Gate + Self-Audit</text>
+  <text x="377" y="447" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">lint · tsc · c8 · security · edge</text>
+  <text x="377" y="463" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">Playwright 4-Viewport + A11y</text>
 
-  <!-- Column 3: 8 Swappable Plugins -->
+  <!-- Column 3: 10 Swappable Plugins -->
   <rect x="655" y="110" width="245" height="384" rx="12" fill="#12161f" stroke="#34d399" stroke-opacity="0.55"/>
-  <text x="673" y="136" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#34d399">4. MONO-PLUGINS (8 + SDK)</text>
+  <text x="673" y="136" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#34d399">4. MONO-PLUGINS (10 + SDK)</text>
   <text x="673" y="156" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">manifest.json + backend + ui + css</text>
-  <g font-family="ui-monospace, monospace" font-size="11.5" fill="#f4f8ff">
-    <rect x="673" y="168" width="209" height="32" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
-    <text x="683" y="188">🔥 google-trends-radar</text>
-    <rect x="673" y="206" width="209" height="32" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
-    <text x="683" y="226">📖 dictionary-core</text>
-    <rect x="673" y="244" width="209" height="32" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
-    <text x="683" y="264">📡 tech-news-pulse</text>
-    <rect x="673" y="282" width="209" height="32" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
-    <text x="683" y="302">🌉 security-it-bridge</text>
-    <rect x="673" y="320" width="209" height="32" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
-    <text x="683" y="340">🕸️ knowledge-graph</text>
-    <rect x="673" y="358" width="209" height="32" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
-    <text x="683" y="378">🚨 incident-simulator</text>
-    <rect x="673" y="396" width="209" height="32" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
-    <text x="683" y="416">🩺 coverage-watchdog</text>
-    <rect x="673" y="434" width="209" height="44" rx="6" fill="rgba(34,211,238,0.1)" stroke="rgba(34,211,238,0.4)"/>
-    <text x="683" y="453">📦 export-studio + YOURS</text>
-    <text x="683" y="469" font-size="10" fill="#22d3ee">npm run create-plugin</text>
+  <g font-family="ui-monospace, monospace" font-size="11" fill="#f4f8ff">
+    <rect x="673" y="166" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="683" y="183">🔥 google-trends-radar</text>
+    <rect x="673" y="196" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="683" y="213">🎯 daily-quest (Streak/SM-2)</text>
+    <rect x="673" y="226" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="683" y="243">📖 dictionary-core (Dual-Lens)</text>
+    <rect x="673" y="256" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="683" y="273">📡 tech-news-pulse</text>
+    <rect x="673" y="286" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="683" y="303">🌉 security-it-bridge</text>
+    <rect x="673" y="316" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="683" y="333">🕸️ knowledge-graph</text>
+    <rect x="673" y="346" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="683" y="363">🚨 incident-simulator</text>
+    <rect x="673" y="376" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="683" y="393">🧪 security-playground (Lab)</text>
+    <rect x="673" y="406" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="683" y="423">🩺 coverage-watchdog</text>
+    <rect x="673" y="436" width="209" height="44" rx="6" fill="rgba(34,211,238,0.1)" stroke="rgba(34,211,238,0.4)"/>
+    <text x="683" y="454">📦 export-studio + YOURS</text>
+    <text x="683" y="470" font-size="10" fill="#22d3ee">npm run create-plugin</text>
   </g>
 
   <!-- Column 4: Delivery Surfaces -->
