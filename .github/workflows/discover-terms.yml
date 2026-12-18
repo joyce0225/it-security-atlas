@@ -1,0 +1,61 @@
+name: Auto-Discover & Ingest Emerging IT/Security Terms
+
+on:
+  schedule:
+    # Weekly discovery scan every Sunday at 04:00 UTC
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      auto_promote:
+        description: 'Automatically promote top verified candidate(s) into model/terms/*.json'
+        required: false
+        default: false
+        type: boolean
+      max_promote:
+        description: 'Max candidates to auto-promote when auto_promote=true (1-3)'
+        required: false
+        default: '1'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-discover-terms
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Mine HN/RSS, GitHub API & Wikipedia for uncovered emerging IT/Security mechanisms
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run ingest:discover
+      - name: Optional schema-gated & link-verified auto-promotion
+        if: ${{ github.event.inputs.auto_promote == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/ingest-terms.mjs --auto-promote --max "${{ github.event.inputs.max_promote || '1' }}"
+          node scripts/sync-intelligence.mjs --missing-only --delay-ms=2200
+          npm run build:model
+          npm run verify
+      - name: Commit updated candidate radar & promoted terms if changed
+        run: |
+          if git diff --quiet data/snapshots/ model/ layers/ poster/ docs/ GLOSSARY.md; then
+            echo "No new term discovery changes to commit."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/snapshots/ model/ layers/ poster/ docs/ GLOSSARY.md
+          git commit -m 'chore(ingest): update auto-discovered IT/security term candidates'
+          git push origin HEAD:main

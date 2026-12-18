@@ -198,6 +198,16 @@ export async function runCli(argv) {
     return;
   }
 
+  if (cmd === 'discover') {
+    const cands = ds.candidates?.candidates || [];
+    console.log(`\nAuto-Ingestion Candidate Radar (${cands.length} uncovered emerging terms):\n`);
+    for (const c of cands) {
+      console.log(`• [${String(c.discoveryScore).padStart(3)}] ${c.id.padEnd(30)} (${c.layer}) ★${(c.signals?.topRepoStars || 0).toLocaleString()} — ${c.name}`);
+      console.log(`         Promote: npm run ingest:promote -- ${c.id}`);
+    }
+    return;
+  }
+
   if (cmd === 'status') {
     const { plugins, invalid } = await discoverPlugins(path.join(REPO_ROOT, 'plugins'));
     const liveTrends = Object.values(ds.trends || {}).filter(t => t.source === 'google-trends-live').length;
@@ -205,6 +215,7 @@ export async function runCli(argv) {
     console.log(`  Terms / Layers:       ${ds.terms.length} terms across ${ds.layers.length} layers`);
     console.log(`  Google Trends Live:   ${liveTrends} / ${ds.terms.length} terms`);
     console.log(`  News Items Tracked:   ${ds.news.length}`);
+    console.log(`  Ingest Candidates:    ${ds.candidates?.candidateCount ?? 0} queued`);
     console.log(`  Valid Plugins:        ${plugins.length} (${invalid.length} invalid)`);
     console.log(`  Snapshot Timestamp:   ${ds.generatedAt}`);
     console.log(`  Deterministic Gate:   ${ds.gate ? (ds.gate.passed ? 'PASS' : 'FAIL') : 'Not yet run (run npm run test:gate)'}\n`);

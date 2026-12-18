@@ -126,6 +126,31 @@ export function activate() {
 
             <section class="cw-card">
               <div class="cw-table-head">
+                <h3>Auto-Ingestion Candidate Radar (${ds.candidates?.candidateCount || 0} Queued Emerging Terms)</h3>
+                <span class="cw-mono cw-muted">Run: <code>npm run ingest:discover</code> → <code>npm run ingest:promote -- &lt;id&gt;</code></span>
+              </div>
+              ${(ds.candidates?.candidates || []).length ? `
+                <div class="cw-cand-grid">
+                  ${ds.candidates.candidates.map(c => `
+                    <div class="cw-cand-card">
+                      <div class="cw-cand-top">
+                        <span class="cw-cand-score">SCORE ${c.discoveryScore}</span>
+                        <span class="cw-cand-layer">${esc(c.layer)}</span>
+                      </div>
+                      <h4>${esc(c.name)}</h4>
+                      <p>${esc(c.wikiSummary || `High-signal emerging ${c.layer} mechanism verified via GitHub & security feeds.`)}</p>
+                      <div class="cw-cand-meta">
+                        ${c.repos?.[0] ? `<a href="${esc(c.repos[0].url)}" target="_blank" rel="noopener">★ ${esc(c.repos[0].name)} (${(c.repos[0].stars || 0).toLocaleString()})</a>` : ''}
+                      </div>
+                      <code class="cw-cand-cmd">npm run ingest:promote -- ${esc(c.id)}</code>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : '<p class="cw-muted">All radar seeds are ingested! Run <code>npm run ingest:discover</code> to scan for new emerging technologies.</p>'}
+            </section>
+
+            <section class="cw-card">
+              <div class="cw-table-head">
                 <h3>Playwright E2E Assertions (${filteredPwChecks.length})</h3>
                 <div class="cw-filter-pills">
                   ${[

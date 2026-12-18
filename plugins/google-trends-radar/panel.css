@@ -14,8 +14,21 @@
   border: 1px solid var(--surface-border);
   border-radius: var(--r-md);
   padding: 14px 16px;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) ease;
 }
-.gtr-kpi { display: flex; flex-direction: column; gap: 4px; }
+.gtr-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: atlasFadeSlideUp var(--dur-med) var(--ease-out) both;
+}
+.gtr-kpi:nth-child(2) { animation-delay: 55ms; }
+.gtr-kpi:nth-child(3) { animation-delay: 110ms; }
+.gtr-kpi:nth-child(4) { animation-delay: 165ms; }
+.gtr-kpi:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--surface-border));
+}
 .gtr-kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .gtr-kpi-val { font-size: 18px; color: var(--text-strong); line-height: 1.25; }
 .gtr-kpi-val small { font-size: 12px; color: var(--muted); font-weight: 500; }
@@ -45,6 +58,7 @@
   pointer-events: none;
   z-index: 4;
   min-width: 175px;
+  animation: atlasPopIn 140ms var(--ease-out) both;
 }
 .gtr-tt-date { font-family: var(--mono); color: var(--muted); font-size: 10.5px; margin-bottom: 5px; }
 .gtr-tt-row { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
@@ -71,11 +85,20 @@
   color: var(--text);
   font-size: 11.5px;
   cursor: pointer;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
-.gtr-legend-pill:hover { border-color: var(--accent); }
+.gtr-legend-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
 .gtr-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .gtr-x { color: var(--muted); font-weight: 700; }
 .gtr-compare-svg { width: 100%; height: auto; display: block; }
+.gtr-curve {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: atlasDrawLine 880ms var(--ease-out) forwards;
+}
+.gtr-live-dot {
+  animation: atlasDotGlow 2.2s ease-in-out infinite;
+}
 
 .gtr-layer-list { display: flex; flex-direction: column; gap: 8px; }
 .gtr-layer-row {
@@ -87,16 +110,22 @@
   padding: 8px 10px;
   color: var(--text);
   cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 .gtr-layer-row:hover, .gtr-layer-row.is-active {
   border-color: var(--accent);
   background: var(--surface-2);
+  transform: translateX(2px);
 }
 .gtr-layer-meta { display: flex; align-items: center; gap: 7px; font-size: 12.5px; margin-bottom: 5px; }
 .gtr-layer-meta .gtr-vel { margin-left: auto; font-size: 11px; font-weight: 600; }
 .gtr-bar-track { height: 4px; background: var(--meter-track); border-radius: 999px; overflow: hidden; }
-.gtr-bar-fill { height: 100%; border-radius: 999px; }
+.gtr-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: atlasBarReveal var(--dur-slow) var(--ease-out) both;
+}
 .gtr-layer-sub { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
 
 .gtr-toolbar {

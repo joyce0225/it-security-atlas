@@ -25,6 +25,8 @@
     "sync:intel": "node scripts/sync-intelligence.mjs",
     "sync:missing": "node scripts/sync-intelligence.mjs --missing-only",
     "sync:links": "node scripts/verify-links.mjs",
+    "ingest:discover": "node scripts/ingest-terms.mjs --discover",
+    "ingest:promote": "node scripts/ingest-terms.mjs --promote",
     "build:site": "node site/build.mjs",
     "build": "npm run build:model && npm run build:site",
     "create-plugin": "node scripts/create-plugin.mjs",

@@ -339,15 +339,16 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   const hasFeedback = (await page.locator('.sim-feedback').count()) > 0;
   assertCheck('incident_simulator_drill', hasFeedback, `feedback rendered=${hasFeedback}`);
 
-  // Test Health & Audit watchdog plugin (coverage telemetry + filter pills)
+  // Test Health & Audit watchdog plugin (coverage telemetry + candidate radar + filter pills)
   const healthTab = page.locator('.atlas-tab', { hasText: 'Health & Audit' });
   await healthTab.click();
   await page.waitForTimeout(180);
   const kpiCards = await page.locator('.cw-kpi').count();
+  const candCards = await page.locator('.cw-cand-card').count();
   await page.locator('button[data-cw-filter="static"]').click();
   await page.waitForTimeout(80);
   await page.locator('button[data-cw-filter="all"]').click();
-  assertCheck('coverage_watchdog_panel', kpiCards === 4, `kpi cards=${kpiCards}`);
+  assertCheck('coverage_watchdog_panel', kpiCards === 4 && candCards >= 1, `kpi cards=${kpiCards}, candidate radar cards=${candCards}`);
 
   // Test Export Studio all 5 formats
   await page.locator('.atlas-tab', { hasText: 'Export' }).click();

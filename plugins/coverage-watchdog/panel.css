@@ -134,12 +134,97 @@
 .cw-fill {
   height: 100%;
   border-radius: 999px;
-  transition: width 0.3s ease;
+  transform-origin: left center;
+  animation: atlasBarReveal var(--dur-slow) var(--ease-out) both;
 }
 
-.cw-fill.good { background: var(--tier-rising); }
+.cw-fill.good {
+  background: linear-gradient(90deg, var(--tier-rising), #22d3ee, var(--tier-rising));
+  background-size: 200% 100%;
+  animation: atlasBarReveal var(--dur-slow) var(--ease-out) both, atlasShimmer 4.5s linear infinite;
+}
 .cw-fill.warn { background: #fbbf24; }
 .cw-fill.low { background: var(--tier-breakout); }
+
+.cw-cand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cw-cand-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease;
+}
+
+.cw-cand-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cyan);
+}
+
+.cw-cand-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cw-cand-score {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.16);
+  color: var(--accent-cyan);
+}
+
+.cw-cand-layer {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.cw-cand-card h4 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.cw-cand-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.cw-cand-meta {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cw-cand-cmd {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--accent-cyan);
+  overflow-x: auto;
+  max-width: 100%;
+}
 
 .cw-foot {
   margin-top: 10px;
@@ -241,6 +326,7 @@
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
 .cw-pill.active {
@@ -311,7 +397,7 @@
   .cw-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .cw-two-col {
+  .cw-two-col, .cw-cand-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

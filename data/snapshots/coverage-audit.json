@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-18T05:12:14.291Z",
-  "durationMs": 30849,
+  "auditedAt": "2026-12-18T07:20:42.442Z",
+  "durationMs": 44719,
   "passed": true,
   "nodeCoverage": {
-    "linesPct": 93.49,
-    "statementsPct": 93.49,
-    "functionsPct": 88.88,
-    "branchesPct": 71.99
+    "linesPct": 94.05,
+    "statementsPct": 94.05,
+    "functionsPct": 89.47,
+    "branchesPct": 69.6
   },
   "browserCoverage": {
     "js": {
-      "totalBytes": 335218,
-      "usedBytes": 302386,
-      "bytePct": 90.2,
-      "totalFunctions": 1147,
-      "usedFunctions": 576,
-      "functionsPct": 50.2,
+      "totalBytes": 336907,
+      "usedBytes": 304075,
+      "bytePct": 90.3,
+      "totalFunctions": 1148,
+      "usedFunctions": 577,
+      "functionsPct": 50.3,
       "files": [
         {
           "file": "atlas.js",
-          "totalBytes": 335218,
-          "usedBytes": 302386,
-          "bytePct": 90.2,
-          "functionsPct": 50.2
+          "totalBytes": 336907,
+          "usedBytes": 304075,
+          "bytePct": 90.3,
+          "functionsPct": 50.3
         }
       ]
     },
     "css": {
-      "totalBytes": 93786,
-      "usedBytes": 44487,
-      "bytePct": 47.4
+      "totalBytes": 107262,
+      "usedBytes": 49570,
+      "bytePct": 46.2
     }
   },
   "playwright": {
@@ -68,7 +68,7 @@
     {
       "name": "static:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12865, overflow=false"
+      "detail": "textLen=12672, overflow=false"
     },
     {
       "name": "static:desktop_tab_sec_it_bridge",
@@ -93,7 +93,7 @@
     {
       "name": "static:desktop_tab_health_audit",
       "passed": true,
-      "detail": "textLen=6881, overflow=false"
+      "detail": "textLen=10230, overflow=false"
     },
     {
       "name": "static:trends_search_ime_safe",
@@ -153,7 +153,7 @@
     {
       "name": "static:coverage_watchdog_panel",
       "passed": true,
-      "detail": "kpi cards=4"
+      "detail": "kpi cards=4, candidate radar cards=8"
     },
     {
       "name": "static:export_studio_all_formats",
@@ -258,7 +258,7 @@
     {
       "name": "hub:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12865, overflow=false"
+      "detail": "textLen=12672, overflow=false"
     },
     {
       "name": "hub:desktop_tab_sec_it_bridge",
@@ -283,7 +283,7 @@
     {
       "name": "hub:desktop_tab_health_audit",
       "passed": true,
-      "detail": "textLen=6881, overflow=false"
+      "detail": "textLen=10230, overflow=false"
     },
     {
       "name": "hub:trends_search_ime_safe",
@@ -343,7 +343,7 @@
     {
       "name": "hub:coverage_watchdog_panel",
       "passed": true,
-      "detail": "kpi cards=4"
+      "detail": "kpi cards=4, candidate radar cards=8"
     },
     {
       "name": "hub:export_studio_all_formats",

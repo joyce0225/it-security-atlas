@@ -71,8 +71,8 @@ function renderCompareChartSvg(seriesList) {
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     });
     const last = coords.at(-1).split(',');
-    return `<polyline points="${coords.join(' ')}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="${color}"/>`;
+    return `<polyline class="gtr-curve" pathLength="1000" style="animation-delay:${sIdx * 110}ms" points="${coords.join(' ')}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="gtr-live-dot" cx="${last[0]}" cy="${last[1]}" r="3.8" fill="${color}"/>`;
   }).join('');
 
   return `<div class="gtr-chart-stage">

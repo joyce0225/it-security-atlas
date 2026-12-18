@@ -33,6 +33,30 @@
   --shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
   --btn-primary-bg: #ffffff;
   --btn-primary-fg: #101319;
+
+  /* Unified semantic aliases used across plugins */
+  --bg-panel: var(--surface);
+  --bg-elevated: rgba(255, 255, 255, 0.065);
+  --border: var(--surface-border);
+  --text-primary: var(--text-strong);
+  --text-secondary: var(--text);
+  --text-muted: var(--muted);
+  --accent-cyan: var(--accent-from);
+  --accent-blue: var(--accent);
+  --accent-blue-soft: rgba(91, 157, 255, 0.16);
+  --tier-rising: var(--success);
+  --tier-breakout: #fb923c;
+  --radius-sm: 8px;
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --font-mono: var(--mono);
+
+  /* Motion system */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-med: 320ms;
+  --dur-slow: 720ms;
 }
 
 :root[data-theme="light"] {
@@ -58,4 +82,115 @@
   --shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
   --btn-primary-bg: #0f172a;
   --btn-primary-fg: #ffffff;
+
+  --bg-panel: var(--surface);
+  --bg-elevated: #f8fafc;
+  --border: var(--surface-border);
+  --text-primary: var(--text-strong);
+  --text-secondary: var(--text);
+  --text-muted: var(--muted);
+  --accent-cyan: var(--accent-from);
+  --accent-blue: var(--accent);
+  --accent-blue-soft: rgba(37, 99, 235, 0.12);
+  --tier-rising: var(--success);
+  --tier-breakout: #ea580c;
+}
+
+/* Shared GPU-Accelerated Keyframes */
+@keyframes atlasFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atlasPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes atlasBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes atlasPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes atlasDrawLine {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes atlasBarReveal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes atlasDotGlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes atlasShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes atlasArrowNudge {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

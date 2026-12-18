@@ -262,10 +262,12 @@
   cursor: pointer;
   min-width: 0;
   max-width: 100%;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 
 .sim-option:hover {
   border-color: var(--accent-blue);
+  transform: translateX(3px);
 }
 
 .sim-option.is-correct {
@@ -305,6 +307,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  animation: atlasPopIn 240ms var(--ease-out) both;
 }
 
 .sim-feedback.ok {
