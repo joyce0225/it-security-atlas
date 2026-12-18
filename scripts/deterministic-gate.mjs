@@ -56,14 +56,14 @@ async function main() {
   record('graph_referential_integrity', graph.brokenRefs.length === 0, `${graph.getStats().edges} edges, ${graph.brokenRefs.length} broken refs`);
   record('graph_acyclic_prerequisites', cycles.length === 0, cycles.length === 0 ? 'Prerequisite DAG verified acyclic' : `Cycles found: ${cycles.join(', ')}`);
 
-  // 4. Google Trends snapshot coverage & validity (temporarily >=140 live / >=65% while CI backfills 70 new terms to 210/210)
+  // 4. Google Trends snapshot coverage & validity (strict >= 95% live coverage enforced)
   const trendRecords = Object.entries(ds.trends || {});
   const validTrends = trendRecords.filter(([, rec]) => validateTrendRecord(rec).ok);
   const liveTrends = trendRecords.filter(([, rec]) => rec.source === 'google-trends-live');
   const coveragePct = Math.round((validTrends.length / Math.max(1, ds.terms.length)) * 1000) / 10;
   record(
     'google_trends_coverage',
-    validTrends.length >= 140 && coveragePct >= 65,
+    coveragePct >= 95,
     `${validTrends.length}/${ds.terms.length} valid (${coveragePct}%, ${liveTrends.length} live Google Trends)`
   );
 
