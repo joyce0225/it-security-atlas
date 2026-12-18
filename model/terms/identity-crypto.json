@@ -2837,5 +2837,96 @@
       "sigstore"
     ],
     "confusedWith": []
+  },
+  {
+    "id": "infisical-identity",
+    "name": "Infisical (Open-Source Secrets & KMS Control Plane)",
+    "aliases": [
+      "Infisical",
+      "Infisical/infisical"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "glossary": "Open-source secrets management, dynamic credential leasing, PKI certificate issuance, and KMS platform that eliminates hardcoded .env files across CI/CD, Kubernetes, and AI agent runtimes.",
+    "trendKeyword": "Infisical",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "identity-crypto",
+      "auto-ingested",
+      "infisical",
+      "infisical/infisical"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Eliminates hardcoded .env files, long-lived static API keys, and ad-hoc secret sprawl across microservices, CI/CD runners, and AI agents by centralizing encrypted storage, dynamic credential leasing, and short-lived PKI.",
+      "howItWorks": "Workloads authenticate via OIDC, Kubernetes ServiceAccount JWTs, or Machine Identities to receive scoped, ephemeral access tokens; Infisical decrypts envelope-encrypted secrets on demand, syncs them to Kubernetes/GitHub/AWS, and records every read in tamper-evident audit logs.",
+      "mentalModel": "[Workload / CI Runner / AI Agent] --(OIDC / Machine Identity)--> [Infisical Policy & Envelope KMS] --(Short-Lived Leased Secret / Cert)--> [Target Database / API]",
+      "trustBoundary": "The boundary between workload identity attestation (OIDC/K8s JWT or Machine Identity token) and Infisical's RBAC/ABAC policy engine gating decrypted secret values and root KMS unsealing keys."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Over-scoped Machine Identities with wildcard environment access, exposed self-hosted admin APIs, leaked Universal Auth client secrets, or unmonitored secret export bursts.",
+      "abuseModes": [
+        "Lateral credential harvesting when a compromised CI job or dev pod holds a Machine Identity scoped to production secrets",
+        "Silent secret exfiltration when an attacker clones an entire project's secrets via CLI/API without alerting on anomalous read spikes"
+      ],
+      "telemetry": [
+        "Infisical audit logs (secret read/write/export events, Machine Identity token issuance, RBAC/project membership changes)",
+        "SIEM correlation alerts on unusual IP/ASN reads, bulk secret dumps, or Universal Auth failures"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK T1552 (Unsecured Credentials)",
+        "OWASP Secrets Management Cheat Sheet",
+        "NIST SP 800-57 (Key Management)"
+      ],
+      "questionsForEngineers": [
+        "Are workloads authenticating to Infisical with short-lived OIDC/Kubernetes identities rather than static Universal Auth secrets?",
+        "Which database/cloud credentials use dynamic short-lived leases vs static secrets, and how fast can a leaked secret be rotated?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Storing a single long-lived Infisical service token with wildcard read access across staging and production inside a shared CI variable.",
+      "securePattern": "Bind each workload to a dedicated Machine Identity using native OIDC/Kubernetes Auth, restrict access to exact secret paths/environments, enable dynamic leases, and stream audit logs to SIEM.",
+      "hardeningRules": [
+        "Use OIDC/Kubernetes/AWS IAM Auth instead of static Universal Auth secrets wherever supported",
+        "Scope every Machine Identity to one environment and least-privilege secret path prefix with IP allowlists",
+        "Enable secret versioning, approval workflows for production mutations, and continuous secret-scanning gates in CI"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Infisical Kubernetes Operator — least-privilege namespace sync\napiVersion: secrets.infisical.com/v1alpha1\nkind: InfisicalSecret\nmetadata:\n  name: payments-api-secrets\nspec:\n  resyncInterval: 60\n  authentication:\n    kubernetesAuth:\n      identityId: \"<payments-prod-identity-id>\"\n      serviceAccountRef:\n        name: payments-api-sa\n        namespace: payments\n      secretsScope:\n        projectSlug: payments-core\n        envSlug: prod\n        secretsPath: \"/api\""
+    },
+    "repos": [
+      {
+        "name": "Infisical/infisical",
+        "url": "https://github.com/Infisical/infisical",
+        "why": "Open-source secrets management, dynamic credentials, internal PKI, and KMS platform for apps and AI agents"
+      },
+      {
+        "name": "spiffe/spire",
+        "url": "https://github.com/spiffe/spire",
+        "why": "CNCF graduated workload identity and attestation control plane"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Infisical Official Documentation",
+        "url": "https://infisical.com"
+      },
+      {
+        "title": "Infisical/infisical Architecture & Security Guide (README)",
+        "url": "https://github.com/Infisical/infisical#readme"
+      }
+    ],
+    "prerequisites": [
+      "oidc",
+      "kms-secrets-vault"
+    ],
+    "related": [
+      "openbao-external-secrets",
+      "spiffe-spire",
+      "secrets-sprawl-ci-artifacts"
+    ],
+    "confusedWith": [
+      "openbao-external-secrets"
+    ]
   }
 ]

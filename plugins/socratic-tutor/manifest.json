@@ -1,0 +1,38 @@
+{
+  "atlasApi": 1,
+  "id": "socratic-tutor",
+  "name": "Socratic Mastery Dojo (Jane Street Method)",
+  "version": "1.0.0",
+  "description": "Zero-flattery Socratic tutor modeled on Jane Street's socratic-tutor: diagnostic placement, 0-5 ASCII skill map, one question at a time, devil's advocate challenges, unannounced ambush demotions, and gated capstone exams.",
+  "kind": "surface",
+  "author": "joyce0225",
+  "icon": "brain",
+  "order": 11,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "socratic-tutor"
+  ],
+  "permissions": [
+    "data:read",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "socratic-dojo",
+      "title": "Socratic Dojo",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

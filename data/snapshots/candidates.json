@@ -1,125 +1,10 @@
 {
   "version": 2,
-  "discoveredAt": "2026-12-18T10:19:21.301Z",
-  "existingTermCount": 210,
+  "discoveredAt": "2026-12-18T12:44:08.023Z",
+  "existingTermCount": 215,
   "candidateCount": 20,
-  "openWorldCount": 18,
+  "openWorldCount": 20,
   "candidates": [
-    {
-      "id": "openziti-programmable-ztna",
-      "name": "OpenZiti (Application-Embedded Zero-Trust Overlay SDK)",
-      "origin": "curated-radar",
-      "aliases": [
-        "OpenZiti",
-        "App-Embedded ZTNA"
-      ],
-      "layer": "network-transport",
-      "difficulty": "advanced",
-      "trendKeyword": "OpenZiti",
-      "trendTier": "niche",
-      "bridgeUrgency": 83,
-      "discoveryScore": 64,
-      "signals": {
-        "newsMentions": 0,
-        "newsPoints": 0,
-        "topRepoStars": 41073,
-        "sampleStories": []
-      },
-      "wikiSummary": "Zero trust architecture (ZTA) is a design and implementation strategy of IT systems. The principle is that users and devices should not be trusted by default, even if they are connected to a privileged network such as a corporate LAN and even if they were prev",
-      "repos": [
-        {
-          "name": "openziti/ziti",
-          "url": "https://github.com/openziti/ziti",
-          "why": "The parent project for OpenZiti. Here you will find the executables for a fully zero-trust, programmable network @OpenZiti",
-          "stars": 4554,
-          "language": "Go",
-          "license": "Apache-2.0",
-          "verified": true
-        },
-        {
-          "name": "tailscale/tailscale",
-          "url": "https://github.com/tailscale/tailscale",
-          "why": "The easiest, most secure way to use WireGuard and 2FA.",
-          "stars": 41073,
-          "language": "Go",
-          "license": "BSD-3-Clause",
-          "verified": true
-        }
-      ],
-      "articles": [
-        {
-          "title": "OpenZiti Overview: Dark Services Without Listening Ports",
-          "url": "https://openziti.io/docs/learn/introduction/"
-        },
-        {
-          "title": "NIST Zero Trust Architecture (SP 800-207)",
-          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
-        }
-      ],
-      "prerequisites": [
-        "ztna",
-        "mtls",
-        "spiffe-spire"
-      ],
-      "related": [
-        "tailscale-headscale-overlay",
-        "service-mesh"
-      ],
-      "discoveredAt": "2026-12-18T10:19:18.670Z"
-    },
-    {
-      "id": "sherlock-cloud",
-      "name": "Sherlock (Hunt down social media accounts by username acro)",
-      "origin": "open-world-github",
-      "aliases": [
-        "Sherlock",
-        "sherlock-project/sherlock"
-      ],
-      "layer": "cloud-supply-chain",
-      "difficulty": "intermediate",
-      "trendKeyword": "Sherlock",
-      "trendTier": "mid",
-      "bridgeUrgency": 82,
-      "discoveryScore": 63,
-      "signals": {
-        "newsMentions": 0,
-        "newsPoints": 0,
-        "topRepoStars": 123334,
-        "sampleStories": []
-      },
-      "wikiSummary": "Hunt down social media accounts by username across social networks",
-      "repos": [
-        {
-          "name": "sherlock-project/sherlock",
-          "url": "https://github.com/sherlock-project/sherlock",
-          "why": "Hunt down social media accounts by username across social networks",
-          "stars": 123334,
-          "language": "Python",
-          "license": "MIT",
-          "verified": true
-        },
-        {
-          "name": "sigstore/cosign",
-          "url": "https://github.com/sigstore/cosign",
-          "why": "Keyless cryptographic signing and verification for software artifacts",
-          "stars": 0,
-          "verified": true
-        }
-      ],
-      "articles": [
-        {
-          "title": "Sherlock Official Documentation",
-          "url": "https://sherlockproject.org"
-        },
-        {
-          "title": "sherlock-project/sherlock Architecture & Security Guide (README)",
-          "url": "https://github.com/sherlock-project/sherlock#readme"
-        }
-      ],
-      "prerequisites": [],
-      "related": [],
-      "discoveredAt": "2026-12-18T10:19:19.329Z"
-    },
     {
       "id": "strix-ai",
       "name": "Strix (Open-source AI penetration testing tool to find )",
@@ -137,7 +22,7 @@
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 80943,
+        "topRepoStars": 80959,
         "sampleStories": []
       },
       "wikiSummary": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
@@ -146,7 +31,7 @@
           "name": "usestrix/strix",
           "url": "https://github.com/usestrix/strix",
           "why": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
-          "stars": 80943,
+          "stars": 80959,
           "language": "Python",
           "license": "Apache-2.0",
           "verified": true
@@ -171,7 +56,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:19.330Z"
+      "discoveredAt": "2026-12-18T12:44:05.529Z"
     },
     {
       "id": "imhex-cloud",
@@ -224,7 +109,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:19.330Z"
+      "discoveredAt": "2026-12-18T12:44:05.531Z"
     },
     {
       "id": "shannon-ai",
@@ -243,7 +128,7 @@
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 54779,
+        "topRepoStars": 54787,
         "sampleStories": []
       },
       "wikiSummary": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
@@ -252,7 +137,7 @@
           "name": "KeygraphHQ/shannon",
           "url": "https://github.com/KeygraphHQ/shannon",
           "why": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they r",
-          "stars": 54779,
+          "stars": 54787,
           "language": "TypeScript",
           "license": "AGPL-3.0",
           "verified": true
@@ -277,7 +162,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:19.330Z"
+      "discoveredAt": "2026-12-18T12:44:05.532Z"
     },
     {
       "id": "x64dbg-cloud",
@@ -330,113 +215,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:19.331Z"
-    },
-    {
-      "id": "sniffnet-network",
-      "name": "Sniffnet (Comfortably monitor your network traffic 🕵️‍♂️)",
-      "origin": "open-world-github",
-      "aliases": [
-        "Sniffnet",
-        "GyulyVGC/sniffnet"
-      ],
-      "layer": "network-transport",
-      "difficulty": "intermediate",
-      "trendKeyword": "Sniffnet",
-      "trendTier": "mid",
-      "bridgeUrgency": 82,
-      "discoveryScore": 63,
-      "signals": {
-        "newsMentions": 0,
-        "newsPoints": 0,
-        "topRepoStars": 43987,
-        "sampleStories": []
-      },
-      "wikiSummary": "Comfortably monitor your network traffic 🕵️‍♂️",
-      "repos": [
-        {
-          "name": "GyulyVGC/sniffnet",
-          "url": "https://github.com/GyulyVGC/sniffnet",
-          "why": "Comfortably monitor your network traffic 🕵️‍♂️",
-          "stars": 43987,
-          "language": "Rust",
-          "license": "Apache-2.0",
-          "verified": true
-        },
-        {
-          "name": "envoyproxy/envoy",
-          "url": "https://github.com/envoyproxy/envoy",
-          "why": "CNCF graduated L4/L7 edge and service proxy",
-          "stars": 0,
-          "verified": true
-        }
-      ],
-      "articles": [
-        {
-          "title": "Sniffnet Official Documentation",
-          "url": "https://sniffnet.app"
-        },
-        {
-          "title": "GyulyVGC/sniffnet Architecture & Security Guide (README)",
-          "url": "https://github.com/GyulyVGC/sniffnet#readme"
-        }
-      ],
-      "prerequisites": [],
-      "related": [],
-      "discoveredAt": "2026-12-18T10:19:19.331Z"
-    },
-    {
-      "id": "maigret-network",
-      "name": "Maigret (🕵️‍♂️ Collect a dossier on a person by username)",
-      "origin": "open-world-github",
-      "aliases": [
-        "Maigret",
-        "soxoj/maigret"
-      ],
-      "layer": "network-transport",
-      "difficulty": "intermediate",
-      "trendKeyword": "Maigret",
-      "trendTier": "mid",
-      "bridgeUrgency": 82,
-      "discoveryScore": 63,
-      "signals": {
-        "newsMentions": 0,
-        "newsPoints": 0,
-        "topRepoStars": 42046,
-        "sampleStories": []
-      },
-      "wikiSummary": "🕵️‍♂️ Collect a dossier on a person by username from 6K websites",
-      "repos": [
-        {
-          "name": "soxoj/maigret",
-          "url": "https://github.com/soxoj/maigret",
-          "why": "🕵️‍♂️ Collect a dossier on a person by username from 6K websites",
-          "stars": 42046,
-          "language": "Python",
-          "license": "MIT",
-          "verified": true
-        },
-        {
-          "name": "envoyproxy/envoy",
-          "url": "https://github.com/envoyproxy/envoy",
-          "why": "CNCF graduated L4/L7 edge and service proxy",
-          "stars": 0,
-          "verified": true
-        }
-      ],
-      "articles": [
-        {
-          "title": "Maigret Official Documentation",
-          "url": "https://maigret.app/gh"
-        },
-        {
-          "title": "soxoj/maigret Architecture & Security Guide (README)",
-          "url": "https://github.com/soxoj/maigret#readme"
-        }
-      ],
-      "prerequisites": [],
-      "related": [],
-      "discoveredAt": "2026-12-18T10:19:19.331Z"
+      "discoveredAt": "2026-12-18T12:44:05.532Z"
     },
     {
       "id": "tidb-ai",
@@ -455,7 +234,7 @@
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 40843,
+        "topRepoStars": 40841,
         "sampleStories": []
       },
       "wikiSummary": "TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.",
@@ -464,7 +243,7 @@
           "name": "pingcap/tidb",
           "url": "https://github.com/pingcap/tidb",
           "why": "TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbo",
-          "stars": 40843,
+          "stars": 40841,
           "language": "Go",
           "license": "Apache-2.0",
           "verified": true
@@ -489,7 +268,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:20.009Z"
+      "discoveredAt": "2026-12-18T12:44:06.149Z"
     },
     {
       "id": "claude-bughunter-ai",
@@ -508,7 +287,7 @@
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 39330,
+        "topRepoStars": 39355,
         "sampleStories": []
       },
       "wikiSummary": "A Claude Code skill bundle for bug hunting and external red-team work - 87 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
@@ -517,7 +296,7 @@
           "name": "elementalsouls/Claude-BugHunter",
           "url": "https://github.com/elementalsouls/Claude-BugHunter",
           "why": "A Claude Code skill bundle for bug hunting and external red-team work - 87 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, pl",
-          "stars": 39330,
+          "stars": 39355,
           "language": "Python",
           "license": "MIT",
           "verified": true
@@ -542,7 +321,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:21.301Z"
+      "discoveredAt": "2026-12-18T12:44:07.357Z"
     },
     {
       "id": "anthropic-cybersecurity-skills-ai",
@@ -561,7 +340,7 @@
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 37698,
+        "topRepoStars": 37708,
         "sampleStories": []
       },
       "wikiSummary": "817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud) · agentskills.io standard · Works with Claude Code, GitHub Copilot, Codex CLI,",
@@ -570,7 +349,7 @@
           "name": "mukul975/Anthropic-Cybersecurity-Skills",
           "url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
           "why": "817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud) · agentskills.io s",
-          "stars": 37698,
+          "stars": 37708,
           "language": "Python",
           "license": "Apache-2.0",
           "verified": true
@@ -595,7 +374,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:19.332Z"
+      "discoveredAt": "2026-12-18T12:44:05.532Z"
     },
     {
       "id": "rustfs-data",
@@ -614,7 +393,7 @@
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 37368,
+        "topRepoStars": 37370,
         "sampleStories": []
       },
       "wikiSummary": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as MinIO and Ceph.",
@@ -623,7 +402,7 @@
           "name": "rustfs/rustfs",
           "url": "https://github.com/rustfs/rustfs",
           "why": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as MinIO and Ceph.",
-          "stars": 37368,
+          "stars": 37370,
           "language": "Rust",
           "license": "Apache-2.0",
           "verified": true
@@ -648,60 +427,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:20.010Z"
-    },
-    {
-      "id": "infisical-identity",
-      "name": "Infisical (Infisical is the open-source platform for securi)",
-      "origin": "open-world-github",
-      "aliases": [
-        "Infisical",
-        "Infisical/infisical"
-      ],
-      "layer": "identity-crypto",
-      "difficulty": "intermediate",
-      "trendKeyword": "Infisical",
-      "trendTier": "mid",
-      "bridgeUrgency": 82,
-      "discoveryScore": 62,
-      "signals": {
-        "newsMentions": 0,
-        "newsPoints": 0,
-        "topRepoStars": 34255,
-        "sampleStories": []
-      },
-      "wikiSummary": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
-      "repos": [
-        {
-          "name": "Infisical/infisical",
-          "url": "https://github.com/Infisical/infisical",
-          "why": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
-          "stars": 34255,
-          "language": "TypeScript",
-          "license": "NOASSERTION",
-          "verified": true
-        },
-        {
-          "name": "spiffe/spire",
-          "url": "https://github.com/spiffe/spire",
-          "why": "CNCF graduated workload identity and attestation control plane",
-          "stars": 0,
-          "verified": true
-        }
-      ],
-      "articles": [
-        {
-          "title": "Infisical Official Documentation",
-          "url": "https://infisical.com"
-        },
-        {
-          "title": "Infisical/infisical Architecture & Security Guide (README)",
-          "url": "https://github.com/Infisical/infisical#readme"
-        }
-      ],
-      "prerequisites": [],
-      "related": [],
-      "discoveredAt": "2026-12-18T10:19:20.683Z"
+      "discoveredAt": "2026-12-18T12:44:06.149Z"
     },
     {
       "id": "go-zero-network",
@@ -720,7 +446,7 @@
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 33479,
+        "topRepoStars": 33478,
         "sampleStories": []
       },
       "wikiSummary": "A cloud-native Go microservices framework with cli tool for productivity.",
@@ -729,7 +455,7 @@
           "name": "zeromicro/go-zero",
           "url": "https://github.com/zeromicro/go-zero",
           "why": "A cloud-native Go microservices framework with cli tool for productivity.",
-          "stars": 33479,
+          "stars": 33478,
           "language": "Go",
           "license": "MIT",
           "verified": true
@@ -754,7 +480,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:20.010Z"
+      "discoveredAt": "2026-12-18T12:44:06.150Z"
     },
     {
       "id": "h4cker-ai",
@@ -773,7 +499,7 @@
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 30658,
+        "topRepoStars": 30659,
         "sampleStories": []
       },
       "wikiSummary": "This repository is maintained by Omar Santos (@santosomar) and includes thousands of resources related to ethical hacking, bug bounties, digital forensics and incident response (DFIR), AI security, vulnerability research, exploit developmen",
@@ -782,7 +508,7 @@
           "name": "The-Art-of-Hacking/h4cker",
           "url": "https://github.com/The-Art-of-Hacking/h4cker",
           "why": "This repository is maintained by Omar Santos (@santosomar) and includes thousands of resources related to ethical hacking, bug bounties, digital forensics and incident response (DF",
-          "stars": 30658,
+          "stars": 30659,
           "language": "Jupyter Notebook",
           "license": "MIT",
           "verified": true
@@ -807,7 +533,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:21.301Z"
+      "discoveredAt": "2026-12-18T12:44:07.357Z"
     },
     {
       "id": "skillspector-ai",
@@ -826,7 +552,7 @@
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 29984,
+        "topRepoStars": 29987,
         "sampleStories": []
       },
       "wikiSummary": "Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration, and supply-chain risks in Claude Code, Codex, and MCP skills before you install them.",
@@ -835,7 +561,7 @@
           "name": "NVIDIA/SkillSpector",
           "url": "https://github.com/NVIDIA/SkillSpector",
           "why": "Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration, and supply-chain risks in Claude Code, Codex,",
-          "stars": 29984,
+          "stars": 29987,
           "language": "Python",
           "license": "Apache-2.0",
           "verified": true
@@ -860,7 +586,7 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:21.301Z"
+      "discoveredAt": "2026-12-18T12:44:07.357Z"
     },
     {
       "id": "spring-cloud-alibaba-cloud",
@@ -913,124 +639,166 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:20.010Z"
+      "discoveredAt": "2026-12-18T12:44:06.150Z"
     },
     {
-      "id": "mobile-security-framework-mobsf-cloud",
-      "name": "Mobile Security Framework MobSF (Mobile Security Framework (MobSF) is an automate)",
+      "id": "skywalking-compute",
+      "name": "Skywalking (APM, Application Performance Monitoring System)",
       "origin": "open-world-github",
       "aliases": [
-        "Mobile Security Framework MobSF",
-        "MobSF/Mobile-Security-Framework-MobSF"
+        "Skywalking",
+        "apache/skywalking"
       ],
-      "layer": "cloud-supply-chain",
+      "layer": "compute-execution",
       "difficulty": "intermediate",
-      "trendKeyword": "Mobile Security Framework MobSF",
-      "trendTier": "niche",
+      "trendKeyword": "Skywalking",
+      "trendTier": "mid",
       "bridgeUrgency": 82,
       "discoveryScore": 61,
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 22551,
+        "topRepoStars": 25045,
         "sampleStories": []
       },
-      "wikiSummary": "Mobile Security Framework (MobSF) is an automated, all-in-one mobile application (Android/iOS/Windows) pen-testing, malware analysis and security assessment framework capable of performing static and dynamic analysis.",
+      "wikiSummary": "APM, Application Performance Monitoring System",
       "repos": [
         {
-          "name": "MobSF/Mobile-Security-Framework-MobSF",
-          "url": "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
-          "why": "Mobile Security Framework (MobSF) is an automated, all-in-one mobile application (Android/iOS/Windows) pen-testing, malware analysis and security assessment framework capable of pe",
-          "stars": 22551,
-          "language": "Python",
-          "license": "GPL-3.0",
+          "name": "apache/skywalking",
+          "url": "https://github.com/apache/skywalking",
+          "why": "APM, Application Performance Monitoring System",
+          "stars": 25045,
+          "language": "Java",
+          "license": "Apache-2.0",
           "verified": true
         },
         {
-          "name": "sigstore/cosign",
-          "url": "https://github.com/sigstore/cosign",
-          "why": "Keyless cryptographic signing and verification for software artifacts",
+          "name": "cilium/ebpf",
+          "url": "https://github.com/cilium/ebpf",
+          "why": "Pure-Go eBPF reference library for Linux kernel execution telemetry",
           "stars": 0,
           "verified": true
         }
       ],
       "articles": [
         {
-          "title": "Mobile Security Framework MobSF Official Documentation",
-          "url": "https://opensecurity.in"
+          "title": "Skywalking Official Documentation",
+          "url": "https://skywalking.apache.org/"
         },
         {
-          "title": "MobSF/Mobile-Security-Framework-MobSF Architecture & Security Guide (README)",
-          "url": "https://github.com/MobSF/Mobile-Security-Framework-MobSF#readme"
+          "title": "apache/skywalking Architecture & Security Guide (README)",
+          "url": "https://github.com/apache/skywalking#readme"
         }
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:20.683Z"
+      "discoveredAt": "2026-12-18T12:44:08.022Z"
     },
     {
-      "id": "garak-llm-scanner",
-      "name": "Garak & PyRIT (Automated LLM Vulnerability Scanners)",
-      "origin": "curated-radar",
+      "id": "kubesphere-ai",
+      "name": "Kubesphere (The container platform tailored for Kubernetes m)",
+      "origin": "open-world-github",
       "aliases": [
-        "Garak",
-        "PyRIT",
-        "LLM Fuzzing"
+        "Kubesphere",
+        "kubesphere/kubesphere"
       ],
       "layer": "ai-agents",
       "difficulty": "intermediate",
-      "trendKeyword": "PyRIT LLM",
+      "trendKeyword": "Kubesphere",
       "trendTier": "niche",
-      "bridgeUrgency": 90,
-      "discoveryScore": 61,
+      "bridgeUrgency": 82,
+      "discoveryScore": 60,
       "signals": {
         "newsMentions": 0,
         "newsPoints": 0,
-        "topRepoStars": 10487,
+        "topRepoStars": 17108,
         "sampleStories": []
       },
-      "wikiSummary": "Prompt injection is a cybersecurity exploit and an attack vector in which innocuous-looking inputs are designed to cause unintended behavior in machine learning models, particularly large language models (LLMs). The attack takes advantage of the model's inabil",
+      "wikiSummary": "The container platform tailored for Kubernetes multi-cloud, datacenter, and edge management ⎈ 🖥 ☁️",
       "repos": [
         {
-          "name": "NVIDIA/garak",
-          "url": "https://github.com/NVIDIA/garak",
-          "why": "the LLM vulnerability scanner",
-          "stars": 10487,
-          "language": "Python",
-          "license": "Apache-2.0",
+          "name": "kubesphere/kubesphere",
+          "url": "https://github.com/kubesphere/kubesphere",
+          "why": "The container platform tailored for Kubernetes multi-cloud, datacenter, and edge management ⎈ 🖥 ☁️",
+          "stars": 17108,
+          "language": "Go",
+          "license": "NOASSERTION",
           "verified": true
         },
         {
-          "name": "Azure/PyRIT",
-          "url": "https://github.com/Azure/PyRIT",
-          "why": "The Python Risk Identification Tool for generative AI (PyRIT) is an open source framework built to empower security professionals and engineers to proactively identify risks in gen",
-          "stars": 131,
-          "language": null,
-          "license": "MIT",
+          "name": "modelcontextprotocol/specification",
+          "url": "https://github.com/modelcontextprotocol/specification",
+          "why": "Open standard protocol connecting LLM agents to external tools and data",
+          "stars": 0,
           "verified": true
         }
       ],
       "articles": [
         {
-          "title": "NVIDIA Garak LLM Vulnerability Scanner Documentation",
-          "url": "https://docs.garak.ai/"
+          "title": "Kubesphere Official Documentation",
+          "url": "https://kubesphere.io"
         },
         {
-          "title": "Microsoft PyRIT: Python Risk Identification Tool for Generative AI",
-          "url": "https://azure.github.io/PyRIT/"
+          "title": "kubesphere/kubesphere Architecture & Security Guide (README)",
+          "url": "https://github.com/kubesphere/kubesphere#readme"
         }
       ],
-      "prerequisites": [
-        "prompt-injection",
-        "ai-red-teaming",
-        "llm-transformer"
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-18T12:44:08.022Z"
+    },
+    {
+      "id": "ecapture-compute",
+      "name": "Ecapture (Capture SSL/TLS plaintext with eBPF—no MITM prox)",
+      "origin": "open-world-github",
+      "aliases": [
+        "Ecapture",
+        "gojue/ecapture"
       ],
-      "related": [
-        "guardrails",
-        "agentic-sandboxing",
-        "mcp"
+      "layer": "compute-execution",
+      "difficulty": "intermediate",
+      "trendKeyword": "Ecapture",
+      "trendTier": "niche",
+      "bridgeUrgency": 82,
+      "discoveryScore": 59,
+      "signals": {
+        "newsMentions": 0,
+        "newsPoints": 0,
+        "topRepoStars": 15618,
+        "sampleStories": []
+      },
+      "wikiSummary": "Capture SSL/TLS plaintext with eBPF—no MITM proxy or custom CA installation. Supports Linux and Android on x86_64\\arm64 and loong64.",
+      "repos": [
+        {
+          "name": "gojue/ecapture",
+          "url": "https://github.com/gojue/ecapture",
+          "why": "Capture SSL/TLS plaintext with eBPF—no MITM proxy or custom CA installation. Supports Linux and Android on x86_64\\arm64 and loong64.",
+          "stars": 15618,
+          "language": "C",
+          "license": "Apache-2.0",
+          "verified": true
+        },
+        {
+          "name": "cilium/ebpf",
+          "url": "https://github.com/cilium/ebpf",
+          "why": "Pure-Go eBPF reference library for Linux kernel execution telemetry",
+          "stars": 0,
+          "verified": true
+        }
       ],
-      "discoveredAt": "2026-12-18T10:19:17.920Z"
+      "articles": [
+        {
+          "title": "Ecapture Official Documentation",
+          "url": "https://ecapture.cc"
+        },
+        {
+          "title": "gojue/ecapture Architecture & Security Guide (README)",
+          "url": "https://github.com/gojue/ecapture#readme"
+        }
+      ],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-18T12:44:08.023Z"
     },
     {
       "id": "codex-security-ai",
@@ -1083,28 +851,226 @@
       ],
       "prerequisites": [],
       "related": [],
-      "discoveredAt": "2026-12-18T10:19:21.301Z"
+      "discoveredAt": "2026-12-18T12:44:07.357Z"
+    },
+    {
+      "id": "kubeshark-ai",
+      "name": "Kubeshark (eBPF-powered network observability for Kubernete)",
+      "origin": "open-world-github",
+      "aliases": [
+        "Kubeshark",
+        "kubeshark/kubeshark"
+      ],
+      "layer": "ai-agents",
+      "difficulty": "intermediate",
+      "trendKeyword": "Kubeshark",
+      "trendTier": "niche",
+      "bridgeUrgency": 82,
+      "discoveryScore": 59,
+      "signals": {
+        "newsMentions": 0,
+        "newsPoints": 0,
+        "topRepoStars": 12181,
+        "sampleStories": []
+      },
+      "wikiSummary": "eBPF-powered network observability for Kubernetes. Indexes L4/L7 traffic with full K8s context, decrypts TLS without keys. Queryable by AI agents via MCP and humans via dashboard.",
+      "repos": [
+        {
+          "name": "kubeshark/kubeshark",
+          "url": "https://github.com/kubeshark/kubeshark",
+          "why": "eBPF-powered network observability for Kubernetes. Indexes L4/L7 traffic with full K8s context, decrypts TLS without keys. Queryable by AI agents via MCP and humans via dashboard.",
+          "stars": 12181,
+          "language": "Go",
+          "license": "Apache-2.0",
+          "verified": true
+        },
+        {
+          "name": "modelcontextprotocol/specification",
+          "url": "https://github.com/modelcontextprotocol/specification",
+          "why": "Open standard protocol connecting LLM agents to external tools and data",
+          "stars": 0,
+          "verified": true
+        }
+      ],
+      "articles": [
+        {
+          "title": "Kubeshark Official Documentation",
+          "url": "https://kubeshark.com"
+        },
+        {
+          "title": "kubeshark/kubeshark Architecture & Security Guide (README)",
+          "url": "https://github.com/kubeshark/kubeshark#readme"
+        }
+      ],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-18T12:44:08.023Z"
+    },
+    {
+      "id": "bpftrace-compute",
+      "name": "Bpftrace (High-level tracing language for Linux)",
+      "origin": "open-world-github",
+      "aliases": [
+        "Bpftrace",
+        "bpftrace/bpftrace"
+      ],
+      "layer": "compute-execution",
+      "difficulty": "intermediate",
+      "trendKeyword": "Bpftrace",
+      "trendTier": "niche",
+      "bridgeUrgency": 82,
+      "discoveryScore": 58,
+      "signals": {
+        "newsMentions": 0,
+        "newsPoints": 0,
+        "topRepoStars": 10477,
+        "sampleStories": []
+      },
+      "wikiSummary": "High-level tracing language for Linux",
+      "repos": [
+        {
+          "name": "bpftrace/bpftrace",
+          "url": "https://github.com/bpftrace/bpftrace",
+          "why": "High-level tracing language for Linux",
+          "stars": 10477,
+          "language": "C++",
+          "license": "Apache-2.0",
+          "verified": true
+        },
+        {
+          "name": "cilium/ebpf",
+          "url": "https://github.com/cilium/ebpf",
+          "why": "Pure-Go eBPF reference library for Linux kernel execution telemetry",
+          "stars": 0,
+          "verified": true
+        }
+      ],
+      "articles": [
+        {
+          "title": "Bpftrace Official Documentation",
+          "url": "https://bpftrace.org/"
+        },
+        {
+          "title": "bpftrace/bpftrace Architecture & Security Guide (README)",
+          "url": "https://github.com/bpftrace/bpftrace#readme"
+        }
+      ],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-18T12:44:08.023Z"
+    },
+    {
+      "id": "scanners-box-ai",
+      "name": "Scanners Box (The Ultimate Open-Source Security Arsenal for Ha)",
+      "origin": "open-world-github",
+      "aliases": [
+        "Scanners Box",
+        "We5ter/Scanners-Box"
+      ],
+      "layer": "ai-agents",
+      "difficulty": "intermediate",
+      "trendKeyword": "Scanners Box",
+      "trendTier": "niche",
+      "bridgeUrgency": 82,
+      "discoveryScore": 58,
+      "signals": {
+        "newsMentions": 0,
+        "newsPoints": 0,
+        "topRepoStars": 9280,
+        "sampleStories": []
+      },
+      "wikiSummary": "The Ultimate Open-Source Security Arsenal for Hackers, Enterprises, and AI Agents——面向极客、企业与 AI 智能体的全域开源网络安全工具矩阵",
+      "repos": [
+        {
+          "name": "We5ter/Scanners-Box",
+          "url": "https://github.com/We5ter/Scanners-Box",
+          "why": "The Ultimate Open-Source Security Arsenal for Hackers, Enterprises, and AI Agents——面向极客、企业与 AI 智能体的全域开源网络安全工具矩阵",
+          "stars": 9280,
+          "language": null,
+          "license": "NOASSERTION",
+          "verified": true
+        },
+        {
+          "name": "modelcontextprotocol/specification",
+          "url": "https://github.com/modelcontextprotocol/specification",
+          "why": "Open standard protocol connecting LLM agents to external tools and data",
+          "stars": 0,
+          "verified": true
+        }
+      ],
+      "articles": [
+        {
+          "title": "Scanners Box Official Documentation",
+          "url": "https://we5ter.github.io/ai-tools/"
+        },
+        {
+          "title": "We5ter/Scanners-Box Architecture & Security Guide (README)",
+          "url": "https://github.com/We5ter/Scanners-Box#readme"
+        }
+      ],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-18T12:44:07.357Z"
+    },
+    {
+      "id": "aisoc-ai",
+      "name": "AiSOC (Open-source AI Security Operations Center: alert)",
+      "origin": "open-world-github",
+      "aliases": [
+        "AiSOC",
+        "beenuar/AiSOC"
+      ],
+      "layer": "ai-agents",
+      "difficulty": "intermediate",
+      "trendKeyword": "AiSOC",
+      "trendTier": "niche",
+      "bridgeUrgency": 82,
+      "discoveryScore": 58,
+      "signals": {
+        "newsMentions": 0,
+        "newsPoints": 0,
+        "topRepoStars": 9103,
+        "sampleStories": []
+      },
+      "wikiSummary": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for C",
+      "repos": [
+        {
+          "name": "beenuar/AiSOC",
+          "url": "https://github.com/beenuar/AiSOC",
+          "why": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs wi",
+          "stars": 9103,
+          "language": "Python",
+          "license": "AGPL-3.0",
+          "verified": true
+        },
+        {
+          "name": "modelcontextprotocol/specification",
+          "url": "https://github.com/modelcontextprotocol/specification",
+          "why": "Open standard protocol connecting LLM agents to external tools and data",
+          "stars": 0,
+          "verified": true
+        }
+      ],
+      "articles": [
+        {
+          "title": "AiSOC Official Documentation",
+          "url": "https://beenuar.github.io/AiSOC/"
+        },
+        {
+          "title": "beenuar/AiSOC Architecture & Security Guide (README)",
+          "url": "https://github.com/beenuar/AiSOC#readme"
+        }
+      ],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-18T12:44:07.357Z"
     }
   ],
   "trendingSecurityRepos": [
     {
-      "name": "sherlock-project/sherlock",
-      "url": "https://github.com/sherlock-project/sherlock",
-      "stars": 123334,
-      "language": "Python",
-      "description": "Hunt down social media accounts by username across social networks",
-      "topics": [
-        "cli",
-        "cti",
-        "cybersecurity",
-        "forensics",
-        "hacktoberfest"
-      ]
-    },
-    {
       "name": "usestrix/strix",
       "url": "https://github.com/usestrix/strix",
-      "stars": 80943,
+      "stars": 80959,
       "language": "Python",
       "description": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
       "topics": [
@@ -1132,7 +1098,7 @@
     {
       "name": "KeygraphHQ/shannon",
       "url": "https://github.com/KeygraphHQ/shannon",
-      "stars": 54779,
+      "stars": 54787,
       "language": "TypeScript",
       "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabi",
       "topics": [
@@ -1158,37 +1124,9 @@
       ]
     },
     {
-      "name": "GyulyVGC/sniffnet",
-      "url": "https://github.com/GyulyVGC/sniffnet",
-      "stars": 43987,
-      "language": "Rust",
-      "description": "Comfortably monitor your network traffic 🕵️‍♂️",
-      "topics": [
-        "app",
-        "application",
-        "cybersecurity",
-        "gui",
-        "iced"
-      ]
-    },
-    {
-      "name": "soxoj/maigret",
-      "url": "https://github.com/soxoj/maigret",
-      "stars": 42046,
-      "language": "Python",
-      "description": "🕵️‍♂️ Collect a dossier on a person by username from 6K websites",
-      "topics": [
-        "cli",
-        "cybersecurity",
-        "identification",
-        "information-gathering",
-        "infosec"
-      ]
-    },
-    {
       "name": "mukul975/Anthropic-Cybersecurity-Skills",
       "url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
-      "stars": 37698,
+      "stars": 37708,
       "language": "Python",
       "description": "817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud",
       "topics": [
@@ -1202,7 +1140,7 @@
     {
       "name": "milvus-io/milvus",
       "url": "https://github.com/milvus-io/milvus",
-      "stars": 46904,
+      "stars": 46906,
       "language": "Go",
       "description": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search",
       "topics": [
@@ -1216,7 +1154,7 @@
     {
       "name": "pingcap/tidb",
       "url": "https://github.com/pingcap/tidb",
-      "stars": 40843,
+      "stars": 40841,
       "language": "Go",
       "description": "TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data sil",
       "topics": [
@@ -1225,6 +1163,48 @@
         "agent-memory",
         "agentic",
         "ai"
+      ]
+    },
+    {
+      "name": "rustfs/rustfs",
+      "url": "https://github.com/rustfs/rustfs",
+      "stars": 37370,
+      "language": "Rust",
+      "description": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as M",
+      "topics": [
+        "ai-native",
+        "ai-storage",
+        "amazon-s3",
+        "bigdata",
+        "cloud-native"
+      ]
+    },
+    {
+      "name": "zeromicro/go-zero",
+      "url": "https://github.com/zeromicro/go-zero",
+      "stars": 33478,
+      "language": "Go",
+      "description": "A cloud-native Go microservices framework with cli tool for productivity.",
+      "topics": [
+        "ai-native",
+        "ai-native-development",
+        "cloud-native",
+        "code-generation",
+        "framework"
+      ]
+    },
+    {
+      "name": "alibaba/spring-cloud-alibaba",
+      "url": "https://github.com/alibaba/spring-cloud-alibaba",
+      "stars": 29150,
+      "language": "Java",
+      "description": "Spring Cloud Alibaba provides a one-stop solution for application development for the distributed solutions of Alibaba middleware.",
+      "topics": [
+        "alibaba",
+        "alibaba-middleware",
+        "alibaba-oss",
+        "aliyun",
+        "circuit-breaker"
       ]
     }
   ]

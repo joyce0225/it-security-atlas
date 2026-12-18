@@ -47,7 +47,7 @@ async function main() {
     const v = validateTerm(t);
     if (!v.ok) termErrors.push(...v.errors);
   }
-  record('term_count_minimum', ds.terms.length >= 210, `${ds.terms.length} terms (minimum 210)`);
+  record('term_count_minimum', ds.terms.length >= 215, `${ds.terms.length} terms (minimum 215)`);
   record('term_schema_and_dual_lens', termErrors.length === 0, termErrors.length === 0 ? `All ${ds.terms.length} terms passed strict dual-lens schema` : termErrors.slice(0, 5).join('; '));
 
   // 3. Knowledge graph referential integrity & acyclicity
@@ -74,7 +74,7 @@ async function main() {
 
   // 6. Plugin manifest integrity
   const { plugins, invalid } = await discoverPlugins(path.join(REPO_ROOT, 'plugins'));
-  record('plugin_manifests', invalid.length === 0 && plugins.length >= 10, `${plugins.length} valid plugins, ${invalid.length} invalid`);
+  record('plugin_manifests', invalid.length === 0 && plugins.length >= 11, `${plugins.length} valid plugins, ${invalid.length} invalid`);
 
   const evidence = {
     version: 1,

@@ -2849,5 +2849,94 @@
       "kyverno-admission-control"
     ],
     "confusedWith": []
+  },
+  {
+    "id": "mobile-security-framework-mobsf-cloud",
+    "name": "MobSF (Automated Mobile App SAST, DAST & Binary Analysis)",
+    "aliases": [
+      "Mobile Security Framework MobSF",
+      "MobSF/Mobile-Security-Framework-MobSF"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "glossary": "Open-source Mobile Security Framework (MobSF) that performs automated static, dynamic, and malware analysis on Android APK/AAB and iOS IPA binaries directly inside DevSecOps CI pipelines.",
+    "trendKeyword": "Mobile Security Framework MobSF",
+    "trendTier": "niche",
+    "bridgeUrgency": 82,
+    "tags": [
+      "cloud-supply-chain",
+      "auto-ingested",
+      "mobile-security-framework-mobsf",
+      "mobsf/mobile-security-framework-mobsf"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Web-centric SAST/DAST scanners miss mobile-specific supply-chain and binary flaws such as exported Android intents, hardcoded Firebase/API keys inside DEX/Mach-O binaries, weak TLS pinning, and debuggable release builds.",
+      "howItWorks": "Decompiles uploaded Android APK/AAB and iOS IPA packages (manifest, bytecode, native `.so`/Mach-O libs, signing certs), runs OWASP MASVS static rules, and optionally instruments the app inside an isolated emulator with Frida/MITM proxy for dynamic API and storage checks.",
+      "mentalModel": "[CI Mobile Build (APK/AAB/IPA)] --(Static Decompile + MASVS Rules)--> [MobSF Analyzer & Isolated Emulator] --(SARIF / Security Gate Report)--> [DevSecOps Pipeline]",
+      "trustBoundary": "The boundary between untrusted third-party/unverified mobile binaries (and malicious archives/zip-slips inside them) and the MobSF analysis container and REST API key protecting uploaded proprietary builds."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Internet-exposed MobSF instances leaking uploaded pre-release APKs/IPAs, parser/zip-slip bugs when analyzing untrusted malware samples, or over-reliance on static scores without verifying runtime auth/certificate pinning.",
+      "abuseModes": [
+        "Proprietary source and embedded signing-config disclosure when a shared MobSF server is exposed without authentication",
+        "Supply-chain evasion via runtime-loaded DEX payloads or obfuscated SDKs that pass naive static checks unless dynamic Frida instrumentation runs"
+      ],
+      "telemetry": [
+        "MobSF CI SARIF findings (exported components, hardcoded secrets, cleartext traffic flags, weak crypto APIs)",
+        "Dynamic instrumentation logs (Frida hooks, MITM TLS traffic, local SQLite/Keychain writes)"
+      ],
+      "frameworks": [
+        "OWASP MASVS (Mobile Application Security Verification Standard)",
+        "OWASP Mobile Top 10"
+      ],
+      "questionsForEngineers": [
+        "Does our mobile CI pipeline fail release builds on high-severity OWASP MASVS regressions (e.g., `android:debuggable=true`, cleartext HTTP, hardcoded keys)?",
+        "Is the MobSF scanner isolated inside an ephemeral private container with no egress when triaging third-party SDKs?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Running MobSF manually once a year on a developer laptop or hosting a shared MobSF UI directly on the public internet with the default API key.",
+      "securePattern": "Run pinned MobSF containers ephemerally in CI against every release candidate APK/IPA, fail builds on critical MASVS policy violations, and bind any shared UI behind SSO/private VPN.",
+      "hardeningRules": [
+        "Never expose the MobSF web UI or REST API publicly; isolate it on private CI runners with rotated API keys",
+        "Run untrusted binary analysis inside rootless, network-isolated containers with read-only root filesystems",
+        "Pair MobSF static scans with signed builds, ProGuard/R8 shrinking, and server-side authorization checks"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Ephemeral MobSF CI gate (GitHub Actions / DevSecOps)\n- name: Run MobSF Static Mobile Scan\n  run: |\n    docker run --rm --network=none \\\n      -v \"$PWD/dist:/scan:ro\" \\\n      opensecurity/mobile-security-framework-mobsf:v4.3.0 \\\n      python3 manage.py scan /scan/app-release.apk --sarif"
+    },
+    "repos": [
+      {
+        "name": "MobSF/Mobile-Security-Framework-MobSF",
+        "url": "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+        "why": "Automated all-in-one Android, iOS, and Windows mobile binary SAST, DAST, and malware analysis framework"
+      },
+      {
+        "name": "sigstore/cosign",
+        "url": "https://github.com/sigstore/cosign",
+        "why": "Keyless cryptographic signing and verification for software artifacts"
+      }
+    ],
+    "articles": [
+      {
+        "title": "MobSF Official Documentation",
+        "url": "https://opensecurity.in"
+      },
+      {
+        "title": "MobSF/Mobile-Security-Framework-MobSF Architecture & Security Guide (README)",
+        "url": "https://github.com/MobSF/Mobile-Security-Framework-MobSF#readme"
+      }
+    ],
+    "prerequisites": [
+      "sast-dast-sca"
+    ],
+    "related": [
+      "sbom",
+      "secrets-sprawl-ci-artifacts",
+      "slsa"
+    ],
+    "confusedWith": [
+      "sast-dast-sca"
+    ]
   }
 ]

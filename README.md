@@ -95,15 +95,16 @@ node bin/atlas.mjs status                    # Snapshot freshness, live Trends c
 ```
 
 ### 4. Build Your Own Plugin on Top (`atlasApi: 1`)
-Every feature is a modular plugin under `plugins/<id>/` (**10 official built-in plugins**):
+Every feature is a modular plugin under `plugins/<id>/` (**11 official built-in plugins**):
 - `plugins/google-trends-radar` — Live 3-tier anchored Google Trends fetcher, rolling staleness queue, animated 52w SVG hover comparator & Heat Leaderboard
-- `plugins/dictionary-core` — Dual-lens 210-term dictionary, Mastery tracking (+5/+25 XP & toast), personal study notes, snippet copy & compact A–Z brief glossary
+- `plugins/dictionary-core` — Dual-lens 215+ term dictionary, Mastery tracking (+5/+25 XP & toast), personal study notes, snippet copy & compact A–Z brief glossary
 - `plugins/tech-news-pulse` — Live HN + Security/Cloud RSS radar linked directly to dictionary mechanisms
 - `plugins/security-it-bridge` — Role fast-tracks, 100+ Commonly Confused Pairs comparator & 6 Bridge Strategies
 - `plugins/knowledge-graph` — Visual 7-Layer Stack Explorer & interactive Prerequisite Pathfinder
 - `plugins/export-studio` — One-click `GLOSSARY.md`, Anki `.tsv`, `llms.txt`, Obsidian vault & JSON API exporter
 - `plugins/incident-simulator` — 12 interactive SOC Alert & Engineering PR security diagnosis drills with first-principles walkthroughs
 - `plugins/security-playground` — **Sec Lab**: 100% client-side interactive JWT Attack Analyzer (`alg:none`/`kid`/`jku`), SSRF IP Obfuscation Normalizer (`2130706433`/`[::ffff:...]`), CSP & CORS Header Grader, and MCP Tool-Poisoning Scanner
+- `plugins/socratic-tutor` — **Socratic Dojo**: Jane Street-inspired maieutic tutor (`skills/socratic-tutor/SKILL.md`) with diagnostic placement, 0–5 Unicode ASCII skill maps, zero-spoiler contradiction probes, Devil's Advocate pressure tests, unannounced ambush demotions, gated Final Capstone, Blind-Spots Dossier & portable `save state` / `resume from:`
 - `plugins/coverage-watchdog` — Live Node `c8` coverage, Playwright 4-Viewport E2E & A11y audit, 7-Dimension Self-Improvement Scorecard, Open-World Candidate Radar & CI gate telemetry
 - `plugins/daily-quest` — Duolingo-style 3-min Daily Micro-Quest with streaks, automatic streak freezes, hearts, XP ranks, SM-2 spaced-repetition flashcards, 7-layer SVG mastery rings, badges, Export/Import Sync Code & Weekly Team SaaS Slack/Email Digest
 

@@ -573,8 +573,8 @@ export async function discoverOpenWorldGitHubCandidates({
         const url = String(item.html_url || '').toLowerCase();
         if (!url || pickedRepoUrls.has(url)) return false;
         const desc = String(item.description || '').trim();
-        // Skip pure awesome-lists or empty repos — focus on real mechanisms/tools
-        if (desc.length < 25 || /\bawesome\b|curated list|collection of/i.test(`${item.name} ${desc}`)) return false;
+        // Skip awesome-lists, OSINT social username scrapers, and generic CTF dumps — keep real IT/security mechanisms
+        if (desc.length < 25 || /\bawesome\b|curated list|collection of|social media accounts|by username|dossier on a person|penetration testing book|writeups/i.test(`${item.name} ${desc}`)) return false;
         return true;
       });
 
@@ -602,8 +602,21 @@ export async function discoverOpenWorldGitHubCandidates({
         seenIds.add(id);
 
         const cleanTitle = item.name.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-        const shortDesc = String(item.description || '').replace(/\s+/g, ' ').trim().slice(0, 95);
-        const name = `${cleanTitle} (${shortDesc.split('.')[0].slice(0, 48)})`;
+        const strippedDesc = String(item.description || '')
+          .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .replace(new RegExp(`^${cleanTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*(?:is\\s+(?:an?\\s+|the\\s+)?)?`, 'i'), '')
+          .split(/[.!?]/)[0]
+          .trim();
+        const words = strippedDesc.split(' ');
+        let sub = '';
+        for (const w of words) {
+          if ((sub ? `${sub} ${w}` : w).length > 44) break;
+          sub = sub ? `${sub} ${w}` : w;
+        }
+        const subtitle = sub ? sub.charAt(0).toUpperCase() + sub.slice(1) : `${layer.replace(/-/g, ' ')} Mechanism`;
+        const name = `${cleanTitle} (${subtitle})`;
 
         const kw = item.name.toLowerCase();
         const matchedStories = corpus.filter(c => c.haystack.includes(kw));

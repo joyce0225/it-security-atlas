@@ -83,31 +83,31 @@ test('discoverTermCandidates mines news buzz, GitHub metadata, and Wikipedia sum
 
 test('buildTermFromCandidate and promoteCandidateToModel produce schema-valid terms and write atomically', async () => {
   const model = await loadModel();
-  const seed = EMERGING_RADAR_SEEDS.find(s => s.id === 'garak-llm-scanner');
+  const seed = EMERGING_RADAR_SEEDS.find(s => s.id === 'envoy-ai-gateway');
   const candidate = {
     ...seed,
-    wikiSummary: 'Garak and PyRIT automate adversarial red-team probing of LLMs to uncover prompt injection, jailbreak, and data-exfiltration vulnerabilities.',
+    wikiSummary: 'Envoy AI Gateway provides unified LLM routing, token quotas, prompt guardrails, and observability for cloud-native AI workloads.',
     repos: [
-      { name: 'NVIDIA/garak', url: 'https://github.com/NVIDIA/garak', why: 'Official NVIDIA Garak LLM vulnerability scanner' },
-      { name: 'Azure/PyRIT', url: 'https://github.com/Azure/PyRIT', why: 'Microsoft Python Risk Identification Tool for Generative AI' },
+      { name: 'envoyproxy/ai-gateway', url: 'https://github.com/envoyproxy/ai-gateway', why: 'Official Envoy AI Gateway' },
+      { name: 'envoyproxy/gateway', url: 'https://github.com/envoyproxy/gateway', why: 'Envoy Gateway control plane' },
     ],
     articles: seed.seedArticles,
   };
 
   const { term, validation } = buildTermFromCandidate(candidate, model.terms);
   assert.equal(validation.ok, true, `Validation errors: ${validation.errors.join('; ')}`);
-  assert.equal(term.layer, 'ai-agents');
+  assert.equal(term.layer, 'network-transport');
 
   // Test atomic promotion into an isolated temp model copy
   const tmpRepo = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-ingest-promo-'));
   try {
     const termsDir = path.join(tmpRepo, 'model', 'terms');
     await fs.mkdir(termsDir, { recursive: true });
-    await fs.writeFile(path.join(termsDir, 'ai-agents.json'), '[]\n', 'utf8');
+    await fs.writeFile(path.join(termsDir, 'network-transport.json'), '[]\n', 'utf8');
 
     const promoted = await promoteCandidateToModel(candidate, { repoRoot: tmpRepo, existingTerms: model.terms });
-    assert.equal(promoted.term.id, 'garak-llm-scanner');
-    const written = JSON.parse(await fs.readFile(path.join(termsDir, 'ai-agents.json'), 'utf8'));
+    assert.equal(promoted.term.id, 'envoy-ai-gateway');
+    const written = JSON.parse(await fs.readFile(path.join(termsDir, 'network-transport.json'), 'utf8'));
     assert.equal(written.length, 1);
 
     // Duplicate promotion must be rejected

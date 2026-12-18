@@ -2826,5 +2826,181 @@
       "incident-response-forensics"
     ],
     "confusedWith": []
+  },
+  {
+    "id": "openziti-programmable-ztna",
+    "name": "OpenZiti (Application-Embedded Zero-Trust Overlay SDK)",
+    "aliases": [
+      "OpenZiti",
+      "App-Embedded ZTNA"
+    ],
+    "layer": "network-transport",
+    "difficulty": "advanced",
+    "glossary": "OpenZiti (Application-Embedded Zero-Trust Overlay SDK): Zero trust architecture (ZTA) is a design and implementation strategy of IT systems. The principle is that users and devices should not be trusted by default, even if they are connected to a",
+    "trendKeyword": "OpenZiti",
+    "trendTier": "niche",
+    "bridgeUrgency": 83,
+    "tags": [
+      "network-transport",
+      "auto-ingested",
+      "openziti",
+      "app-embedded-ztna"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Solves operational and security bottlenecks in network-transport by enforcing tighter isolation, observability, or cryptographic verification than legacy defaults.",
+      "howItWorks": "Zero trust architecture (ZTA) is a design and implementation strategy of IT systems. The principle is that users and devices should not be trusted by default, even if they are connected to a privileged network such as a corporate LAN and even if they were prev",
+      "mentalModel": "[Client / Control Plane] --(Verified Policy / Identity)--> [OpenZiti (Application-Embedded Zero-Trust Overlay SDK)] --(Isolated Execution)--> [Protected Resource]",
+      "trustBoundary": "The boundary between untrusted workload/user inputs and the OpenZiti (Application-Embedded Zero-Trust Overlay SDK) control or data plane enforcement layer."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Misconfigured control-plane permissions, unauthenticated management APIs, stale policies, or unmonitored runtime exceptions in OpenZiti (Application-Embedded Zero-Trust Overlay SDK).",
+      "abuseModes": [
+        "Privilege escalation via overly broad policy/role bindings inside OpenZiti (Application-Embedded Zero-Trust Overlay SDK)",
+        "Telemetry blind spots or policy bypass when workloads fall back to legacy unmanaged paths"
+      ],
+      "telemetry": [
+        "OpenZiti (Application-Embedded Zero-Trust Overlay SDK) audit logs (control-plane mutations, policy denials, authentication events)",
+        "OpenTelemetry traces and runtime alerts correlated with workload identity"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "How are configuration changes to OpenZiti (Application-Embedded Zero-Trust Overlay SDK) peer-reviewed and pinned in GitOps/IaC?",
+        "What fails closed versus fails open if OpenZiti (Application-Embedded Zero-Trust Overlay SDK) experiences latency or partial outage?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Deploying OpenZiti (Application-Embedded Zero-Trust Overlay SDK) with default permissive policies, unpinned versions, or direct exposure of its admin endpoint.",
+      "securePattern": "Manage OpenZiti (Application-Embedded Zero-Trust Overlay SDK) declaratively via GitOps with least-privilege RBAC, pinned releases, mTLS/OIDC auth, and automated drift checks.",
+      "hardeningRules": [
+        "Bind administrative endpoints to private networks with mTLS/OIDC authentication",
+        "Pin releases, verify checksums/signatures, and export audit logs to central SIEM"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Baseline hardening checklist for openziti-programmable-ztna\npolicy:\n  mode: enforce\n  auditLog: enabled\n  adminAccess: private-mtls-only"
+    },
+    "repos": [
+      {
+        "name": "openziti/ziti",
+        "url": "https://github.com/openziti/ziti",
+        "why": "The parent project for OpenZiti. Here you will find the executables for a fully zero-trust, programmable network @OpenZiti"
+      },
+      {
+        "name": "tailscale/tailscale",
+        "url": "https://github.com/tailscale/tailscale",
+        "why": "The easiest, most secure way to use WireGuard and 2FA."
+      }
+    ],
+    "articles": [
+      {
+        "title": "OpenZiti Overview: Dark Services Without Listening Ports",
+        "url": "https://openziti.io/docs/learn/introduction/"
+      },
+      {
+        "title": "NIST Zero Trust Architecture (SP 800-207)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
+      }
+    ],
+    "prerequisites": [
+      "ztna",
+      "mtls",
+      "spiffe-spire"
+    ],
+    "related": [
+      "tailscale-headscale-overlay",
+      "service-mesh"
+    ],
+    "confusedWith": []
+  },
+  {
+    "id": "sniffnet-network",
+    "name": "Sniffnet (Rust Cross-Platform Network Traffic Analyzer)",
+    "aliases": [
+      "Sniffnet",
+      "GyulyVGC/sniffnet"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "glossary": "Memory-safe Rust packet capture and real-time network traffic monitor that inspects L3/L4 flows, ASN geolocation, protocol anomalies, and unexpected outbound egress connections.",
+    "trendKeyword": "Sniffnet",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "network-transport",
+      "auto-ingested",
+      "sniffnet",
+      "gyulyvgc/sniffnet"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Replaces memory-unsafe C packet parsers and cryptic CLI flags with a memory-safe Rust live traffic analyzer so engineers and analysts can rapidly spot anomalous egress, unexpected ASNs, and rogue beacons.",
+      "howItWorks": "Captures frames via libpcap/Npcap from a selected network adapter, parses L2–L4 headers in memory-safe Rust, enriches endpoints with reverse DNS, MaxMind ASN/GeoIP, and threat notifications, and exports filtered PCAP artifacts.",
+      "mentalModel": "[NIC / libpcap Ring Buffer] --(Memory-Safe Rust Packet Parser)--> [Flow & ASN Classifier] --(Real-Time Alerts & Filtered PCAP)--> [Analyst / Engineer]",
+      "trustBoundary": "The boundary between untrusted raw wire packets arriving on the NIC (which historically exploited C dissectors) and the privileged packet-capture capability (`CAP_NET_RAW`) granted to the analyzer process."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Running packet capture with full root privileges instead of scoped `CAP_NET_RAW`, exporting unredacted PCAP files containing cleartext tokens, or missing encrypted DNS/DoH and proxy-tunneled C2 traffic.",
+      "abuseModes": [
+        "Credential exposure when captured PCAP dumps containing internal HTTP headers or session tokens are shared unencrypted during troubleshooting",
+        "Evasion of simple IP/port monitoring via Domain Fronting, DNS-over-HTTPS, or legitimate cloud-hosted C2 relays"
+      ],
+      "telemetry": [
+        "Filtered PCAP captures of suspicious L3/L4 conversations and unexpected destination countries/ASNs",
+        "High-volume outbound flow threshold alerts and favorite-host anomaly notifications"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK TA0011 (Command and Control)",
+        "MITRE ATT&CK TA0010 (Exfiltration)"
+      ],
+      "questionsForEngineers": [
+        "Which external ASNs and domains are legitimately expected from this host or developer workstation during normal operation?",
+        "How are diagnostic PCAP exports scrubbed and expired so captured bearer tokens never linger in ticketing systems?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Launching packet capture tools via `sudo` as full root on shared workstations and attaching raw unredacted `.pcap` files to public issue trackers.",
+      "securePattern": "Grant minimal `cap_net_raw,cap_net_admin=eip` capabilities to the capture binary, apply narrow BPF filters before capture, and redact/encrypt PCAPs with strict retention.",
+      "hardeningRules": [
+        "Use Linux file capabilities (`CAP_NET_RAW`) instead of running GUI packet analyzers as root",
+        "Prefer memory-safe Rust/eBPF packet parsers over unpatched legacy C dissectors on untrusted networks",
+        "Treat exported `.pcap` files as sensitive artifacts—store encrypted and purge after triage"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# Grant least-privilege capture capability on Linux (avoid running full UI as root)\nsudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/sniffnet\ngetcap /usr/bin/sniffnet"
+    },
+    "repos": [
+      {
+        "name": "GyulyVGC/sniffnet",
+        "url": "https://github.com/GyulyVGC/sniffnet",
+        "why": "Memory-safe Rust cross-platform network traffic analyzer with ASN/GeoIP enrichment and PCAP export"
+      },
+      {
+        "name": "envoyproxy/envoy",
+        "url": "https://github.com/envoyproxy/envoy",
+        "why": "CNCF graduated L4/L7 edge and service proxy"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Sniffnet Official Documentation",
+        "url": "https://sniffnet.app"
+      },
+      {
+        "title": "GyulyVGC/sniffnet Architecture & Security Guide (README)",
+        "url": "https://github.com/GyulyVGC/sniffnet#readme"
+      }
+    ],
+    "prerequisites": [
+      "ebpf"
+    ],
+    "related": [
+      "ssrf-egress-control",
+      "packet-capture-zeek-suricata",
+      "ebpf-xdp-packet-filtering"
+    ],
+    "confusedWith": [
+      "packet-capture-zeek-suricata"
+    ]
   }
 ]

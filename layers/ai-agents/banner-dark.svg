@@ -9,7 +9,7 @@
   <rect x="1" y="1" width="1198" height="218" rx="15" fill="url(#g-ai-agents-dark)" stroke="rgba(255,255,255,0.12)"/>
   <rect x="0" y="0" width="8" height="220" rx="4" fill="#a78bfa"/>
   <rect x="44" y="34" width="122" height="28" rx="7" fill="#141923" stroke="#a78bfa" stroke-opacity="0.5"/>
-  <text x="105" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#a78bfa">LAYER 01 · 30 TERMS</text>
+  <text x="105" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#a78bfa">LAYER 01 · 31 TERMS</text>
   <text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="34" font-weight="800" fill="#f4f8ff">AI, Agents &amp; Autonomous Systems</text>
   <text x="44" y="142" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" fill="#9aa7b8">How do non-deterministic models interact with deterministic tools, private data, and privileges?</text>
   <text x="44" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#a78bfa">Primary failure mode: Indirect prompt injection, confused-deputy tool execution, data exfiltration, and poisoned weights</text>

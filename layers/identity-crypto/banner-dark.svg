@@ -9,7 +9,7 @@
   <rect x="1" y="1" width="1198" height="218" rx="15" fill="url(#g-identity-crypto-dark)" stroke="rgba(255,255,255,0.12)"/>
   <rect x="0" y="0" width="8" height="220" rx="4" fill="#fbbf24"/>
   <rect x="44" y="34" width="122" height="28" rx="7" fill="#141923" stroke="#fbbf24" stroke-opacity="0.5"/>
-  <text x="105" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#fbbf24">LAYER 05 · 30 TERMS</text>
+  <text x="105" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#fbbf24">LAYER 05 · 31 TERMS</text>
   <text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="34" font-weight="800" fill="#f4f8ff">Identity, Trust &amp; Cryptography</text>
   <text x="44" y="142" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" fill="#9aa7b8">How do humans and machines prove who they are and obtain least-privilege, time-bound authority?</text>
   <text x="44" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#fbbf24">Primary failure mode: Stolen bearer tokens, over-privileged non-human identities, confused deputies, and broken key lifecycles</text>

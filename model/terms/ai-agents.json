@@ -2843,5 +2843,92 @@
       "gvisor-kata-sandbox"
     ],
     "confusedWith": []
+  },
+  {
+    "id": "garak-llm-scanner",
+    "name": "Garak & PyRIT (Automated LLM Vulnerability Scanners)",
+    "aliases": [
+      "Garak",
+      "PyRIT",
+      "LLM Fuzzing"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "intermediate",
+    "glossary": "Garak & PyRIT (Automated LLM Vulnerability Scanners): Prompt injection is a cybersecurity exploit and an attack vector in which innocuous-looking inputs are designed to cause unintended behavior in machine learning models, particularly large la",
+    "trendKeyword": "PyRIT LLM",
+    "trendTier": "niche",
+    "bridgeUrgency": 90,
+    "tags": [
+      "ai-agents",
+      "auto-ingested",
+      "garak",
+      "pyrit"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Solves operational and security bottlenecks in ai-agents by enforcing tighter isolation, observability, or cryptographic verification than legacy defaults.",
+      "howItWorks": "Prompt injection is a cybersecurity exploit and an attack vector in which innocuous-looking inputs are designed to cause unintended behavior in machine learning models, particularly large language models (LLMs). The attack takes advantage of the model's inabil",
+      "mentalModel": "[Client / Control Plane] --(Verified Policy / Identity)--> [Garak & PyRIT (Automated LLM Vulnerability Scanners)] --(Isolated Execution)--> [Protected Resource]",
+      "trustBoundary": "The boundary between untrusted workload/user inputs and the Garak & PyRIT (Automated LLM Vulnerability Scanners) control or data plane enforcement layer."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Misconfigured control-plane permissions, unauthenticated management APIs, stale policies, or unmonitored runtime exceptions in Garak & PyRIT (Automated LLM Vulnerability Scanners).",
+      "abuseModes": [
+        "Privilege escalation via overly broad policy/role bindings inside Garak & PyRIT (Automated LLM Vulnerability Scanners)",
+        "Telemetry blind spots or policy bypass when workloads fall back to legacy unmanaged paths"
+      ],
+      "telemetry": [
+        "Garak & PyRIT (Automated LLM Vulnerability Scanners) audit logs (control-plane mutations, policy denials, authentication events)",
+        "OpenTelemetry traces and runtime alerts correlated with workload identity"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "How are configuration changes to Garak & PyRIT (Automated LLM Vulnerability Scanners) peer-reviewed and pinned in GitOps/IaC?",
+        "What fails closed versus fails open if Garak & PyRIT (Automated LLM Vulnerability Scanners) experiences latency or partial outage?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Deploying Garak & PyRIT (Automated LLM Vulnerability Scanners) with default permissive policies, unpinned versions, or direct exposure of its admin endpoint.",
+      "securePattern": "Manage Garak & PyRIT (Automated LLM Vulnerability Scanners) declaratively via GitOps with least-privilege RBAC, pinned releases, mTLS/OIDC auth, and automated drift checks.",
+      "hardeningRules": [
+        "Bind administrative endpoints to private networks with mTLS/OIDC authentication",
+        "Pin releases, verify checksums/signatures, and export audit logs to central SIEM"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Baseline hardening checklist for garak-llm-scanner\npolicy:\n  mode: enforce\n  auditLog: enabled\n  adminAccess: private-mtls-only"
+    },
+    "repos": [
+      {
+        "name": "NVIDIA/garak",
+        "url": "https://github.com/NVIDIA/garak",
+        "why": "the LLM vulnerability scanner"
+      },
+      {
+        "name": "Azure/PyRIT",
+        "url": "https://github.com/Azure/PyRIT",
+        "why": "The Python Risk Identification Tool for generative AI (PyRIT) is an open source framework built to empower security professionals and engineers to proactively identify risks in gen"
+      }
+    ],
+    "articles": [
+      {
+        "title": "NVIDIA Garak LLM Vulnerability Scanner Documentation",
+        "url": "https://docs.garak.ai/"
+      },
+      {
+        "title": "Microsoft PyRIT: Python Risk Identification Tool for Generative AI",
+        "url": "https://azure.github.io/PyRIT/"
+      }
+    ],
+    "prerequisites": [
+      "prompt-injection",
+      "ai-red-teaming",
+      "llm-transformer"
+    ],
+    "related": [
+      "mcp"
+    ],
+    "confusedWith": []
   }
 ]

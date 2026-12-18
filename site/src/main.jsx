@@ -267,7 +267,7 @@ function AtlasApp() {
           }
         }
         const totalMastered = Object.values(next).filter(b => b.mastery === 'mastered').length;
-        const totalTerms = latestRef.current.dataset?.terms?.length || 210;
+        const totalTerms = latestRef.current.dataset?.terms?.length || 215;
         const label = args.termName ? args.termName.split('(')[0].trim() : args.termId;
         if (nextMastery === 'mastered') {
           showToast(`✓ ${label} marked Mastered${xpDelta ? ` (+${xpDelta} XP)` : ''} · ${totalMastered}/${totalTerms} mastered`, 'mastered');
@@ -425,7 +425,7 @@ function AtlasApp() {
         <div>
           <h1>Every security issue is a broken assumption inside an IT mechanism.</h1>
           <p>
-            {dataset?.terms?.length || 210} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
+            {dataset?.terms?.length || 215} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
             Real-time Security &amp; Hacker News buzz · Dual-lens translator for Security Analysts &amp; Engineers.
           </p>
         </div>
@@ -519,11 +519,12 @@ function AtlasApp() {
               <button className="atlas-icon-btn" onClick={() => setHelpOpen(false)}>ESC</button>
             </div>
             <div className="atlas-modal-body">
-              <div className="atlas-shortcut-row"><strong>Quick-jump any of {dataset?.terms?.length || 210} terms</strong><span className="atlas-kbd">⌘K / Ctrl+K</span></div>
+              <div className="atlas-shortcut-row"><strong>Quick-jump any of {dataset?.terms?.length || 215} terms</strong><span className="atlas-kbd">⌘K / Ctrl+K</span></div>
               <div className="atlas-shortcut-row"><strong>Open or close this shortcuts cheat-sheet</strong><span className="atlas-kbd">?</span></div>
               <div className="atlas-shortcut-row"><strong>Close active modal / search overlay</strong><span className="atlas-kbd">ESC</span></div>
               <div className="atlas-shortcut-row"><strong>Mark term Learning (+5 XP) or Mastered (+25 XP)</strong><span>Dictionary → Mastery pills</span></div>
               <div className="atlas-shortcut-row"><strong>Test JWT, SSRF, CSP &amp; Prompt Injection payloads</strong><span>Sec Lab tab (100% client-side)</span></div>
+              <div className="atlas-shortcut-row"><strong>Jane Street Socratic mastery + Devil&apos;s Advocate</strong><span>Socratic Dojo tab</span></div>
               <div className="atlas-shortcut-row"><strong>Keep streak alive &amp; practice flashcards</strong><span>Daily Quest tab</span></div>
             </div>
           </div>

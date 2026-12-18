@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-18T11:28:26.031Z",
+  "auditedAt": "2026-12-18T13:24:18.636Z",
   "overallScore": 96,
   "grade": "A",
   "benchDocPresent": true,
@@ -9,19 +9,19 @@
       "id": "architecture",
       "label": "Architecture & Mono-Plugin SDK",
       "score": 100,
-      "detail": "10 built-in + 4 starter plugins, zero-dep kernel"
+      "detail": "11 built-in + 4 starter plugins, zero-dep kernel"
     },
     {
       "id": "content",
       "label": "Content Depth & Link Verification",
-      "score": 93,
-      "detail": "210 dual-lens terms (30+/layer), 0 broken repos"
+      "score": 94,
+      "detail": "215 dual-lens terms (30+/layer), 0 broken repos"
     },
     {
       "id": "signals",
       "label": "Live Signal Freshness & Scalability",
-      "score": 100,
-      "detail": "210/210 live Trends (100%), 6h rolling budget + workflow_run deploy"
+      "score": 99,
+      "detail": "210/215 live Trends (97.7%), 6h rolling budget + workflow_run deploy"
     },
     {
       "id": "security",
@@ -33,7 +33,7 @@
       "id": "testing",
       "label": "Test & Coverage Rigor (c8 + Playwright)",
       "score": 95,
-      "detail": "c8 91.05% lines / 91.11% funcs, Playwright 104/104"
+      "detail": "c8 91.23% lines / 92.03% funcs, Playwright 110/110"
     },
     {
       "id": "ux",
@@ -52,7 +52,7 @@
     {
       "area": "content",
       "priority": "P2",
-      "title": "Continue scaling corpus from 210 toward 300+ verified mechanisms",
+      "title": "Continue scaling corpus from 215 toward 300+ verified mechanisms",
       "action": "Weekly discover-terms.yml auto-promotes 2 verified candidates/week with link & schema gates."
     },
     {
