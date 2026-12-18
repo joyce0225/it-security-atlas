@@ -1,19 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T16:06:33.825Z",
-  "durationMs": 83225,
+  "generatedAt": "2026-12-18T05:02:07.056Z",
+  "durationMs": 47189,
   "sources": {
     "googleTrends": {
-      "total": 105,
       "fetchedLive": 101,
-      "failed": 4,
-      "calibration": {
-        "anchorHigh": "Kubernetes",
-        "anchorMid": "Zero Trust",
-        "anchorNiche": "eBPF",
-        "midToHighRatio": 0.213,
-        "nicheToMidRatio": 0.13
-      }
+      "total": 140,
+      "skipped": true,
+      "missingOnly": false
     },
     "rss": [
       {
@@ -31,6 +25,12 @@
       {
         "id": "thn",
         "name": "The Hacker News",
+        "ok": true,
+        "count": 15
+      },
+      {
+        "id": "aws-sec",
+        "name": "AWS Security Blog",
         "ok": true,
         "count": 15
       },
@@ -53,12 +53,6 @@
         "count": 15
       },
       {
-        "id": "aws-sec",
-        "name": "AWS Security Blog",
-        "ok": true,
-        "count": 15
-      },
-      {
         "id": "trailofbits",
         "name": "Trail of Bits",
         "ok": true,
@@ -66,11 +60,11 @@
       }
     ],
     "hn": {
-      "stories": 58
+      "stories": 65
     },
     "github": {
-      "verified": 207,
-      "total": 207,
+      "verified": 263,
+      "total": 263,
       "broken": []
     }
   },
@@ -23106,64 +23100,64 @@
   },
   "buzz": {
     "linux-kernel": {
-      "hnHits30d": 31,
-      "hnPoints30d": 2616,
-      "newsMentions": 9,
-      "topRepoStars": 257066
+      "hnHits30d": 32,
+      "hnPoints30d": 2582,
+      "newsMentions": 7,
+      "topRepoStars": 257133
     },
     "ebpf": {
       "hnHits30d": 18,
       "hnPoints30d": 394,
       "newsMentions": 2,
-      "topRepoStars": 9707
+      "topRepoStars": 9712
     },
     "containers-oci": {
-      "hnHits30d": 98,
+      "hnHits30d": 96,
       "hnPoints30d": 221,
-      "newsMentions": 3,
-      "topRepoStars": 23366
+      "newsMentions": 2,
+      "topRepoStars": 23367
     },
     "microvm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 38578
+      "topRepoStars": 38589
     },
     "hypervisor": {
-      "hnHits30d": 9,
-      "hnPoints30d": 15,
+      "hnHits30d": 8,
+      "hnPoints30d": 14,
       "newsMentions": 0,
-      "topRepoStars": 14230
+      "topRepoStars": 14233
     },
     "webassembly": {
-      "hnHits30d": 55,
-      "hnPoints30d": 1572,
+      "hnHits30d": 52,
+      "hnPoints30d": 1364,
       "newsMentions": 5,
-      "topRepoStars": 19005
+      "topRepoStars": 19011
     },
     "serverless-faas": {
       "hnHits30d": 3,
       "hnPoints30d": 132,
       "newsMentions": 1,
-      "topRepoStars": 6738
+      "topRepoStars": 6737
     },
     "gpu-inference-runtime": {
       "hnHits30d": 32,
       "hnPoints30d": 100,
       "newsMentions": 1,
-      "topRepoStars": 190488
+      "topRepoStars": 190550
     },
     "memory-safety-rust": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "newsMentions": 1,
-      "topRepoStars": 121625
+      "newsMentions": 0,
+      "topRepoStars": 121665
     },
     "seccomp-apparmor": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
       "newsMentions": 0,
-      "topRepoStars": 1699
+      "topRepoStars": 1700
     },
     "confidential-computing": {
       "hnHits30d": 2,
@@ -23175,31 +23169,61 @@
       "hnHits30d": 15,
       "hnPoints30d": 7,
       "newsMentions": 0,
-      "topRepoStars": 109141
+      "topRepoStars": 109148
     },
     "systemd-init": {
-      "hnHits30d": 6,
-      "hnPoints30d": 12,
-      "newsMentions": 6,
+      "hnHits30d": 7,
+      "hnPoints30d": 18,
+      "newsMentions": 7,
       "topRepoStars": 17132
     },
     "firmware-uefi-tpm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "newsMentions": 1,
+      "newsMentions": 0,
       "topRepoStars": 4268
     },
     "jvm-v8-runtime": {
-      "hnHits30d": 26,
-      "hnPoints30d": 11,
+      "hnHits30d": 29,
+      "hnPoints30d": 57,
+      "newsMentions": 2,
+      "topRepoStars": 122575
+    },
+    "linux-sandboxing-bwrap": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 122553
+      "topRepoStars": 9932
+    },
+    "arm-mte-hardware-mitigations": {
+      "hnHits30d": 2,
+      "hnPoints30d": 4,
+      "newsMentions": 0,
+      "topRepoStars": 2421
+    },
+    "ray-distributed-compute": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 44557
+    },
+    "unikernels-minimal-os": {
+      "hnHits30d": 4,
+      "hnPoints30d": 7,
+      "newsMentions": 0,
+      "topRepoStars": 3970
+    },
+    "gpu-confidential-mig": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 3015
     },
     "dns-dnssec": {
       "hnHits30d": 2,
       "hnPoints30d": 4,
       "newsMentions": 1,
-      "topRepoStars": 39363
+      "topRepoStars": 39367
     },
     "bgp-anycast": {
       "hnHits30d": 0,
@@ -23211,7 +23235,7 @@
       "hnHits30d": 6,
       "hnPoints30d": 34,
       "newsMentions": 0,
-      "topRepoStars": 7945
+      "topRepoStars": 7946
     },
     "quic-http3": {
       "hnHits30d": 4,
@@ -23223,19 +23247,19 @@
       "hnHits30d": 19,
       "hnPoints30d": 1651,
       "newsMentions": 3,
-      "topRepoStars": 80198
+      "topRepoStars": 80200
     },
     "api-gateway": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 44502
+      "topRepoStars": 44504
     },
     "waf": {
       "hnHits30d": 4,
       "hnPoints30d": 4,
       "newsMentions": 0,
-      "topRepoStars": 4120
+      "topRepoStars": 4121
     },
     "service-mesh": {
       "hnHits30d": 0,
@@ -23247,19 +23271,19 @@
       "hnHits30d": 14,
       "hnPoints30d": 14,
       "newsMentions": 0,
-      "topRepoStars": 21208
+      "topRepoStars": 21210
     },
     "sase": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 17035
+      "topRepoStars": 17037
     },
     "wireguard-mesh-vpn": {
       "hnHits30d": 19,
       "hnPoints30d": 1085,
       "newsMentions": 2,
-      "topRepoStars": 41004
+      "topRepoStars": 41040
     },
     "cdn-ddos": {
       "hnHits30d": 0,
@@ -23283,19 +23307,49 @@
       "hnHits30d": 1,
       "hnPoints30d": 1,
       "newsMentions": 0,
-      "topRepoStars": 26027
+      "topRepoStars": 26029
+    },
+    "kubernetes-gateway-api": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 1,
+      "topRepoStars": 3221
+    },
+    "webrtc-realtime-security": {
+      "hnHits30d": 29,
+      "hnPoints30d": 766,
+      "newsMentions": 3,
+      "topRepoStars": 22735
+    },
+    "enterprise-browser-isolation": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 25600
+    },
+    "http-request-smuggling": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 7066
+    },
+    "external-attack-surface-easm": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 15012
     },
     "oauth2": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "newsMentions": 2,
-      "topRepoStars": 38420
+      "newsMentions": 1,
+      "topRepoStars": 38430
     },
     "oidc": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 1,
-      "topRepoStars": 11321
+      "topRepoStars": 11320
     },
     "saml": {
       "hnHits30d": 2,
@@ -23307,37 +23361,37 @@
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 7924
+      "topRepoStars": 7925
     },
     "passkeys-webauthn": {
-      "hnHits30d": 9,
+      "hnHits30d": 10,
       "hnPoints30d": 21,
       "newsMentions": 0,
-      "topRepoStars": 2419
+      "topRepoStars": 2420
     },
     "mtls": {
       "hnHits30d": 4,
       "hnPoints30d": 8,
       "newsMentions": 0,
-      "topRepoStars": 14216
+      "topRepoStars": 14215
     },
     "spiffe-spire": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 1,
-      "topRepoStars": 2672
+      "topRepoStars": 2673
     },
     "iam-rbac-abac": {
       "hnHits30d": 2,
       "hnPoints30d": 3,
-      "newsMentions": 1,
+      "newsMentions": 2,
       "topRepoStars": 6290
     },
     "pam-jit": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 21208
+      "topRepoStars": 21210
     },
     "pki-x509": {
       "hnHits30d": 0,
@@ -23349,79 +23403,109 @@
       "hnHits30d": 1,
       "hnPoints30d": 2,
       "newsMentions": 1,
-      "topRepoStars": 30158
+      "topRepoStars": 30171
     },
     "post-quantum-crypto": {
-      "hnHits30d": 77,
+      "hnHits30d": 78,
       "hnPoints30d": 3995,
-      "newsMentions": 11,
+      "newsMentions": 10,
       "topRepoStars": 3260
     },
     "zero-knowledge-proofs": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 2228
+      "topRepoStars": 2229
     },
     "entra-id-active-directory": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
       "newsMentions": 0,
-      "topRepoStars": 3681
+      "topRepoStars": 3682
     },
     "non-human-identity": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 31902
+      "topRepoStars": 31916
+    },
+    "oauth-dpop-sender-constrained": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 38430
+    },
+    "oauth-device-code-phishing": {
+      "hnHits30d": 1,
+      "hnPoints30d": 3,
+      "newsMentions": 0,
+      "topRepoStars": 2867
+    },
+    "ntlm-deprecation-kerberos": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 16392
+    },
+    "zero-downtime-key-rotation": {
+      "hnHits30d": 2,
+      "hnPoints30d": 3,
+      "newsMentions": 0,
+      "topRepoStars": 7925
+    },
+    "hardware-security-keys-piv": {
+      "hnHits30d": 5,
+      "hnPoints30d": 25,
+      "newsMentions": 0,
+      "topRepoStars": 4249
     },
     "relational-sql": {
-      "hnHits30d": 61,
+      "hnHits30d": 60,
       "hnPoints30d": 1157,
       "newsMentions": 5,
-      "topRepoStars": 39263
+      "topRepoStars": 39272
     },
     "nosql-document-kv": {
-      "hnHits30d": 8,
+      "hnHits30d": 7,
       "hnPoints30d": 81,
       "newsMentions": 1,
-      "topRepoStars": 44578
+      "topRepoStars": 44586
     },
     "vector-database": {
       "hnHits30d": 7,
       "hnPoints30d": 19,
       "newsMentions": 0,
-      "topRepoStars": 36071
+      "topRepoStars": 36076
     },
     "object-storage-s3": {
       "hnHits30d": 5,
       "hnPoints30d": 358,
       "newsMentions": 2,
-      "topRepoStars": 61214
+      "topRepoStars": 61215
     },
     "event-streaming-kafka": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 34495
+      "topRepoStars": 34501
     },
     "in-memory-cache-redis": {
       "hnHits30d": 23,
-      "hnPoints30d": 481,
-      "newsMentions": 2,
-      "topRepoStars": 78021
+      "hnPoints30d": 501,
+      "newsMentions": 3,
+      "topRepoStars": 78039
     },
     "data-lakehouse": {
       "hnHits30d": 1,
       "hnPoints30d": 5,
       "newsMentions": 0,
-      "topRepoStars": 44060
+      "topRepoStars": 44083
     },
     "dspm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 16084
+      "topRepoStars": 16099
     },
     "encryption-envelope": {
       "hnHits30d": 0,
@@ -23433,109 +23517,139 @@
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 18340
+      "topRepoStars": 18342
     },
     "backup-immutability": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 37936
+      "topRepoStars": 37947
     },
     "cdc-data-pipelines": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 14303
+      "topRepoStars": 14310
     },
     "graph-database": {
       "hnHits30d": 4,
       "hnPoints30d": 136,
       "newsMentions": 1,
-      "topRepoStars": 17560
+      "topRepoStars": 17563
     },
     "sqlite-local-first": {
-      "hnHits30d": 81,
+      "hnHits30d": 84,
       "hnPoints30d": 641,
       "newsMentions": 5,
-      "topRepoStars": 11373
+      "topRepoStars": 11378
     },
     "data-lineage-governance": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
       "newsMentions": 0,
-      "topRepoStars": 13133
+      "topRepoStars": 13135
+    },
+    "clickhouse-security-lakes": {
+      "hnHits30d": 36,
+      "hnPoints30d": 80,
+      "newsMentions": 1,
+      "topRepoStars": 51586
+    },
+    "apache-arrow-flight": {
+      "hnHits30d": 1,
+      "hnPoints30d": 2,
+      "newsMentions": 0,
+      "topRepoStars": 17448
+    },
+    "multi-tenant-saas-isolation": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 1812
+    },
+    "secrets-sprawl-ci-artifacts": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 31916
+    },
+    "differential-privacy-federated": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 3388
     },
     "kubernetes": {
-      "hnHits30d": 69,
+      "hnHits30d": 66,
       "hnPoints30d": 340,
       "newsMentions": 3,
-      "topRepoStars": 127762
+      "topRepoStars": 127773
     },
     "iac-terraform": {
-      "hnHits30d": 49,
-      "hnPoints30d": 1451,
+      "hnHits30d": 50,
+      "hnPoints30d": 1452,
       "newsMentions": 5,
-      "topRepoStars": 31259
+      "topRepoStars": 31262
     },
     "gitops": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 24833
+      "topRepoStars": 24838
     },
     "cicd-pipelines": {
-      "hnHits30d": 31,
+      "hnHits30d": 30,
       "hnPoints30d": 183,
       "newsMentions": 2,
-      "topRepoStars": 7339
+      "topRepoStars": 7342
     },
     "sbom": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
       "newsMentions": 0,
-      "topRepoStars": 10081
+      "topRepoStars": 10084
     },
     "slsa": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 1982
+      "topRepoStars": 1983
     },
     "sigstore": {
-      "hnHits30d": 1,
-      "hnPoints30d": 4,
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 6535
+      "topRepoStars": 6542
     },
     "container-registry": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 40717
+      "topRepoStars": 40875
     },
     "cnapp-cspm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 15473
+      "topRepoStars": 15476
     },
     "policy-as-code-opa": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 12599
+      "topRepoStars": 12600
     },
     "package-supply-chain": {
-      "hnHits30d": 6,
-      "hnPoints30d": 13,
+      "hnHits30d": 5,
+      "hnPoints30d": 12,
       "newsMentions": 1,
-      "topRepoStars": 5937
+      "topRepoStars": 5939
     },
     "platform-engineering-idp": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
       "newsMentions": 0,
-      "topRepoStars": 35074
+      "topRepoStars": 35080
     },
     "finops-cloud-economics": {
       "hnHits30d": 3,
@@ -23553,43 +23667,73 @@
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 11709
+      "topRepoStars": 11714
+    },
+    "reproducible-builds": {
+      "hnHits30d": 1,
+      "hnPoints30d": 2,
+      "newsMentions": 0,
+      "topRepoStars": 26213
+    },
+    "buildkit-layer-caching": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 12581
+    },
+    "terraform-drift-detection": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 31262
+    },
+    "openssf-osv-ecosystem": {
+      "hnHits30d": 2,
+      "hnPoints30d": 5,
+      "newsMentions": 0,
+      "topRepoStars": 11817
+    },
+    "cloud-cross-account-kms": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 15476
     },
     "llm-transformer": {
       "hnHits30d": 9,
       "hnPoints30d": 29,
-      "newsMentions": 2,
-      "topRepoStars": 169953
+      "newsMentions": 1,
+      "topRepoStars": 169986
     },
     "rag": {
       "hnHits30d": 2,
       "hnPoints30d": 3,
       "newsMentions": 0,
-      "topRepoStars": 150907
+      "topRepoStars": 150927
     },
     "mcp": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
       "newsMentions": 2,
-      "topRepoStars": 92966
+      "topRepoStars": 92978
     },
     "agentic-workflows": {
-      "hnHits30d": 521,
-      "hnPoints30d": 1792,
+      "hnHits30d": 520,
+      "hnPoints30d": 1793,
       "newsMentions": 7,
-      "topRepoStars": 15277
+      "topRepoStars": 15283
     },
     "prompt-injection": {
-      "hnHits30d": 21,
-      "hnPoints30d": 801,
+      "hnHits30d": 23,
+      "hnPoints30d": 806,
       "newsMentions": 2,
-      "topRepoStars": 28547
+      "topRepoStars": 28572
     },
     "ai-gateway-guardrails": {
       "hnHits30d": 9,
       "hnPoints30d": 87,
       "newsMentions": 1,
-      "topRepoStars": 65216
+      "topRepoStars": 65245
     },
     "embeddings-semantic-search": {
       "hnHits30d": 1,
@@ -23601,55 +23745,85 @@
       "hnHits30d": 1,
       "hnPoints30d": 1,
       "newsMentions": 0,
-      "topRepoStars": 84443
+      "topRepoStars": 84517
     },
     "model-supply-chain": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 4084
+      "topRepoStars": 4085
     },
     "ai-red-teaming": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 28547
+      "topRepoStars": 28572
     },
     "shadow-ai": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 161342
+      "topRepoStars": 161388
     },
     "a2a-multi-agent": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "newsMentions": 0,
-      "topRepoStars": 62002
+      "newsMentions": 1,
+      "topRepoStars": 62007
     },
     "context-engineering": {
       "hnHits30d": 9,
       "hnPoints30d": 70,
       "newsMentions": 1,
-      "topRepoStars": 70630
+      "topRepoStars": 70655
     },
     "ai-coding-assistants": {
       "hnHits30d": 1,
       "hnPoints30d": 4,
       "newsMentions": 1,
-      "topRepoStars": 159509
+      "topRepoStars": 159543
     },
     "synthetic-media-deepfakes": {
-      "hnHits30d": 3,
-      "hnPoints30d": 5,
+      "hnHits30d": 4,
+      "hnPoints30d": 9,
       "newsMentions": 0,
       "topRepoStars": 468
+    },
+    "constrained-decoding-structured": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 16057
+    },
+    "autonomous-soc-ai-triage": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 11736
+    },
+    "multimodal-voice-agent-security": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 102790
+    },
+    "ai-watermarking-attribution": {
+      "hnHits30d": 1,
+      "hnPoints30d": 4,
+      "newsMentions": 0,
+      "topRepoStars": 1279
+    },
+    "local-slm-edge-inference": {
+      "hnHits30d": 30,
+      "hnPoints30d": 551,
+      "newsMentions": 2,
+      "topRepoStars": 139651
     },
     "rest-openapi": {
       "hnHits30d": 9,
       "hnPoints30d": 7,
       "newsMentions": 1,
-      "topRepoStars": 31359
+      "topRepoStars": 31358
     },
     "graphql": {
       "hnHits30d": 6,
@@ -23661,37 +23835,37 @@
       "hnHits30d": 2,
       "hnPoints30d": 4,
       "newsMentions": 0,
-      "topRepoStars": 45506
+      "topRepoStars": 45505
     },
     "browser-security-model": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
       "newsMentions": 0,
-      "topRepoStars": 17592
+      "topRepoStars": 17593
     },
     "opentelemetry": {
       "hnHits30d": 9,
       "hnPoints30d": 12,
       "newsMentions": 3,
-      "topRepoStars": 23127
+      "topRepoStars": 23129
     },
     "siem-soar": {
       "hnHits30d": 1,
       "hnPoints30d": 3,
       "newsMentions": 0,
-      "topRepoStars": 11731
+      "topRepoStars": 11736
     },
     "edr-xdr": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 23882
+      "topRepoStars": 23885
     },
     "sast-dast-sca": {
       "hnHits30d": 3,
       "hnPoints30d": 6,
       "newsMentions": 0,
-      "topRepoStars": 33850
+      "topRepoStars": 33864
     },
     "threat-modeling-stride": {
       "hnHits30d": 2,
@@ -23703,19 +23877,19 @@
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 13019
+      "topRepoStars": 13022
     },
     "owasp-frameworks": {
       "hnHits30d": 1,
       "hnPoints30d": 3,
       "newsMentions": 0,
-      "topRepoStars": 34515
+      "topRepoStars": 34520
     },
     "sbom-vex-vuln-mgmt": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
-      "newsMentions": 2,
-      "topRepoStars": 13481
+      "newsMentions": 5,
+      "topRepoStars": 13486
     },
     "incident-response-forensics": {
       "hnHits30d": 7,
@@ -23733,177 +23907,207 @@
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "newsMentions": 0,
-      "topRepoStars": 11809
+      "topRepoStars": 11817
+    },
+    "deception-canary-tokens": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 3215
+    },
+    "stix-taxii-threat-intel": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 10641
+    },
+    "api-shadow-drift-discovery": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 1561
+    },
+    "bug-bounty-vdp-triage": {
+      "hnHits30d": 4,
+      "hnPoints30d": 12,
+      "newsMentions": 0,
+      "topRepoStars": 1892
+    },
+    "purple-teaming-continuous-validation": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "newsMentions": 0,
+      "topRepoStars": 7645
     }
   },
   "repoMeta": {
     "https://github.com/containerd/containerd": {
-      "stars": 21612,
+      "stars": 21614,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T10:00:38Z",
-      "verifiedAt": "2026-12-17T16:05:11.367Z"
+      "pushedAt": "2026-12-18T01:40:08Z",
+      "verifiedAt": "2026-12-18T05:01:20.589Z"
     },
     "https://github.com/kata-containers/kata-containers": {
-      "stars": 9354,
+      "stars": 9357,
       "language": "Rust",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:29:39Z",
-      "verifiedAt": "2026-12-17T16:05:11.382Z"
+      "pushedAt": "2026-12-17T20:53:03Z",
+      "verifiedAt": "2026-12-18T05:01:20.627Z"
     },
     "https://github.com/torvalds/linux": {
-      "stars": 257066,
+      "stars": 257133,
       "language": "C",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-16T17:25:48Z",
-      "verifiedAt": "2026-12-17T16:05:11.382Z"
+      "pushedAt": "2026-12-18T04:34:13Z",
+      "verifiedAt": "2026-12-18T05:01:20.616Z"
     },
     "https://github.com/opencontainers/runc": {
-      "stars": 13629,
+      "stars": 13631,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T07:50:58Z",
-      "verifiedAt": "2026-12-17T16:05:11.392Z"
+      "pushedAt": "2026-12-18T04:51:46Z",
+      "verifiedAt": "2026-12-18T05:01:20.649Z"
     },
     "https://github.com/firecracker-microvm/firecracker": {
-      "stars": 38578,
+      "stars": 38589,
       "language": "Rust",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T10:19:51Z",
-      "verifiedAt": "2026-12-17T16:05:11.392Z"
+      "pushedAt": "2026-12-18T01:14:25Z",
+      "verifiedAt": "2026-12-18T05:01:20.649Z"
     },
     "https://github.com/cilium/tetragon": {
-      "stars": 5306,
+      "stars": 5310,
       "language": "C",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T12:54:22Z",
-      "verifiedAt": "2026-12-17T16:05:11.426Z"
+      "pushedAt": "2026-12-17T23:51:53Z",
+      "verifiedAt": "2026-12-18T05:01:20.601Z"
     },
     "https://github.com/falcosecurity/falco": {
-      "stars": 9707,
+      "stars": 9712,
       "language": "C++",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-14T06:56:36Z",
-      "verifiedAt": "2026-12-17T16:05:11.450Z"
+      "verifiedAt": "2026-12-18T05:01:20.616Z"
     },
     "https://github.com/GoogleContainerTools/distroless": {
-      "stars": 23366,
+      "stars": 23367,
       "language": "Starlark",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-14T23:52:15Z",
-      "verifiedAt": "2026-12-17T16:05:11.465Z"
+      "pushedAt": "2026-12-18T00:27:09Z",
+      "verifiedAt": "2026-12-18T05:01:20.627Z"
     },
     "https://github.com/qemu/qemu": {
-      "stars": 14230,
+      "stars": 14233,
       "language": "C",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T12:44:24Z",
-      "verifiedAt": "2026-12-17T16:05:11.667Z"
+      "pushedAt": "2026-12-18T03:52:28Z",
+      "verifiedAt": "2026-12-18T05:01:20.898Z"
     },
     "https://github.com/cloud-hypervisor/cloud-hypervisor": {
-      "stars": 6664,
+      "stars": 6665,
       "language": "Rust",
       "license": null,
       "archived": false,
-      "pushedAt": "2026-12-17T13:37:54Z",
-      "verifiedAt": "2026-12-17T16:05:11.713Z"
+      "pushedAt": "2026-12-18T00:05:37Z",
+      "verifiedAt": "2026-12-18T05:01:20.935Z"
     },
     "https://github.com/aws/aws-sam-cli": {
-      "stars": 6738,
+      "stars": 6737,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T09:41:25Z",
-      "verifiedAt": "2026-12-17T16:05:11.741Z"
+      "verifiedAt": "2026-12-18T05:01:21.008Z"
     },
     "https://github.com/knative/serving": {
       "stars": 6138,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-13T14:30:40Z",
-      "verifiedAt": "2026-12-17T16:05:11.760Z"
+      "pushedAt": "2026-12-18T03:29:04Z",
+      "verifiedAt": "2026-12-18T05:01:21.017Z"
     },
     "https://github.com/extism/extism": {
-      "stars": 5883,
+      "stars": 5885,
       "language": "Rust",
       "license": "BSD-3-Clause",
       "archived": false,
       "pushedAt": "2026-12-05T22:59:09Z",
-      "verifiedAt": "2026-12-17T16:05:11.764Z"
+      "verifiedAt": "2026-12-18T05:01:20.982Z"
     },
     "https://github.com/bytecodealliance/wasmtime": {
-      "stars": 19005,
+      "stars": 19011,
       "language": "Rust",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T00:14:25Z",
-      "verifiedAt": "2026-12-17T16:05:11.783Z"
+      "pushedAt": "2026-12-17T23:06:17Z",
+      "verifiedAt": "2026-12-18T05:01:20.962Z"
     },
     "https://github.com/vllm-project/vllm": {
-      "stars": 99028,
+      "stars": 99054,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:56:09Z",
-      "verifiedAt": "2026-12-17T16:05:11.821Z"
+      "pushedAt": "2026-12-18T05:00:56Z",
+      "verifiedAt": "2026-12-18T05:01:20.976Z"
     },
     "https://github.com/ollama/ollama": {
-      "stars": 190488,
+      "stars": 190550,
       "language": "Go",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T14:09:08Z",
-      "verifiedAt": "2026-12-17T16:05:11.875Z"
+      "pushedAt": "2026-12-18T02:59:01Z",
+      "verifiedAt": "2026-12-18T05:01:20.971Z"
     },
     "https://github.com/rust-lang/rust": {
-      "stars": 121625,
+      "stars": 121665,
       "language": "Rust",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:32:59Z",
-      "verifiedAt": "2026-12-17T16:05:12.036Z"
+      "pushedAt": "2026-12-18T02:56:58Z",
+      "verifiedAt": "2026-12-18T05:01:21.251Z"
     },
     "https://github.com/google/oss-fuzz": {
-      "stars": 13034,
+      "stars": 13036,
       "language": "Shell",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T10:54:30Z",
-      "verifiedAt": "2026-12-17T16:05:12.077Z"
+      "verifiedAt": "2026-12-18T05:01:21.271Z"
     },
     "https://github.com/kubernetes-sigs/security-profiles-operator": {
       "stars": 887,
       "language": "C",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T13:09:58Z",
-      "verifiedAt": "2026-12-17T16:05:12.084Z"
+      "pushedAt": "2026-12-17T23:05:33Z",
+      "verifiedAt": "2026-12-18T05:01:21.280Z"
     },
     "https://github.com/SELinuxProject/selinux": {
-      "stars": 1699,
+      "stars": 1700,
       "language": "C",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T15:35:09Z",
-      "verifiedAt": "2026-12-17T16:05:12.125Z"
+      "pushedAt": "2026-12-17T21:09:52Z",
+      "verifiedAt": "2026-12-18T05:01:21.323Z"
     },
     "https://github.com/cloudflare/workerd": {
-      "stars": 9825,
+      "stars": 9830,
       "language": "C++",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T14:46:57Z",
-      "verifiedAt": "2026-12-17T16:05:12.135Z"
+      "pushedAt": "2026-12-17T21:47:46Z",
+      "verifiedAt": "2026-12-18T05:01:21.382Z"
     },
     "https://github.com/aws/aws-nitro-enclaves-cli": {
       "stars": 159,
@@ -23911,7 +24115,7 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T09:28:02Z",
-      "verifiedAt": "2026-12-17T16:05:12.178Z"
+      "verifiedAt": "2026-12-18T05:01:21.401Z"
     },
     "https://github.com/confidential-containers/confidential-containers": {
       "stars": 426,
@@ -23919,47 +24123,47 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-11-25T16:45:49Z",
-      "verifiedAt": "2026-12-17T16:05:12.235Z"
+      "verifiedAt": "2026-12-18T05:01:21.374Z"
     },
     "https://github.com/denoland/deno": {
-      "stars": 109141,
+      "stars": 109148,
       "language": "Rust",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-15T06:00:59Z",
-      "verifiedAt": "2026-12-17T16:05:12.268Z"
+      "verifiedAt": "2026-12-18T05:01:21.377Z"
     },
     "https://github.com/fwupd/fwupd": {
       "stars": 4268,
       "language": "C",
       "license": "LGPL-2.1",
       "archived": false,
-      "pushedAt": "2026-12-17T15:59:42Z",
-      "verifiedAt": "2026-12-17T16:05:12.399Z"
+      "pushedAt": "2026-12-18T02:58:15Z",
+      "verifiedAt": "2026-12-18T05:01:21.637Z"
     },
     "https://github.com/systemd/systemd": {
       "stars": 17132,
       "language": "C",
       "license": "GPL-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:58:00Z",
-      "verifiedAt": "2026-12-17T16:05:12.406Z"
+      "pushedAt": "2026-12-18T03:52:52Z",
+      "verifiedAt": "2026-12-18T05:01:21.608Z"
     },
     "https://github.com/CISOfy/lynis": {
-      "stars": 16946,
+      "stars": 16950,
       "language": "Shell",
       "license": "GPL-3.0",
       "archived": false,
       "pushedAt": "2026-11-20T23:35:47Z",
-      "verifiedAt": "2026-12-17T16:05:12.471Z"
+      "verifiedAt": "2026-12-18T05:01:21.668Z"
     },
     "https://github.com/nodejs/node": {
-      "stars": 122553,
+      "stars": 122575,
       "language": "JavaScript",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T14:06:59Z",
-      "verifiedAt": "2026-12-17T16:05:12.507Z"
+      "pushedAt": "2026-12-18T04:36:11Z",
+      "verifiedAt": "2026-12-18T05:01:21.792Z"
     },
     "https://github.com/tpm2-software/tpm2-tools": {
       "stars": 891,
@@ -23967,31 +24171,31 @@
       "license": null,
       "archived": false,
       "pushedAt": "2026-12-01T15:36:47Z",
-      "verifiedAt": "2026-12-17T16:05:12.514Z"
+      "verifiedAt": "2026-12-18T05:01:21.713Z"
     },
     "https://github.com/openjdk/jdk": {
       "stars": 23632,
       "language": "Java",
       "license": "GPL-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:54:12Z",
-      "verifiedAt": "2026-12-17T16:05:12.538Z"
+      "pushedAt": "2026-12-18T04:58:08Z",
+      "verifiedAt": "2026-12-18T05:01:21.721Z"
     },
     "https://github.com/coredns/coredns": {
-      "stars": 14526,
+      "stars": 14527,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T07:21:40Z",
-      "verifiedAt": "2026-12-17T16:05:12.611Z"
+      "pushedAt": "2026-12-18T02:10:07Z",
+      "verifiedAt": "2026-12-18T05:01:22.345Z"
     },
     "https://github.com/AdguardTeam/AdGuardHome": {
-      "stars": 39363,
+      "stars": 39367,
       "language": "TypeScript",
       "license": "GPL-3.0",
       "archived": false,
       "pushedAt": "2026-12-17T15:04:34Z",
-      "verifiedAt": "2026-12-17T16:05:12.662Z"
+      "verifiedAt": "2026-12-18T05:01:22.706Z"
     },
     "https://github.com/nttgin/BGPalerter": {
       "stars": 1044,
@@ -23999,7 +24203,7 @@
       "license": "BSD-3-Clause",
       "archived": false,
       "pushedAt": "2026-12-14T20:31:44Z",
-      "verifiedAt": "2026-12-17T16:05:12.726Z"
+      "verifiedAt": "2026-12-18T05:01:22.458Z"
     },
     "https://github.com/NLnetLabs/routinator": {
       "stars": 592,
@@ -24007,15 +24211,15 @@
       "license": "BSD-3-Clause",
       "archived": false,
       "pushedAt": "2026-12-10T15:58:18Z",
-      "verifiedAt": "2026-12-17T16:05:12.813Z"
+      "verifiedAt": "2026-12-18T05:01:22.548Z"
     },
     "https://github.com/rustls/rustls": {
-      "stars": 7945,
+      "stars": 7946,
       "language": "Rust",
       "license": "NOASSERTION",
       "archived": false,
       "pushedAt": "2026-12-15T13:05:32Z",
-      "verifiedAt": "2026-12-17T16:05:12.835Z"
+      "verifiedAt": "2026-12-18T05:01:22.484Z"
     },
     "https://github.com/cloudflare/quiche": {
       "stars": 12931,
@@ -24023,15 +24227,15 @@
       "license": "BSD-2-Clause",
       "archived": false,
       "pushedAt": "2026-12-14T11:36:24Z",
-      "verifiedAt": "2026-12-17T16:05:12.867Z"
+      "verifiedAt": "2026-12-18T05:01:22.452Z"
     },
     "https://github.com/quic-go/quic-go": {
       "stars": 11887,
       "language": "Go",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-16T01:21:22Z",
-      "verifiedAt": "2026-12-17T16:05:12.881Z"
+      "pushedAt": "2026-12-18T00:58:47Z",
+      "verifiedAt": "2026-12-18T05:01:22.602Z"
     },
     "https://github.com/drwetter/testssl.sh": {
       "stars": 1,
@@ -24039,119 +24243,119 @@
       "license": "GPL-2.0",
       "archived": false,
       "pushedAt": "2026-11-27T12:01:59Z",
-      "verifiedAt": "2026-12-17T16:05:12.896Z"
+      "verifiedAt": "2026-12-18T05:01:22.486Z"
     },
     "https://github.com/envoyproxy/envoy": {
-      "stars": 29396,
+      "stars": 29399,
       "language": "C++",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T16:01:07Z",
-      "verifiedAt": "2026-12-17T16:05:12.952Z"
+      "pushedAt": "2026-12-18T02:03:33Z",
+      "verifiedAt": "2026-12-18T05:01:22.718Z"
     },
     "https://github.com/Kong/kong": {
-      "stars": 44502,
+      "stars": 44504,
       "language": "Lua",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-15T15:04:06Z",
-      "verifiedAt": "2026-12-17T16:05:13.054Z"
+      "verifiedAt": "2026-12-18T05:01:22.808Z"
     },
     "https://github.com/caddyserver/caddy": {
-      "stars": 80198,
+      "stars": 80200,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-02T16:22:22Z",
-      "verifiedAt": "2026-12-17T16:05:13.055Z"
+      "verifiedAt": "2026-12-18T05:01:22.829Z"
     },
     "https://github.com/apache/apisix": {
-      "stars": 17443,
+      "stars": 17445,
       "language": "Lua",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T10:09:44Z",
-      "verifiedAt": "2026-12-17T16:05:13.176Z"
+      "pushedAt": "2026-12-17T16:43:15Z",
+      "verifiedAt": "2026-12-18T05:01:22.834Z"
     },
     "https://github.com/coreruleset/coreruleset": {
-      "stars": 3413,
+      "stars": 3414,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T16:03:31Z",
-      "verifiedAt": "2026-12-17T16:05:13.182Z"
+      "pushedAt": "2026-12-18T04:03:53Z",
+      "verifiedAt": "2026-12-18T05:01:22.830Z"
     },
     "https://github.com/corazawaf/coraza": {
-      "stars": 4120,
+      "stars": 4121,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T01:47:08Z",
-      "verifiedAt": "2026-12-17T16:05:13.188Z"
+      "pushedAt": "2026-12-18T02:43:46Z",
+      "verifiedAt": "2026-12-18T05:01:22.915Z"
     },
     "https://github.com/linkerd/linkerd2": {
       "stars": 11567,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:48:19Z",
-      "verifiedAt": "2026-12-17T16:05:13.262Z"
+      "pushedAt": "2026-12-18T03:32:12Z",
+      "verifiedAt": "2026-12-18T05:01:23.074Z"
     },
     "https://github.com/istio/istio": {
       "stars": 38601,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T14:54:31Z",
-      "verifiedAt": "2026-12-17T16:05:13.268Z"
+      "pushedAt": "2026-12-18T02:28:57Z",
+      "verifiedAt": "2026-12-18T05:01:23.042Z"
     },
     "https://github.com/pomerium/pomerium": {
       "stars": 5144,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T05:08:00Z",
-      "verifiedAt": "2026-12-17T16:05:13.279Z"
+      "pushedAt": "2026-12-18T03:34:41Z",
+      "verifiedAt": "2026-12-18T05:01:23.079Z"
     },
     "https://github.com/openziti/ziti": {
-      "stars": 4553,
+      "stars": 4554,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:24:42Z",
-      "verifiedAt": "2026-12-17T16:05:13.420Z"
+      "pushedAt": "2026-12-18T01:43:52Z",
+      "verifiedAt": "2026-12-18T05:01:23.167Z"
     },
     "https://github.com/gravitational/teleport": {
-      "stars": 21208,
+      "stars": 21210,
       "language": "Go",
       "license": "AGPL-3.0",
       "archived": false,
       "pushedAt": "2026-12-11T06:48:06Z",
-      "verifiedAt": "2026-12-17T16:05:13.455Z"
+      "verifiedAt": "2026-12-18T05:01:23.200Z"
     },
     "https://github.com/netbirdio/netbird": {
-      "stars": 31861,
+      "stars": 31880,
       "language": "Go",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T16:04:39Z",
-      "verifiedAt": "2026-12-17T16:05:13.513Z"
+      "pushedAt": "2026-12-17T18:10:08Z",
+      "verifiedAt": "2026-12-18T05:01:23.253Z"
     },
     "https://github.com/tailscale/tailscale": {
-      "stars": 41004,
+      "stars": 41040,
       "language": "Go",
       "license": "BSD-3-Clause",
       "archived": false,
-      "pushedAt": "2026-12-17T15:02:37Z",
-      "verifiedAt": "2026-12-17T16:05:13.537Z"
+      "pushedAt": "2026-12-18T01:58:57Z",
+      "verifiedAt": "2026-12-18T05:01:23.167Z"
     },
     "https://github.com/cloudflare/cloudflared": {
-      "stars": 17035,
+      "stars": 17037,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T10:54:29Z",
-      "verifiedAt": "2026-12-17T16:05:13.537Z"
+      "pushedAt": "2026-12-17T17:19:54Z",
+      "verifiedAt": "2026-12-18T05:01:23.164Z"
     },
     "https://github.com/varnishcache/varnish-cache": {
       "stars": 4033,
@@ -24159,7 +24363,7 @@
       "license": "NOASSERTION",
       "archived": true,
       "pushedAt": "2026-02-16T01:29:54Z",
-      "verifiedAt": "2026-12-17T16:05:13.554Z"
+      "verifiedAt": "2026-12-18T05:01:23.414Z"
     },
     "https://github.com/stripe/smokescreen": {
       "stars": 1446,
@@ -24167,7 +24371,7 @@
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-16T18:30:11Z",
-      "verifiedAt": "2026-12-17T16:05:13.643Z"
+      "verifiedAt": "2026-12-18T05:01:23.452Z"
     },
     "https://github.com/xdp-project/xdp-tools": {
       "stars": 918,
@@ -24175,7 +24379,7 @@
       "license": "NOASSERTION",
       "archived": false,
       "pushedAt": "2026-11-28T21:07:33Z",
-      "verifiedAt": "2026-12-17T16:05:13.673Z"
+      "verifiedAt": "2026-12-18T05:01:23.366Z"
     },
     "https://github.com/projectdiscovery/interactsh": {
       "stars": 4703,
@@ -24183,7 +24387,7 @@
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-17T15:30:18Z",
-      "verifiedAt": "2026-12-17T16:05:13.774Z"
+      "verifiedAt": "2026-12-18T05:01:23.483Z"
     },
     "https://github.com/websockets/ws": {
       "stars": 22857,
@@ -24191,31 +24395,31 @@
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-16T10:41:04Z",
-      "verifiedAt": "2026-12-17T16:05:13.828Z"
+      "verifiedAt": "2026-12-18T05:01:23.516Z"
     },
     "https://github.com/centrifugal/centrifugo": {
-      "stars": 11108,
+      "stars": 11112,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-15T21:14:59Z",
-      "verifiedAt": "2026-12-17T16:05:13.858Z"
+      "verifiedAt": "2026-12-18T05:01:23.538Z"
     },
     "https://github.com/cilium/cilium": {
-      "stars": 26027,
+      "stars": 26029,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:32:39Z",
-      "verifiedAt": "2026-12-17T16:05:13.867Z"
+      "pushedAt": "2026-12-18T01:15:22Z",
+      "verifiedAt": "2026-12-18T05:01:23.529Z"
     },
     "https://github.com/ory/hydra": {
-      "stars": 17728,
+      "stars": 17729,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-07-29T09:30:11Z",
-      "verifiedAt": "2026-12-17T16:05:13.872Z"
+      "verifiedAt": "2026-12-18T05:01:24.104Z"
     },
     "https://github.com/cilium/hubble": {
       "stars": 4414,
@@ -24223,23 +24427,23 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-15T11:46:52Z",
-      "verifiedAt": "2026-12-17T16:05:13.898Z"
+      "verifiedAt": "2026-12-18T05:01:23.691Z"
     },
     "https://github.com/keycloak/keycloak": {
-      "stars": 38420,
+      "stars": 38430,
       "language": "Java",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T14:45:01Z",
-      "verifiedAt": "2026-12-17T16:05:13.992Z"
+      "pushedAt": "2026-12-18T04:37:22Z",
+      "verifiedAt": "2026-12-18T05:01:24.176Z"
     },
     "https://github.com/dexidp/dex": {
-      "stars": 11321,
+      "stars": 11320,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T04:02:52Z",
-      "verifiedAt": "2026-12-17T16:05:14.157Z"
+      "verifiedAt": "2026-12-18T05:01:24.256Z"
     },
     "https://github.com/node-saml/node-saml": {
       "stars": 135,
@@ -24247,31 +24451,31 @@
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-05T22:42:58Z",
-      "verifiedAt": "2026-12-17T16:05:14.161Z"
+      "verifiedAt": "2026-12-18T05:01:24.301Z"
     },
     "https://github.com/panva/jose": {
-      "stars": 7924,
+      "stars": 7925,
       "language": "TypeScript",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-12T08:11:34Z",
-      "verifiedAt": "2026-12-17T16:05:14.165Z"
+      "verifiedAt": "2026-12-18T05:01:24.407Z"
     },
     "https://github.com/panva/node-openid-client": {
-      "stars": 2457,
+      "stars": 2458,
       "language": "TypeScript",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-07T09:43:47Z",
-      "verifiedAt": "2026-12-17T16:05:14.167Z"
+      "verifiedAt": "2026-12-18T05:01:24.362Z"
     },
     "https://github.com/MasterKale/SimpleWebAuthn": {
-      "stars": 2419,
+      "stars": 2420,
       "language": "TypeScript",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-16T00:24:17Z",
-      "verifiedAt": "2026-12-17T16:05:14.180Z"
+      "verifiedAt": "2026-12-18T05:01:24.442Z"
     },
     "https://github.com/crewjam/saml": {
       "stars": 1119,
@@ -24279,7 +24483,7 @@
       "license": "BSD-2-Clause",
       "archived": false,
       "pushedAt": "2026-12-14T10:51:40Z",
-      "verifiedAt": "2026-12-17T16:05:14.183Z"
+      "verifiedAt": "2026-12-18T05:01:24.369Z"
     },
     "https://github.com/ticarpi/jwt_tool": {
       "stars": 6850,
@@ -24287,47 +24491,47 @@
       "license": "GPL-3.0",
       "archived": false,
       "pushedAt": "2025-05-01T11:57:50Z",
-      "verifiedAt": "2026-12-17T16:05:14.191Z"
+      "verifiedAt": "2026-12-18T05:01:24.427Z"
     },
     "https://github.com/go-webauthn/webauthn": {
-      "stars": 1377,
+      "stars": 1378,
       "language": "Go",
       "license": "BSD-3-Clause",
       "archived": false,
       "pushedAt": "2026-12-14T19:13:55Z",
-      "verifiedAt": "2026-12-17T16:05:14.372Z"
+      "verifiedAt": "2026-12-18T05:01:24.541Z"
     },
     "https://github.com/cert-manager/cert-manager": {
-      "stars": 14216,
+      "stars": 14215,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:54:05Z",
-      "verifiedAt": "2026-12-17T16:05:14.481Z"
+      "pushedAt": "2026-12-18T04:00:08Z",
+      "verifiedAt": "2026-12-18T05:01:24.605Z"
     },
     "https://github.com/RhinoSecurityLabs/pacu": {
-      "stars": 5427,
+      "stars": 5428,
       "language": "Python",
       "license": "BSD-3-Clause",
       "archived": false,
       "pushedAt": "2026-11-19T17:32:36Z",
-      "verifiedAt": "2026-12-17T16:05:14.503Z"
+      "verifiedAt": "2026-12-18T05:01:24.766Z"
     },
     "https://github.com/smallstep/certificates": {
-      "stars": 9155,
+      "stars": 9159,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T14:33:54Z",
-      "verifiedAt": "2026-12-17T16:05:14.513Z"
+      "verifiedAt": "2026-12-18T05:01:24.664Z"
     },
     "https://github.com/spiffe/spire": {
-      "stars": 2672,
+      "stars": 2673,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T07:39:44Z",
-      "verifiedAt": "2026-12-17T16:05:14.528Z"
+      "pushedAt": "2026-12-17T21:08:49Z",
+      "verifiedAt": "2026-12-18T05:01:24.767Z"
     },
     "https://github.com/spiffe/spiffe": {
       "stars": 1933,
@@ -24335,15 +24539,15 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-07T21:52:40Z",
-      "verifiedAt": "2026-12-17T16:05:14.530Z"
+      "verifiedAt": "2026-12-18T05:01:24.713Z"
     },
     "https://github.com/openfga/openfga": {
       "stars": 6290,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T09:33:09Z",
-      "verifiedAt": "2026-12-17T16:05:14.544Z"
+      "pushedAt": "2026-12-17T20:19:24Z",
+      "verifiedAt": "2026-12-18T05:01:24.824Z"
     },
     "https://github.com/common-fate/common-fate": {
       "stars": 236,
@@ -24351,15 +24555,15 @@
       "license": "AGPL-3.0",
       "archived": true,
       "pushedAt": "2024-02-20T21:31:29Z",
-      "verifiedAt": "2026-12-17T16:05:14.725Z"
+      "verifiedAt": "2026-12-18T05:01:25.021Z"
     },
     "https://github.com/letsencrypt/boulder": {
       "stars": 5809,
       "language": "Go",
       "license": "MPL-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T01:03:01Z",
-      "verifiedAt": "2026-12-17T16:05:14.731Z"
+      "pushedAt": "2026-12-18T00:51:55Z",
+      "verifiedAt": "2026-12-18T05:01:24.834Z"
     },
     "https://github.com/ly4k/Certipy": {
       "stars": 3768,
@@ -24367,15 +24571,15 @@
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-07-30T00:26:45Z",
-      "verifiedAt": "2026-12-17T16:05:14.765Z"
+      "verifiedAt": "2026-12-18T05:01:24.874Z"
     },
     "https://github.com/open-quantum-safe/liboqs": {
       "stars": 3260,
       "language": "C",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T14:52:35Z",
-      "verifiedAt": "2026-12-17T16:05:14.865Z"
+      "pushedAt": "2026-12-17T20:42:42Z",
+      "verifiedAt": "2026-12-18T05:01:25.144Z"
     },
     "https://github.com/PQClean/PQClean": {
       "stars": 953,
@@ -24383,31 +24587,31 @@
       "license": null,
       "archived": true,
       "pushedAt": "2026-08-04T06:48:53Z",
-      "verifiedAt": "2026-12-17T16:05:14.868Z"
+      "verifiedAt": "2026-12-18T05:01:25.126Z"
     },
     "https://github.com/risc0/risc0": {
-      "stars": 2228,
+      "stars": 2229,
       "language": "C++",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-15T23:10:15Z",
-      "verifiedAt": "2026-12-17T16:05:14.873Z"
+      "verifiedAt": "2026-12-18T05:01:25.142Z"
     },
     "https://github.com/trufflesecurity/trufflehog": {
-      "stars": 30158,
+      "stars": 30171,
       "language": "Go",
       "license": "AGPL-3.0",
       "archived": false,
       "pushedAt": "2026-12-17T15:52:11Z",
-      "verifiedAt": "2026-12-17T16:05:14.877Z"
+      "verifiedAt": "2026-12-18T05:01:25.072Z"
     },
     "https://github.com/openbao/openbao": {
-      "stars": 9701,
+      "stars": 9715,
       "language": "Go",
       "license": "MPL-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T14:31:40Z",
-      "verifiedAt": "2026-12-17T16:05:14.948Z"
+      "pushedAt": "2026-12-17T21:34:29Z",
+      "verifiedAt": "2026-12-18T05:01:25.002Z"
     },
     "https://github.com/iden3/circom": {
       "stars": 1709,
@@ -24415,31 +24619,31 @@
       "license": "GPL-3.0",
       "archived": false,
       "pushedAt": "2026-12-16T19:29:11Z",
-      "verifiedAt": "2026-12-17T16:05:15.018Z"
+      "verifiedAt": "2026-12-18T05:01:25.178Z"
     },
     "https://github.com/SpecterOps/BloodHound": {
-      "stars": 3681,
+      "stars": 3682,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:55:30Z",
-      "verifiedAt": "2026-12-17T16:05:15.055Z"
+      "pushedAt": "2026-12-18T04:04:48Z",
+      "verifiedAt": "2026-12-18T05:01:25.191Z"
     },
     "https://github.com/cisagov/ScubaGear": {
-      "stars": 2865,
+      "stars": 2867,
       "language": "PowerShell",
       "license": "CC0-1.0",
       "archived": false,
-      "pushedAt": "2026-12-17T14:23:52Z",
-      "verifiedAt": "2026-12-17T16:05:15.131Z"
+      "pushedAt": "2026-12-18T01:52:11Z",
+      "verifiedAt": "2026-12-18T05:01:25.357Z"
     },
     "https://github.com/postgres/postgres": {
-      "stars": 23221,
+      "stars": 23223,
       "language": "C",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T14:58:58Z",
-      "verifiedAt": "2026-12-17T16:05:15.183Z"
+      "pushedAt": "2026-12-18T01:27:28Z",
+      "verifiedAt": "2026-12-18T05:01:25.739Z"
     },
     "https://github.com/OWASP/www-project-non-human-identities-top-10": {
       "stars": 65,
@@ -24447,135 +24651,135 @@
       "license": "NOASSERTION",
       "archived": false,
       "pushedAt": "2026-07-27T00:46:04Z",
-      "verifiedAt": "2026-12-17T16:05:15.237Z"
+      "verifiedAt": "2026-12-18T05:01:25.338Z"
     },
     "https://github.com/gitleaks/gitleaks": {
-      "stars": 31902,
+      "stars": 31916,
       "language": "Go",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-09T04:11:55Z",
-      "verifiedAt": "2026-12-17T16:05:15.241Z"
+      "verifiedAt": "2026-12-18T05:01:25.405Z"
     },
     "https://github.com/mongodb/mongo": {
-      "stars": 28749,
+      "stars": 28750,
       "language": "C++",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T16:04:23Z",
-      "verifiedAt": "2026-12-17T16:05:15.273Z"
+      "pushedAt": "2026-12-18T04:28:06Z",
+      "verifiedAt": "2026-12-18T05:01:25.858Z"
     },
     "https://github.com/sqlmapproject/sqlmap": {
-      "stars": 39263,
+      "stars": 39272,
       "language": "Python",
       "license": "NOASSERTION",
       "archived": false,
       "pushedAt": "2026-12-17T13:25:58Z",
-      "verifiedAt": "2026-12-17T16:05:15.288Z"
+      "verifiedAt": "2026-12-18T05:01:25.778Z"
     },
     "https://github.com/colinhacks/zod": {
-      "stars": 44578,
+      "stars": 44586,
       "language": "TypeScript",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-15T01:04:30Z",
-      "verifiedAt": "2026-12-17T16:05:15.342Z"
+      "verifiedAt": "2026-12-18T05:01:25.756Z"
     },
     "https://github.com/qdrant/qdrant": {
-      "stars": 36071,
+      "stars": 36076,
       "language": "Rust",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:57:35Z",
-      "verifiedAt": "2026-12-17T16:05:15.400Z"
+      "pushedAt": "2026-12-18T04:59:41Z",
+      "verifiedAt": "2026-12-18T05:01:25.933Z"
     },
     "https://github.com/pgvector/pgvector": {
-      "stars": 24051,
+      "stars": 24054,
       "language": "C",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-16T06:34:17Z",
-      "verifiedAt": "2026-12-17T16:05:15.432Z"
+      "pushedAt": "2026-12-18T03:08:33Z",
+      "verifiedAt": "2026-12-18T05:01:26.046Z"
     },
     "https://github.com/minio/minio": {
-      "stars": 61214,
+      "stars": 61215,
       "language": "Go",
       "license": "AGPL-3.0",
       "archived": true,
       "pushedAt": "2026-04-24T17:54:39Z",
-      "verifiedAt": "2026-12-17T16:05:15.467Z"
+      "verifiedAt": "2026-12-18T05:01:26.019Z"
     },
     "https://github.com/apache/kafka": {
-      "stars": 34495,
+      "stars": 34501,
       "language": "Java",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:59:37Z",
-      "verifiedAt": "2026-12-17T16:05:15.592Z"
+      "pushedAt": "2026-12-18T04:39:09Z",
+      "verifiedAt": "2026-12-18T05:01:26.097Z"
     },
     "https://github.com/nats-io/nats-server": {
-      "stars": 21375,
+      "stars": 21377,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:49:56Z",
-      "verifiedAt": "2026-12-17T16:05:15.593Z"
+      "pushedAt": "2026-12-17T20:14:24Z",
+      "verifiedAt": "2026-12-18T05:01:26.104Z"
     },
     "https://github.com/prowler-cloud/prowler": {
-      "stars": 15473,
+      "stars": 15476,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T14:32:50Z",
-      "verifiedAt": "2026-12-17T16:05:15.594Z"
+      "verifiedAt": "2026-12-18T05:01:26.085Z"
     },
     "https://github.com/valkey-io/valkey": {
-      "stars": 28075,
+      "stars": 28078,
       "language": "C",
       "license": "BSD-3-Clause",
       "archived": false,
-      "pushedAt": "2026-12-17T13:53:09Z",
-      "verifiedAt": "2026-12-17T16:05:15.640Z"
+      "pushedAt": "2026-12-18T02:13:59Z",
+      "verifiedAt": "2026-12-18T05:01:26.111Z"
     },
     "https://github.com/redis/redis": {
-      "stars": 78021,
+      "stars": 78039,
       "language": "C",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T11:22:48Z",
-      "verifiedAt": "2026-12-17T16:05:15.727Z"
+      "pushedAt": "2026-12-18T02:04:11Z",
+      "verifiedAt": "2026-12-18T05:01:26.245Z"
     },
     "https://github.com/apache/iceberg": {
-      "stars": 9507,
+      "stars": 9510,
       "language": "Java",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:24:20Z",
-      "verifiedAt": "2026-12-17T16:05:15.730Z"
+      "pushedAt": "2026-12-18T00:43:18Z",
+      "verifiedAt": "2026-12-18T05:01:26.283Z"
     },
     "https://github.com/duckdb/duckdb": {
-      "stars": 44060,
+      "stars": 44083,
       "language": "C++",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T15:53:15Z",
-      "verifiedAt": "2026-12-17T16:05:15.809Z"
+      "pushedAt": "2026-12-17T23:59:23Z",
+      "verifiedAt": "2026-12-18T05:01:26.379Z"
     },
     "https://github.com/open-metadata/OpenMetadata": {
-      "stars": 16084,
+      "stars": 16099,
       "language": "Java",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:56:36Z",
-      "verifiedAt": "2026-12-17T16:05:15.928Z"
+      "pushedAt": "2026-12-18T05:00:24Z",
+      "verifiedAt": "2026-12-18T05:01:26.409Z"
     },
     "https://github.com/aws/aws-encryption-sdk-javascript": {
       "stars": 260,
       "language": "TypeScript",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-16T17:39:14Z",
-      "verifiedAt": "2026-12-17T16:05:15.928Z"
+      "pushedAt": "2026-12-18T00:48:03Z",
+      "verifiedAt": "2026-12-18T05:01:26.480Z"
     },
     "https://github.com/tink-crypto/tink": {
       "stars": 13524,
@@ -24583,191 +24787,191 @@
       "license": "Apache-2.0",
       "archived": true,
       "pushedAt": "2024-04-17T11:08:35Z",
-      "verifiedAt": "2026-12-17T16:05:15.936Z"
+      "verifiedAt": "2026-12-18T05:01:26.464Z"
     },
     "https://github.com/pinojs/pino": {
-      "stars": 18340,
+      "stars": 18342,
       "language": "JavaScript",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-11-27T13:03:50Z",
-      "verifiedAt": "2026-12-17T16:05:16.001Z"
+      "verifiedAt": "2026-12-18T05:01:26.493Z"
     },
     "https://github.com/restic/restic": {
-      "stars": 37936,
+      "stars": 37947,
       "language": "Go",
       "license": "BSD-2-Clause",
       "archived": false,
       "pushedAt": "2026-12-08T18:33:35Z",
-      "verifiedAt": "2026-12-17T16:05:16.100Z"
+      "verifiedAt": "2026-12-18T05:01:26.564Z"
     },
     "https://github.com/microsoft/presidio": {
-      "stars": 12374,
+      "stars": 12382,
       "language": "Python",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-17T06:59:39Z",
-      "verifiedAt": "2026-12-17T16:05:16.130Z"
+      "verifiedAt": "2026-12-18T05:01:26.615Z"
     },
     "https://github.com/debezium/debezium": {
-      "stars": 13442,
+      "stars": 13443,
       "language": "Java",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T13:42:02Z",
-      "verifiedAt": "2026-12-17T16:05:16.159Z"
+      "pushedAt": "2026-12-18T04:47:08Z",
+      "verifiedAt": "2026-12-18T05:01:26.704Z"
     },
     "https://github.com/vmware-tanzu/velero": {
       "stars": 10414,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T03:28:57Z",
-      "verifiedAt": "2026-12-17T16:05:16.267Z"
+      "pushedAt": "2026-12-18T03:15:46Z",
+      "verifiedAt": "2026-12-18T05:01:26.852Z"
     },
     "https://github.com/cartography-cncf/cartography": {
-      "stars": 4240,
+      "stars": 4242,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T07:18:00Z",
-      "verifiedAt": "2026-12-17T16:05:16.299Z"
+      "pushedAt": "2026-12-18T01:33:54Z",
+      "verifiedAt": "2026-12-18T05:01:26.814Z"
     },
     "https://github.com/sqlite/sqlite": {
-      "stars": 11373,
+      "stars": 11378,
       "language": "C",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T15:42:20Z",
-      "verifiedAt": "2026-12-17T16:05:16.315Z"
+      "pushedAt": "2026-12-18T04:18:17Z",
+      "verifiedAt": "2026-12-18T05:01:26.745Z"
     },
     "https://github.com/neo4j/neo4j": {
-      "stars": 17560,
+      "stars": 17563,
       "language": "Java",
       "license": "GPL-3.0",
       "archived": false,
       "pushedAt": "2026-12-10T11:50:24Z",
-      "verifiedAt": "2026-12-17T16:05:16.329Z"
+      "verifiedAt": "2026-12-18T05:01:26.783Z"
     },
     "https://github.com/sqlcipher/sqlcipher": {
-      "stars": 7361,
+      "stars": 7362,
       "language": "C",
       "license": "BSD-3-Clause",
       "archived": false,
       "pushedAt": "2026-12-15T14:07:51Z",
-      "verifiedAt": "2026-12-17T16:05:16.385Z"
+      "verifiedAt": "2026-12-18T05:01:26.909Z"
     },
     "https://github.com/datahub-project/datahub": {
-      "stars": 13133,
+      "stars": 13135,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T16:00:39Z",
-      "verifiedAt": "2026-12-17T16:05:16.484Z"
+      "pushedAt": "2026-12-17T22:54:46Z",
+      "verifiedAt": "2026-12-18T05:01:27.064Z"
     },
     "https://github.com/OpenLineage/OpenLineage": {
-      "stars": 2828,
+      "stars": 2827,
       "language": "Java",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T13:29:04Z",
-      "verifiedAt": "2026-12-17T16:05:16.498Z"
+      "pushedAt": "2026-12-17T22:45:09Z",
+      "verifiedAt": "2026-12-18T05:01:27.001Z"
     },
     "https://github.com/dbt-labs/dbt-core": {
-      "stars": 14303,
+      "stars": 14310,
       "language": "Rust",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T11:58:02Z",
-      "verifiedAt": "2026-12-17T16:05:16.556Z"
+      "pushedAt": "2026-12-18T04:09:45Z",
+      "verifiedAt": "2026-12-18T05:01:26.917Z"
     },
     "https://github.com/kubernetes/kubernetes": {
-      "stars": 127762,
+      "stars": 127773,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:26:04Z",
-      "verifiedAt": "2026-12-17T16:05:16.630Z"
+      "pushedAt": "2026-12-18T00:17:44Z",
+      "verifiedAt": "2026-12-18T05:01:27.459Z"
     },
     "https://github.com/opentofu/opentofu": {
-      "stars": 31259,
+      "stars": 31262,
       "language": "Go",
       "license": "MPL-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T13:18:14Z",
-      "verifiedAt": "2026-12-17T16:05:16.651Z"
+      "pushedAt": "2026-12-18T00:40:24Z",
+      "verifiedAt": "2026-12-18T05:01:27.528Z"
     },
     "https://github.com/aquasecurity/kube-bench": {
-      "stars": 8308,
+      "stars": 8309,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-14T19:31:31Z",
-      "verifiedAt": "2026-12-17T16:05:16.681Z"
+      "verifiedAt": "2026-12-18T05:01:27.515Z"
     },
     "https://github.com/bridgecrewio/checkov": {
-      "stars": 9232,
+      "stars": 9233,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-14T20:52:42Z",
-      "verifiedAt": "2026-12-17T16:05:16.694Z"
+      "pushedAt": "2026-12-17T20:29:54Z",
+      "verifiedAt": "2026-12-18T05:01:27.756Z"
     },
     "https://github.com/argoproj/argo-cd": {
-      "stars": 24833,
+      "stars": 24838,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:06:24Z",
-      "verifiedAt": "2026-12-17T16:05:16.760Z"
+      "pushedAt": "2026-12-18T03:21:04Z",
+      "verifiedAt": "2026-12-18T05:01:27.717Z"
     },
     "https://github.com/fluxcd/flux2": {
-      "stars": 8809,
+      "stars": 8810,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-13T02:29:38Z",
-      "verifiedAt": "2026-12-17T16:05:16.836Z"
+      "verifiedAt": "2026-12-18T05:01:27.680Z"
     },
     "https://github.com/step-security/harden-runner": {
-      "stars": 1323,
+      "stars": 1324,
       "language": "TypeScript",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-16T17:17:21Z",
-      "verifiedAt": "2026-12-17T16:05:16.900Z"
+      "pushedAt": "2026-12-18T01:48:24Z",
+      "verifiedAt": "2026-12-18T05:01:27.812Z"
     },
     "https://github.com/anchore/syft": {
-      "stars": 10081,
+      "stars": 10084,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-16T19:32:39Z",
-      "verifiedAt": "2026-12-17T16:05:17.007Z"
+      "pushedAt": "2026-12-18T02:20:40Z",
+      "verifiedAt": "2026-12-18T05:01:27.837Z"
     },
     "https://github.com/DependencyTrack/dependency-track": {
-      "stars": 4630,
+      "stars": 4632,
       "language": "Java",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T10:46:55Z",
-      "verifiedAt": "2026-12-17T16:05:17.026Z"
+      "verifiedAt": "2026-12-18T05:01:27.877Z"
     },
     "https://github.com/slsa-framework/slsa": {
-      "stars": 1982,
+      "stars": 1983,
       "language": "HTML",
       "license": "NOASSERTION",
       "archived": false,
       "pushedAt": "2026-12-07T17:25:38Z",
-      "verifiedAt": "2026-12-17T16:05:17.037Z"
+      "verifiedAt": "2026-12-18T05:01:27.994Z"
     },
     "https://github.com/woodruffw/zizmor": {
-      "stars": 7339,
+      "stars": 7342,
       "language": "Rust",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T03:13:02Z",
-      "verifiedAt": "2026-12-17T16:05:17.038Z"
+      "pushedAt": "2026-12-17T23:22:13Z",
+      "verifiedAt": "2026-12-18T05:01:27.954Z"
     },
     "https://github.com/slsa-framework/slsa-github-generator": {
       "stars": 608,
@@ -24775,15 +24979,15 @@
       "license": "Apache-2.0",
       "archived": true,
       "pushedAt": "2026-12-02T19:17:50Z",
-      "verifiedAt": "2026-12-17T16:05:17.054Z"
+      "verifiedAt": "2026-12-18T05:01:28.044Z"
     },
     "https://github.com/sigstore/cosign": {
-      "stars": 6535,
+      "stars": 6542,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:33:18Z",
-      "verifiedAt": "2026-12-17T16:05:17.151Z"
+      "pushedAt": "2026-12-17T20:58:39Z",
+      "verifiedAt": "2026-12-18T05:01:28.024Z"
     },
     "https://github.com/sigstore/rekor": {
       "stars": 1251,
@@ -24791,39 +24995,39 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T18:13:46Z",
-      "verifiedAt": "2026-12-17T16:05:17.189Z"
+      "verifiedAt": "2026-12-18T05:01:28.126Z"
     },
     "https://github.com/goharbor/harbor": {
-      "stars": 30214,
+      "stars": 30221,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T11:13:11Z",
-      "verifiedAt": "2026-12-17T16:05:17.224Z"
+      "pushedAt": "2026-12-18T04:58:56Z",
+      "verifiedAt": "2026-12-18T05:01:28.163Z"
     },
     "https://github.com/aquasecurity/trivy": {
-      "stars": 40717,
+      "stars": 40875,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T14:50:08Z",
-      "verifiedAt": "2026-12-17T16:05:17.394Z"
+      "verifiedAt": "2026-12-18T05:01:28.129Z"
     },
     "https://github.com/kyverno/kyverno": {
-      "stars": 8459,
+      "stars": 8460,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T13:04:05Z",
-      "verifiedAt": "2026-12-17T16:05:17.397Z"
+      "pushedAt": "2026-12-18T04:55:40Z",
+      "verifiedAt": "2026-12-18T05:01:28.325Z"
     },
     "https://github.com/open-policy-agent/opa": {
-      "stars": 12599,
+      "stars": 12600,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T14:04:22Z",
-      "verifiedAt": "2026-12-17T16:05:17.414Z"
+      "pushedAt": "2026-12-18T03:37:34Z",
+      "verifiedAt": "2026-12-18T05:01:28.312Z"
     },
     "https://github.com/turbot/steampipe": {
       "stars": 8042,
@@ -24831,7 +25035,7 @@
       "license": "AGPL-3.0",
       "archived": false,
       "pushedAt": "2026-12-12T02:23:46Z",
-      "verifiedAt": "2026-12-17T16:05:17.456Z"
+      "verifiedAt": "2026-12-18T05:01:28.236Z"
     },
     "https://github.com/DataDog/guarddog": {
       "stars": 1284,
@@ -24839,55 +25043,55 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-04T16:54:32Z",
-      "verifiedAt": "2026-12-17T16:05:17.514Z"
+      "verifiedAt": "2026-12-18T05:01:28.421Z"
     },
     "https://github.com/backstage/backstage": {
-      "stars": 35074,
+      "stars": 35080,
       "language": "TypeScript",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:57:03Z",
-      "verifiedAt": "2026-12-17T16:05:17.554Z"
+      "pushedAt": "2026-12-17T23:42:12Z",
+      "verifiedAt": "2026-12-18T05:01:28.537Z"
     },
     "https://github.com/ossf/scorecard": {
-      "stars": 5937,
+      "stars": 5939,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-11T08:24:07Z",
-      "verifiedAt": "2026-12-17T16:05:17.558Z"
+      "verifiedAt": "2026-12-18T05:01:28.485Z"
     },
     "https://github.com/cedar-policy/cedar": {
-      "stars": 1963,
+      "stars": 1964,
       "language": "Rust",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T20:06:42Z",
-      "verifiedAt": "2026-12-17T16:05:17.592Z"
+      "verifiedAt": "2026-12-18T05:01:28.528Z"
     },
     "https://github.com/Javis603/token-monitor": {
-      "stars": 4512,
+      "stars": 4592,
       "language": "JavaScript",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T15:57:57Z",
-      "verifiedAt": "2026-12-17T16:05:17.655Z"
+      "pushedAt": "2026-12-18T03:51:58Z",
+      "verifiedAt": "2026-12-18T05:01:28.619Z"
     },
     "https://github.com/crossplane/crossplane": {
-      "stars": 12328,
+      "stars": 12329,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T08:20:46Z",
-      "verifiedAt": "2026-12-17T16:05:17.757Z"
+      "pushedAt": "2026-12-18T03:08:39Z",
+      "verifiedAt": "2026-12-18T05:01:28.534Z"
     },
     "https://github.com/opencost/opencost": {
       "stars": 6857,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-16T20:46:55Z",
-      "verifiedAt": "2026-12-17T16:05:17.783Z"
+      "pushedAt": "2026-12-17T23:36:24Z",
+      "verifiedAt": "2026-12-18T05:01:28.589Z"
     },
     "https://github.com/awslabs/landing-zone-accelerator-on-aws": {
       "stars": 842,
@@ -24895,143 +25099,143 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T22:57:33Z",
-      "verifiedAt": "2026-12-17T16:05:17.895Z"
+      "verifiedAt": "2026-12-18T05:01:28.832Z"
     },
     "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications": {
-      "stars": 1547,
+      "stars": 1548,
       "language": "Python",
       "license": "NOASSERTION",
       "archived": false,
       "pushedAt": "2026-08-05T19:19:48Z",
-      "verifiedAt": "2026-12-17T16:05:17.897Z"
+      "verifiedAt": "2026-12-18T05:01:29.176Z"
     },
     "https://github.com/GoogleCloudPlatform/cloud-foundation-fabric": {
       "stars": 2168,
       "language": "HCL",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:57:47Z",
-      "verifiedAt": "2026-12-17T16:05:17.921Z"
+      "pushedAt": "2026-12-17T16:14:19Z",
+      "verifiedAt": "2026-12-18T05:01:28.779Z"
     },
     "https://github.com/siderolabs/talos": {
-      "stars": 11709,
+      "stars": 11714,
       "language": "Go",
       "license": "MPL-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T12:30:17Z",
-      "verifiedAt": "2026-12-17T16:05:17.930Z"
+      "pushedAt": "2026-12-17T16:55:31Z",
+      "verifiedAt": "2026-12-18T05:01:28.828Z"
     },
     "https://github.com/huggingface/transformers": {
-      "stars": 169953,
+      "stars": 169986,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:56:56Z",
-      "verifiedAt": "2026-12-17T16:05:17.950Z"
+      "pushedAt": "2026-12-18T01:46:20Z",
+      "verifiedAt": "2026-12-18T05:01:29.202Z"
     },
     "https://github.com/bottlerocket-os/bottlerocket": {
-      "stars": 9719,
+      "stars": 9720,
       "language": "Rust",
       "license": "NOASSERTION",
       "archived": false,
       "pushedAt": "2026-12-16T21:54:32Z",
-      "verifiedAt": "2026-12-17T16:05:18.074Z"
+      "verifiedAt": "2026-12-18T05:01:28.886Z"
     },
     "https://github.com/run-llama/llama_index": {
-      "stars": 53278,
+      "stars": 53289,
       "language": "Python",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-16T23:25:26Z",
-      "verifiedAt": "2026-12-17T16:05:18.092Z"
+      "pushedAt": "2026-12-17T19:18:34Z",
+      "verifiedAt": "2026-12-18T05:01:29.200Z"
     },
     "https://github.com/langchain-ai/langchain": {
-      "stars": 150907,
+      "stars": 150927,
       "language": "Python",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T09:18:36Z",
-      "verifiedAt": "2026-12-17T16:05:18.110Z"
+      "pushedAt": "2026-12-17T23:52:07Z",
+      "verifiedAt": "2026-12-18T05:01:29.292Z"
     },
     "https://github.com/KKKKhazix/agent-autoloop": {
-      "stars": 7496,
+      "stars": 7503,
       "language": "TypeScript",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T02:07:32Z",
-      "verifiedAt": "2026-12-17T16:05:18.172Z"
+      "pushedAt": "2026-12-18T01:53:31Z",
+      "verifiedAt": "2026-12-18T05:01:29.495Z"
     },
     "https://github.com/modelcontextprotocol/servers": {
-      "stars": 92966,
+      "stars": 92978,
       "language": "TypeScript",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-13T09:08:17Z",
-      "verifiedAt": "2026-12-17T16:05:18.270Z"
+      "pushedAt": "2026-12-18T04:17:37Z",
+      "verifiedAt": "2026-12-18T05:01:29.488Z"
     },
     "https://github.com/e2b-dev/e2b": {
-      "stars": 15277,
+      "stars": 15283,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-16T15:21:53Z",
-      "verifiedAt": "2026-12-17T16:05:18.275Z"
+      "pushedAt": "2026-12-17T20:48:54Z",
+      "verifiedAt": "2026-12-18T05:01:29.518Z"
     },
     "https://github.com/promptfoo/promptfoo": {
-      "stars": 28547,
+      "stars": 28572,
       "language": "TypeScript",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T09:48:45Z",
-      "verifiedAt": "2026-12-17T16:05:18.307Z"
+      "pushedAt": "2026-12-18T03:44:05Z",
+      "verifiedAt": "2026-12-18T05:01:29.549Z"
     },
     "https://github.com/NVIDIA/garak": {
-      "stars": 10477,
+      "stars": 10484,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-16T23:17:10Z",
-      "verifiedAt": "2026-12-17T16:05:18.437Z"
+      "pushedAt": "2026-12-17T23:44:45Z",
+      "verifiedAt": "2026-12-18T05:01:29.592Z"
     },
     "https://github.com/modelcontextprotocol/specification": {
-      "stars": 9948,
+      "stars": 9958,
       "language": "TypeScript",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T05:32:31Z",
-      "verifiedAt": "2026-12-17T16:05:18.479Z"
+      "pushedAt": "2026-12-18T03:49:38Z",
+      "verifiedAt": "2026-12-18T05:01:29.527Z"
     },
     "https://github.com/BerriAI/litellm": {
-      "stars": 65216,
+      "stars": 65245,
       "language": "Python",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T15:50:31Z",
-      "verifiedAt": "2026-12-17T16:05:18.488Z"
+      "pushedAt": "2026-12-18T05:01:16Z",
+      "verifiedAt": "2026-12-18T05:01:29.657Z"
     },
     "https://github.com/huggingface/peft": {
-      "stars": 22030,
+      "stars": 22031,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T11:32:28Z",
-      "verifiedAt": "2026-12-17T16:05:18.603Z"
+      "verifiedAt": "2026-12-18T05:01:29.883Z"
     },
     "https://github.com/unslothai/unsloth": {
-      "stars": 84443,
+      "stars": 84517,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T16:02:34Z",
-      "verifiedAt": "2026-12-17T16:05:18.679Z"
+      "pushedAt": "2026-12-18T05:00:11Z",
+      "verifiedAt": "2026-12-18T05:01:29.805Z"
     },
     "https://github.com/NVIDIA/NeMo-Guardrails": {
-      "stars": 7711,
+      "stars": 7717,
       "language": "Python",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-16T21:31:32Z",
-      "verifiedAt": "2026-12-17T16:05:18.696Z"
+      "pushedAt": "2026-12-17T21:42:52Z",
+      "verifiedAt": "2026-12-18T05:01:29.818Z"
     },
     "https://github.com/UKPLab/sentence-transformers": {
       "stars": 19398,
@@ -25039,7 +25243,7 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T12:56:25Z",
-      "verifiedAt": "2026-12-17T16:05:18.779Z"
+      "verifiedAt": "2026-12-18T05:01:30.030Z"
     },
     "https://github.com/Azure/PyRIT": {
       "stars": 131,
@@ -25047,7 +25251,7 @@
       "license": "MIT",
       "archived": true,
       "pushedAt": "2026-03-25T01:18:52Z",
-      "verifiedAt": "2026-12-17T16:05:18.805Z"
+      "verifiedAt": "2026-12-18T05:01:29.952Z"
     },
     "https://github.com/protectai/modelscan": {
       "stars": 817,
@@ -25055,95 +25259,95 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-09-28T23:10:13Z",
-      "verifiedAt": "2026-12-17T16:05:18.844Z"
+      "verifiedAt": "2026-12-18T05:01:29.970Z"
     },
     "https://github.com/jxmorris12/vec2text": {
-      "stars": 1156,
+      "stars": 1157,
       "language": "Python",
       "license": "NOASSERTION",
       "archived": false,
       "pushedAt": "2025-12-27T17:22:44Z",
-      "verifiedAt": "2026-12-17T16:05:18.862Z"
+      "verifiedAt": "2026-12-18T05:01:30.064Z"
     },
     "https://github.com/open-webui/open-webui": {
-      "stars": 161342,
+      "stars": 161388,
       "language": "Svelte",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T11:07:04Z",
-      "verifiedAt": "2026-12-17T16:05:18.953Z"
+      "pushedAt": "2026-12-18T01:23:38Z",
+      "verifiedAt": "2026-12-18T05:01:30.153Z"
     },
     "https://github.com/a2aproject/A2A": {
-      "stars": 26987,
+      "stars": 26992,
       "language": "Shell",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T11:10:35Z",
-      "verifiedAt": "2026-12-17T16:05:19.022Z"
+      "verifiedAt": "2026-12-18T05:01:30.182Z"
     },
     "https://github.com/huggingface/safetensors": {
-      "stars": 4084,
+      "stars": 4085,
       "language": "Rust",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:28:53Z",
-      "verifiedAt": "2026-12-17T16:05:19.024Z"
+      "pushedAt": "2026-12-18T01:16:38Z",
+      "verifiedAt": "2026-12-18T05:01:30.094Z"
     },
     "https://github.com/microsoft/autogen": {
-      "stars": 62002,
+      "stars": 62007,
       "language": "Python",
       "license": "CC-BY-4.0",
       "archived": true,
       "pushedAt": "2026-11-12T10:19:36Z",
-      "verifiedAt": "2026-12-17T16:05:19.076Z"
+      "verifiedAt": "2026-12-18T05:01:30.207Z"
     },
     "https://github.com/mem0ai/mem0": {
-      "stars": 70630,
+      "stars": 70655,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T11:30:24Z",
-      "verifiedAt": "2026-12-17T16:05:19.095Z"
+      "verifiedAt": "2026-12-18T05:01:30.292Z"
     },
     "https://github.com/letta-ai/letta": {
-      "stars": 25756,
+      "stars": 25761,
       "language": null,
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-10-18T22:28:04Z",
-      "verifiedAt": "2026-12-17T16:05:19.150Z"
+      "verifiedAt": "2026-12-18T05:01:30.256Z"
     },
     "https://github.com/anthropics/claude-code": {
-      "stars": 159509,
+      "stars": 159543,
       "language": "TypeScript",
       "license": null,
       "archived": false,
-      "pushedAt": "2026-12-17T05:54:42Z",
-      "verifiedAt": "2026-12-17T16:05:19.201Z"
+      "pushedAt": "2026-12-17T23:45:01Z",
+      "verifiedAt": "2026-12-18T05:01:30.387Z"
     },
     "https://github.com/openai/codex": {
-      "stars": 138917,
+      "stars": 138973,
       "language": "Rust",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:53:04Z",
-      "verifiedAt": "2026-12-17T16:05:19.230Z"
+      "pushedAt": "2026-12-18T04:29:34Z",
+      "verifiedAt": "2026-12-18T05:01:30.379Z"
     },
     "https://github.com/contentauth/c2pa-rs": {
       "stars": 468,
       "language": "Rust",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T15:22:38Z",
-      "verifiedAt": "2026-12-17T16:05:19.265Z"
+      "pushedAt": "2026-12-17T23:44:59Z",
+      "verifiedAt": "2026-12-18T05:01:30.415Z"
     },
     "https://github.com/OAI/OpenAPI-Specification": {
-      "stars": 31359,
+      "stars": 31358,
       "language": "Markdown",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-10T17:33:54Z",
-      "verifiedAt": "2026-12-17T16:05:19.360Z"
+      "verifiedAt": "2026-12-18T05:01:30.879Z"
     },
     "https://github.com/graphql/graphql-js": {
       "stars": 20361,
@@ -25151,23 +25355,23 @@
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-14T03:00:20Z",
-      "verifiedAt": "2026-12-17T16:05:19.404Z"
+      "verifiedAt": "2026-12-18T05:01:30.847Z"
     },
     "https://github.com/contentauth/c2pa-js": {
       "stars": 48,
       "language": "TypeScript",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T14:22:40Z",
-      "verifiedAt": "2026-12-17T16:05:19.407Z"
+      "pushedAt": "2026-12-17T18:16:45Z",
+      "verifiedAt": "2026-12-18T05:01:30.470Z"
     },
     "https://github.com/schemathesis/schemathesis": {
-      "stars": 3906,
+      "stars": 3908,
       "language": "Python",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T10:58:47Z",
-      "verifiedAt": "2026-12-17T16:05:19.467Z"
+      "pushedAt": "2026-12-18T04:23:02Z",
+      "verifiedAt": "2026-12-18T05:01:30.884Z"
     },
     "https://github.com/dolevf/graphql-cop": {
       "stars": 704,
@@ -25175,31 +25379,31 @@
       "license": "MIT",
       "archived": false,
       "pushedAt": "2025-11-20T03:59:59Z",
-      "verifiedAt": "2026-12-17T16:05:19.506Z"
+      "verifiedAt": "2026-12-18T05:01:30.889Z"
     },
     "https://github.com/cure53/DOMPurify": {
-      "stars": 17592,
+      "stars": 17593,
       "language": "JavaScript",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-12T10:00:17Z",
-      "verifiedAt": "2026-12-17T16:05:19.529Z"
+      "pushedAt": "2026-12-17T16:27:22Z",
+      "verifiedAt": "2026-12-18T05:01:31.059Z"
     },
     "https://github.com/grpc/grpc": {
-      "stars": 45506,
+      "stars": 45505,
       "language": "C++",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T14:16:56Z",
-      "verifiedAt": "2026-12-17T16:05:19.533Z"
+      "pushedAt": "2026-12-18T04:46:33Z",
+      "verifiedAt": "2026-12-18T05:01:31.085Z"
     },
     "https://github.com/fullstorydev/grpcurl": {
-      "stars": 12909,
+      "stars": 12910,
       "language": "Go",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T13:48:33Z",
-      "verifiedAt": "2026-12-17T16:05:19.575Z"
+      "pushedAt": "2026-12-17T23:08:42Z",
+      "verifiedAt": "2026-12-18T05:01:31.112Z"
     },
     "https://github.com/helmetjs/helmet": {
       "stars": 10751,
@@ -25207,31 +25411,31 @@
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-14T22:37:01Z",
-      "verifiedAt": "2026-12-17T16:05:19.681Z"
+      "verifiedAt": "2026-12-18T05:01:31.136Z"
     },
     "https://github.com/open-telemetry/opentelemetry-collector": {
-      "stars": 7883,
+      "stars": 7885,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:42:06Z",
-      "verifiedAt": "2026-12-17T16:05:19.716Z"
+      "pushedAt": "2026-12-18T04:24:48Z",
+      "verifiedAt": "2026-12-18T05:01:31.243Z"
     },
     "https://github.com/SigmaHQ/sigma": {
-      "stars": 11731,
+      "stars": 11736,
       "language": "Python",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T15:35:41Z",
-      "verifiedAt": "2026-12-17T16:05:19.757Z"
+      "pushedAt": "2026-12-18T01:21:08Z",
+      "verifiedAt": "2026-12-18T05:01:30.530Z"
     },
     "https://github.com/vectordotdev/vector": {
-      "stars": 23127,
+      "stars": 23129,
       "language": "Rust",
       "license": "MPL-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:56:30Z",
-      "verifiedAt": "2026-12-17T16:05:19.764Z"
+      "pushedAt": "2026-12-18T03:36:03Z",
+      "verifiedAt": "2026-12-18T05:01:31.268Z"
     },
     "https://github.com/ocsf/ocsf-schema": {
       "stars": 926,
@@ -25239,47 +25443,47 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T17:26:59Z",
-      "verifiedAt": "2026-12-17T16:05:19.831Z"
+      "verifiedAt": "2026-12-18T05:01:31.247Z"
     },
     "https://github.com/osquery/osquery": {
-      "stars": 23882,
+      "stars": 23885,
       "language": "C++",
       "license": "NOASSERTION",
       "archived": false,
       "pushedAt": "2026-12-17T08:44:40Z",
-      "verifiedAt": "2026-12-17T16:05:19.855Z"
+      "verifiedAt": "2026-12-18T05:01:31.255Z"
     },
     "https://github.com/Velocidex/velociraptor": {
-      "stars": 4624,
+      "stars": 4625,
       "language": "Go",
       "license": "NOASSERTION",
       "archived": false,
-      "pushedAt": "2026-12-17T15:57:54Z",
-      "verifiedAt": "2026-12-17T16:05:19.926Z"
+      "pushedAt": "2026-12-18T01:06:37Z",
+      "verifiedAt": "2026-12-18T05:01:31.397Z"
     },
     "https://github.com/semgrep/semgrep": {
-      "stars": 18373,
+      "stars": 18381,
       "language": "C",
       "license": "LGPL-2.1",
       "archived": false,
-      "pushedAt": "2026-12-17T00:47:50Z",
-      "verifiedAt": "2026-12-17T16:05:19.958Z"
+      "pushedAt": "2026-12-18T00:01:38Z",
+      "verifiedAt": "2026-12-18T05:01:31.400Z"
     },
     "https://github.com/projectdiscovery/nuclei": {
-      "stars": 33850,
+      "stars": 33864,
       "language": "Go",
       "license": "MIT",
       "archived": false,
-      "pushedAt": "2026-12-17T15:54:18Z",
-      "verifiedAt": "2026-12-17T16:05:20.017Z"
+      "pushedAt": "2026-12-18T01:37:46Z",
+      "verifiedAt": "2026-12-18T05:01:31.515Z"
     },
     "https://github.com/zaproxy/zaproxy": {
-      "stars": 16503,
+      "stars": 16511,
       "language": "Java",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T07:33:05Z",
-      "verifiedAt": "2026-12-17T16:05:20.032Z"
+      "verifiedAt": "2026-12-18T05:01:31.521Z"
     },
     "https://github.com/OWASP/threat-dragon": {
       "stars": 1729,
@@ -25287,39 +25491,39 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T12:35:27Z",
-      "verifiedAt": "2026-12-17T16:05:20.111Z"
+      "verifiedAt": "2026-12-18T05:01:31.548Z"
     },
     "https://github.com/Nextron-Labs/LASR": {
-      "stars": 70,
+      "stars": 74,
       "language": "Python",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-17T08:56:27Z",
-      "verifiedAt": "2026-12-17T16:05:20.175Z"
+      "verifiedAt": "2026-12-18T05:01:31.620Z"
     },
     "https://github.com/redcanaryco/atomic-red-team": {
-      "stars": 13019,
+      "stars": 13022,
       "language": "C",
       "license": "MIT",
       "archived": false,
       "pushedAt": "2026-12-14T11:16:25Z",
-      "verifiedAt": "2026-12-17T16:05:20.187Z"
+      "verifiedAt": "2026-12-18T05:01:31.570Z"
     },
     "https://github.com/OWASP/CheatSheetSeries": {
-      "stars": 34515,
+      "stars": 34520,
       "language": "JavaScript",
       "license": "CC-BY-SA-4.0",
       "archived": false,
       "pushedAt": "2026-12-17T14:45:12Z",
-      "verifiedAt": "2026-12-17T16:05:20.222Z"
+      "verifiedAt": "2026-12-18T05:01:31.743Z"
     },
     "https://github.com/OWASP/ASVS": {
-      "stars": 3907,
+      "stars": 3910,
       "language": "HTML",
       "license": "CC-BY-SA-4.0",
       "archived": false,
       "pushedAt": "2026-12-08T10:49:39Z",
-      "verifiedAt": "2026-12-17T16:05:20.248Z"
+      "verifiedAt": "2026-12-18T05:01:31.748Z"
     },
     "https://github.com/DataDog/stratus-red-team": {
       "stars": 2477,
@@ -25327,15 +25531,15 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-14T16:47:24Z",
-      "verifiedAt": "2026-12-17T16:05:20.260Z"
+      "verifiedAt": "2026-12-18T05:01:31.647Z"
     },
     "https://github.com/anchore/grype": {
-      "stars": 13481,
+      "stars": 13486,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-17T13:48:58Z",
-      "verifiedAt": "2026-12-17T16:05:20.319Z"
+      "verifiedAt": "2026-12-18T05:01:31.807Z"
     },
     "https://github.com/openvex/vexctl": {
       "stars": 222,
@@ -25343,7 +25547,7 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-16T20:32:14Z",
-      "verifiedAt": "2026-12-17T16:05:20.381Z"
+      "verifiedAt": "2026-12-18T05:01:31.826Z"
     },
     "https://github.com/TheHive-Project/TheHive": {
       "stars": 3952,
@@ -25351,23 +25555,23 @@
       "license": "AGPL-3.0",
       "archived": true,
       "pushedAt": "2025-07-25T13:57:27Z",
-      "verifiedAt": "2026-12-17T16:05:20.397Z"
+      "verifiedAt": "2026-12-18T05:01:30.583Z"
     },
     "https://github.com/google/timesketch": {
-      "stars": 3484,
+      "stars": 3486,
       "language": "Python",
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-11-26T10:19:55Z",
-      "verifiedAt": "2026-12-17T16:05:20.555Z"
+      "verifiedAt": "2026-12-18T05:01:31.878Z"
     },
     "https://github.com/chaos-mesh/chaos-mesh": {
       "stars": 8019,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T15:49:44Z",
-      "verifiedAt": "2026-12-17T16:05:20.564Z"
+      "pushedAt": "2026-12-18T04:29:24Z",
+      "verifiedAt": "2026-12-18T05:01:31.959Z"
     },
     "https://github.com/litmuschaos/litmus": {
       "stars": 5761,
@@ -25375,15 +25579,15 @@
       "license": "Apache-2.0",
       "archived": false,
       "pushedAt": "2026-12-12T20:12:45Z",
-      "verifiedAt": "2026-12-17T16:05:20.564Z"
+      "verifiedAt": "2026-12-18T05:01:32.012Z"
     },
     "https://github.com/google/osv-scanner": {
-      "stars": 11809,
+      "stars": 11817,
       "language": "Go",
       "license": "Apache-2.0",
       "archived": false,
-      "pushedAt": "2026-12-17T02:43:54Z",
-      "verifiedAt": "2026-12-17T16:05:20.576Z"
+      "pushedAt": "2026-12-17T22:51:25Z",
+      "verifiedAt": "2026-12-18T05:01:29.165Z"
     },
     "https://github.com/owaspsamm/core": {
       "stars": 117,
@@ -25391,7 +25595,455 @@
       "license": "CC-BY-SA-4.0",
       "archived": false,
       "pushedAt": "2026-10-13T05:34:32Z",
-      "verifiedAt": "2026-12-17T16:05:20.595Z"
+      "verifiedAt": "2026-12-18T05:01:32.006Z"
+    },
+    "https://github.com/containers/bubblewrap": {
+      "stars": 9932,
+      "language": "C",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-11-25T09:11:36Z",
+      "verifiedAt": "2026-12-18T05:01:21.701Z"
+    },
+    "https://github.com/landlock-lsm/linux": {
+      "stars": 48,
+      "language": "C",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-10-01T19:20:02Z",
+      "verifiedAt": "2026-12-18T05:01:21.787Z"
+    },
+    "https://github.com/slimm609/checksec": {
+      "stars": 2421,
+      "language": "Go",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-10-28T11:13:46Z",
+      "verifiedAt": "2026-12-18T05:01:21.952Z"
+    },
+    "https://github.com/ray-project/ray": {
+      "stars": 44557,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T04:50:20Z",
+      "verifiedAt": "2026-12-18T05:01:22.032Z"
+    },
+    "https://github.com/unikraft/unikraft": {
+      "stars": 3970,
+      "language": "C",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-12-15T13:21:05Z",
+      "verifiedAt": "2026-12-18T05:01:22.116Z"
+    },
+    "https://github.com/mirage/mirage": {
+      "stars": 3053,
+      "language": "OCaml",
+      "license": "ISC",
+      "archived": false,
+      "pushedAt": "2026-12-02T18:58:05Z",
+      "verifiedAt": "2026-12-18T05:01:22.085Z"
+    },
+    "https://github.com/ossf/wg-best-practices-os-developers": {
+      "stars": 1100,
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-12T08:19:56Z",
+      "verifiedAt": "2026-12-18T05:01:22.139Z"
+    },
+    "https://github.com/NVIDIA/gpu-operator": {
+      "stars": 3015,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T00:45:29Z",
+      "verifiedAt": "2026-12-18T05:01:22.111Z"
+    },
+    "https://github.com/NVIDIA/nvtrust": {
+      "stars": 325,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-11-16T18:07:06Z",
+      "verifiedAt": "2026-12-18T05:01:22.103Z"
+    },
+    "https://github.com/ray-project/kuberay": {
+      "stars": 2796,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T00:34:02Z",
+      "verifiedAt": "2026-12-18T05:01:22.295Z"
+    },
+    "https://github.com/envoyproxy/gateway": {
+      "stars": 3221,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T04:29:10Z",
+      "verifiedAt": "2026-12-18T05:01:23.784Z"
+    },
+    "https://github.com/kubernetes-sigs/gateway-api": {
+      "stars": 3092,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T04:23:38Z",
+      "verifiedAt": "2026-12-18T05:01:23.800Z"
+    },
+    "https://github.com/pion/webrtc": {
+      "stars": 16970,
+      "language": "Go",
+      "license": "MIT",
+      "archived": false,
+      "pushedAt": "2026-12-18T04:06:03Z",
+      "verifiedAt": "2026-12-18T05:01:23.789Z"
+    },
+    "https://github.com/livekit/livekit": {
+      "stars": 22735,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-17T18:39:29Z",
+      "verifiedAt": "2026-12-18T05:01:23.822Z"
+    },
+    "https://github.com/chromium/chromium": {
+      "stars": 25600,
+      "language": null,
+      "license": "BSD-3-Clause",
+      "archived": false,
+      "pushedAt": "2026-12-18T05:00:33Z",
+      "verifiedAt": "2026-12-18T05:01:23.894Z"
+    },
+    "https://github.com/haproxy/haproxy": {
+      "stars": 7066,
+      "language": "C",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-12-17T20:00:56Z",
+      "verifiedAt": "2026-12-18T05:01:24.055Z"
+    },
+    "https://github.com/kasmtech/workspaces-images": {
+      "stars": 1246,
+      "language": "Shell",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-12-04T22:35:28Z",
+      "verifiedAt": "2026-12-18T05:01:23.884Z"
+    },
+    "https://github.com/PortSwigger/http-request-smuggler": {
+      "stars": 1258,
+      "language": "Java",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-08-13T10:42:16Z",
+      "verifiedAt": "2026-12-18T05:01:23.926Z"
+    },
+    "https://github.com/projectdiscovery/subfinder": {
+      "stars": 15012,
+      "language": "Go",
+      "license": "MIT",
+      "archived": false,
+      "pushedAt": "2026-12-17T20:09:38Z",
+      "verifiedAt": "2026-12-18T05:01:24.178Z"
+    },
+    "https://github.com/projectdiscovery/httpx": {
+      "stars": 10759,
+      "language": "Go",
+      "license": "MIT",
+      "archived": false,
+      "pushedAt": "2026-12-18T01:34:54Z",
+      "verifiedAt": "2026-12-18T05:01:24.147Z"
+    },
+    "https://github.com/joyce0225/entra-id-oauth-phishing-kql": {
+      "stars": 0,
+      "language": "HTML",
+      "license": null,
+      "archived": false,
+      "pushedAt": "2026-12-12T05:30:38Z",
+      "verifiedAt": "2026-12-18T05:01:25.394Z"
+    },
+    "https://github.com/panva/oauth4webapi": {
+      "stars": 813,
+      "language": "TypeScript",
+      "license": "MIT",
+      "archived": false,
+      "pushedAt": "2026-12-10T22:30:08Z",
+      "verifiedAt": "2026-12-18T05:01:25.450Z"
+    },
+    "https://github.com/fortra/impacket": {
+      "stars": 16392,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-12-16T12:29:48Z",
+      "verifiedAt": "2026-12-18T05:01:25.493Z"
+    },
+    "https://github.com/external-secrets/external-secrets": {
+      "stars": 7012,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-17T16:21:01Z",
+      "verifiedAt": "2026-12-18T05:01:25.549Z"
+    },
+    "https://github.com/openssh/openssh-portable": {
+      "stars": 4249,
+      "language": "C",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-12-18T03:42:03Z",
+      "verifiedAt": "2026-12-18T05:01:25.710Z"
+    },
+    "https://github.com/Yubico/yubikey-manager": {
+      "stars": 1244,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-09T14:22:30Z",
+      "verifiedAt": "2026-12-18T05:01:25.708Z"
+    },
+    "https://github.com/vletoux/pingcastle": {
+      "stars": 3026,
+      "language": "C#",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-12-15T15:52:11Z",
+      "verifiedAt": "2026-12-18T05:01:25.763Z"
+    },
+    "https://github.com/apache/arrow": {
+      "stars": 17448,
+      "language": "C++",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T01:25:12Z",
+      "verifiedAt": "2026-12-18T05:01:27.148Z"
+    },
+    "https://github.com/ClickHouse/ClickHouse": {
+      "stars": 51586,
+      "language": "C++",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T04:59:27Z",
+      "verifiedAt": "2026-12-18T05:01:27.076Z"
+    },
+    "https://github.com/apache/arrow-rs": {
+      "stars": 3694,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-17T17:23:27Z",
+      "verifiedAt": "2026-12-18T05:01:27.178Z"
+    },
+    "https://github.com/supabase/postgres": {
+      "stars": 1812,
+      "language": "Nix",
+      "license": "PostgreSQL",
+      "archived": false,
+      "pushedAt": "2026-12-17T21:56:34Z",
+      "verifiedAt": "2026-12-18T05:01:27.347Z"
+    },
+    "https://github.com/google/differential-privacy": {
+      "stars": 3388,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T04:07:48Z",
+      "verifiedAt": "2026-12-18T05:01:27.347Z"
+    },
+    "https://github.com/aws-samples/aws-saas-factory-ref-solution-serverless-saas": {
+      "stars": 521,
+      "language": "TypeScript",
+      "license": "MIT-0",
+      "archived": false,
+      "pushedAt": "2026-09-08T21:55:08Z",
+      "verifiedAt": "2026-12-18T05:01:27.430Z"
+    },
+    "https://github.com/hyperdxio/hyperdx": {
+      "stars": 10130,
+      "language": "TypeScript",
+      "license": "MIT",
+      "archived": false,
+      "pushedAt": "2026-12-18T03:36:43Z",
+      "verifiedAt": "2026-12-18T05:01:27.377Z"
+    },
+    "https://github.com/pytorch/opacus": {
+      "stars": 1977,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-09-24T18:49:30Z",
+      "verifiedAt": "2026-12-18T05:01:27.606Z"
+    },
+    "https://github.com/bazelbuild/bazel": {
+      "stars": 26213,
+      "language": "Java",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T03:51:35Z",
+      "verifiedAt": "2026-12-18T05:01:28.865Z"
+    },
+    "https://github.com/NixOS/nix": {
+      "stars": 18193,
+      "language": "C++",
+      "license": "LGPL-2.1",
+      "archived": false,
+      "pushedAt": "2026-12-17T19:42:41Z",
+      "verifiedAt": "2026-12-18T05:01:28.927Z"
+    },
+    "https://github.com/hadolint/hadolint": {
+      "stars": 12581,
+      "language": "Haskell",
+      "license": "GPL-3.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T00:14:47Z",
+      "verifiedAt": "2026-12-18T05:01:28.912Z"
+    },
+    "https://github.com/moby/buildkit": {
+      "stars": 10493,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-17T08:30:43Z",
+      "verifiedAt": "2026-12-18T05:01:28.881Z"
+    },
+    "https://github.com/runatlantis/atlantis": {
+      "stars": 9403,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-17T20:45:26Z",
+      "verifiedAt": "2026-12-18T05:01:29.166Z"
+    },
+    "https://github.com/salesforce/cloudsplaining": {
+      "stars": 2268,
+      "language": "JavaScript",
+      "license": "BSD-3-Clause",
+      "archived": false,
+      "pushedAt": "2026-12-16T08:39:09Z",
+      "verifiedAt": "2026-12-18T05:01:29.239Z"
+    },
+    "https://github.com/mlc-ai/xgrammar": {
+      "stars": 2059,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-17T18:12:29Z",
+      "verifiedAt": "2026-12-18T05:01:30.541Z"
+    },
+    "https://github.com/dottxt-ai/outlines": {
+      "stars": 16057,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-01T20:01:07Z",
+      "verifiedAt": "2026-12-18T05:01:30.519Z"
+    },
+    "https://github.com/microsoft/playwright": {
+      "stars": 102790,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-18T01:58:39Z",
+      "verifiedAt": "2026-12-18T05:01:30.729Z"
+    },
+    "https://github.com/ml-explore/mlx": {
+      "stars": 29534,
+      "language": "C++",
+      "license": "MIT",
+      "archived": false,
+      "pushedAt": "2026-12-18T04:17:17Z",
+      "verifiedAt": "2026-12-18T05:01:30.833Z"
+    },
+    "https://github.com/google-deepmind/synthid-text": {
+      "stars": 1279,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-12T02:36:39Z",
+      "verifiedAt": "2026-12-18T05:01:30.775Z"
+    },
+    "https://github.com/ggml-org/llama.cpp": {
+      "stars": 139651,
+      "language": "C++",
+      "license": "MIT",
+      "archived": false,
+      "pushedAt": "2026-12-18T03:28:38Z",
+      "verifiedAt": "2026-12-18T05:01:30.758Z"
+    },
+    "https://github.com/thinkst/opencanary": {
+      "stars": 3215,
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "archived": false,
+      "pushedAt": "2026-12-11T12:38:42Z",
+      "verifiedAt": "2026-12-18T05:01:32.044Z"
+    },
+    "https://github.com/thinkst/canarytokens": {
+      "stars": 2344,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-12-08T14:20:44Z",
+      "verifiedAt": "2026-12-18T05:01:32.050Z"
+    },
+    "https://github.com/MISP/MISP": {
+      "stars": 6793,
+      "language": "PHP",
+      "license": "AGPL-3.0",
+      "archived": false,
+      "pushedAt": "2026-12-17T16:20:04Z",
+      "verifiedAt": "2026-12-18T05:01:32.175Z"
+    },
+    "https://github.com/OpenCTI-Platform/opencti": {
+      "stars": 10641,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-12-18T03:16:05Z",
+      "verifiedAt": "2026-12-18T05:01:32.169Z"
+    },
+    "https://github.com/akto-api-security/akto": {
+      "stars": 1561,
+      "language": "Java",
+      "license": "MIT",
+      "archived": false,
+      "pushedAt": "2026-12-18T04:56:17Z",
+      "verifiedAt": "2026-12-18T05:01:32.198Z"
+    },
+    "https://github.com/openclarity/apiclarity": {
+      "stars": 573,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "archived": true,
+      "pushedAt": "2024-10-08T13:34:15Z",
+      "verifiedAt": "2026-12-18T05:01:32.278Z"
+    },
+    "https://github.com/securitytxt/security-txt": {
+      "stars": 1892,
+      "language": "HTML",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-11-09T18:00:23Z",
+      "verifiedAt": "2026-12-18T05:01:32.377Z"
+    },
+    "https://github.com/mitre/caldera": {
+      "stars": 7645,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-13T01:54:48Z",
+      "verifiedAt": "2026-12-18T05:01:32.603Z"
+    },
+    "https://github.com/disclose/disclose": {
+      "stars": 1090,
+      "language": "Python",
+      "license": "CC0-1.0",
+      "archived": false,
+      "pushedAt": "2026-11-09T02:52:32Z",
+      "verifiedAt": "2026-12-18T05:01:32.548Z"
     }
   },
   "news": [
@@ -25505,6 +26157,52 @@
       "publishedAt": "2026-11-03T02:24:31.000Z",
       "points": 0,
       "summary": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and co",
+      "linkedTerms": []
+    },
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "Booking.com warns of third-party breach exposing ID verification data",
+      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-17T20:19:23.000Z",
+      "points": 0,
+      "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data. [...]",
+      "linkedTerms": []
+    },
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "Redis suffers security breach exposing customer database backups",
+      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-17T19:24:00.000Z",
+      "points": 0,
+      "summary": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure. [...]",
+      "linkedTerms": [
+        "in-memory-cache-redis"
+      ]
+    },
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "Germany sends Android device alerts to Keenadu malware victims",
+      "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-17T17:32:37.000Z",
+      "points": 0,
+      "summary": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices. [...]",
+      "linkedTerms": []
+    },
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "PHP fixes two critical RCE flaws in Apache mod_php",
+      "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-17T16:38:25.000Z",
+      "points": 0,
+      "summary": "The PHP development team has released security updates for multiple vulnerabilities, including two critical flaws that could allow unauthenticated attackers to remotely execute code on Apache web servers. [...]",
       "linkedTerms": []
     },
     {
@@ -25633,54 +26331,32 @@
       "linkedTerms": []
     },
     {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-      "source": "BleepingComputer",
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "source": "The Hacker News",
       "category": "security",
-      "publishedAt": "2026-12-16T20:42:34.000Z",
+      "publishedAt": "2026-12-17T19:48:21.000Z",
       "points": 0,
-      "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. [...]",
-      "linkedTerms": []
-    },
-    {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "category": "security",
-      "publishedAt": "2026-12-16T19:04:36.000Z",
-      "points": 0,
-      "summary": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices. [...]",
-      "linkedTerms": []
-    },
-    {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
-      "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
-      "source": "BleepingComputer",
-      "category": "security",
-      "publishedAt": "2026-12-16T18:15:05.000Z",
-      "points": 0,
-      "summary": "A critical pre-authentication remote code execution (RCE) vulnerability hidden for 24 years in Oracle Database's default configuration could allow attackers to execute commands with system privileges. [...]",
-      "linkedTerms": []
-    },
-    {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives",
-      "url": "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/",
-      "source": "BleepingComputer",
-      "category": "security",
-      "publishedAt": "2026-12-16T16:46:07.000Z",
-      "points": 0,
-      "summary": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation. [...]",
+      "summary": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went",
       "linkedTerms": [
-        "firmware-uefi-tpm"
+        "jvm-v8-runtime"
       ]
     },
     {
       "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "PHP Patches Five Critical Flaws, Including Two Decades-Old Apache Command Execution Bugs",
+      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T18:55:47.000Z",
+      "points": 0,
+      "summary": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the te",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
       "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
       "source": "The Hacker News",
       "category": "security",
@@ -25735,7 +26411,8 @@
       "points": 0,
       "summary": "Cybersecurity researchers have disclosed details of a WebRTC-based skimmer malware on eight sites by abusing the jsDelivr content delivery network (CDN). \"It serves malicious JavaScript from the genuine jsDelivr CDN, disguised as Vue, jQuer",
       "linkedTerms": [
-        "cdn-ddos"
+        "cdn-ddos",
+        "webrtc-realtime-security"
       ]
     },
     {
@@ -25829,30 +26506,198 @@
       ]
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
-      "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
-      "source": "The Hacker News",
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Build a data-residency-compliant AI assistant with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/",
+      "source": "AWS Security Blog",
       "category": "security",
-      "publishedAt": "2026-12-16T19:26:51.000Z",
+      "publishedAt": "2026-12-17T20:05:31.000Z",
       "points": 0,
-      "summary": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions",
+      "summary": "This post shows you how to build a natural language assistant that answers questions from a database while the services that process prompts, model output, and query results run in one AWS Region. Consider a national rooftop-solar subsidy p",
       "linkedTerms": [
-        "linux-kernel",
-        "containers-oci"
+        "systemd-init"
       ]
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
-      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
-      "source": "The Hacker News",
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Manage time-bound access to customer accounts with AWS IAM Cross Organization Delegation and Access",
+      "url": "https://aws.amazon.com/blogs/security/manage-time-bound-access-to-customer-accounts-with-aws-iam-cross-organization-delegation-and-access/",
+      "source": "AWS Security Blog",
       "category": "security",
-      "publishedAt": "2026-12-16T18:49:03.000Z",
+      "publishedAt": "2026-12-17T19:29:22.000Z",
       "points": 0,
-      "summary": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as r",
+      "summary": "Today, we’re announcing AWS IAM Cross Organization Delegation and Access (CODA), a new capability in AWS Identity and Access Management (IAM). CODA lets service providers manage time-bound access to AWS accounts outside their organization, ",
       "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
+        "iam-rbac-abac",
+        "a2a-multi-agent"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "How AWS and OpenAI created a more secure training environment for frontier models",
+      "url": "https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-17T17:00:02.000Z",
+      "points": 0,
+      "summary": "As AI models grow more capable, they get better at finding gaps in the environments built to contain them. OpenAI has described how a model can exploit a software flaw or misconfiguration to bypass security controls, and in one case gained ",
+      "linkedTerms": []
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "What to do when you suspect a security event in your AWS account",
+      "url": "https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-17T02:31:25.000Z",
+      "points": 0,
+      "summary": "If you think your Amazon Web Services (AWS) account has been involved in a security event, open an AWS Support Case with AWS now and preserve evidence until you decide, with your business and legal stakeholders, which resources to change or",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Accelerating PQC migration on AWS",
+      "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-17T01:58:49.000Z",
+      "points": 0,
+      "summary": "In early December, Amazon, along with other technology providers including Anthropic and OpenAI, joined in support of the U.S. government’s guidance to accelerate the adoption of post-quantum cryptography (PQC). Advances in AI-assisted cryp",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA Compliance Workbook",
+      "url": "https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-15T18:21:22.000Z",
+      "points": 0,
+      "summary": "November 20, 2025:&nbsp;Original publication date of this post. This post has been updated to reference the most recent version of the LZA Compliance Workbook (v1.4.0) published to AWS Artifact and to introduce the Controls Acceptance Testi",
+      "linkedTerms": [
+        "multi-cloud-landing-zone"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Extend AWS sign-in duration up to 90 days for AWS CLI, SDK, and MCP",
+      "url": "https://aws.amazon.com/blogs/security/extend-aws-sign-in-duration-up-to-90-days-for-aws-cli-sdk-and-mcp/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-14T20:05:50.000Z",
+      "points": 0,
+      "summary": "You can now stay signed in to the AWS Command Line Interface (AWS CLI) with aws login, or to OAuth-enabled applications such as the AWS Model Context Protocol (MCP) server, for up to 90 days before re-authenticating. Alongside this new capa",
+      "linkedTerms": [
+        "oauth2",
+        "mcp"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Introducing Security Architect Agent for AWS: An MCP server for AWS SRA alignment",
+      "url": "https://aws.amazon.com/blogs/security/introducing-security-architect-agent-for-aws-an-mcp-server-for-aws-sra-alignment/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-10T18:30:33.000Z",
+      "points": 0,
+      "summary": "Amazon Web Services (AWS) is architected to be a secure global cloud infrastructure on which to build, migrate, and manage applications and workloads. Built to the exacting standards of the most security conscious customers around the world",
+      "linkedTerms": [
+        "systemd-init",
+        "mcp"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "AWS Organizations adds one-time passcode verification for accepting organization invitations",
+      "url": "https://aws.amazon.com/blogs/security/aws-organizations-adds-one-time-verification-code-to-organization-invitations/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-08T21:36:32.000Z",
+      "points": 0,
+      "summary": "Amazon Web Services (AWS) now supports one-time passcode (OTP) verification for accepting invitations in AWS Organizations. This helps protect your accounts from unauthorized transfers between organizations. When an invitation requires an O",
+      "linkedTerms": [
+        "systemd-init",
+        "multi-cloud-landing-zone"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "2026 ISO and CSA STAR certificates now available with two additional services",
+      "url": "https://aws.amazon.com/blogs/security/2026-iso-and-csa-star-certificates-now-available-with-two-additional-services/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-08T17:14:13.000Z",
+      "points": 0,
+      "summary": "Amazon Web Services (AWS) successfully completed an onboarding audit with no findings for ISO 9001:2015, 27001:2022, 27017:2015, 27018:2019, 27701:2019, 20000-1:2018, and 22301:2019, and Cloud Security Alliance (CSA) STAR Cloud Controls Mat",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Using ML-KEM keys in AWS KMS to replace RSA encryption",
+      "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-07T20:04:04.000Z",
+      "points": 0,
+      "summary": "Many applications encrypt data keys and other secrets with an RSA key in AWS Key Management Service (AWS KMS). This post shows you how to help protect those secrets with a quantum-resistant alternative. AWS KMS is a managed service for crea",
+      "linkedTerms": [
+        "kms-secrets-vault",
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Introducing Splunk SecOps on AWS: Agentic SecOps, built for AWS",
+      "url": "https://aws.amazon.com/blogs/security/introducing-splunk-secops-on-aws-agentic-secops-built-for-aws/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-07T17:08:17.000Z",
+      "points": 0,
+      "summary": "AWS customers already have strong security tooling. Amazon GuardDuty watches for threats, AWS Security Hub centralizes findings and posture, AWS CloudTrail records API activity across your accounts, and Amazon CloudWatch tracks operational ",
+      "linkedTerms": []
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Introducing AWS Credential Daemon",
+      "url": "https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-04T21:57:05.000Z",
+      "points": 0,
+      "summary": "Developer workstations have quietly become one of the hardest and most overlooked places in the enterprise to secure. Unlike tightly secured production environments, a developer’s laptop is built for speed and broad reach. To get work done,",
+      "linkedTerms": []
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "AWS IAM now gives each AI agent and workload its own identity (preview)",
+      "url": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-04T18:03:27.000Z",
+      "points": 0,
+      "summary": "This week we introduced a capability to provide each workload, including each AI agent, a unique identity in AWS Identity and Access Management (IAM) with IAM agent and workload identity. You manage these identities centrally across your or",
+      "linkedTerms": [
+        "spiffe-spire",
+        "iam-rbac-abac"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Accelerating the adoption of post-quantum cryptography",
+      "url": "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-03T03:45:45.000Z",
+      "points": 0,
+      "summary": "December 17, 2026: Just published Accelerating PQC migration on AWS includes specific updates regarding AWS progress moving to PQC so far and what customers can do today, and shares timelines about migrating some use-cases in 2027. Amazon j",
+      "linkedTerms": [
+        "post-quantum-crypto"
       ]
     },
     {
@@ -26092,6 +26937,7 @@
       "summary": "For many Kubernetes teams, NGINX has been the front door for years. Usually, it got there through an Ingress controller. Now Kubernetes teams are exploring transitioning from the Ingress API to Gateway API, per CNCF’s recommendation,...",
       "linkedTerms": [
         "reverse-proxy-load-balancer",
+        "kubernetes-gateway-api",
         "kubernetes"
       ]
     },
@@ -26160,6 +27006,146 @@
     },
     {
       "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Inductive Automation Ignition",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Lantronix Inc. EDS5000",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lan",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "DPS Telecom NetGuardian832-G5",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to take full control of the device. The following versions of DPS Telecom NetGuardian832-G5 are affected: NetGuardian832-G5 >=v5.0B| CVSS Vendor Equi",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Crebri Technologies ERP",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Tenda Technology Co. HG15",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. The following versions of Tenda Techn",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability&nbsp; CVE-2026",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X30",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Tycon Systems TPDIN-SC48-20",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "OFFIS DCMTK",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit CVSS Vendor Equipment v3",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Netis Systems MW5360",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis S",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Oxford Instruments Imaris Viewer",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code. The following versions of Oxford Instruments Imaris Viewer are affected: Imaris Viewer CVSS Ven",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "LPD-MAX LPD-503",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device's network and Modbus configuration. The following versions of LPD-MAX LPD-503 are affected: LPD-503 vers:a",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
       "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
       "source": "CISA Advisories",
@@ -26167,28 +27153,6 @@
       "publishedAt": "2026-12-16T12:00:00.000Z",
       "points": 0,
       "summary": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2022-0342 Zyxel Multiple Firewalls Improper Authentication Vulnerability CVE-2022-26771 Apple Multipl",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens Polarion",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recomme",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens COMOS",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary COMOS is affected by multiple heap-based buffer overflows in the third-party component PDFium. An attacker could exploit these vulnerabilities to achieve arbitrary code execution by tricking a user into importing or openin",
       "linkedTerms": []
     },
     {
@@ -26204,321 +27168,13 @@
     },
     {
       "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Schneider Electric PowerLogic Engineering Suite",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
+      "title": "Mitsubishi Electric GX Works3",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-02",
       "source": "CISA Advisories",
       "category": "security",
       "publishedAt": "2026-12-15T12:00:00.000Z",
       "points": 0,
-      "summary": "View CSAF Summary Schneider Electric is aware of a vulnerability in its PowerLogic Engineering Suite (PLES) product The PowerLogic Engineering Suite (PLES) product is a configuration software for digital protection, metering and control dev",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens SENTRON 7KT PAC1261 Data Manager",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary SENTRON 7KT PAC1261 Data Manager is affected by CVE-2026-98432. The vulnerability is a use-after-free in the Linux kernel’s IPv4 TCP connection handling that could allow an unauthenticated remote attacker to cause memory c",
-      "linkedTerms": [
-        "linux-kernel",
-        "memory-safety-rust"
-      ]
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-123903 Broadcom VMware vCenter Server Improper Authentication Vulnerability CVE-2026-142119 ONL",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens SIMATIC S7 PLCs Web Server",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary SIMATIC S7-1500 devices contain multiple vulnerabilities in the integrated web server that could allow remote attackers to retain unauthorized access through active sessions or perform unintended PLC variable writes throug",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Schneider Electric is aware of a critical vulnerability CVE-2026-127148, part of the PLC2Shell research project, affecting the CODESYS Control runtime and affecting multiple Schneider Electric products. Failure to apply mi",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Schneider Electric Google Brotli Decoder",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Schneider Electric is aware of a critical vulnerability, commonly referred to as Node2Shell, Brotli2Shell, HTTP2Shell, or Broccoli2Shell, affecting the Google Brotli decompression library. This vulnerability impacts severa",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens SCALANCE LPE9403 and LPE9423",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary SCALANCE LPE9403 and LPE9423 with Firmware ≤ V5.0 contain memory corruption vulnerabilities. This could allow an unauthenticated attacker with adjacent network access to cause a denial-of-service condition. Siemens recomme",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens debsbom",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-18",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary debsbom contains an improper checksum verification vulnerability in its download functionality that could allow an attacker to introduce modified source files without detection. Successful exploitation could compromise the",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens Tecnomatix Plant Simulation",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Siemens Tecnomatix Plant Simulation contains two file parsing vulnerabilities that could be triggered when the application reads files in the SPP format. If a user is tricked into opening a malicious file, this could cause",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens Building X Access for Android/iOS",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-06",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Building X Access app contains multiple vulnerabilities related to handling of OAuth authorization. These vulnerabilities could allow attackers to obtain access tokens and potentially gain unauthorized access to affected a",
-      "linkedTerms": [
-        "oauth2",
-        "llm-transformer"
-      ]
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Advance Care IP Nurse Call System",
-      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated remote attacker to modify the device settings. The following versions of Advance Care IP Nurse Call System are affected: IP Nurse Call System (we",
-      "linkedTerms": []
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "What to do when you suspect a security event in your AWS account",
-      "url": "https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-17T02:31:25.000Z",
-      "points": 0,
-      "summary": "If you think your Amazon Web Services (AWS) account has been involved in a security event, open an AWS Support Case with AWS now and preserve evidence until you decide, with your business and legal stakeholders, which resources to change or",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Accelerating PQC migration on AWS",
-      "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-17T01:58:49.000Z",
-      "points": 0,
-      "summary": "In early December, Amazon, along with other technology providers including Anthropic and OpenAI, joined in support of the U.S. government’s guidance to accelerate the adoption of post-quantum cryptography (PQC). Advances in AI-assisted cryp",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA Compliance Workbook",
-      "url": "https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-15T18:21:22.000Z",
-      "points": 0,
-      "summary": "November 20, 2025:&nbsp;Original publication date of this post. This post has been updated to reference the most recent version of the LZA Compliance Workbook (v1.4.0) published to AWS Artifact and to introduce the Controls Acceptance Testi",
-      "linkedTerms": [
-        "multi-cloud-landing-zone"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Extend AWS sign-in duration up to 90 days for AWS CLI, SDK, and MCP",
-      "url": "https://aws.amazon.com/blogs/security/extend-aws-sign-in-duration-up-to-90-days-for-aws-cli-sdk-and-mcp/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-14T20:05:50.000Z",
-      "points": 0,
-      "summary": "You can now stay signed in to the AWS Command Line Interface (AWS CLI) with aws login, or to OAuth-enabled applications such as the AWS Model Context Protocol (MCP) server, for up to 90 days before re-authenticating. Alongside this new capa",
-      "linkedTerms": [
-        "oauth2",
-        "mcp"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Introducing Security Architect Agent for AWS: An MCP server for AWS SRA alignment",
-      "url": "https://aws.amazon.com/blogs/security/introducing-security-architect-agent-for-aws-an-mcp-server-for-aws-sra-alignment/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-10T18:30:33.000Z",
-      "points": 0,
-      "summary": "Amazon Web Services (AWS) is architected to be a secure global cloud infrastructure on which to build, migrate, and manage applications and workloads. Built to the exacting standards of the most security conscious customers around the world",
-      "linkedTerms": [
-        "systemd-init",
-        "mcp"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "AWS Organizations adds one-time passcode verification for accepting organization invitations",
-      "url": "https://aws.amazon.com/blogs/security/aws-organizations-adds-one-time-verification-code-to-organization-invitations/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-08T21:36:32.000Z",
-      "points": 0,
-      "summary": "Amazon Web Services (AWS) now supports one-time passcode (OTP) verification for accepting invitations in AWS Organizations. This helps protect your accounts from unauthorized transfers between organizations. When an invitation requires an O",
-      "linkedTerms": [
-        "systemd-init",
-        "multi-cloud-landing-zone"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "2026 ISO and CSA STAR certificates now available with two additional services",
-      "url": "https://aws.amazon.com/blogs/security/2026-iso-and-csa-star-certificates-now-available-with-two-additional-services/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-08T17:14:13.000Z",
-      "points": 0,
-      "summary": "Amazon Web Services (AWS) successfully completed an onboarding audit with no findings for ISO 9001:2015, 27001:2022, 27017:2015, 27018:2019, 27701:2019, 20000-1:2018, and 22301:2019, and Cloud Security Alliance (CSA) STAR Cloud Controls Mat",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Using ML-KEM keys in AWS KMS to replace RSA encryption",
-      "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-07T20:04:04.000Z",
-      "points": 0,
-      "summary": "Many applications encrypt data keys and other secrets with an RSA key in AWS Key Management Service (AWS KMS). This post shows you how to help protect those secrets with a quantum-resistant alternative. AWS KMS is a managed service for crea",
-      "linkedTerms": [
-        "kms-secrets-vault",
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Introducing Splunk SecOps on AWS: Agentic SecOps, built for AWS",
-      "url": "https://aws.amazon.com/blogs/security/introducing-splunk-secops-on-aws-agentic-secops-built-for-aws/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-07T17:08:17.000Z",
-      "points": 0,
-      "summary": "AWS customers already have strong security tooling. Amazon GuardDuty watches for threats, AWS Security Hub centralizes findings and posture, AWS CloudTrail records API activity across your accounts, and Amazon CloudWatch tracks operational ",
-      "linkedTerms": []
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Introducing AWS Credential Daemon",
-      "url": "https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-04T21:57:05.000Z",
-      "points": 0,
-      "summary": "Developer workstations have quietly become one of the hardest and most overlooked places in the enterprise to secure. Unlike tightly secured production environments, a developer’s laptop is built for speed and broad reach. To get work done,",
-      "linkedTerms": []
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "AWS IAM now gives each AI agent and workload its own identity (preview)",
-      "url": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-04T18:03:27.000Z",
-      "points": 0,
-      "summary": "This week we introduced a capability to provide each workload, including each AI agent, a unique identity in AWS Identity and Access Management (IAM) with IAM agent and workload identity. You manage these identities centrally across your or",
-      "linkedTerms": [
-        "spiffe-spire",
-        "iam-rbac-abac"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Accelerating the adoption of post-quantum cryptography",
-      "url": "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-03T03:45:45.000Z",
-      "points": 0,
-      "summary": "Amazon joined with other leading technology companies to voice support for new guidance from the National Security Agency (NSA) urging companies to adopt post-quantum cryptography (PQC). AWS has been preparing for this transition for more t",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Announcing the general availability of AWS Assurance",
-      "url": "https://aws.amazon.com/blogs/security/announcing-the-general-availability-of-aws-assurance/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-01T18:33:39.000Z",
-      "points": 0,
-      "summary": "Compliance teams are being asked to do more than ever. The number of regulatory frameworks they must satisfy keeps growing: SOC 2, PCI DSS, NIST 800-53, and increasingly AI-specific custom frameworks. Meanwhile, the infrastructure they must",
-      "linkedTerms": []
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Make post-quantum cryptography updates routine with AWS-LC",
-      "url": "https://aws.amazon.com/blogs/security/make-post-quantum-cryptography-updates-routine-with-aws-lc/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-11-26T00:15:29.000Z",
-      "points": 0,
-      "summary": "As your organization plans upgrades to post-quantum cryptography (PQC), you should also think about cryptographic agility to more easily update algorithms used to protect your data. Changes to cryptography and related protocols aren’t new, ",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "ICYMI: October 2026 @AWS Security",
-      "url": "https://aws.amazon.com/blogs/security/icymi-october-2026-aws-security/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-11-25T23:04:26.000Z",
-      "points": 0,
-      "summary": "Welcome to this month’s AWS Security news! Organizations need current information about AWS Security developments to maintain their cloud security. This monthly digest covers key AWS Security updates. Each month, we compile new announcement",
+      "summary": "View CSAF Summary A security bypass vulnerability exists in the Block Password function of GX Works3. Successful exploitation of this vulnerability could allow a local attacker to bypass Block Password authentication by directly opening the",
       "linkedTerms": []
     },
     {
@@ -26694,18 +27350,18 @@
       "linkedTerms": []
     },
     {
-      "id": "hn:50905886",
-      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
-      "url": "https://news.ycombinator.com/item?id=50905886",
-      "hnUrl": "https://news.ycombinator.com/item?id=50905886",
+      "id": "hn:50698903",
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "hnUrl": "https://news.ycombinator.com/item?id=50698903",
       "source": "Hacker News",
       "category": "hn",
-      "publishedAt": "2026-12-15T15:10:39Z",
-      "points": 129,
-      "comments": 62,
-      "summary": "129 points · 62 comments on HN",
+      "publishedAt": "2026-11-30T12:24:47Z",
+      "points": 957,
+      "comments": 477,
+      "summary": "957 points · 477 comments on HN",
       "linkedTerms": [
-        "serverless-faas"
+        "linux-kernel"
       ]
     },
     {
@@ -26720,84 +27376,8 @@
       "comments": 172,
       "summary": "630 points · 172 comments on HN",
       "linkedTerms": [
-        "webassembly",
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50792971",
-      "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
-      "url": "https://wasmdroid.dev/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50792971",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-07T09:06:27Z",
-      "points": 352,
-      "comments": 74,
-      "summary": "352 points · 74 comments on HN",
-      "linkedTerms": [
+        "linux-kernel",
         "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50533945",
-      "title": "A real Linux kernel, compiled to WebAssembly",
-      "url": "https://github.com/pithings/unkernel",
-      "hnUrl": "https://news.ycombinator.com/item?id=50533945",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-17T16:35:46Z",
-      "points": 250,
-      "comments": 85,
-      "summary": "250 points · 85 comments on HN",
-      "linkedTerms": [
-        "webassembly",
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50761885",
-      "title": "Wax: A User-Friendly Syntax for WebAssembly",
-      "url": "https://tarides.com/blog/2026-11-26-wax/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50761885",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-04T15:12:21Z",
-      "points": 214,
-      "comments": 57,
-      "summary": "214 points · 57 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50891531",
-      "title": "Recalculating How We Use WebAssembly",
-      "url": "https://sarah.dev/blog/recalculating-how-we-use-webassembly/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50891531",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-14T15:39:14Z",
-      "points": 126,
-      "comments": 63,
-      "summary": "126 points · 63 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50698903",
-      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-      "url": "https://github.com/QuixiAI/nvdriver",
-      "hnUrl": "https://news.ycombinator.com/item?id=50698903",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-30T12:24:47Z",
-      "points": 957,
-      "comments": 477,
-      "summary": "957 points · 477 comments on HN",
-      "linkedTerms": [
-        "linux-kernel"
       ]
     },
     {
@@ -26826,6 +27406,21 @@
       "points": 364,
       "comments": 136,
       "summary": "364 points · 136 comments on HN",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "hn:50647161",
+      "title": "Nfs2root: A 12-year-old pre-auth remote root in the Linux kernel's NFS server",
+      "url": "https://opensec.in/blog/nfs2root-cve-2026-99362",
+      "hnUrl": "https://news.ycombinator.com/item?id=50647161",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-25T20:35:50Z",
+      "points": 216,
+      "comments": 96,
+      "summary": "216 points · 96 comments on HN",
       "linkedTerms": [
         "linux-kernel"
       ]
@@ -26861,21 +27456,6 @@
       ]
     },
     {
-      "id": "hn:50670443",
-      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
-      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50670443",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-27T18:59:55Z",
-      "points": 64,
-      "comments": 15,
-      "summary": "64 points · 15 comments on HN",
-      "linkedTerms": [
-        "gpu-inference-runtime"
-      ]
-    },
-    {
       "id": "hn:50740535",
       "title": "Agent harnesses need their eBPF",
       "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
@@ -26906,18 +27486,138 @@
       ]
     },
     {
-      "id": "hn:50591024",
-      "title": "Show HN: PQCrypta Proxy: Rust proxy with HTTP/3, QUIC, hybrid post-quantum TLS",
-      "url": "https://github.com/PQCrypta/pqcrypta-proxy",
-      "hnUrl": "https://news.ycombinator.com/item?id=50591024",
+      "id": "hn:50792971",
+      "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
+      "url": "https://wasmdroid.dev/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50792971",
       "source": "Hacker News",
       "category": "hn",
-      "publishedAt": "2026-11-21T16:46:43Z",
-      "points": 47,
-      "comments": 25,
-      "summary": "47 points · 25 comments on HN",
+      "publishedAt": "2026-12-07T09:06:27Z",
+      "points": 352,
+      "comments": 74,
+      "summary": "352 points · 74 comments on HN",
       "linkedTerms": [
-        "quic-http3"
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50761885",
+      "title": "Wax: A User-Friendly Syntax for WebAssembly",
+      "url": "https://tarides.com/blog/2026-11-26-wax/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50761885",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-04T15:12:21Z",
+      "points": 214,
+      "comments": 57,
+      "summary": "214 points · 57 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50891531",
+      "title": "Recalculating How We Use WebAssembly",
+      "url": "https://sarah.dev/blog/recalculating-how-we-use-webassembly/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50891531",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-14T15:39:14Z",
+      "points": 127,
+      "comments": 63,
+      "summary": "127 points · 63 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50673018",
+      "title": "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab",
+      "url": "https://tesseracted.com/experiments-llm-os/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50673018",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-28T00:16:59Z",
+      "points": 41,
+      "comments": 13,
+      "summary": "41 points · 13 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50670443",
+      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
+      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50670443",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-27T18:59:55Z",
+      "points": 64,
+      "comments": 15,
+      "summary": "64 points · 15 comments on HN",
+      "linkedTerms": [
+        "gpu-inference-runtime"
+      ]
+    },
+    {
+      "id": "hn:50905886",
+      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+      "url": "https://news.ycombinator.com/item?id=50905886",
+      "hnUrl": "https://news.ycombinator.com/item?id=50905886",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-15T15:10:39Z",
+      "points": 129,
+      "comments": 62,
+      "summary": "129 points · 62 comments on HN",
+      "linkedTerms": [
+        "serverless-faas"
+      ]
+    },
+    {
+      "id": "hn:50940790",
+      "title": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "hnUrl": "https://news.ycombinator.com/item?id=50940790",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-17T19:02:47Z",
+      "points": 47,
+      "comments": 5,
+      "summary": "47 points · 5 comments on HN",
+      "linkedTerms": [
+        "jvm-v8-runtime"
+      ]
+    },
+    {
+      "id": "hn:50547374",
+      "title": "Unauthenticated remote code execution in Nginx",
+      "url": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities",
+      "hnUrl": "https://news.ycombinator.com/item?id=50547374",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-18T15:19:55Z",
+      "points": 1521,
+      "comments": 649,
+      "summary": "1521 points · 649 comments on HN",
+      "linkedTerms": [
+        "reverse-proxy-load-balancer"
+      ]
+    },
+    {
+      "id": "hn:50547423",
+      "title": "NGINX2Root by Xint – From Nginx visitor to root of the server host",
+      "url": "https://nginx2root.com/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50547423",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-18T15:24:17Z",
+      "points": 98,
+      "comments": 13,
+      "summary": "98 points · 13 comments on HN",
+      "linkedTerms": [
+        "reverse-proxy-load-balancer"
       ]
     },
     {
@@ -26951,33 +27651,48 @@
       ]
     },
     {
-      "id": "hn:50547374",
-      "title": "Unauthenticated remote code execution in Nginx",
-      "url": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities",
-      "hnUrl": "https://news.ycombinator.com/item?id=50547374",
+      "id": "hn:50591024",
+      "title": "Show HN: PQCrypta Proxy: Rust proxy with HTTP/3, QUIC, hybrid post-quantum TLS",
+      "url": "https://github.com/PQCrypta/pqcrypta-proxy",
+      "hnUrl": "https://news.ycombinator.com/item?id=50591024",
       "source": "Hacker News",
       "category": "hn",
-      "publishedAt": "2026-11-18T15:19:55Z",
-      "points": 1521,
-      "comments": 649,
-      "summary": "1521 points · 649 comments on HN",
+      "publishedAt": "2026-11-21T16:46:43Z",
+      "points": 47,
+      "comments": 25,
+      "summary": "47 points · 25 comments on HN",
       "linkedTerms": [
-        "reverse-proxy-load-balancer"
+        "quic-http3"
       ]
     },
     {
-      "id": "hn:50547423",
-      "title": "NGINX2Root by Xint – From Nginx visitor to root of the server host",
-      "url": "https://nginx2root.com/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50547423",
+      "id": "hn:50668145",
+      "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
+      "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
+      "hnUrl": "https://news.ycombinator.com/item?id=50668145",
       "source": "Hacker News",
       "category": "hn",
-      "publishedAt": "2026-11-18T15:24:17Z",
-      "points": 98,
-      "comments": 13,
-      "summary": "98 points · 13 comments on HN",
+      "publishedAt": "2026-11-27T15:40:31Z",
+      "points": 629,
+      "comments": 394,
+      "summary": "629 points · 394 comments on HN",
       "linkedTerms": [
-        "reverse-proxy-load-balancer"
+        "webrtc-realtime-security"
+      ]
+    },
+    {
+      "id": "hn:50560461",
+      "title": "OpenAI still has a WebRTC Problem",
+      "url": "https://moq.dev/blog/webrtc-is-still-the-problem/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50560461",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-19T14:20:08Z",
+      "points": 101,
+      "comments": 32,
+      "summary": "101 points · 32 comments on HN",
+      "linkedTerms": [
+        "webrtc-realtime-security"
       ]
     },
     {
@@ -27131,51 +27846,6 @@
       ]
     },
     {
-      "id": "hn:50840629",
-      "title": "Tell HN: I Did Sales at Cursor, MongoDB, Rubrik – AMA",
-      "url": "https://news.ycombinator.com/item?id=50840629",
-      "hnUrl": "https://news.ycombinator.com/item?id=50840629",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-10T16:47:58Z",
-      "points": 64,
-      "comments": 27,
-      "summary": "64 points · 27 comments on HN",
-      "linkedTerms": [
-        "nosql-document-kv"
-      ]
-    },
-    {
-      "id": "hn:50695740",
-      "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50695740",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-30T04:25:25Z",
-      "points": 270,
-      "comments": 71,
-      "summary": "270 points · 71 comments on HN",
-      "linkedTerms": [
-        "object-storage-s3"
-      ]
-    },
-    {
-      "id": "hn:50864368",
-      "title": "LakeFS Outperformed Mountpoint for Amazon S3 on MLPerf Storage",
-      "url": "https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50864368",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-12T10:20:18Z",
-      "points": 69,
-      "comments": 16,
-      "summary": "69 points · 16 comments on HN",
-      "linkedTerms": [
-        "object-storage-s3"
-      ]
-    },
-    {
       "id": "hn:50923985",
       "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
       "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
@@ -27183,9 +27853,9 @@
       "source": "Hacker News",
       "category": "hn",
       "publishedAt": "2026-12-16T18:45:47Z",
-      "points": 406,
-      "comments": 101,
-      "summary": "406 points · 101 comments on HN",
+      "points": 424,
+      "comments": 104,
+      "summary": "424 points · 104 comments on HN",
       "linkedTerms": [
         "in-memory-cache-redis"
       ]
@@ -27198,11 +27868,26 @@
       "source": "Hacker News",
       "category": "hn",
       "publishedAt": "2026-12-12T20:38:14Z",
-      "points": 56,
-      "comments": 26,
-      "summary": "56 points · 26 comments on HN",
+      "points": 58,
+      "comments": 27,
+      "summary": "58 points · 27 comments on HN",
       "linkedTerms": [
         "in-memory-cache-redis"
+      ]
+    },
+    {
+      "id": "hn:50840629",
+      "title": "Tell HN: I Did Sales at Cursor, MongoDB, Rubrik – AMA",
+      "url": "https://news.ycombinator.com/item?id=50840629",
+      "hnUrl": "https://news.ycombinator.com/item?id=50840629",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-10T16:47:58Z",
+      "points": 65,
+      "comments": 27,
+      "summary": "65 points · 27 comments on HN",
+      "linkedTerms": [
+        "nosql-document-kv"
       ]
     },
     {
@@ -27296,6 +27981,36 @@
       ]
     },
     {
+      "id": "hn:50695740",
+      "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50695740",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-30T04:25:25Z",
+      "points": 270,
+      "comments": 71,
+      "summary": "270 points · 71 comments on HN",
+      "linkedTerms": [
+        "object-storage-s3"
+      ]
+    },
+    {
+      "id": "hn:50864368",
+      "title": "LakeFS Outperformed Mountpoint for Amazon S3 on MLPerf Storage",
+      "url": "https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50864368",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-12T10:20:18Z",
+      "points": 69,
+      "comments": 16,
+      "summary": "69 points · 16 comments on HN",
+      "linkedTerms": [
+        "object-storage-s3"
+      ]
+    },
+    {
       "id": "hn:50672521",
       "title": "Tabernetes: A Kubernetes cluster whose nodes are browser tabs",
       "url": "https://tabernet.es/",
@@ -27333,9 +28048,9 @@
       "source": "Hacker News",
       "category": "hn",
       "publishedAt": "2026-12-14T12:58:59Z",
-      "points": 721,
-      "comments": 441,
-      "summary": "721 points · 441 comments on HN",
+      "points": 722,
+      "comments": 443,
+      "summary": "722 points · 443 comments on HN",
       "linkedTerms": [
         "iac-terraform"
       ]
@@ -27431,6 +28146,21 @@
       ]
     },
     {
+      "id": "hn:50924795",
+      "title": "ClickHouse: Add the `KDB` table engine and the `kdb` table function",
+      "url": "https://github.com/ClickHouse/ClickHouse/pull/140426",
+      "hnUrl": "https://news.ycombinator.com/item?id=50924795",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-16T19:34:37Z",
+      "points": 55,
+      "comments": 26,
+      "summary": "55 points · 26 comments on HN",
+      "linkedTerms": [
+        "clickhouse-security-lakes"
+      ]
+    },
+    {
       "id": "hn:50572348",
       "title": "Restricting AI agents in mobile operating systems platforms from capturing data",
       "url": "https://signal.org/blog/protecting-your-privacy/",
@@ -27498,26 +28228,11 @@
       "source": "Hacker News",
       "category": "hn",
       "publishedAt": "2026-12-15T01:24:02Z",
-      "points": 132,
+      "points": 133,
       "comments": 64,
-      "summary": "132 points · 64 comments on HN",
+      "summary": "133 points · 64 comments on HN",
       "linkedTerms": [
         "agentic-workflows"
-      ]
-    },
-    {
-      "id": "hn:50843712",
-      "title": "GitLab pushes a prompt injection to every instance",
-      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50843712",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-10T20:13:06Z",
-      "points": 784,
-      "comments": 418,
-      "summary": "784 points · 418 comments on HN",
-      "linkedTerms": [
-        "prompt-injection"
       ]
     },
     {
@@ -27536,6 +28251,21 @@
       ]
     },
     {
+      "id": "hn:50843712",
+      "title": "GitLab pushes a prompt injection to every instance",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50843712",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-10T20:13:06Z",
+      "points": 784,
+      "comments": 418,
+      "summary": "784 points · 418 comments on HN",
+      "linkedTerms": [
+        "prompt-injection"
+      ]
+    },
+    {
       "id": "hn:50731233",
       "title": "SubQSavant: 4M Context Window LLM",
       "url": "https://subq.ai/",
@@ -27548,6 +28278,36 @@
       "summary": "66 points · 15 comments on HN",
       "linkedTerms": [
         "context-engineering"
+      ]
+    },
+    {
+      "id": "hn:50657265",
+      "title": "AMD-specific fork of llama.cpp",
+      "url": "https://devnull.land/amd-specific-llama-cpp",
+      "hnUrl": "https://news.ycombinator.com/item?id=50657265",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-26T17:11:29Z",
+      "points": 452,
+      "comments": 112,
+      "summary": "452 points · 112 comments on HN",
+      "linkedTerms": [
+        "local-slm-edge-inference"
+      ]
+    },
+    {
+      "id": "hn:50774037",
+      "title": "Qe – Qwen3.8-Flash-Next wrote its own inference engine, 2x llama.cpp",
+      "url": "https://github.com/haschka/qe",
+      "hnUrl": "https://news.ycombinator.com/item?id=50774037",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-05T14:41:55Z",
+      "points": 41,
+      "comments": 16,
+      "summary": "41 points · 16 comments on HN",
+      "linkedTerms": [
+        "local-slm-edge-inference"
       ]
     },
     {

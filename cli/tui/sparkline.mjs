@@ -7,11 +7,12 @@ const BLOCKS = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
 export function renderSparkline(timeline, maxChars = 26) {
   if (!Array.isArray(timeline) || timeline.length < 2) return '—';
   const complete = timeline.slice(0, -1);
-  // Downsample cleanly to maxChars buckets
-  const step = Math.max(1, complete.length / maxChars);
+  const buckets = Math.min(complete.length, Math.max(1, maxChars));
   const sampled = [];
-  for (let i = 0; i < complete.length; i += step) {
-    const slice = complete.slice(Math.floor(i), Math.max(Math.floor(i) + 1, Math.floor(i + step)));
+  for (let b = 0; b < buckets; b++) {
+    const start = Math.floor((b * complete.length) / buckets);
+    const end = Math.max(start + 1, Math.floor(((b + 1) * complete.length) / buckets));
+    const slice = complete.slice(start, end);
     const avg = slice.reduce((s, p) => s + (Number(p.value) || 0), 0) / slice.length;
     sampled.push(avg);
   }

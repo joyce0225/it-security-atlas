@@ -1,0 +1,38 @@
+{
+  "atlasApi": 1,
+  "id": "incident-simulator",
+  "name": "Incident & PR Security Drill",
+  "version": "1.0.0",
+  "description": "Interactive first-principles SOC Alert & Engineering PR security diagnosis simulator across all 7 IT layers with deep links into the Atlas dictionary.",
+  "kind": "surface",
+  "author": "joyce0225",
+  "icon": "drill",
+  "order": 7,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "simulator"
+  ],
+  "permissions": [
+    "data:read",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "incident-drill",
+      "title": "Incident Drill",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

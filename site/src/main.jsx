@@ -16,6 +16,32 @@ function readJsonLocal(key, fallback) {
   }
 }
 
+function parseHashState() {
+  try {
+    const raw = window.location.hash.replace(/^#/, '');
+    if (!raw) return { view: 'trends-radar', termId: null, lens: null };
+    const sp = new URLSearchParams(raw);
+    return {
+      view: sp.get('view') || 'trends-radar',
+      termId: sp.get('term') || null,
+      lens: ['both', 'security', 'engineer'].includes(sp.get('lens')) ? sp.get('lens') : null,
+    };
+  } catch {
+    return { view: 'trends-radar', termId: null, lens: null };
+  }
+}
+
+function writeHashState(view, termId, lens) {
+  const sp = new URLSearchParams();
+  if (view) sp.set('view', view);
+  if (termId) sp.set('term', termId);
+  if (lens && lens !== 'both') sp.set('lens', lens);
+  const nextHash = `#${sp.toString()}`;
+  if (window.location.hash !== nextHash) {
+    window.history.replaceState(null, '', nextHash);
+  }
+}
+
 function PluginSurface({ pluginEntry, host, dataset, lens, bookmarks, params }) {
   const containerRef = useRef(null);
   const instanceRef = useRef(null);
@@ -42,7 +68,7 @@ function PluginSurface({ pluginEntry, host, dataset, lens, bookmarks, params }) 
       instanceRef.current = null;
       el.innerHTML = '';
     };
-  }, [pluginEntry?.id]);
+  }, [pluginEntry?.id, host]);
 
   useEffect(() => {
     if (!instanceRef.current?.update || !dataset) return;
@@ -53,15 +79,16 @@ function PluginSurface({ pluginEntry, host, dataset, lens, bookmarks, params }) 
 }
 
 function AtlasApp() {
+  const initialHash = useMemo(() => parseHashState(), []);
   const [dataset, setDataset] = useState(null);
-  const [hubMode, setHubMode] = useState('static');
+  const [hubMode, setHubMode] = useState(() => (window.__ATLAS_HUB__ ? 'hub' : 'static'));
   const [error, setError] = useState(null);
   const [theme, setTheme] = useState(() => localStorage.getItem(STORAGE_THEME) || 'dark');
-  const [lens, setLens] = useState('both'); // 'both' | 'security' | 'engineer'
+  const [lens, setLens] = useState(() => initialHash.lens || 'both');
   const [disabledPlugins, setDisabledPlugins] = useState(() => readJsonLocal(STORAGE_PLUGINS, []));
   const [bookmarks, setBookmarks] = useState(() => readJsonLocal(STORAGE_BOOKMARKS, {}));
-  const [activeView, setActiveView] = useState('trends-radar');
-  const [viewParams, setViewParams] = useState({});
+  const [activeView, setActiveView] = useState(() => initialHash.view || 'trends-radar');
+  const [viewParams, setViewParams] = useState(() => (initialHash.termId ? { termId: initialHash.termId } : {}));
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
   const [pluginsOpen, setPluginsOpen] = useState(false);
@@ -72,30 +99,48 @@ function AtlasApp() {
     localStorage.setItem(STORAGE_THEME, theme);
   }, [theme]);
 
-  // Load dataset: prefer local Hub `/api/snapshot`, seamlessly fall back to static `./data/atlas.json`
+  // Sync URL hash for shareable deep links & reload persistence
+  useEffect(() => {
+    writeHashState(activeView, activeView === 'dictionary' ? viewParams?.termId : null, lens);
+  }, [activeView, viewParams?.termId, lens]);
+
+  // Support browser back/forward navigation via hashchange
+  useEffect(() => {
+    function onHashChange() {
+      const parsed = parseHashState();
+      setActiveView(parsed.view);
+      setViewParams(parsed.termId ? { termId: parsed.termId } : {});
+      if (parsed.lens) setLens(parsed.lens);
+    }
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Zero-404 data loader: only queries `/api/snapshot` when served by Local Hub (`window.__ATLAS_HUB__`)
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      try {
-        const hubRes = await fetch('./api/snapshot', { cache: 'no-store' });
-        if (hubRes.ok && hubRes.headers.get('content-type')?.includes('json')) {
-          const data = await hubRes.json();
-          if (!cancelled) {
-            setDataset(data);
-            setHubMode('hub');
-            // Also fetch SQLite bookmarks from local hub
-            const bmRes = await fetch('./api/bookmarks');
-            if (bmRes.ok) {
-              const bmJson = await bmRes.json();
-              const map = {};
-              for (const b of bmJson.bookmarks || []) map[b.termId] = b;
-              setBookmarks(map);
+      if (window.__ATLAS_HUB__) {
+        try {
+          const hubRes = await fetch('./api/snapshot', { cache: 'no-store' });
+          if (hubRes.ok) {
+            const data = await hubRes.json();
+            if (!cancelled) {
+              setDataset(data);
+              setHubMode('hub');
+              const bmRes = await fetch('./api/bookmarks', { cache: 'no-store' });
+              if (bmRes.ok) {
+                const bmJson = await bmRes.json();
+                const map = {};
+                for (const b of bmJson.bookmarks || []) map[b.termId] = b;
+                setBookmarks(map);
+              }
+              return;
             }
-            return;
           }
+        } catch {
+          // fall back cleanly to static bundle
         }
-      } catch {
-        // Static GitHub Pages fallback
       }
       try {
         const res = await fetch('./data/atlas.json', { cache: 'no-store' });
@@ -134,36 +179,51 @@ function AtlasApp() {
     [disabledPlugins]
   );
 
-  const navigate = (viewId, params = {}) => {
+  // Keep latest callbacks in refs so `pluginHost` stays a true singleton without stale closures
+  const latestRef = useRef({ hubMode, bookmarks, lens });
+  latestRef.current = { hubMode, bookmarks, lens };
+
+  const navigate = (viewId, params = {}, { scrollTop = true } = {}) => {
     setActiveView(viewId);
     setViewParams(params);
     setCmdOpen(false);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const callHost = async (method, args = {}) => {
     if (method === 'setBookmark') {
-      const next = {
-        ...bookmarks,
-        [args.termId]: { termId: args.termId, mastery: args.mastery, note: args.note || '', updatedAt: new Date().toISOString() },
+      const prevMap = latestRef.current.bookmarks || {};
+      const existing = prevMap[args.termId] || {};
+      const record = {
+        termId: args.termId,
+        mastery: args.mastery ?? existing.mastery ?? 'learning',
+        note: args.note !== undefined ? args.note : (existing.note || ''),
+        updatedAt: new Date().toISOString(),
       };
+      const next = { ...prevMap, [args.termId]: record };
       setBookmarks(next);
       localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(next));
-      if (hubMode === 'hub') {
+      if (latestRef.current.hubMode === 'hub') {
         await fetch('./api/bookmarks', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(args),
+          body: JSON.stringify(record),
         }).catch(() => {});
       }
-      return next[args.termId];
+      return record;
     }
     return null;
   };
 
+  const callbacksRef = useRef({ navigate, callHost });
+  callbacksRef.current = { navigate, callHost };
+
   const pluginHost = useMemo(
-    () => createBrowserPluginHost({ plugins: PLUGINS, navigate, callHost }),
-    [hubMode, bookmarks]
+    () => createBrowserPluginHost({
+      navigate: (...args) => callbacksRef.current.navigate(...args),
+      callHost: (...args) => callbacksRef.current.callHost(...args),
+    }),
+    []
   );
 
   const activePlugin = useMemo(() => {
@@ -179,7 +239,6 @@ function AtlasApp() {
       const next = prev.includes(pluginId)
         ? prev.filter(id => id !== pluginId)
         : [...prev, pluginId];
-      // Prevent disabling the very last active plugin
       if (next.length >= PLUGINS.length) return prev;
       localStorage.setItem(STORAGE_PLUGINS, JSON.stringify(next));
       return next;
@@ -214,7 +273,7 @@ function AtlasApp() {
             <span className="atlas-logo">A1</span>
             <span className="atlas-brand-text">
               <strong>IT &amp; Security Atlas</strong>
-              <span>First-Principles · Mono-Plugin v1</span>
+              <span>First-Principles · Mono-Plugin v2</span>
             </span>
           </button>
 
@@ -262,7 +321,7 @@ function AtlasApp() {
         <div>
           <h1>Every security issue is a broken assumption inside an IT mechanism.</h1>
           <p>
-            105 first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
+            {dataset?.terms?.length || 140} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
             Real-time Security &amp; Hacker News buzz · Dual-lens translator for Security Analysts &amp; Engineers.
           </p>
         </div>
@@ -316,7 +375,7 @@ function AtlasApp() {
             <div className="atlas-modal-head">
               <input
                 autoFocus
-                placeholder="Jump to any of 105 IT & Security terms (e.g., MCP, eBPF, BOLA, OAuth, SPIFFE)..."
+                placeholder="Jump to any IT & Security term (e.g., MCP, eBPF, BOLA, OAuth, SPIFFE)..."
                 value={cmdQuery}
                 onChange={e => setCmdQuery(e.target.value)}
               />

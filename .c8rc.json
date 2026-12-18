@@ -1,0 +1,23 @@
+{
+  "all": true,
+  "include": [
+    "kernel/**/*.mjs",
+    "protocol/**/*.mjs",
+    "host/**/*.mjs",
+    "cli/**/*.mjs",
+    "plugins/*/backend.mjs",
+    "plugins/*/fetcher.mjs"
+  ],
+  "exclude": [
+    "tests/**",
+    "site/**",
+    "_site/**",
+    "examples/**",
+    "node_modules/**"
+  ],
+  "reporter": [
+    "text",
+    "json-summary"
+  ],
+  "reports-dir": "coverage"
+}

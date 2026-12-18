@@ -26,6 +26,8 @@ const BACKEND_SMOKE_CALLS = {
   'security-it-bridge': [['tracks', {}], ['confusedPairs', { query: 'oauth' }]],
   'knowledge-graph': [['stats', {}], ['learningPath', { termId: 'mcp' }]],
   'export-studio': [['formats', {}], ['generate', { format: 'glossary-md', layer: 'ai-agents' }]],
+  'incident-simulator': [['listScenarios', {}], ['evaluateAnswer', { id: 'mcp-tool-poisoning', optionId: 'b' }], ['stats', {}]],
+  'coverage-watchdog': [['summary', {}], ['checks', { mode: 'all' }], ['gateEvidence', {}]],
 };
 
 async function verifyUiModule(plugin) {
@@ -52,8 +54,8 @@ async function main() {
     if (invalid.length > 0) {
       throw new Error(`Invalid plugin manifests found:\n${JSON.stringify(invalid, null, 2)}`);
     }
-    if (plugins.length < 6) {
-      throw new Error(`Expected >= 6 official plugins, found ${plugins.length}`);
+    if (plugins.length < 8) {
+      throw new Error(`Expected >= 8 official plugins, found ${plugins.length}`);
     }
 
     const runtime = createPluginRuntime({
@@ -83,16 +85,32 @@ async function main() {
 
     await runtime.disposeAll();
 
-    // Also verify starter plugins under `examples/plugins/`
+    // Also verify all 4 starter plugins under `examples/plugins/`
     const exampleDir = path.join(REPO_ROOT, 'examples', 'plugins');
     const exDisc = await discoverPlugins(exampleDir);
     if (exDisc.invalid.length > 0) {
       throw new Error(`Invalid starter plugins in examples/plugins/: ${JSON.stringify(exDisc.invalid)}`);
     }
+    if (exDisc.plugins.length < 4) {
+      throw new Error(`Expected >= 4 starter example plugins, found ${exDisc.plugins.length}`);
+    }
+    const exRuntime = createPluginRuntime({
+      pluginDirs: [exampleDir],
+      dataRoot: path.join(tmpData, 'examples'),
+      eventBus: createEventBus(),
+      getDataset: async () => ds,
+    });
+    await exRuntime.init();
+    const exAct = await exRuntime.activateAll();
+    const exFailed = exAct.filter(r => !r.ok);
+    if (exFailed.length > 0) {
+      throw new Error(`Example plugin activation failed: ${JSON.stringify(exFailed)}`);
+    }
     for (const ep of exDisc.plugins) {
       await verifyUiModule(ep);
       console.log(`  ✓ example:${ep.id.padEnd(14)} v${ep.manifest.version} [${ep.labels.join(', ')}]`);
     }
+    await exRuntime.disposeAll();
 
     console.log(`[verify:plugins] PASS — ${plugins.length} built-in + ${exDisc.plugins.length} example plugins verified.`);
   } finally {

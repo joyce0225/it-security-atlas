@@ -1,4 +1,4 @@
-name: CI Verify & Build
+name: CI Verify, Build & Playwright Coverage Audit
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,3 +23,7 @@ jobs:
         run: npm run verify
       - name: Build layered model artifacts & static web app
         run: npm run build
+      - name: Install Chromium for Playwright dual-mode E2E & coverage audit
+        run: npx playwright install chromium
+      - name: Run Playwright Dual-Mode E2E + Node c8 + Browser V8 coverage audit
+        run: npm run audit:coverage

@@ -2,13 +2,26 @@
   {
     "id": "kubernetes",
     "name": "Kubernetes Control Plane & Cluster Architecture",
-    "aliases": ["Kubernetes", "K8s", "EKS", "GKE", "AKS", "etcd"],
+    "aliases": [
+      "Kubernetes",
+      "K8s",
+      "EKS",
+      "GKE",
+      "AKS",
+      "etcd"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "intermediate",
     "trendKeyword": "Kubernetes",
     "trendTier": "anchor",
     "bridgeUrgency": 94,
-    "tags": ["k8s", "orchestration", "rbac", "etcd", "cloud-native"],
+    "tags": [
+      "k8s",
+      "orchestration",
+      "rbac",
+      "etcd",
+      "cloud-native"
+    ],
     "glossary": "The dominant container orchestration control plane that continuously reconciles desired cluster state stored in etcd into running pods across worker nodes via API Server, Scheduler, and Kubelet.",
     "firstPrinciples": {
       "whyItExists": "Manually scheduling, restarting, rolling out, and scaling hundreds of containers across dozens of servers fails at scale; a declarative reconciliation loop automates desired-state infrastructure.",
@@ -27,7 +40,11 @@
         "Kubernetes Audit Logs (`pods/exec`, `secrets` access, `ClusterRoleBinding` changes, `ValidatingWebhook` edits)",
         "Runtime eBPF alerts (Falco/Tetragon) for shells spawned inside immutable pods"
       ],
-      "frameworks": ["NSA/CISA Kubernetes Hardening Guide", "CIS Kubernetes Benchmark", "MITRE ATT&CK Containers"],
+      "frameworks": [
+        "NSA/CISA Kubernetes Hardening Guide",
+        "CIS Kubernetes Benchmark",
+        "MITRE ATT&CK Containers"
+      ],
       "questionsForEngineers": [
         "Is `automountServiceAccountToken: false` set by default and are namespaces enforcing `PodSecurity: restricted`?",
         "Are Kubernetes Audit Logs forwarded to our SIEM and is etcd encrypted with KMS?"
@@ -43,8 +60,16 @@
       "securePattern": "Private API server + Pod Security `restricted` + Workload Identity + Kyverno admission + Cilium NetworkPolicies",
       "snippet": "spec:\n  automountServiceAccountToken: false\n  securityContext:\n    runAsNonRoot: true\n    seccompProfile: { type: RuntimeDefault }"
     },
-    "prerequisites": ["containers-oci", "iam-rbac-abac"],
-    "related": ["cni-cilium", "service-mesh", "gitops", "policy-as-code-opa"],
+    "prerequisites": [
+      "containers-oci",
+      "iam-rbac-abac"
+    ],
+    "related": [
+      "cni-cilium",
+      "service-mesh",
+      "gitops",
+      "policy-as-code-opa"
+    ],
     "confusedWith": [
       {
         "termId": "containers-oci",
@@ -52,24 +77,51 @@
       }
     ],
     "repos": [
-      { "name": "kubernetes/kubernetes", "url": "https://github.com/kubernetes/kubernetes", "why": "Upstream production-grade container orchestration platform" },
-      { "name": "aquasecurity/kube-bench", "url": "https://github.com/aquasecurity/kube-bench", "why": "Automated CIS Kubernetes Benchmark security auditing tool" }
+      {
+        "name": "kubernetes/kubernetes",
+        "url": "https://github.com/kubernetes/kubernetes",
+        "why": "Upstream production-grade container orchestration platform"
+      },
+      {
+        "name": "aquasecurity/kube-bench",
+        "url": "https://github.com/aquasecurity/kube-bench",
+        "why": "Automated CIS Kubernetes Benchmark security auditing tool"
+      }
     ],
     "articles": [
-      { "title": "NSA & CISA Kubernetes Hardening Guidance", "url": "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF", "source": "NSA / CISA" },
-      { "title": "Kubernetes Official Security Checklist", "url": "https://kubernetes.io/docs/concepts/security/security-checklist/", "source": "Kubernetes Docs" }
+      {
+        "title": "NSA & CISA Kubernetes Hardening Guidance",
+        "url": "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF",
+        "source": "NSA / CISA"
+      },
+      {
+        "title": "Kubernetes Official Security Checklist",
+        "url": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+        "source": "Kubernetes Docs"
+      }
     ]
   },
   {
     "id": "iac-terraform",
     "name": "Infrastructure as Code (Terraform / OpenTofu)",
-    "aliases": ["IaC", "Terraform", "OpenTofu", "Pulumi", "tfstate"],
+    "aliases": [
+      "IaC",
+      "Terraform",
+      "OpenTofu",
+      "Pulumi",
+      "tfstate"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "foundational",
     "trendKeyword": "Terraform",
     "trendTier": "high",
     "bridgeUrgency": 88,
-    "tags": ["iac", "cloud", "tfstate", "shift-left"],
+    "tags": [
+      "iac",
+      "cloud",
+      "tfstate",
+      "shift-left"
+    ],
     "glossary": "Declaring cloud networks, IAM policies, buckets, and databases in version-controlled code so infrastructure changes go through peer review, automated security policy checks, and reproducible applies.",
     "firstPrinciples": {
       "whyItExists": "Clicking around cloud web consoles ('ClickOps') creates undocumented snowflake configs, accidental public buckets, and zero audit trail.",
@@ -88,7 +140,10 @@
         "State-bucket access logs (who read `tfstate` outside the CI runner?), IaC drift detection alerts, and CI `plan`/`apply` audit trails",
         "Checkov / Trivy / tfsec policy gate pass/fail reports per PR"
       ],
-      "frameworks": ["CIS Cloud Foundations", "OWASP IaC Security"],
+      "frameworks": [
+        "CIS Cloud Foundations",
+        "OWASP IaC Security"
+      ],
       "questionsForEngineers": [
         "Is `terraform.tfstate` encrypted (OpenTofu state encryption / KMS) and accessible ONLY to the dedicated IaC CI runner?",
         "Do `terraform plan` runs on untrusted PRs use strictly read-only cloud roles so `plan` cannot mutate or steal prod secrets?"
@@ -104,8 +159,15 @@
       "securePattern": "Git PR -> Read-Only Plan + Trivy/Checkov gate -> Peer Review -> Protected OIDC Apply -> Encrypted Remote State",
       "snippet": "# OpenTofu client-side state encryption block\nterraform {\n  encryption {\n    key_provider \"aws_kms\" \"main\" { kms_key_id = var.state_kms_key }\n    method \"aes_gcm\" \"state\" { keys = key_provider.aws_kms.main }\n    state { method = method.aes_gcm.state; enforced = true }\n  }\n}"
     },
-    "prerequisites": ["iam-rbac-abac"],
-    "related": ["gitops", "policy-as-code-opa", "cicd-pipelines", "multi-cloud-landing-zone"],
+    "prerequisites": [
+      "iam-rbac-abac"
+    ],
+    "related": [
+      "gitops",
+      "policy-as-code-opa",
+      "cicd-pipelines",
+      "multi-cloud-landing-zone"
+    ],
     "confusedWith": [
       {
         "termId": "gitops",
@@ -113,24 +175,50 @@
       }
     ],
     "repos": [
-      { "name": "opentofu/opentofu", "url": "https://github.com/opentofu/opentofu", "why": "Linux Foundation open-source Terraform fork with native end-to-end state encryption" },
-      { "name": "bridgecrewio/checkov", "url": "https://github.com/bridgecrewio/checkov", "why": "Static IaC security & compliance scanner for Terraform, Kubernetes, and CloudFormation" }
+      {
+        "name": "opentofu/opentofu",
+        "url": "https://github.com/opentofu/opentofu",
+        "why": "Linux Foundation open-source Terraform fork with native end-to-end state encryption"
+      },
+      {
+        "name": "bridgecrewio/checkov",
+        "url": "https://github.com/bridgecrewio/checkov",
+        "why": "Static IaC security & compliance scanner for Terraform, Kubernetes, and CloudFormation"
+      }
     ],
     "articles": [
-      { "title": "OpenTofu Client-Side State Encryption Guide", "url": "https://opentofu.org/docs/language/state/encryption/", "source": "OpenTofu Docs" },
-      { "title": "GitHub Actions Terraform Security Hardening", "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions", "source": "GitHub Docs" }
+      {
+        "title": "OpenTofu Client-Side State Encryption Guide",
+        "url": "https://opentofu.org/docs/language/state/encryption/",
+        "source": "OpenTofu Docs"
+      },
+      {
+        "title": "GitHub Actions Terraform Security Hardening",
+        "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+        "source": "GitHub Docs"
+      }
     ]
   },
   {
     "id": "gitops",
     "name": "GitOps (Argo CD / Flux Continuous Reconciliation)",
-    "aliases": ["GitOps", "Argo CD", "Flux", "Reconciliation"],
+    "aliases": [
+      "GitOps",
+      "Argo CD",
+      "Flux",
+      "Reconciliation"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "intermediate",
     "trendKeyword": "Argo CD",
     "trendTier": "mid",
     "bridgeUrgency": 82,
-    "tags": ["gitops", "kubernetes", "continuous-delivery", "audit"],
+    "tags": [
+      "gitops",
+      "kubernetes",
+      "continuous-delivery",
+      "audit"
+    ],
     "glossary": "An operational model where a signed Git repository is the sole source of truth for production state, and an in-cluster pull controller (Argo CD / Flux) continuously reconciles live infrastructure back to Git—automatically reverting unauthorized drift.",
     "firstPrinciples": {
       "whyItExists": "Push-based CI/CD requires handing external CI servers god-mode cluster admin credentials; pull-based GitOps keeps cluster credentials inside the cluster and gives every single prod change a signed Git commit and peer review.",
@@ -149,7 +237,10 @@
         "Git branch protection bypass alerts, commit signature verification failures, and Argo CD sync/drift logs",
         "Self-heal drift events (a sudden manual `kubectl` change reverted by GitOps signals either ClickOps or live intrusion!)"
       ],
-      "frameworks": ["OpenGitOps Principles (CNCF)", "SLSA Deployment Integrity"],
+      "frameworks": [
+        "OpenGitOps Principles (CNCF)",
+        "SLSA Deployment Integrity"
+      ],
       "questionsForEngineers": [
         "Does our GitOps repo require signed commits, 2-person PR review, and zero direct pushes to `main`?",
         "Are secrets handled via External Secrets Operator / KMS rather than committed into Git manifests?"
@@ -165,8 +256,15 @@
       "securePattern": "Signed PRs + 2-person approval + scoped Argo AppProjects + External Secrets Operator + auto self-heal",
       "snippet": "syncPolicy:\n  automated:\n    prune: true\n    selfHeal: true  # Automatically reverts unauthorized manual kubectl tampering"
     },
-    "prerequisites": ["kubernetes", "iac-terraform"],
-    "related": ["cicd-pipelines", "policy-as-code-opa", "sigstore"],
+    "prerequisites": [
+      "kubernetes",
+      "iac-terraform"
+    ],
+    "related": [
+      "cicd-pipelines",
+      "policy-as-code-opa",
+      "sigstore"
+    ],
     "confusedWith": [
       {
         "termId": "cicd-pipelines",
@@ -174,24 +272,50 @@
       }
     ],
     "repos": [
-      { "name": "argoproj/argo-cd", "url": "https://github.com/argoproj/argo-cd", "why": "CNCF graduated declarative GitOps continuous delivery controller for Kubernetes" },
-      { "name": "fluxcd/flux2", "url": "https://github.com/fluxcd/flux2", "why": "CNCF graduated GitOps toolkit with native Cosign OCI artifact verification" }
+      {
+        "name": "argoproj/argo-cd",
+        "url": "https://github.com/argoproj/argo-cd",
+        "why": "CNCF graduated declarative GitOps continuous delivery controller for Kubernetes"
+      },
+      {
+        "name": "fluxcd/flux2",
+        "url": "https://github.com/fluxcd/flux2",
+        "why": "CNCF graduated GitOps toolkit with native Cosign OCI artifact verification"
+      }
     ],
     "articles": [
-      { "title": "CNCF OpenGitOps Principles", "url": "https://opengitops.dev/", "source": "CNCF" },
-      { "title": "Argo CD Security Considerations", "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/security/", "source": "Argo CD Docs" }
+      {
+        "title": "CNCF OpenGitOps Principles",
+        "url": "https://opengitops.dev/",
+        "source": "CNCF"
+      },
+      {
+        "title": "Argo CD Security Considerations",
+        "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/security/",
+        "source": "Argo CD Docs"
+      }
     ]
   },
   {
     "id": "cicd-pipelines",
     "name": "CI/CD Pipelines (GitHub Actions & Build Runners)",
-    "aliases": ["CI/CD", "GitHub Actions", "Build Runners", "Pipeline Poisoning"],
+    "aliases": [
+      "CI/CD",
+      "GitHub Actions",
+      "Build Runners",
+      "Pipeline Poisoning"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "foundational",
     "trendKeyword": "GitHub Actions",
     "trendTier": "high",
     "bridgeUrgency": 95,
-    "tags": ["cicd", "supply-chain", "github-actions", "runners"],
+    "tags": [
+      "cicd",
+      "supply-chain",
+      "github-actions",
+      "runners"
+    ],
     "glossary": "Automated build, test, and release pipelines turning source commits into production artifacts—and one of the highest-leverage targets in modern cybersecurity because build runners hold signing keys and deploy access.",
     "firstPrinciples": {
       "whyItExists": "Automates testing, security gating, and repeatable builds on every commit so shipping software is fast, deterministic, and auditable.",
@@ -210,7 +334,10 @@
         "Runner egress network telemetry (StepSecurity Harden-Runner alerting on unexpected outbound domains from CI)",
         "GitHub Audit Logs for workflow edits, secret reads, and OIDC token mints"
       ],
-      "frameworks": ["OWASP Top 10 CI/CD Security Risks", "SLSA Build Level 3"],
+      "frameworks": [
+        "OWASP Top 10 CI/CD Security Risks",
+        "SLSA Build Level 3"
+      ],
       "questionsForEngineers": [
         "Are ALL third-party GitHub Actions pinned to immutable full 40-character commit SHAs and audited via `zizmor`/Scorecard?",
         "Are workflows locked down with top-level `permissions: {}` (default read-only) and ephemeral runners?"
@@ -226,8 +353,15 @@
       "securePattern": "SHA-pinned Actions + `permissions: { contents: read }` + `env:` safe interpolation + OIDC + `zizmor` CI lint",
       "snippet": "permissions: {}\njobs:\n  build:\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2"
     },
-    "prerequisites": ["oidc"],
-    "related": ["slsa", "sigstore", "package-supply-chain", "gitops"],
+    "prerequisites": [
+      "oidc"
+    ],
+    "related": [
+      "slsa",
+      "sigstore",
+      "package-supply-chain",
+      "gitops"
+    ],
     "confusedWith": [
       {
         "termId": "slsa",
@@ -235,24 +369,50 @@
       }
     ],
     "repos": [
-      { "name": "woodruffw/zizmor", "url": "https://github.com/woodruffw/zizmor", "why": "Fast Rust static security analyzer catching GitHub Actions injection, pwn requests, and unpinned refs" },
-      { "name": "step-security/harden-runner", "url": "https://github.com/step-security/harden-runner", "why": "Runtime eBPF egress firewall and anomaly detector for GitHub Actions runners" }
+      {
+        "name": "woodruffw/zizmor",
+        "url": "https://github.com/woodruffw/zizmor",
+        "why": "Fast Rust static security analyzer catching GitHub Actions injection, pwn requests, and unpinned refs"
+      },
+      {
+        "name": "step-security/harden-runner",
+        "url": "https://github.com/step-security/harden-runner",
+        "why": "Runtime eBPF egress firewall and anomaly detector for GitHub Actions runners"
+      }
     ],
     "articles": [
-      { "title": "OWASP Top 10 CI/CD Security Risks", "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/", "source": "OWASP" },
-      { "title": "GitHub Security Lab: Keeping Actions and Workflows Secure", "url": "https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/", "source": "GitHub Security Lab" }
+      {
+        "title": "OWASP Top 10 CI/CD Security Risks",
+        "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
+        "source": "OWASP"
+      },
+      {
+        "title": "GitHub Security Lab: Keeping Actions and Workflows Secure",
+        "url": "https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/",
+        "source": "GitHub Security Lab"
+      }
     ]
   },
   {
     "id": "sbom",
     "name": "Software Bill of Materials (SBOM — CycloneDX / SPDX)",
-    "aliases": ["SBOM", "CycloneDX", "SPDX", "Dependency Inventory"],
+    "aliases": [
+      "SBOM",
+      "CycloneDX",
+      "SPDX",
+      "Dependency Inventory"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "foundational",
     "trendKeyword": "SBOM",
     "trendTier": "mid",
     "bridgeUrgency": 83,
-    "tags": ["supply-chain", "inventory", "compliance", "cyclonedx"],
+    "tags": [
+      "supply-chain",
+      "inventory",
+      "compliance",
+      "cyclonedx"
+    ],
     "glossary": "A machine-readable ingredient list (CycloneDX or SPDX JSON) cataloging every direct and transitive library, OS package, AI model, and version inside a built software artifact.",
     "firstPrinciples": {
       "whyItExists": "When the next Log4Shell or XZ Utils backdoor breaks at 2 AM, teams without SBOMs spend weeks frantically grepping repos just to answer 'Are we running the affected package anywhere in production?'",
@@ -271,7 +431,11 @@
         "Centralized SBOM inventory searchable by PURL (`pkg:npm/...`) across 100% of deployed container digests",
         "Diff alerts when a release unexpectedly introduces new native libraries or unapproved licenses"
       ],
-      "frameworks": ["NTIA Minimum Elements for an SBOM", "EU Cyber Resilience Act (CRA)", "CISA SBOM Resources"],
+      "frameworks": [
+        "NTIA Minimum Elements for an SBOM",
+        "EU Cyber Resilience Act (CRA)",
+        "CISA SBOM Resources"
+      ],
       "questionsForEngineers": [
         "Can we query a single dashboard right now to list every production container running a specific package version in under 10 seconds?",
         "Are SBOMs generated from the final built container image (not just git lockfiles) and signed alongside the image?"
@@ -287,8 +451,16 @@
       "securePattern": "Automated CI `syft` SBOM attached to signed OCI image -> ingested into Dependency-Track -> queried instantly on 0-day CVEs",
       "snippet": "# Generate CycloneDX SBOM directly from final built container image\nsyft ghcr.io/org/app@sha256:... -o cyclonedx-json=sbom.cdx.json"
     },
-    "prerequisites": ["containers-oci", "cicd-pipelines"],
-    "related": ["slsa", "sigstore", "sbom-vex-vuln-mgmt", "package-supply-chain"],
+    "prerequisites": [
+      "containers-oci",
+      "cicd-pipelines"
+    ],
+    "related": [
+      "slsa",
+      "sigstore",
+      "sbom-vex-vuln-mgmt",
+      "package-supply-chain"
+    ],
     "confusedWith": [
       {
         "termId": "slsa",
@@ -296,24 +468,50 @@
       }
     ],
     "repos": [
-      { "name": "anchore/syft", "url": "https://github.com/anchore/syft", "why": "Fast Go CLI generating CycloneDX and SPDX SBOMs from container images and filesystems" },
-      { "name": "DependencyTrack/dependency-track", "url": "https://github.com/DependencyTrack/dependency-track", "why": "OWASP flagship platform for continuous SBOM ingestion, VEX triage, and supply-chain risk analysis" }
+      {
+        "name": "anchore/syft",
+        "url": "https://github.com/anchore/syft",
+        "why": "Fast Go CLI generating CycloneDX and SPDX SBOMs from container images and filesystems"
+      },
+      {
+        "name": "DependencyTrack/dependency-track",
+        "url": "https://github.com/DependencyTrack/dependency-track",
+        "why": "OWASP flagship platform for continuous SBOM ingestion, VEX triage, and supply-chain risk analysis"
+      }
     ],
     "articles": [
-      { "title": "CISA Software Bill of Materials (SBOM) Portal", "url": "https://www.cisa.gov/sbom", "source": "CISA" },
-      { "title": "OWASP CycloneDX Specification", "url": "https://cyclonedx.org/specification/overview/", "source": "OWASP CycloneDX" }
+      {
+        "title": "CISA Software Bill of Materials (SBOM) Portal",
+        "url": "https://www.cisa.gov/sbom",
+        "source": "CISA"
+      },
+      {
+        "title": "OWASP CycloneDX Specification",
+        "url": "https://cyclonedx.org/specification/overview/",
+        "source": "OWASP CycloneDX"
+      }
     ]
   },
   {
     "id": "slsa",
     "name": "SLSA (Supply-chain Levels for Software Artifacts)",
-    "aliases": ["SLSA", "Build Provenance", "in-toto", "Hermetic Builds"],
+    "aliases": [
+      "SLSA",
+      "Build Provenance",
+      "in-toto",
+      "Hermetic Builds"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "advanced",
     "trendKeyword": "SLSA framework",
     "trendTier": "niche",
     "bridgeUrgency": 80,
-    "tags": ["supply-chain", "provenance", "attestation", "ci-cd"],
+    "tags": [
+      "supply-chain",
+      "provenance",
+      "attestation",
+      "ci-cd"
+    ],
     "glossary": "A Linux Foundation / OpenSSF framework defining verifiable build-integrity levels (Build L1-L3) using cryptographically signed provenance attestations proving an artifact came from an exact reviewed Git commit on an isolated build platform.",
     "firstPrinciples": {
       "whyItExists": "SolarWinds proved that a validly signed binary can still be backdoored if an attacker tampers with the build server itself; SLSA ensures the build platform—not a mutable developer script—signs tamper-proof provenance.",
@@ -332,7 +530,10 @@
         "Admission controller verification logs blocking any image/package lacking valid SLSA Level 3 provenance from the trusted builder",
         "Transparency log (Rekor) entries auditing every officially signed release"
       ],
-      "frameworks": ["SLSA v1.0 Specification (OpenSSF)", "in-toto Attestation Framework"],
+      "frameworks": [
+        "SLSA v1.0 Specification (OpenSSF)",
+        "in-toto Attestation Framework"
+      ],
       "questionsForEngineers": [
         "Does our CI emit signed SLSA Build Level 3 provenance (`actions/attest-build-provenance`) for releases?",
         "Does our production Kubernetes admission controller or deploy gate cryptographically VERIFY that provenance before running?"
@@ -348,8 +549,15 @@
       "securePattern": "Isolated ephemeral CI builder -> signed SLSA provenance + SBOM -> Kyverno verifies builder identity + source repo before pod start",
       "snippet": "- uses: actions/attest-build-provenance@v2\n  with:\n    subject-name: ghcr.io/${{ github.repository }}\n    subject-digest: ${{ steps.build.outputs.digest }}"
     },
-    "prerequisites": ["cicd-pipelines", "sbom"],
-    "related": ["sigstore", "container-registry", "policy-as-code-opa"],
+    "prerequisites": [
+      "cicd-pipelines",
+      "sbom"
+    ],
+    "related": [
+      "sigstore",
+      "container-registry",
+      "policy-as-code-opa"
+    ],
     "confusedWith": [
       {
         "termId": "sigstore",
@@ -357,24 +565,51 @@
       }
     ],
     "repos": [
-      { "name": "slsa-framework/slsa", "url": "https://github.com/slsa-framework/slsa", "why": "Official OpenSSF SLSA specification and threat model" },
-      { "name": "slsa-framework/slsa-github-generator", "url": "https://github.com/slsa-framework/slsa-github-generator", "why": "Non-falsifiable SLSA Level 3 provenance generators for GitHub Actions" }
+      {
+        "name": "slsa-framework/slsa",
+        "url": "https://github.com/slsa-framework/slsa",
+        "why": "Official OpenSSF SLSA specification and threat model"
+      },
+      {
+        "name": "slsa-framework/slsa-github-generator",
+        "url": "https://github.com/slsa-framework/slsa-github-generator",
+        "why": "Non-falsifiable SLSA Level 3 provenance generators for GitHub Actions"
+      }
     ],
     "articles": [
-      { "title": "SLSA v1.0 Official Specification", "url": "https://slsa.dev/spec/v1.0/", "source": "OpenSSF SLSA" },
-      { "title": "GitHub Artifact Attestations Documentation", "url": "https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds", "source": "GitHub Docs" }
+      {
+        "title": "SLSA v1.0 Official Specification",
+        "url": "https://slsa.dev/spec/v1.0/",
+        "source": "OpenSSF SLSA"
+      },
+      {
+        "title": "GitHub Artifact Attestations Documentation",
+        "url": "https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds",
+        "source": "GitHub Docs"
+      }
     ]
   },
   {
     "id": "sigstore",
     "name": "Sigstore, Cosign & Keyless Artifact Signing",
-    "aliases": ["Sigstore", "Cosign", "Fulcio", "Rekor", "Keyless Signing"],
+    "aliases": [
+      "Sigstore",
+      "Cosign",
+      "Fulcio",
+      "Rekor",
+      "Keyless Signing"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "intermediate",
     "trendKeyword": "Sigstore",
     "trendTier": "niche",
     "bridgeUrgency": 81,
-    "tags": ["signing", "supply-chain", "transparency-log", "oidc"],
+    "tags": [
+      "signing",
+      "supply-chain",
+      "transparency-log",
+      "oidc"
+    ],
     "glossary": "An OpenSSF open-source signing infrastructure (Cosign, Fulcio, Rekor) that lets CI pipelines sign container images, npm/PyPI packages, and binaries using ephemeral OIDC-bound keys—eliminating fragile long-lived GPG signing keys.",
     "firstPrinciples": {
       "whyItExists": "Traditional GPG code signing failed in practice because long-lived private keys get leaked, lost, or shared across CI boxes, and key revocation is painful.",
@@ -393,7 +628,10 @@
         "Rekor transparency log monitors alerting whenever a new signature appears for your org's repo/identity",
         "Kubernetes admission controller signature rejection logs"
       ],
-      "frameworks": ["OpenSSF Sigstore Architecture", "CNCF Supply Chain Best Practices"],
+      "frameworks": [
+        "OpenSSF Sigstore Architecture",
+        "CNCF Supply Chain Best Practices"
+      ],
       "questionsForEngineers": [
         "Do our Cosign verification rules pin BOTH `--certificate-oidc-issuer` AND exact `--certificate-identity` (repo + workflow path)?",
         "Are we careful not to publish confidential internal repo names into the public Rekor instance?"
@@ -409,8 +647,16 @@
       "securePattern": "Cosign keyless sign by `@sha256` digest -> Kyverno admission verifies exact GitHub OIDC issuer + workflow subject",
       "snippet": "cosign verify ghcr.io/org/app@sha256:... \\\n  --certificate-oidc-issuer=https://token.actions.githubusercontent.com \\\n  --certificate-identity=https://github.com/org/app/.github/workflows/release.yml@refs/heads/main"
     },
-    "prerequisites": ["oidc", "pki-x509"],
-    "related": ["slsa", "container-registry", "policy-as-code-opa", "sbom"],
+    "prerequisites": [
+      "oidc",
+      "pki-x509"
+    ],
+    "related": [
+      "slsa",
+      "container-registry",
+      "policy-as-code-opa",
+      "sbom"
+    ],
     "confusedWith": [
       {
         "termId": "pki-x509",
@@ -418,24 +664,51 @@
       }
     ],
     "repos": [
-      { "name": "sigstore/cosign", "url": "https://github.com/sigstore/cosign", "why": "Flagship Sigstore CLI for signing and verifying container images, SBOMs, and blobs" },
-      { "name": "sigstore/rekor", "url": "https://github.com/sigstore/rekor", "why": "Tamper-resistant Merkle-tree transparency log for software signatures" }
+      {
+        "name": "sigstore/cosign",
+        "url": "https://github.com/sigstore/cosign",
+        "why": "Flagship Sigstore CLI for signing and verifying container images, SBOMs, and blobs"
+      },
+      {
+        "name": "sigstore/rekor",
+        "url": "https://github.com/sigstore/rekor",
+        "why": "Tamper-resistant Merkle-tree transparency log for software signatures"
+      }
     ],
     "articles": [
-      { "title": "Sigstore Official Overview & Keyless Architecture", "url": "https://docs.sigstore.dev/about/overview/", "source": "Sigstore Docs" },
-      { "title": "Cosign Verification Best Practices", "url": "https://docs.sigstore.dev/cosign/verifying/verify/", "source": "Sigstore Docs" }
+      {
+        "title": "Sigstore Official Overview & Keyless Architecture",
+        "url": "https://docs.sigstore.dev/about/overview/",
+        "source": "Sigstore Docs"
+      },
+      {
+        "title": "Cosign Verification Best Practices",
+        "url": "https://docs.sigstore.dev/cosign/verifying/verify/",
+        "source": "Sigstore Docs"
+      }
     ]
   },
   {
     "id": "container-registry",
     "name": "OCI Container Registries, Digests & Admission Control",
-    "aliases": ["ECR", "GHCR", "GAR", "Harbor", "Image Digest"],
+    "aliases": [
+      "ECR",
+      "GHCR",
+      "GAR",
+      "Harbor",
+      "Image Digest"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "foundational",
     "trendKeyword": "Container registry",
     "trendTier": "mid",
     "bridgeUrgency": 81,
-    "tags": ["containers", "oci", "supply-chain", "digests"],
+    "tags": [
+      "containers",
+      "oci",
+      "supply-chain",
+      "digests"
+    ],
     "glossary": "Content-addressed artifact repositories (ECR, GHCR, Artifact Registry, Harbor) storing OCI container images, Helm charts, Wasm modules, SBOMs, and signatures keyed by immutable SHA-256 digests.",
     "firstPrinciples": {
       "whyItExists": "Separates build-time packaging from runtime deployment with cryptographic content addressing (`sha256:...`) so nodes pull the exact bytes built and scanned in CI.",
@@ -454,7 +727,10 @@
         "Registry push/pull audit logs, continuous image CVE rescan alerts, and admission-controller denials for unauthorized registries",
         "Tag-overwrite attempts on immutable repositories"
       ],
-      "frameworks": ["CIS Docker / Kubernetes Supply Chain Benchmarks", "NIST SP 800-190"],
+      "frameworks": [
+        "CIS Docker / Kubernetes Supply Chain Benchmarks",
+        "NIST SP 800-190"
+      ],
       "questionsForEngineers": [
         "Does our cluster admission policy restrict image pulls strictly to our own private mirrored registry (blocking random Docker Hub pulls)?",
         "Is tag immutability enabled on our private registry, and do prod manifests pin `@sha256:` digests?"
@@ -470,8 +746,15 @@
       "securePattern": "Private mirrored registry + tag immutability + Trivy scan + Cosign signature + Kyverno allowed-registry policy",
       "snippet": "# Always pin container images by immutable content digest\nimage: ghcr.io/my-org/payments@sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
-    "prerequisites": ["containers-oci"],
-    "related": ["sigstore", "sbom", "policy-as-code-opa", "kubernetes"],
+    "prerequisites": [
+      "containers-oci"
+    ],
+    "related": [
+      "sigstore",
+      "sbom",
+      "policy-as-code-opa",
+      "kubernetes"
+    ],
     "confusedWith": [
       {
         "termId": "package-supply-chain",
@@ -479,24 +762,51 @@
       }
     ],
     "repos": [
-      { "name": "goharbor/harbor", "url": "https://github.com/goharbor/harbor", "why": "CNCF graduated enterprise OCI registry with built-in Trivy scanning, RBAC, and Cosign verification" },
-      { "name": "aquasecurity/trivy", "url": "https://github.com/aquasecurity/trivy", "why": "All-in-one scanner for container images, filesystems, SBOMs, IaC, and secrets" }
+      {
+        "name": "goharbor/harbor",
+        "url": "https://github.com/goharbor/harbor",
+        "why": "CNCF graduated enterprise OCI registry with built-in Trivy scanning, RBAC, and Cosign verification"
+      },
+      {
+        "name": "aquasecurity/trivy",
+        "url": "https://github.com/aquasecurity/trivy",
+        "why": "All-in-one scanner for container images, filesystems, SBOMs, IaC, and secrets"
+      }
     ],
     "articles": [
-      { "title": "OCI Distribution Specification", "url": "https://github.com/opencontainers/distribution-spec/blob/main/spec.md", "source": "Open Container Initiative" },
-      { "title": "Google Cloud: Binary Authorization & Artifact Integrity", "url": "https://cloud.google.com/binary-authorization/docs/overview", "source": "Google Cloud" }
+      {
+        "title": "OCI Distribution Specification",
+        "url": "https://github.com/opencontainers/distribution-spec/blob/main/spec.md",
+        "source": "Open Container Initiative"
+      },
+      {
+        "title": "Google Cloud: Binary Authorization & Artifact Integrity",
+        "url": "https://cloud.google.com/binary-authorization/docs/overview",
+        "source": "Google Cloud"
+      }
     ]
   },
   {
     "id": "cnapp-cspm",
     "name": "CNAPP, CSPM & Cloud Workload Protection (CWPP)",
-    "aliases": ["CNAPP", "CSPM", "CWPP", "CDR", "Wiz"],
+    "aliases": [
+      "CNAPP",
+      "CSPM",
+      "CWPP",
+      "CDR",
+      "Wiz"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "intermediate",
     "trendKeyword": "CSPM",
     "trendTier": "mid",
     "bridgeUrgency": 86,
-    "tags": ["cloud-security", "posture", "attack-paths", "agentless"],
+    "tags": [
+      "cloud-security",
+      "posture",
+      "attack-paths",
+      "agentless"
+    ],
     "glossary": "Cloud-Native Application Protection Platforms unify Cloud Security Posture Management (CSPM config audits), agentless disk scanning, IAM entitlement analysis (CIEM), and runtime workload defense (CWPP/CDR) into one contextual risk graph.",
     "firstPrinciples": {
       "whyItExists": "Separate CSPM, CVE, and IAM scanners bury teams under 50,000 flat alerts; CNAPP correlates exposure + vulnerability + IAM permissions to isolate the 10 real toxic attack paths ('Internet-exposed VM + Critical RCE + Admin IAM role').",
@@ -515,7 +825,10 @@
         "Prioritized toxic-combination attack paths (Public + RCE + Secret/Admin) rather than raw CVE counts",
         "Cloud Detection & Response (CDR) correlating CloudTrail APIs with live eBPF container telemetry"
       ],
-      "frameworks": ["CIS AWS/GCP/Azure Foundations Benchmarks", "Cloud Security Alliance CCM"],
+      "frameworks": [
+        "CIS AWS/GCP/Azure Foundations Benchmarks",
+        "Cloud Security Alliance CCM"
+      ],
       "questionsForEngineers": [
         "Are ALL cloud accounts automatically onboarded into CNAPP via Organization-level landing zones?",
         "Are CNAPP findings mapped back to the originating Terraform/Git repo so fixes happen in IaC instead of the console?"
@@ -531,8 +844,16 @@
       "securePattern": "Auto-onboarded Org CNAPP -> toxic-combination prioritization -> automated PRs back to owning IaC repo + eBPF CDR",
       "snippet": "# Run open-source cloud posture audit against AWS/GCP/Azure/K8s\nprowler aws --severity critical high --compliance cis_3.0_aws"
     },
-    "prerequisites": ["iam-rbac-abac", "kubernetes"],
-    "related": ["graph-database", "dspm", "multi-cloud-landing-zone", "edr-xdr"],
+    "prerequisites": [
+      "iam-rbac-abac",
+      "kubernetes"
+    ],
+    "related": [
+      "graph-database",
+      "dspm",
+      "multi-cloud-landing-zone",
+      "edr-xdr"
+    ],
     "confusedWith": [
       {
         "termId": "siem-soar",
@@ -540,24 +861,52 @@
       }
     ],
     "repos": [
-      { "name": "prowler-cloud/prowler", "url": "https://github.com/prowler-cloud/prowler", "why": "Leading open-source multi-cloud CSPM, compliance, and posture platform" },
-      { "name": "turbot/steampipe", "url": "https://github.com/turbot/steampipe", "why": "Query live AWS, GCP, Azure, GitHub, and K8s security posture instantly with SQL" }
+      {
+        "name": "prowler-cloud/prowler",
+        "url": "https://github.com/prowler-cloud/prowler",
+        "why": "Leading open-source multi-cloud CSPM, compliance, and posture platform"
+      },
+      {
+        "name": "turbot/steampipe",
+        "url": "https://github.com/turbot/steampipe",
+        "why": "Query live AWS, GCP, Azure, GitHub, and K8s security posture instantly with SQL"
+      }
     ],
     "articles": [
-      { "title": "CIS Cloud Foundations Benchmarks", "url": "https://www.cisecurity.org/cis-benchmarks", "source": "CIS" },
-      { "title": "Prowler Open-Source Cloud Security Docs", "url": "https://docs.prowler.com/", "source": "Prowler Docs" }
+      {
+        "title": "CIS Cloud Foundations Benchmarks",
+        "url": "https://www.cisecurity.org/cis-benchmarks",
+        "source": "CIS"
+      },
+      {
+        "title": "Prowler Open-Source Cloud Security Docs",
+        "url": "https://docs.prowler.com/",
+        "source": "Prowler Docs"
+      }
     ]
   },
   {
     "id": "policy-as-code-opa",
     "name": "Policy-as-Code (OPA / Kyverno / Cedar)",
-    "aliases": ["OPA", "Rego", "Kyverno", "Cedar", "Policy as Code"],
+    "aliases": [
+      "OPA",
+      "Rego",
+      "Kyverno",
+      "Cedar",
+      "Policy as Code"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "intermediate",
     "trendKeyword": "Open Policy Agent",
     "trendTier": "mid",
     "bridgeUrgency": 86,
-    "tags": ["guardrails", "opa", "kyverno", "cedar", "admission"],
+    "tags": [
+      "guardrails",
+      "opa",
+      "kyverno",
+      "cedar",
+      "admission"
+    ],
     "glossary": "Expressing security, authorization, and compliance guardrails as version-controlled, unit-tested code (OPA Rego, Kyverno YAML, AWS Cedar) evaluated deterministically in CI pipelines, Kubernetes admission webhooks, and APIs.",
     "firstPrinciples": {
       "whyItExists": "PDF security policies in Confluence do not prevent a tired engineer from deploying a privileged pod at 4 PM on Friday; executable policy-as-code enforces invariants automatically with clear error messages.",
@@ -576,7 +925,10 @@
         "Policy admission denial counts, Audit-mode violation trends, and active exception/waiver expiration trackers",
         "Git CODEOWNERS audit logs on every policy modification"
       ],
-      "frameworks": ["CNCF Open Policy Agent", "NIST Policy-as-Code Automation"],
+      "frameworks": [
+        "CNCF Open Policy Agent",
+        "NIST Policy-as-Code Automation"
+      ],
       "questionsForEngineers": [
         "Do we run the EXACT same policies in CI (`conftest`/`kyverno test`) AND live Kubernetes admission so devs get fast feedback?",
         "Are policy exceptions time-bound with automatic expiry dates rather than permanent bypasses?"
@@ -592,8 +944,15 @@
       "securePattern": "Git-versioned + unit-tested policies -> identical CI & runtime enforcement -> clear self-service fix messages + expiring waivers",
       "snippet": "package kubernetes.admission\ndeny[msg] {\n  input.request.kind.kind == \"Pod\"\n  c := input.request.object.spec.containers[_]\n  c.securityContext.privileged == true\n  msg := sprintf(\"Privileged container '%v' is prohibited\", [c.name])\n}"
     },
-    "prerequisites": ["kubernetes", "iac-terraform"],
-    "related": ["sigstore", "iam-rbac-abac", "devsecops-paved-roads"],
+    "prerequisites": [
+      "kubernetes",
+      "iac-terraform"
+    ],
+    "related": [
+      "sigstore",
+      "iam-rbac-abac",
+      "devsecops-paved-roads"
+    ],
     "confusedWith": [
       {
         "termId": "iam-rbac-abac",
@@ -601,25 +960,57 @@
       }
     ],
     "repos": [
-      { "name": "open-policy-agent/opa", "url": "https://github.com/open-policy-agent/opa", "why": "CNCF graduated general-purpose policy engine using Rego" },
-      { "name": "kyverno/kyverno", "url": "https://github.com/kyverno/kyverno", "why": "Kubernetes-native YAML policy engine supporting validation, mutation, and Cosign verification" },
-      { "name": "cedar-policy/cedar", "url": "https://github.com/cedar-policy/cedar", "why": "Fast, formally verified authorization policy language open-sourced by AWS" }
+      {
+        "name": "open-policy-agent/opa",
+        "url": "https://github.com/open-policy-agent/opa",
+        "why": "CNCF graduated general-purpose policy engine using Rego"
+      },
+      {
+        "name": "kyverno/kyverno",
+        "url": "https://github.com/kyverno/kyverno",
+        "why": "Kubernetes-native YAML policy engine supporting validation, mutation, and Cosign verification"
+      },
+      {
+        "name": "cedar-policy/cedar",
+        "url": "https://github.com/cedar-policy/cedar",
+        "why": "Fast, formally verified authorization policy language open-sourced by AWS"
+      }
     ],
     "articles": [
-      { "title": "Open Policy Agent Official Documentation", "url": "https://www.openpolicyagent.org/docs/latest/", "source": "OPA Docs" },
-      { "title": "AWS Cedar Language & Formal Verification", "url": "https://www.cedarpolicy.com/en", "source": "Cedar Policy" }
+      {
+        "title": "Open Policy Agent Official Documentation",
+        "url": "https://www.openpolicyagent.org/docs/latest/",
+        "source": "OPA Docs"
+      },
+      {
+        "title": "AWS Cedar Language & Formal Verification",
+        "url": "https://docs.cedarpolicy.com/",
+        "source": "Cedar Policy"
+      }
     ]
   },
   {
     "id": "package-supply-chain",
     "name": "Package Registries (npm / PyPI) & Dependency Confusion",
-    "aliases": ["npm", "PyPI", "Typosquatting", "Dependency Confusion", "Slopsquatting"],
+    "aliases": [
+      "npm",
+      "PyPI",
+      "Typosquatting",
+      "Dependency Confusion",
+      "Slopsquatting"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "foundational",
     "trendKeyword": "Supply chain attack",
     "trendTier": "high",
     "bridgeUrgency": 93,
-    "tags": ["npm", "pypi", "supply-chain", "install-scripts", "lockfiles"],
+    "tags": [
+      "npm",
+      "pypi",
+      "supply-chain",
+      "install-scripts",
+      "lockfiles"
+    ],
     "glossary": "Public and private language package ecosystems where `npm install` or `pip install` automatically downloads hundreds of transitive dependencies—and can run arbitrary postinstall scripts directly on developer laptops and CI runners.",
     "firstPrinciples": {
       "whyItExists": "Open-source reuse accelerates software velocity 10x, but implicitly trusts thousands of volunteer maintainers and package resolution precedence rules.",
@@ -638,7 +1029,10 @@
         "Behavioral dependency firewall alerts (Socket / GuardDog flagging new install scripts, network calls, or shell spawns in minor bumps)",
         "CI runner egress logs showing unexpected outbound POST requests during `npm ci` / `pip install`"
       ],
-      "frameworks": ["OpenSSF Package Repository Security", "MITRE ATT&CK T1195.001 (Compromise Software Dependencies)"],
+      "frameworks": [
+        "OpenSSF Package Repository Security",
+        "MITRE ATT&CK T1195.001 (Compromise Software Dependencies)"
+      ],
       "questionsForEngineers": [
         "Do we block arbitrary package install scripts (`--ignore-scripts` / allowlist) and use `npm ci` / hash-pinned lockfiles in CI?",
         "Are internal package scopes (`@company/*`) explicitly routed to our private registry and reserved publicly?"
@@ -654,8 +1048,15 @@
       "securePattern": "Frozen lockfiles + `ignore-scripts` / pnpm allowlist + behavioral diffing (Socket) + 3-day release cooldown + scoped private proxy",
       "snippet": "# .npmrc — block surprise postinstall execution & enforce strict lockfile integrity\nignore-scripts=true\naudit-level=high"
     },
-    "prerequisites": ["cicd-pipelines"],
-    "related": ["sbom", "sast-dast-sca", "ai-coding-assistants", "slsa"],
+    "prerequisites": [
+      "cicd-pipelines"
+    ],
+    "related": [
+      "sbom",
+      "sast-dast-sca",
+      "ai-coding-assistants",
+      "slsa"
+    ],
     "confusedWith": [
       {
         "termId": "sast-dast-sca",
@@ -663,24 +1064,51 @@
       }
     ],
     "repos": [
-      { "name": "DataDog/guarddog", "url": "https://github.com/DataDog/guarddog", "why": "CLI detecting malicious PyPI, npm, and Go packages via Semgrep and metadata heuristics" },
-      { "name": "ossf/scorecard", "url": "https://github.com/ossf/scorecard", "why": "OpenSSF automated security health score assessing open-source project hygiene" }
+      {
+        "name": "DataDog/guarddog",
+        "url": "https://github.com/DataDog/guarddog",
+        "why": "CLI detecting malicious PyPI, npm, and Go packages via Semgrep and metadata heuristics"
+      },
+      {
+        "name": "ossf/scorecard",
+        "url": "https://github.com/ossf/scorecard",
+        "why": "OpenSSF automated security health score assessing open-source project hygiene"
+      }
     ],
     "articles": [
-      { "title": "Alex Birsan: Dependency Confusion Explained", "url": "https://medium.com/@alex.birsan/dependency-confusion-4a5d60fec610", "source": "Security Research" },
-      { "title": "OpenSSF npm & Supply Chain Best Practices", "url": "https://best.openssf.org/npm-best-practices", "source": "OpenSSF" }
+      {
+        "title": "Alex Birsan: Dependency Confusion Explained",
+        "url": "https://medium.com/@alex.birsan/dependency-confusion-4a5d60fec610",
+        "source": "Security Research"
+      },
+      {
+        "title": "OpenSSF npm & Supply Chain Best Practices",
+        "url": "https://openssf.org/resources/guides/",
+        "source": "OpenSSF"
+      }
     ]
   },
   {
     "id": "platform-engineering-idp",
     "name": "Platform Engineering & Internal Developer Platforms (IDP)",
-    "aliases": ["Platform Engineering", "IDP", "Backstage", "Golden Paths", "Paved Roads"],
+    "aliases": [
+      "Platform Engineering",
+      "IDP",
+      "Backstage",
+      "Golden Paths",
+      "Paved Roads"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "intermediate",
     "trendKeyword": "Platform engineering",
     "trendTier": "mid",
     "bridgeUrgency": 82,
-    "tags": ["platform", "golden-paths", "backstage", "devex"],
+    "tags": [
+      "platform",
+      "golden-paths",
+      "backstage",
+      "devex"
+    ],
     "glossary": "Treating internal infrastructure and security controls as a self-service product (Backstage, Golden Path templates) so engineers spin up new services in minutes with TLS, OIDC, logging, SBOMs, and least-privilege IAM pre-wired by default.",
     "firstPrinciples": {
       "whyItExists": "Asking every feature developer to master Kubernetes NetworkPolicies, KMS policies, Cosign, and OTel causes burnout and insecure copy-paste shortcuts; making the secure path the EASIEST path fixes 80% of issues structurally.",
@@ -699,7 +1127,10 @@
         "Golden Path adoption rate (% of prod services running on supported templates and passing security scorecards)",
         "Service catalog ownership coverage (100% of prod assets mapped to an active team & on-call channel)"
       ],
-      "frameworks": ["CNCF Platforms Whitepaper", "Netflix / Google Paved Roads Model"],
+      "frameworks": [
+        "CNCF Platforms Whitepaper",
+        "Netflix / Google Paved Roads Model"
+      ],
       "questionsForEngineers": [
         "When a team creates a new API or AI agent today, does our Golden Path wire auth, secrets, OTel, and CI gates automatically?",
         "How do we roll out a security upgrade across 200 existing repos generated from last year's template?"
@@ -715,8 +1146,15 @@
       "securePattern": "Self-service Golden Path templates + reusable signed CI workflows + Backstage service ownership + automated upgrade PRs",
       "snippet": "# Reusable organization-wide hardened workflow call\njobs:\n  release:\n    uses: my-org/paved-roads/.github/workflows/secure-container-release.yml@v2"
     },
-    "prerequisites": ["iac-terraform", "cicd-pipelines"],
-    "related": ["devsecops-paved-roads", "policy-as-code-opa", "gitops"],
+    "prerequisites": [
+      "iac-terraform",
+      "cicd-pipelines"
+    ],
+    "related": [
+      "devsecops-paved-roads",
+      "policy-as-code-opa",
+      "gitops"
+    ],
     "confusedWith": [
       {
         "termId": "devsecops-paved-roads",
@@ -724,24 +1162,50 @@
       }
     ],
     "repos": [
-      { "name": "backstage/backstage", "url": "https://github.com/backstage/backstage", "why": "CNCF open platform for building Internal Developer Portals and service catalogs" },
-      { "name": "crossplane/crossplane", "url": "https://github.com/crossplane/crossplane", "why": "CNCF Kubernetes-native control plane for composing secure self-service cloud infrastructure" }
+      {
+        "name": "backstage/backstage",
+        "url": "https://github.com/backstage/backstage",
+        "why": "CNCF open platform for building Internal Developer Portals and service catalogs"
+      },
+      {
+        "name": "crossplane/crossplane",
+        "url": "https://github.com/crossplane/crossplane",
+        "why": "CNCF Kubernetes-native control plane for composing secure self-service cloud infrastructure"
+      }
     ],
     "articles": [
-      { "title": "CNCF Platform Engineering Maturity Model", "url": "https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/", "source": "CNCF" },
-      { "title": "Martin Fowler: Internal Developer Platforms", "url": "https://martinfowler.com/articles/platform-prerequisites.html", "source": "martinfowler.com" }
+      {
+        "title": "CNCF Platform Engineering Maturity Model",
+        "url": "https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/",
+        "source": "CNCF"
+      },
+      {
+        "title": "Martin Fowler: Internal Developer Platforms",
+        "url": "https://martinfowler.com/articles/platform-prerequisites.html",
+        "source": "martinfowler.com"
+      }
     ]
   },
   {
     "id": "finops-cloud-economics",
     "name": "FinOps, Cloud Metering & Denial-of-Wallet Defense",
-    "aliases": ["FinOps", "Denial of Wallet", "Token Spend", "Cloud Cost Anomaly"],
+    "aliases": [
+      "FinOps",
+      "Denial of Wallet",
+      "Token Spend",
+      "Cloud Cost Anomaly"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "foundational",
     "trendKeyword": "FinOps",
     "trendTier": "mid",
     "bridgeUrgency": 78,
-    "tags": ["finops", "cost", "cryptojacking", "llm-abuse"],
+    "tags": [
+      "finops",
+      "cost",
+      "cryptojacking",
+      "llm-abuse"
+    ],
     "glossary": "Real-time cloud and AI token cost observability, budgeting, and quota governance—doubling as one of the fastest security early-warning sensors for cryptojacking, stolen LLM API keys, and Denial-of-Wallet attacks.",
     "firstPrinciples": {
       "whyItExists": "Elastic cloud and per-token AI APIs turn bugs or stolen keys into $100,000+ bills over a single weekend if there are no hard spending ceilings or anomaly circuit breakers.",
@@ -760,7 +1224,10 @@
         "Real-time hourly cloud spend anomalies, GPU instance launch alerts, and per-key LLM token burn-rate spikes",
         "Budget threshold triggers wired directly to SOC/PagerDuty (not just Finance email!)"
       ],
-      "frameworks": ["FinOps Foundation Framework", "OWASP API4 (Unrestricted Resource Consumption)"],
+      "frameworks": [
+        "FinOps Foundation Framework",
+        "OWASP API4 (Unrestricted Resource Consumption)"
+      ],
       "questionsForEngineers": [
         "Do ALL LLM API keys and cloud dev accounts have hard monthly/hourly spend caps and automated circuit breakers?",
         "Are unused cloud regions disabled via SCP so attackers can't hide GPU miners in unmonitored regions?"
@@ -776,8 +1243,15 @@
       "securePattern": "Per-service capped keys + AI Gateway token quotas + SCP region/GPU guardrails + real-time spend anomaly paging",
       "snippet": "# Example SCP denying unauthorized cloud regions where cryptojackers hide\n\"Condition\": { \"StringNotEquals\": { \"aws:RequestedRegion\": [\"us-east-1\", \"ap-southeast-1\"] } }"
     },
-    "prerequisites": ["serverless-faas", "iam-rbac-abac"],
-    "related": ["ai-gateway-guardrails", "multi-cloud-landing-zone", "gpu-inference-runtime"],
+    "prerequisites": [
+      "serverless-faas",
+      "iam-rbac-abac"
+    ],
+    "related": [
+      "ai-gateway-guardrails",
+      "multi-cloud-landing-zone",
+      "gpu-inference-runtime"
+    ],
     "confusedWith": [
       {
         "termId": "cdn-ddos",
@@ -785,24 +1259,51 @@
       }
     ],
     "repos": [
-      { "name": "opencost/opencost", "url": "https://github.com/opencost/opencost", "why": "CNCF open-source real-time Kubernetes and cloud cost monitoring engine" },
-      { "name": "Javis603/token-monitor", "url": "https://github.com/Javis603/token-monitor", "why": "Local-first AI token usage, cost, limit, and session monitor across 50+ coding agents" }
+      {
+        "name": "opencost/opencost",
+        "url": "https://github.com/opencost/opencost",
+        "why": "CNCF open-source real-time Kubernetes and cloud cost monitoring engine"
+      },
+      {
+        "name": "Javis603/token-monitor",
+        "url": "https://github.com/Javis603/token-monitor",
+        "why": "Local-first AI token usage, cost, limit, and session monitor across 50+ coding agents"
+      }
     ],
     "articles": [
-      { "title": "FinOps Foundation Framework Overview", "url": "https://www.finops.org/framework/", "source": "FinOps Foundation" },
-      { "title": "Sysdig: LLMjacking Cloud AI Credential Abuse", "url": "https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/", "source": "Sysdig Threat Research" }
+      {
+        "title": "FinOps Foundation Framework Overview",
+        "url": "https://www.finops.org/framework/",
+        "source": "FinOps Foundation"
+      },
+      {
+        "title": "Sysdig: LLMjacking Cloud AI Credential Abuse",
+        "url": "https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/",
+        "source": "Sysdig Threat Research"
+      }
     ]
   },
   {
     "id": "multi-cloud-landing-zone",
     "name": "Cloud Landing Zones, Org Guardrails & Account Isolation",
-    "aliases": ["Landing Zone", "AWS Organizations", "SCP", "Account Isolation", "Blast Radius"],
+    "aliases": [
+      "Landing Zone",
+      "AWS Organizations",
+      "SCP",
+      "Account Isolation",
+      "Blast Radius"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "intermediate",
     "trendKeyword": "AWS Organizations",
     "trendTier": "mid",
     "bridgeUrgency": 85,
-    "tags": ["cloud-architecture", "blast-radius", "scp", "multi-account"],
+    "tags": [
+      "cloud-architecture",
+      "blast-radius",
+      "scp",
+      "multi-account"
+    ],
     "glossary": "Structuring cloud environments into isolated accounts/projects per workload and lifecycle (`prod`, `staging`, `dev`, `security-audit`, `backups`) governed by top-down Organization Service Control Policies (SCPs) and centralized immutable logging.",
     "firstPrinciples": {
       "whyItExists": "Putting dev, staging, prod, and backups inside ONE giant AWS account or GCP project means a single vulnerable dev app or misconfigured IAM role takes down the entire company.",
@@ -821,7 +1322,10 @@
         "Centralized Organization CloudTrail / GCP Aggregated Log Sink stored in a separate Security Log Archive account",
         "SCP policy change alerts and newly created cloud account notifications"
       ],
-      "frameworks": ["AWS Well-Architected Security Pillar", "LASR Isolate Strategy"],
+      "frameworks": [
+        "AWS Well-Architected Security Pillar",
+        "LASR Isolate Strategy"
+      ],
       "questionsForEngineers": [
         "Are prod, staging, dev, logging, and backups separated into distinct cloud accounts with zero dev-to-prod network peering?",
         "Do Org SCPs prevent member-account admins from disabling CloudTrail, GuardDuty, or Block Public Access?"
@@ -837,8 +1341,15 @@
       "securePattern": "Multi-account Landing Zone + Org SCPs + dedicated Log Archive & Backup accounts + zero workloads in Management Account",
       "snippet": "# SCP preventing any member account admin from disabling CloudTrail or GuardDuty\n{\"Effect\":\"Deny\",\"Action\":[\"cloudtrail:StopLogging\",\"cloudtrail:DeleteTrail\",\"guardduty:DeleteDetector\"],\"Resource\":\"*\"}"
     },
-    "prerequisites": ["iam-rbac-abac", "iac-terraform"],
-    "related": ["cnapp-cspm", "backup-immutability", "finops-cloud-economics"],
+    "prerequisites": [
+      "iam-rbac-abac",
+      "iac-terraform"
+    ],
+    "related": [
+      "cnapp-cspm",
+      "backup-immutability",
+      "finops-cloud-economics"
+    ],
     "confusedWith": [
       {
         "termId": "iac-terraform",
@@ -846,24 +1357,51 @@
       }
     ],
     "repos": [
-      { "name": "awslabs/landing-zone-accelerator-on-aws", "url": "https://github.com/awslabs/landing-zone-accelerator-on-aws", "why": "AWS reference implementation for compliant multi-account security landing zones" },
-      { "name": "GoogleCloudPlatform/cloud-foundation-fabric", "url": "https://github.com/GoogleCloudPlatform/cloud-foundation-fabric", "why": "Production Terraform blueprints for hardened GCP multi-project landing zones" }
+      {
+        "name": "awslabs/landing-zone-accelerator-on-aws",
+        "url": "https://github.com/awslabs/landing-zone-accelerator-on-aws",
+        "why": "AWS reference implementation for compliant multi-account security landing zones"
+      },
+      {
+        "name": "GoogleCloudPlatform/cloud-foundation-fabric",
+        "url": "https://github.com/GoogleCloudPlatform/cloud-foundation-fabric",
+        "why": "Production Terraform blueprints for hardened GCP multi-project landing zones"
+      }
     ],
     "articles": [
-      { "title": "AWS Organizing Your Environment Using Multiple Accounts", "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html", "source": "AWS Whitepaper" },
-      { "title": "Google Cloud Architecture Center: Landing Zone Design", "url": "https://cloud.google.com/architecture/landing-zones", "source": "Google Cloud" }
+      {
+        "title": "AWS Organizing Your Environment Using Multiple Accounts",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html",
+        "source": "AWS Whitepaper"
+      },
+      {
+        "title": "Google Cloud Architecture Center: Landing Zone Design",
+        "url": "https://cloud.google.com/architecture/landing-zones",
+        "source": "Google Cloud"
+      }
     ]
   },
   {
     "id": "immutable-infrastructure",
     "name": "Immutable Infrastructure & Golden OS Images",
-    "aliases": ["Immutable Infra", "Golden Images", "Packer", "Talos Linux", "Bottlerocket"],
+    "aliases": [
+      "Immutable Infra",
+      "Golden Images",
+      "Packer",
+      "Talos Linux",
+      "Bottlerocket"
+    ],
     "layer": "cloud-supply-chain",
     "difficulty": "intermediate",
     "trendKeyword": "Immutable infrastructure",
     "trendTier": "niche",
     "bridgeUrgency": 79,
-    "tags": ["immutable", "minimal-os", "ssh-free", "patching"],
+    "tags": [
+      "immutable",
+      "minimal-os",
+      "ssh-free",
+      "patching"
+    ],
     "glossary": "Never SSH-ing into live servers to patch or tweak configs—instead baking minimal, SSH-free, read-only golden OS images (Bottlerocket, Talos Linux, Packer AMIs) in CI and replacing instances cleanly on every update.",
     "firstPrinciples": {
       "whyItExists": "Long-lived mutable servers accumulate undocumented config drift, missed patches, and cozy persistence hideouts for attackers; replacing ephemeral read-only servers daily evicts persistence and guarantees reproducible posture.",
@@ -882,7 +1420,10 @@
         "Max instance age SLA metrics (e.g., flag any prod node older than 14-30 days)",
         "dm-verity / read-only filesystem integrity alerts and zero-SSH violation alarms"
       ],
-      "frameworks": ["LASR Eliminate Strategy", "CIS Immutable OS Benchmarks"],
+      "frameworks": [
+        "LASR Eliminate Strategy",
+        "CIS Immutable OS Benchmarks"
+      ],
       "questionsForEngineers": [
         "Do production Kubernetes nodes run minimal read-only OSes (Talos / Bottlerocket / COS) with SSH completely removed?",
         "What is the maximum age of our production compute nodes, and can security quarantine/snapshot a compromised node before auto-termination?"
@@ -898,8 +1439,15 @@
       "securePattern": "SSH-free Talos/Bottlerocket/Packer golden images + automated 14-day rolling replacement + API-driven forensic snapshotting",
       "snippet": "# Packer immutable AMI build pipeline -> scan -> rolling ASG refresh\npacker build -var \"git_sha=$GITHUB_SHA\" templates/hardened-node.pkr.hcl"
     },
-    "prerequisites": ["containers-oci", "iac-terraform"],
-    "related": ["systemd-init", "kubernetes", "incident-response-forensics"],
+    "prerequisites": [
+      "containers-oci",
+      "iac-terraform"
+    ],
+    "related": [
+      "systemd-init",
+      "kubernetes",
+      "incident-response-forensics"
+    ],
     "confusedWith": [
       {
         "termId": "backup-immutability",
@@ -907,12 +1455,513 @@
       }
     ],
     "repos": [
-      { "name": "siderolabs/talos", "url": "https://github.com/siderolabs/talos", "why": "Minimal, immutable, API-driven Linux OS for Kubernetes with NO SSH and NO shell" },
-      { "name": "bottlerocket-os/bottlerocket", "url": "https://github.com/bottlerocket-os/bottlerocket", "why": "AWS's Rust/Linux minimal immutable OS built specifically for hosting containers securely" }
+      {
+        "name": "siderolabs/talos",
+        "url": "https://github.com/siderolabs/talos",
+        "why": "Minimal, immutable, API-driven Linux OS for Kubernetes with NO SSH and NO shell"
+      },
+      {
+        "name": "bottlerocket-os/bottlerocket",
+        "url": "https://github.com/bottlerocket-os/bottlerocket",
+        "why": "AWS's Rust/Linux minimal immutable OS built specifically for hosting containers securely"
+      }
     ],
     "articles": [
-      { "title": "Talos Linux Security Architecture (No SSH, No Shell)", "url": "https://www.talos.dev/latest/learn-more/architecture/", "source": "Talos Docs" },
-      { "title": "Bottlerocket OS Security Features", "url": "https://bottlerocket.dev/en/os/latest/concepts/security-features/", "source": "Bottlerocket Docs" }
+      {
+        "title": "Talos Linux Security Architecture (No SSH, No Shell)",
+        "url": "https://www.talos.dev/latest/learn-more/architecture/",
+        "source": "Talos Docs"
+      },
+      {
+        "title": "Bottlerocket OS Security Features",
+        "url": "https://github.com/bottlerocket-os/bottlerocket/blob/develop/SECURITY_FEATURES.md",
+        "source": "Bottlerocket Docs"
+      }
+    ]
+  },
+  {
+    "id": "reproducible-builds",
+    "name": "Reproducible Builds & Independent Binary Verification",
+    "aliases": [
+      "Reproducible Builds",
+      "Deterministic Builds",
+      "Bit-for-Bit",
+      "Hermetic"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "advanced",
+    "trendKeyword": "Reproducible builds",
+    "trendTier": "niche",
+    "bridgeUrgency": 79,
+    "tags": [
+      "supply-chain",
+      "verification",
+      "slsa",
+      "hermetic"
+    ],
+    "glossary": "Engineering build pipelines so that compiling the exact same source commit on two completely independent machines produces bit-for-bit identical SHA-256 outputs—proving mathematically that neither the build server nor compiler silently injected a backdoor.",
+    "firstPrinciples": {
+      "whyItExists": "Even if your source code is 100% open and audited, users run compiled binaries/containers—reproducibility closes the gap between audited source code and shipped bytes (the exact gap SolarWinds and XZ Utils exploited!).",
+      "howItWorks": "Eliminates every source of nondeterminism: pins compiler/dependency versions, normalizes file timestamps (`SOURCE_DATE_EPOCH`), sorts directory walks, strips absolute build paths, and runs independent rebuilders that compare output SHA-256 digests.",
+      "mentalModel": "Source Commit + Hermetic Toolchain + SOURCE_DATE_EPOCH -> Builder A SHA256 === Builder B SHA256 (Tamper Proof!)",
+      "trustBoundary": "Hidden build-time network fetches (`curl | sh`), mutable OS package mirrors, embedded timestamps, or unverified prebuilt compiler binaries (Ken Thompson's \"Trusting Trust\" attack)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Opaque release binaries that cannot be reproduced from Git source (making SolarWinds/XZ-style build-time backdoors nearly impossible to detect!), plus unpinned build toolchains.",
+      "abuseModes": [
+        "XZ Utils / SolarWinds class attack: injecting compiled backdoor payloads during release tarball/build packaging that never appear in clean Git source",
+        "Silent dependency substitution during non-hermetic builds fetching unpinned upstream binaries over HTTP",
+        "Enclave/TEE measurement drift making remote attestation impossible to independently audit"
+      ],
+      "telemetry": [
+        "Independent rebuild comparison pass rate (`diffoscope` zero-byte diff on release artifacts)",
+        "Hermetic build network-isolation verification logs"
+      ],
+      "frameworks": [
+        "Reproducible-Builds.org Specification",
+        "SLSA Build L3+ / Hermetic Builds"
+      ],
+      "questionsForEngineers": [
+        "If we rebuild our latest production release artifact from its Git tag on a second clean runner, do the SHA-256 hashes match?",
+        "Are our builds hermetic (zero uncontrolled internet fetches once locked dependencies are prefetched)?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Pin all toolchains and dependencies by cryptographic hash (lockfiles, Bazel/Nix, Go `go.sum`), set `SOURCE_DATE_EPOCH`, and sort archive inputs deterministically",
+        "Use `diffoscope` in CI to diagnose why two builds of the same commit produced different bytes",
+        "Publish build instructions + SLSA provenance so independent verifiers can reproduce critical releases and TEE enclave measurements"
+      ],
+      "antiPattern": "Running `apt-get update && apt-get install` without version pinning and embedding `Date.now()` into compiled release binaries",
+      "securePattern": "Pinned lockfiles + `SOURCE_DATE_EPOCH` + sorted tarballs + hermetic CI build + independent `diffoscope` verification",
+      "snippet": "# Enforce deterministic timestamps and Go trimpath for bit-for-bit reproducible binaries\nexport SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct)\nCGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags=\"-s -w -buildid=\" ./cmd/app"
+    },
+    "prerequisites": [
+      "slsa",
+      "cicd-pipelines"
+    ],
+    "related": [
+      "sigstore",
+      "confidential-computing",
+      "buildkit-layer-caching"
+    ],
+    "confusedWith": [
+      {
+        "termId": "slsa",
+        "distinction": "SLSA attests WHO built an artifact on an isolated platform; Reproducible Builds prove independently that ANY clean machine produces the exact same bytes from source."
+      }
+    ],
+    "repos": [
+      {
+        "name": "NixOS/nix",
+        "url": "https://github.com/NixOS/nix",
+        "why": "Purely functional package manager enabling hermetic, reproducible cross-platform builds"
+      },
+      {
+        "name": "bazelbuild/bazel",
+        "url": "https://github.com/bazelbuild/bazel",
+        "why": "Hermetic, reproducible multi-language build system originally developed at Google"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Reproducible-Builds.org Official Documentation",
+        "url": "https://reproducible-builds.org/docs/",
+        "source": "Reproducible Builds"
+      },
+      {
+        "title": "Reflections on Trusting Trust (Ken Thompson)",
+        "url": "https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf",
+        "source": "ACM Turing Lecture"
+      }
+    ]
+  },
+  {
+    "id": "buildkit-layer-caching",
+    "name": "Container BuildKit, Secret Mounts & Cache Poisoning",
+    "aliases": [
+      "BuildKit",
+      "Docker Buildx",
+      "Cache Poisoning",
+      "Multi-Stage Build"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "trendKeyword": "Docker BuildKit",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "docker",
+      "buildkit",
+      "ci-cd",
+      "cache-poisoning"
+    ],
+    "glossary": "Docker's modern concurrent container builder (BuildKit) supporting secure tmpfs secret mounts (`--mount=type=secret`), built-in SBOM/SLSA provenance attestations, and remote layer caches—where misconfigured shared caches enable cross-branch build poisoning.",
+    "firstPrinciples": {
+      "whyItExists": "Legacy `docker build` leaked `ARG` build secrets into final image metadata and rebuilt everything serially; BuildKit isolates secrets cleanly and caches layers remotely for 10x faster CI.",
+      "howItWorks": "BuildKit parses Dockerfiles into an LLB DAG, mounts secrets transiently into `/run/secrets/*` (never written into OCI layers!), emits native `--sbom=true --provenance=mode=max`, and pulls/pushes layer caches to registries or GitHub Actions cache.",
+      "mentalModel": "Dockerfile -> BuildKit DAG [Transient Secret Mount (Never In Layer!) + Scoped Cache] -> Minimal OCI Image + SBOM + Provenance",
+      "trustBoundary": "Sharing ONE read-write remote BuildKit cache between untrusted Pull Requests and protected `main` releases lets a PR poison a cached layer that gets baked into production!"
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Shared read-write CI build caches across PRs and `main` (cache poisoning), secrets passed via `ARG`/`ENV` baked into image history, and privileged root BuildKit daemons in Kubernetes clusters.",
+      "abuseModes": [
+        "CI Cache Poisoning: an unmerged PR pushes a poisoned dependency/binary layer into the shared BuildKit cache that `main` later pulls verbatim into production",
+        "Recovering npm/GitHub private tokens from `docker history` / image config JSON when devs used `--build-arg NPM_TOKEN=...` instead of `--mount=type=secret`",
+        "Escaping a privileged `buildkitd` pod in a shared CI Kubernetes cluster"
+      ],
+      "telemetry": [
+        "CI cache isolation policies (PR builds = read-only cache from `main`; ONLY protected `main` pushes cache!)",
+        "Container image secret scans catching accidental `ARG`/`ENV` leaks"
+      ],
+      "frameworks": [
+        "Docker BuildKit Security Best Practices",
+        "OWASP CI/CD-SEC-09 (Improper Artifact Integrity)"
+      ],
+      "questionsForEngineers": [
+        "Do pull-request CI builds mount remote BuildKit caches strictly READ-ONLY so untrusted PRs can never poison `main` release caches?",
+        "Are all private registry/npm tokens mounted via `--mount=type=secret` rather than `ARG` or `ENV`?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use `RUN --mount=type=secret,id=npmrc,target=/root/.npmrc` for build-time credentials—NEVER `ARG` or `ENV`",
+        "Isolate remote BuildKit caches: PR workflows ONLY read (`cache-from`) and NEVER write (`cache-to`) to the production release cache",
+        "Emit native BuildKit attestations (`--sbom=true --provenance=mode=max`) and run rootless BuildKit in Kubernetes CI"
+      ],
+      "antiPattern": "Using `ARG GITHUB_TOKEN` in Dockerfiles and letting fork/PR builds push straight to the shared `cache-to: main` cache",
+      "securePattern": "`--mount=type=secret` + PR read-only cache + `main`-only cache writes + rootless BuildKit + built-in SBOM/provenance",
+      "snippet": "# Safe BuildKit secret mount — secret NEVER enters any OCI image layer!\nRUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci --ignore-scripts"
+    },
+    "prerequisites": [
+      "containers-oci",
+      "cicd-pipelines"
+    ],
+    "related": [
+      "sbom",
+      "slsa",
+      "secrets-sprawl-ci-artifacts"
+    ],
+    "confusedWith": [
+      {
+        "termId": "containers-oci",
+        "distinction": "containerd/runc RUN built OCI images in production; BuildKit is the build engine that compiles Dockerfiles safely into those OCI images and attestations."
+      }
+    ],
+    "repos": [
+      {
+        "name": "moby/buildkit",
+        "url": "https://github.com/moby/buildkit",
+        "why": "Concurrent, cache-efficient, and Dockerfile-agnostic next-generation OCI builder"
+      },
+      {
+        "name": "hadolint/hadolint",
+        "url": "https://github.com/hadolint/hadolint",
+        "why": "Dockerfile linter enforcing BuildKit, pinning, and security best practices in CI"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Docker BuildKit Build Secrets Documentation",
+        "url": "https://docs.docker.com/build/building/secrets/",
+        "source": "Docker Docs"
+      },
+      {
+        "title": "GitHub Actions Cache Poisoning Security Research (Adnan Khan)",
+        "url": "https://adnanthekhan.com/2024/05/06/the-monsters-in-your-build-cache-github-actions-cache-poisoning/",
+        "source": "Security Research"
+      }
+    ]
+  },
+  {
+    "id": "terraform-drift-detection",
+    "name": "Infrastructure Drift Detection & Self-Healing Loops",
+    "aliases": [
+      "Drift Detection",
+      "ClickOps Drift",
+      "Terraform Plan",
+      "Driftctl"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "trendKeyword": "Infrastructure drift",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "iac",
+      "drift",
+      "cloud-security",
+      "detection"
+    ],
+    "glossary": "Continuously comparing live cloud configuration against Git-reviewed Terraform/OpenTofu state to immediately spot out-of-band console edits (\"ClickOps\"), emergency firewall holes left open (`0.0.0.0/0`), or attacker persistence changes.",
+    "firstPrinciples": {
+      "whyItExists": "Passing IaC security checks in CI means nothing if someone logs into the AWS Console at 2 AM to open port 22 or attach an Admin role to a VM—and forgets to close it for 9 months.",
+      "howItWorks": "A scheduled read-only CI runner runs `tofu plan -detailed-exitcode` hourly/daily across cloud accounts; exit code `2` (drift!) alerts owners & SOC immediately with the exact attribute diff and optional auto-remediation PR.",
+      "mentalModel": "Git Reviewed IaC <===[Hourly Read-Only Plan Diff]===> Live Cloud API -> Drift Detected! -> Alert Owner & SOC / Auto-Revert",
+      "trustBoundary": "Alert fatigue from noisy ephemeral cloud attributes (auto-scaling counts, tags) causes teams to mute drift alerts—hiding real security-group or IAM policy tampering."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Emergency console firewall/IAM changes never reverted, attackers creating shadow IAM users/rules outside Terraform, and ClickOps console permissions left open in production accounts.",
+      "abuseModes": [
+        "Attacker adding a subtle inbound security-group rule or secondary IAM trust policy directly via AWS CLI—invisible in Git code reviews until drift detection flags it",
+        "Developer opening an RDS database publicly for 10 minutes of debugging and leaving it exposed for months",
+        "Next legitimate Terraform apply accidentally reverting an emergency WAF/security-group containment block added manually during an incident!"
+      ],
+      "telemetry": [
+        "Scheduled IaC drift exit-code metrics split by severity (IAM / Security Group / S3 / KMS drift pages SOC immediately!)",
+        "CloudTrail console write events by human principals inside IaC-managed production accounts"
+      ],
+      "frameworks": [
+        "CIS Cloud Benchmarks",
+        "GitOps Continuous Reconciliation"
+      ],
+      "questionsForEngineers": [
+        "Do we run automated daily drift checks on production Terraform/OpenTofu stacks and page security on IAM/firewall/S3 drift?",
+        "Are human console write permissions revoked in IaC-managed prod accounts (read-only console + JIT break-glass)?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Run scheduled read-only `tofu plan -detailed-exitcode` jobs in CI alerting Slack/SOC whenever IAM, Security Groups, KMS, or S3 policies drift",
+        "Make production cloud consoles read-only for humans by default—require Git PRs for normal changes and audited JIT break-glass for emergencies",
+        "Use `lifecycle { ignore_changes = [...] }` ONLY on genuinely dynamic fields (like autoscaling counts), never on security controls"
+      ],
+      "antiPattern": "Allowing ad-hoc AWS Console edits in prod while only running `terraform plan` once every few months",
+      "securePattern": "Read-only prod console + hourly read-only drift detection + high-priority security alerts on IAM/SG/S3 diffs",
+      "snippet": "# Exit code 0 = clean, 1 = error, 2 = DRIFT DETECTED!\ntofu plan -detailed-exitcode -no-color || [ $? -eq 2 ] && echo \"::warning::Infrastructure drift detected!\""
+    },
+    "prerequisites": [
+      "iac-terraform"
+    ],
+    "related": [
+      "gitops",
+      "cnapp-cspm",
+      "pam-jit"
+    ],
+    "confusedWith": [
+      {
+        "termId": "gitops",
+        "distinction": "GitOps controllers continuously pull and auto-reconcile Kubernetes state every few minutes; IaC drift detection runs scheduled diffs across broader cloud APIs (IAM, VPC, RDS) that need reviewed plans before mutating."
+      }
+    ],
+    "repos": [
+      {
+        "name": "opentofu/opentofu",
+        "url": "https://github.com/opentofu/opentofu",
+        "why": "Open-source IaC engine supporting `-detailed-exitcode` drift checks and encrypted state"
+      },
+      {
+        "name": "runatlantis/atlantis",
+        "url": "https://github.com/runatlantis/atlantis",
+        "why": "Self-hosted Terraform/OpenTofu PR automation ensuring every change goes through Git review"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OpenTofu CLI Plan & Drift Detection Docs",
+        "url": "https://opentofu.org/docs/cli/commands/plan/",
+        "source": "OpenTofu Docs"
+      },
+      {
+        "title": "AWS Prescriptive Guidance: Managing Infrastructure Drift",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/state/resource-drift",
+        "source": "AWS Docs"
+      }
+    ]
+  },
+  {
+    "id": "openssf-osv-ecosystem",
+    "name": "OpenSSF Scorecard, OSV Database & Dependency Trust",
+    "aliases": [
+      "OpenSSF",
+      "Scorecard",
+      "OSV",
+      "Dependency Trust",
+      "Deps.dev"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "foundational",
+    "trendKeyword": "OpenSSF",
+    "trendTier": "niche",
+    "bridgeUrgency": 81,
+    "tags": [
+      "open-source",
+      "supply-chain",
+      "osv",
+      "scorecard"
+    ],
+    "glossary": "Open-source security hygiene and vulnerability infrastructure maintained by the Linux Foundation OpenSSF and Google—combining automated project risk scoring (Scorecard), precise commit-level advisories (OSV), and dependency graph telemetry (deps.dev).",
+    "firstPrinciples": {
+      "whyItExists": "Before pulling a random npm/PyPI/Go library into production, engineers need an objective, automated way to judge whether it is actively maintained, branch-protected, fuzzed, and free of known advisories—not just GitHub star count.",
+      "howItWorks": "OpenSSF Scorecard audits 18 concrete repo practices (Branch Protection, Code Review, Pinned Dependencies, Fuzzing, Token Permissions, Signed Releases) into a 0–10 score; OSV maps vulnerabilities directly to exact Git commits and package versions.",
+      "mentalModel": "Candidate Dependency -> deps.dev + OpenSSF Scorecard (0–10 Hygiene) + OSV-Scanner (Exact Vuln Match) -> Informed Adopt/Reject!",
+      "trustBoundary": "High GitHub stars do NOT guarantee security hygiene (many popular projects have 1 burnt-out maintainer with no 2FA, ripe for account takeover or malicious handoff like XZ Utils)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unmaintained critical transitive dependencies, single-maintainer bus-factor projects with disabled branch protection, and delayed NVD CVE enrichment compared to faster OSV advisories.",
+      "abuseModes": [
+        "Social engineering a burnt-out sole maintainer of a widely used package to hand over publish rights (XZ Utils / event-stream pattern)",
+        "Missing brand-new ecosystem advisories for weeks while waiting for slow NVD CPE matching instead of querying OSV directly",
+        "Pulling low-hygiene dependencies with unpinned CI workflows and plaintext publish tokens"
+      ],
+      "telemetry": [
+        "Portfolio OpenSSF Scorecard average across direct dependencies + OSV-Scanner CI pass/fail status",
+        "Alerts when a critical dependency changes ownership, goes unmaintained > 2 years, or drops Scorecard score sharply"
+      ],
+      "frameworks": [
+        "OpenSSF Scorecard Checks",
+        "OSV Open Source Vulnerability Schema"
+      ],
+      "questionsForEngineers": [
+        "Before adding a new dependency, do we check its OpenSSF Scorecard / deps.dev hygiene and transitive tree size?",
+        "Are we querying OSV (`osv-scanner`) alongside lockfiles to catch ecosystem advisories faster than legacy NVD feeds?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Run `osv-scanner` in CI on lockfiles and container images for fast, low-noise vulnerability matching",
+        "Check `deps.dev` / OpenSSF Scorecard before adopting new dependencies—avoid huge transitive trees for trivial helper functions",
+        "Run OpenSSF Scorecard Action on your OWN repositories to keep branch protection, token permissions, and SHA pinning spotless"
+      ],
+      "antiPattern": "Installing a 140-dependency unmaintained package just to pad strings or parse dates without checking maintenance hygiene",
+      "securePattern": "Minimal dependencies + `osv-scanner` in CI + OpenSSF Scorecard checks + Renovate release cooldown",
+      "snippet": "# Scan repository lockfiles against the OpenSSF OSV database\nosv-scanner scan --recursive ."
+    },
+    "prerequisites": [
+      "package-supply-chain",
+      "sbom"
+    ],
+    "related": [
+      "sbom-vex-vuln-mgmt",
+      "slsa",
+      "sast-dast-sca"
+    ],
+    "confusedWith": [
+      {
+        "termId": "sbom",
+        "distinction": "An SBOM lists what dependencies you ship; OpenSSF Scorecard & OSV evaluate the upstream security posture and exact known vulnerabilities of those dependencies."
+      }
+    ],
+    "repos": [
+      {
+        "name": "google/osv-scanner",
+        "url": "https://github.com/google/osv-scanner",
+        "why": "Official vulnerability scanner backed by the OpenSSF OSV distributed advisory database"
+      },
+      {
+        "name": "ossf/scorecard",
+        "url": "https://github.com/ossf/scorecard",
+        "why": "Automated security hygiene scoring for open-source repositories"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OSV Open Source Vulnerability Schema & API",
+        "url": "https://osv.dev/docs/",
+        "source": "OpenSSF OSV"
+      },
+      {
+        "title": "OpenSSF Scorecard Check Reference",
+        "url": "https://scorecard.dev/",
+        "source": "OpenSSF"
+      }
+    ]
+  },
+  {
+    "id": "cloud-cross-account-kms",
+    "name": "Cross-Account Cloud Trusts, ExternalId & Resource Policies",
+    "aliases": [
+      "Cross-Account IAM",
+      "ExternalId",
+      "Confused Deputy",
+      "Resource Policy"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "trendKeyword": "Confused deputy problem",
+    "trendTier": "niche",
+    "bridgeUrgency": 86,
+    "tags": [
+      "cloud",
+      "iam",
+      "third-party",
+      "confused-deputy"
+    ],
+    "glossary": "Safely delegating access across cloud accounts and third-party SaaS vendors (Datadog, Wiz, CI platforms) using two-way trust verification, `sts:ExternalId`, `aws:SourceAccount`, and explicit KMS key policies to defeat Cross-Account Confused Deputy attacks.",
+    "firstPrinciples": {
+      "whyItExists": "Cloud-native teams grant SaaS monitoring, security, and CI tools cross-account IAM roles—if the trust policy only checks the vendor's AWS Account ID without a unique `ExternalId`, ANY other customer of that vendor can trick the vendor into reading YOUR account!",
+      "howItWorks": "Cross-account access requires BOTH the caller's identity policy AND the target's resource/trust policy to allow the call. Adding `sts:ExternalId` (for third-party SaaS) and `aws:SourceAccount` / `aws:SourceArn` (for AWS services) cryptographically ties the request to your exact tenant.",
+      "mentalModel": "Vendor Account + Unique Secret `ExternalId` -> Target Account Trust Policy Verifies BOTH -> Scoped Read-Only Session",
+      "trustBoundary": "Omitting `sts:ExternalId` on SaaS roles, allowing `Principal: \"*\"` on S3/SQS/SNS/KMS resource policies, or granting third-party SaaS vendors unnecessary write/admin permissions."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Third-party SaaS cross-account IAM roles lacking `sts:ExternalId`, overly broad KMS key policies (`Principal: { AWS: \"*\" }`), and forgotten roles belonging to churned SaaS vendors no longer under contract!",
+      "abuseModes": [
+        "Cross-Account Confused Deputy: registering an account with Vendor X, entering Victim Company's predictable IAM Role ARN, and harvesting Victim's cloud data because `ExternalId` was omitted",
+        "Churned-vendor supply-chain breach: a SaaS tool cancelled 2 years ago gets hacked and still holds an active cross-account IAM role inside your AWS org",
+        "Unrestricted S3/SQS/SNS resource policy granting external accounts write or read access"
+      ],
+      "telemetry": [
+        "IAM Access Analyzer continuous findings for ALL cross-account/external principals across IAM, S3, KMS, SQS, and Lambda",
+        "Quarterly SaaS cross-account role inventory reconciled against active vendor contracts"
+      ],
+      "frameworks": [
+        "AWS Confused Deputy Prevention Guide",
+        "CIS AWS Benchmark"
+      ],
+      "questionsForEngineers": [
+        "Does EVERY third-party SaaS cross-account role enforce a unique random `sts:ExternalId` and strict read-only permissions?",
+        "When we cancel a SaaS vendor trial or contract, is removing its cross-account IAM role part of offboarding?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Require a unique, vendor-generated `sts:ExternalId` on EVERY third-party SaaS cross-account IAM trust policy—and `aws:SourceAccount`/`aws:SourceArn` on all AWS service trusts",
+        "Audit external trust relationships continuously with AWS IAM Access Analyzer / GCP Asset Inventory",
+        "Scope KMS key policies explicitly to required principals and actions—never `Principal: \"*\"` without strict `aws:PrincipalOrgID`"
+      ],
+      "antiPattern": "Trusting a third-party vendor's AWS account ID with zero `sts:ExternalId` condition and leaving trial vendor roles alive forever",
+      "securePattern": "Mandatory `sts:ExternalId` + `aws:PrincipalOrgID` on internal shares + IAM Access Analyzer alerts + vendor offboarding checklist",
+      "snippet": "\"Condition\": {\n  \"StringEquals\": { \"sts:ExternalId\": \"vendor-unique-random-uuid-8f4a\" }\n}"
+    },
+    "prerequisites": [
+      "iam-rbac-abac",
+      "multi-cloud-landing-zone"
+    ],
+    "related": [
+      "kms-secrets-vault",
+      "cnapp-cspm",
+      "non-human-identity"
+    ],
+    "confusedWith": [
+      {
+        "termId": "iam-rbac-abac",
+        "distinction": "Same-account IAM checks identity policies; Cross-Account security requires BOTH sides plus anti-confused-deputy conditions (`ExternalId`, `SourceAccount`, `PrincipalOrgID`)."
+      }
+    ],
+    "repos": [
+      {
+        "name": "salesforce/cloudsplaining",
+        "url": "https://github.com/salesforce/cloudsplaining",
+        "why": "AWS IAM security assessment tool flagging over-privileged policies and external risks"
+      },
+      {
+        "name": "prowler-cloud/prowler",
+        "url": "https://github.com/prowler-cloud/prowler",
+        "why": "Audits cross-account IAM trusts, missing ExternalId, and permissive KMS/S3 resource policies"
+      }
+    ],
+    "articles": [
+      {
+        "title": "AWS IAM: The Confused Deputy Problem",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html",
+        "source": "AWS Docs"
+      },
+      {
+        "title": "AWS IAM Access Analyzer Documentation",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+        "source": "AWS Docs"
+      }
     ]
   }
 ]

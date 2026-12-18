@@ -1,6 +1,7 @@
 /**
  * Browser UI for `dictionary-core` plugin (`atlasApi: 1`).
- * Master-detail Dual-Lens IT & Security Dictionary + Compact Brief Glossary Mode.
+ * Upgraded v2: IME-safe persistent controls, Copy Snippet button, Personal Study Notes (SQLite/localStorage),
+ * deep-link hash updates on term click, and zero mobile horizontal overflow!
  */
 
 function esc(str) {
@@ -38,7 +39,7 @@ export function activate(ctx) {
         dataset: initialContext.dataset,
         lens: initialContext.lens || 'both',
         bookmarks: initialContext.bookmarks || {},
-        mode: 'explorer', // 'explorer' | 'glossary'
+        mode: 'explorer',
         layer: 'all',
         difficulty: 'all',
         sortBy: 'heat',
@@ -48,7 +49,62 @@ export function activate(ctx) {
 
       const root = document.createElement('div');
       root.className = 'dic-root';
+      // Stable control shell — search input never re-created on keystroke!
+      root.innerHTML = `
+        <div class="dic-controls">
+          <div class="dic-controls-left">
+            <input type="search" class="dic-search" placeholder="Search terms, attacks, fixes, RFCs..." aria-label="Search dictionary" />
+            <select class="dic-select" data-filter="layer" aria-label="Filter by layer"></select>
+            <select class="dic-select" data-filter="difficulty" aria-label="Filter by level">
+              <option value="all">All Levels</option>
+              <option value="foundational">Foundational</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+            <select class="dic-select" data-filter="sortBy" aria-label="Sort dictionary">
+              <option value="heat">Sort: Heat Rank</option>
+              <option value="velocity">Sort: 90d Velocity</option>
+              <option value="alpha">Sort: A → Z</option>
+            </select>
+          </div>
+          <div class="dic-mode-toggle">
+            <button class="is-active" data-mode="explorer">Mechanism Explorer</button>
+            <button data-mode="glossary">Brief A–Z Glossary</button>
+          </div>
+        </div>
+        <div class="dic-body"></div>
+      `;
       container.append(root);
+
+      const searchEl = root.querySelector('.dic-search');
+      const layerSel = root.querySelector('[data-filter="layer"]');
+      const diffSel = root.querySelector('[data-filter="difficulty"]');
+      const sortSel = root.querySelector('[data-filter="sortBy"]');
+      const bodyEl = root.querySelector('.dic-body');
+
+      function populateLayerSelect() {
+        const ds = state.dataset;
+        if (!ds) return;
+        layerSel.innerHTML = `<option value="all">All ${ds.layers.length} Layers (${ds.terms.length})</option>` +
+          ds.layers.map(l => `<option value="${esc(l.id)}">${esc(l.shortName)}</option>`).join('');
+        layerSel.value = state.layer;
+      }
+
+      searchEl.addEventListener('input', e => {
+        state.query = e.target.value;
+        renderBody();
+      });
+      layerSel.addEventListener('change', e => { state.layer = e.target.value; renderBody(); });
+      diffSel.addEventListener('change', e => { state.difficulty = e.target.value; renderBody(); });
+      sortSel.addEventListener('change', e => { state.sortBy = e.target.value; renderBody(); });
+
+      root.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          root.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('is-active', b.dataset.mode === state.mode));
+          renderBody();
+        });
+      });
 
       function filterTerms() {
         const ds = state.dataset;
@@ -86,6 +142,7 @@ export function activate(ctx) {
         const termMap = new Map(ds.terms.map(t => [t.id, t]));
         const bm = state.bookmarks[term.id];
         const mastery = bm?.mastery || 'unread';
+        const noteText = bm?.note || '';
         const showSec = state.lens === 'both' || state.lens === 'security';
         const showEng = state.lens === 'both' || state.lens === 'engineer';
         const relatedNews = (ds.news || []).filter(n => (n.linkedTerms || []).includes(term.id)).slice(0, 3);
@@ -158,7 +215,7 @@ export function activate(ctx) {
                 <p class="dic-attack-surface"><strong>Attack Surface:</strong> ${esc(term.forSecurityAnalysts.attackSurface)}</p>
                 <h4>Top Real-World Abuse Modes</h4>
                 <ul>${term.forSecurityAnalysts.abuseModes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-                <h4>Telemetry & Logs to Pull</h4>
+                <h4>Telemetry &amp; Logs to Pull</h4>
                 <ul>${term.forSecurityAnalysts.telemetry.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
                 <h4>Sharp Questions to Ask Engineers</h4>
                 <ul class="dic-qs">${term.forSecurityAnalysts.questionsForEngineers.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -174,9 +231,20 @@ export function activate(ctx) {
                   <div class="dic-anti"><span>DON'T (Anti-Pattern)</span>${esc(term.forEngineers.antiPattern)}</div>
                   <div class="dic-good"><span>DO (Secure Pattern)</span>${esc(term.forEngineers.securePattern)}</div>
                 </div>
-                <h4>Copyable Hardening Pattern</h4>
+                <div class="dic-code-head">
+                  <h4>Copyable Hardening Pattern</h4>
+                  <button class="dic-copy-btn" data-copy-snippet>Copy Snippet</button>
+                </div>
                 <pre class="dic-code"><code>${esc(term.forEngineers.snippet)}</code></pre>
               </div>` : ''}
+            </section>
+
+            <section class="dic-note-box">
+              <div class="dic-sec-label">Personal Study &amp; Team Notes (Saved locally / SQLite)</div>
+              <div class="dic-note-row">
+                <textarea class="dic-note-input" rows="2" placeholder="Add internal repo links, runbook notes, or team questions for ${esc(term.name)}...">${esc(noteText)}</textarea>
+                <button class="dic-note-save">Save Note</button>
+              </div>
             </section>
 
             <section class="dic-refs-grid">
@@ -196,7 +264,7 @@ export function activate(ctx) {
               </div>
 
               <div class="dic-ref-card">
-                <div class="dic-sec-label">Authoritative Articles & Specifications</div>
+                <div class="dic-sec-label">Authoritative Articles &amp; Specifications</div>
                 <div class="dic-ref-list">
                   ${(term.articles || []).map(a => `
                     <a class="dic-ref-item" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">
@@ -237,7 +305,7 @@ export function activate(ctx) {
 
             ${relatedNews.length ? `
             <section class="dic-news-footer">
-              <div class="dic-sec-label">Recent News & Discussions Mentioning This Term</div>
+              <div class="dic-sec-label">Recent News &amp; Discussions Mentioning This Term</div>
               ${relatedNews.map(n => `
                 <a class="dic-news-row" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">
                   <strong>${esc(n.title)}</strong>
@@ -249,7 +317,7 @@ export function activate(ctx) {
         `;
       }
 
-      function render() {
+      function renderBody() {
         const ds = state.dataset;
         if (!ds) return;
         const filtered = filterTerms();
@@ -261,144 +329,121 @@ export function activate(ctx) {
         }
         const selectedTerm = ds.terms.find(t => t.id === state.selectedId);
 
-        root.innerHTML = `
-          <div class="dic-controls">
-            <div class="dic-controls-left">
-              <input type="search" class="dic-search" placeholder="Search terms, attacks, fixes, RFCs..." value="${esc(state.query)}" />
-              <select class="dic-select" data-filter="layer">
-                <option value="all">All 7 Layers (${ds.terms.length})</option>
-                ${ds.layers.map(l => `<option value="${esc(l.id)}" ${state.layer === l.id ? 'selected' : ''}>${esc(l.shortName)}</option>`).join('')}
-              </select>
-              <select class="dic-select" data-filter="difficulty">
-                <option value="all">All Levels</option>
-                <option value="foundational" ${state.difficulty === 'foundational' ? 'selected' : ''}>Foundational</option>
-                <option value="intermediate" ${state.difficulty === 'intermediate' ? 'selected' : ''}>Intermediate</option>
-                <option value="advanced" ${state.difficulty === 'advanced' ? 'selected' : ''}>Advanced</option>
-              </select>
-              <select class="dic-select" data-filter="sortBy">
-                <option value="heat" ${state.sortBy === 'heat' ? 'selected' : ''}>Sort: Heat Rank</option>
-                <option value="velocity" ${state.sortBy === 'velocity' ? 'selected' : ''}>Sort: 90d Velocity</option>
-                <option value="alpha" ${state.sortBy === 'alpha' ? 'selected' : ''}>Sort: A → Z</option>
-              </select>
-            </div>
-            <div class="dic-mode-toggle">
-              <button class="${state.mode === 'explorer' ? 'is-active' : ''}" data-mode="explorer">Mechanism Explorer</button>
-              <button class="${state.mode === 'glossary' ? 'is-active' : ''}" data-mode="glossary">Brief A–Z Glossary</button>
-            </div>
-          </div>
-
-          ${state.mode === 'glossary' ? `
-            <div class="dic-glossary-table-wrap">
-              <table class="dic-glossary-table">
-                <thead>
-                  <tr><th>Term</th><th>Layer</th><th>Heat</th><th>Brief Glossary Definition</th><th>Top Repo</th></tr>
-                </thead>
-                <tbody>
-                  ${filtered.map(t => {
-                    const r = rankMap.get(t.id);
-                    const l = layerMap.get(t.layer);
-                    const repo = t.repos?.[0];
-                    return `<tr data-glossary-open="${esc(t.id)}">
-                      <td><strong>${esc(t.name)}</strong><div class="dic-muted">${(t.aliases || []).slice(0, 3).join(', ')}</div></td>
-                      <td><span class="dic-layer-chip" style="--lc:${l?.colorDark || '#5b9dff'}">${esc(l?.shortName || t.layer)}</span></td>
-                      <td class="dic-mono">#${r?.rank ?? '-'} (${r?.composite ?? '-'})</td>
-                      <td>${esc(t.glossary)}</td>
-                      <td>${repo ? `<a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(repo.name)}</a>` : '—'}</td>
-                    </tr>`;
-                  }).join('')}
-                </tbody>
-              </table>
-            </div>
-          ` : `
-            <div class="dic-split">
-              <aside class="dic-list" aria-label="Terms list">
-                <div class="dic-list-count">${filtered.length} terms shown</div>
+        bodyEl.innerHTML = state.mode === 'glossary' ? `
+          <div class="dic-glossary-table-wrap">
+            <table class="dic-glossary-table">
+              <thead>
+                <tr><th>Term</th><th>Layer</th><th>Heat</th><th>Brief Glossary Definition</th><th>Top Repo</th></tr>
+              </thead>
+              <tbody>
                 ${filtered.map(t => {
                   const r = rankMap.get(t.id);
                   const l = layerMap.get(t.layer);
-                  const bm = state.bookmarks[t.id];
-                  return `<button class="dic-item ${t.id === state.selectedId ? 'is-selected' : ''}" data-select-term="${esc(t.id)}">
-                    <div class="dic-item-top">
-                      <span class="dic-item-dot" style="background:${l?.colorDark || '#5b9dff'}"></span>
-                      <strong>${esc(t.name)}</strong>
-                      ${bm?.mastery === 'mastered' ? '<span class="dic-done" title="Mastered">✓</span>' : ''}
-                    </div>
-                    <div class="dic-item-sub">
-                      <span>#${r?.rank ?? '-'} · ${r?.tier || ''}</span>
-                      <span class="${(r?.velocityPct ?? 0) >= 0 ? 'up' : 'down'}">${(r?.velocityPct ?? 0) >= 0 ? '+' : ''}${r?.velocityPct ?? 0}%</span>
-                    </div>
-                  </button>`;
+                  const repo = t.repos?.[0];
+                  return `<tr data-glossary-open="${esc(t.id)}">
+                    <td><strong>${esc(t.name)}</strong><div class="dic-muted">${(t.aliases || []).slice(0, 3).join(', ')}</div></td>
+                    <td><span class="dic-layer-chip" style="--lc:${l?.colorDark || '#5b9dff'}">${esc(l?.shortName || t.layer)}</span></td>
+                    <td class="dic-mono">#${r?.rank ?? '-'} (${r?.composite ?? '-'})</td>
+                    <td>${esc(t.glossary)}</td>
+                    <td>${repo ? `<a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(repo.name)}</a>` : '—'}</td>
+                  </tr>`;
                 }).join('')}
-              </aside>
-              <div class="dic-detail-pane">
-                ${renderDetail(selectedTerm, ds)}
-              </div>
+              </tbody>
+            </table>
+          </div>
+        ` : `
+          <div class="dic-split">
+            <aside class="dic-list" aria-label="Terms list">
+              <div class="dic-list-count">${filtered.length} terms shown</div>
+              ${filtered.map(t => {
+                const r = rankMap.get(t.id);
+                const l = layerMap.get(t.layer);
+                const bm = state.bookmarks[t.id];
+                return `<button class="dic-item ${t.id === state.selectedId ? 'is-selected' : ''}" data-select-term="${esc(t.id)}">
+                  <div class="dic-item-top">
+                    <span class="dic-item-dot" style="background:${l?.colorDark || '#5b9dff'}"></span>
+                    <strong>${esc(t.name)}</strong>
+                    ${bm?.mastery === 'mastered' ? '<span class="dic-done" title="Mastered">✓</span>' : ''}
+                  </div>
+                  <div class="dic-item-sub">
+                    <span>#${r?.rank ?? '-'} · ${r?.tier || ''}</span>
+                    <span class="${(r?.velocityPct ?? 0) >= 0 ? 'up' : 'down'}">${(r?.velocityPct ?? 0) >= 0 ? '+' : ''}${r?.velocityPct ?? 0}%</span>
+                  </div>
+                </button>`;
+              }).join('')}
+            </aside>
+            <div class="dic-detail-pane">
+              ${renderDetail(selectedTerm, ds)}
             </div>
-          `}
+          </div>
         `;
 
-        // Wire interactive events
-        const searchEl = root.querySelector('.dic-search');
-        searchEl?.addEventListener('input', e => {
-          state.query = e.target.value;
-          render();
-          const next = root.querySelector('.dic-search');
-          next?.focus();
-          next?.setSelectionRange(state.query.length, state.query.length);
-        });
-
-        root.querySelectorAll('[data-filter]').forEach(sel => {
-          sel.addEventListener('change', e => {
-            state[sel.dataset.filter] = e.target.value;
-            render();
-          });
-        });
-
-        root.querySelectorAll('[data-mode]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.mode = btn.dataset.mode;
-            render();
-          });
-        });
-
-        root.querySelectorAll('[data-select-term]').forEach(btn => {
+        bodyEl.querySelectorAll('[data-select-term]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.selectedId = btn.dataset.selectTerm;
             state.mode = 'explorer';
-            render();
-            root.querySelector('.dic-detail-pane')?.scrollTo?.({ top: 0, behavior: 'smooth' });
+            root.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('is-active', b.dataset.mode === 'explorer'));
+            ctx.navigate?.('dictionary', { termId: state.selectedId }, { scrollTop: false });
+            renderBody();
           });
         });
 
-        root.querySelectorAll('[data-glossary-open]').forEach(tr => {
+        bodyEl.querySelectorAll('[data-glossary-open]').forEach(tr => {
           tr.addEventListener('click', () => {
             state.selectedId = tr.dataset.glossaryOpen;
             state.mode = 'explorer';
-            render();
+            root.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('is-active', b.dataset.mode === 'explorer'));
+            ctx.navigate?.('dictionary', { termId: state.selectedId }, { scrollTop: true });
+            renderBody();
           });
         });
 
-        root.querySelectorAll('[data-set-mastery]').forEach(btn => {
+        bodyEl.querySelectorAll('[data-set-mastery]').forEach(btn => {
           btn.addEventListener('click', async () => {
             const mastery = btn.dataset.setMastery;
-            await ctx.host?.call?.('setBookmark', { termId: state.selectedId, mastery });
-            state.bookmarks = { ...state.bookmarks, [state.selectedId]: { termId: state.selectedId, mastery } };
-            render();
+            const saved = await ctx.host?.call?.('setBookmark', { termId: state.selectedId, mastery });
+            state.bookmarks = { ...state.bookmarks, [state.selectedId]: saved || { termId: state.selectedId, mastery } };
+            renderBody();
           });
+        });
+
+        const copyBtn = bodyEl.querySelector('[data-copy-snippet]');
+        copyBtn?.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(selectedTerm?.forEngineers?.snippet || '');
+            copyBtn.textContent = 'Copied ✓';
+            setTimeout(() => { copyBtn.textContent = 'Copy Snippet'; }, 1400);
+          } catch {
+            copyBtn.textContent = 'Copied ✓';
+          }
+        });
+
+        const noteSaveBtn = bodyEl.querySelector('.dic-note-save');
+        noteSaveBtn?.addEventListener('click', async () => {
+          const noteVal = bodyEl.querySelector('.dic-note-input')?.value || '';
+          const saved = await ctx.host?.call?.('setBookmark', { termId: state.selectedId, note: noteVal });
+          state.bookmarks = { ...state.bookmarks, [state.selectedId]: saved || { ...(state.bookmarks[state.selectedId] || {}), note: noteVal } };
+          noteSaveBtn.textContent = 'Saved ✓';
+          setTimeout(() => { noteSaveBtn.textContent = 'Save Note'; }, 1400);
         });
       }
 
-      render();
+      populateLayerSelect();
+      renderBody();
+
       return {
         update(next) {
+          const dsChanged = next.dataset !== state.dataset;
           state.dataset = next.dataset;
           state.lens = next.lens || state.lens;
           state.bookmarks = next.bookmarks || state.bookmarks;
-          if (next.params?.termId) {
+          if (next.params?.termId && next.params.termId !== state.selectedId) {
             state.selectedId = next.params.termId;
             state.mode = 'explorer';
+            root.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('is-active', b.dataset.mode === 'explorer'));
           }
-          render();
+          if (dsChanged) populateLayerSelect();
+          renderBody();
         },
         dispose() {
           root.remove();

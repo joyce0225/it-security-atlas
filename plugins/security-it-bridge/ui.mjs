@@ -1,6 +1,6 @@
 /**
  * Browser UI for `security-it-bridge` plugin (`atlasApi: 1`).
- * Guided Cross-Discipline Tracks + 93 Commonly Confused Pairs Matrix + 6 First-Principles Strategies.
+ * Upgraded v2: IME-safe persistent search input for Confused Pairs comparator.
  */
 
 const TRACKS = [
@@ -70,19 +70,37 @@ export function activate(ctx) {
 
       const root = document.createElement('div');
       root.className = 'sib-root';
+      root.innerHTML = `
+        <div class="sib-top-sections"></div>
+        <section class="sib-section sib-pairs-card">
+          <div class="sib-head">
+            <div>
+              <h3 class="sib-pairs-title">Commonly Confused Pairs Comparator</h3>
+              <p class="sib-muted">Instant disambiguation for the terms engineers and analysts mix up most often (OAuth vs OIDC, WAF vs API Gateway, MCP vs A2A, SBOM vs SLSA...)</p>
+            </div>
+            <input type="search" class="sib-search" placeholder="Search e.g. OAuth, WAF, MCP, Docker..." aria-label="Search confused pairs" />
+          </div>
+          <div class="sib-pairs-grid"></div>
+        </section>
+      `;
       container.append(root);
 
-      function render() {
+      const topEl = root.querySelector('.sib-top-sections');
+      const titleEl = root.querySelector('.sib-pairs-title');
+      const searchEl = root.querySelector('.sib-search');
+      const pairsGridEl = root.querySelector('.sib-pairs-grid');
+
+      searchEl.addEventListener('input', e => {
+        state.pairQuery = e.target.value;
+        renderPairs();
+      });
+
+      function renderTop() {
         const ds = state.dataset;
         if (!ds) return;
         const termMap = new Map(ds.terms.map(t => [t.id, t]));
-        const allPairs = collectConfusedPairs(ds.terms);
-        const pq = state.pairQuery.toLowerCase().trim();
-        const pairs = pq
-          ? allPairs.filter(p => `${p.left.name} ${p.right.name} ${p.distinction}`.toLowerCase().includes(pq))
-          : allPairs;
 
-        root.innerHTML = `
+        topEl.innerHTML = `
           <section class="sib-section">
             <div class="sib-head">
               <div>
@@ -116,7 +134,7 @@ export function activate(ctx) {
             </div>
           </section>
 
-          <section class="sib-section">
+          <section class="sib-section" style="margin-top:18px;">
             <div class="sib-head">
               <div>
                 <h3>Six First-Principles Bridge Strategies (LASR-Inspired)</h3>
@@ -133,51 +151,51 @@ export function activate(ctx) {
               `).join('')}
             </div>
           </section>
-
-          <section class="sib-section sib-pairs-card">
-            <div class="sib-head">
-              <div>
-                <h3>Commonly Confused Pairs Comparator (${allPairs.length} Curated Contrasts)</h3>
-                <p class="sib-muted">Instant disambiguation for the terms engineers and analysts mix up most often (OAuth vs OIDC, WAF vs API Gateway, MCP vs A2A, SBOM vs SLSA...)</p>
-              </div>
-              <input type="search" class="sib-search" placeholder="Search e.g. OAuth, WAF, MCP, Docker..." value="${esc(state.pairQuery)}" />
-            </div>
-            <div class="sib-pairs-grid">
-              ${pairs.slice(0, 36).map(p => `
-                <div class="sib-pair">
-                  <div class="sib-pair-head">
-                    <button class="sib-pair-link" data-open-term="${esc(p.left.id)}">${esc(p.left.name.split('(')[0].trim())}</button>
-                    <span class="sib-vs">vs</span>
-                    <button class="sib-pair-link" data-open-term="${esc(p.right.id)}">${esc(p.right.name.split('(')[0].trim())}</button>
-                  </div>
-                  <p>${esc(p.distinction)}</p>
-                </div>
-              `).join('')}
-            </div>
-          </section>
         `;
 
-        root.querySelector('.sib-search')?.addEventListener('input', e => {
-          state.pairQuery = e.target.value;
-          render();
-          const next = root.querySelector('.sib-search');
-          next?.focus();
-          next?.setSelectionRange(state.pairQuery.length, state.pairQuery.length);
-        });
-
-        root.querySelectorAll('[data-open-term]').forEach(btn => {
+        topEl.querySelectorAll('[data-open-term]').forEach(btn => {
           btn.addEventListener('click', () => {
             ctx.navigate?.('dictionary', { termId: btn.dataset.openTerm });
           });
         });
       }
 
-      render();
+      function renderPairs() {
+        const ds = state.dataset;
+        if (!ds) return;
+        const allPairs = collectConfusedPairs(ds.terms);
+        titleEl.textContent = `Commonly Confused Pairs Comparator (${allPairs.length} Curated Contrasts)`;
+        const pq = state.pairQuery.toLowerCase().trim();
+        const pairs = pq
+          ? allPairs.filter(p => `${p.left.name} ${p.right.name} ${p.distinction}`.toLowerCase().includes(pq))
+          : allPairs;
+
+        pairsGridEl.innerHTML = pairs.slice(0, 48).map(p => `
+          <div class="sib-pair">
+            <div class="sib-pair-head">
+              <button class="sib-pair-link" data-open-term="${esc(p.left.id)}">${esc(p.left.name.split('(')[0].trim())}</button>
+              <span class="sib-vs">vs</span>
+              <button class="sib-pair-link" data-open-term="${esc(p.right.id)}">${esc(p.right.name.split('(')[0].trim())}</button>
+            </div>
+            <p>${esc(p.distinction)}</p>
+          </div>
+        `).join('');
+
+        pairsGridEl.querySelectorAll('[data-open-term]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ctx.navigate?.('dictionary', { termId: btn.dataset.openTerm });
+          });
+        });
+      }
+
+      renderTop();
+      renderPairs();
       return {
         update(next) {
           state.dataset = next.dataset;
           state.bookmarks = next.bookmarks || state.bookmarks;
-          render();
+          renderTop();
+          renderPairs();
         },
         dispose() {
           root.remove();

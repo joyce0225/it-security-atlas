@@ -8,10 +8,14 @@ This repository combines three proven open-source patterns into one cohesive, lo
 ## Verification Commands
 
 - `npm run verify` — runs ESLint, TypeScript checks, unit tests, plugin contract verification, and the deterministic data quality gate.
-- `npm run build` — regenerates all `model/` derived artifacts (`layers/`, `poster/`, `docs/architecture.svg`) and builds the static web app into `_site/`.
-- `npm run verify:plugins` — discovers, validates, activates, calls, mounts, updates, and disposes every plugin in `plugins/`.
+- `npm run test:coverage` — runs Node `c8` coverage across `kernel/`, `protocol/`, `host/`, `cli/`, and all plugin backends/fetchers.
+- `npm run audit:coverage` — launches Playwright Chromium against BOTH Static GitHub Pages mode and Local SQLite Hub mode (Desktop 1280px + Mobile 390px), verifies zero console/page/4xx errors and zero overflow, and writes `data/snapshots/coverage-audit.json` with Node `c8` + Browser V8 JS/CSS coverage.
+- `npm run build` — regenerates all `model/` derived artifacts (`layers/`, `poster/`, `docs/architecture.svg`, `GLOSSARY.md`) and builds the static web app into `_site/`.
+- `npm run verify:plugins` — discovers, validates, activates, calls, and disposes all 8 built-in plugins in `plugins/` + all 4 starter archetypes in `examples/plugins/`.
 - `npm run test:gate` — enforces schema, dual-lens completeness, graph integrity, Google Trends snapshot integrity, and emits `data/snapshots/gate-evidence.json`.
-- `npm run sync:intel` — fetches live Google Trends (3-tier anchored normalization), Hacker News 30-day mentions, GitHub repo metadata, and security/tech RSS feeds into `data/snapshots/v1.json`.
+- `npm run sync:links` — verifies HTTP 200 reachability of every GitHub repo and authoritative article URL across all 140 terms.
+- `npm run sync:intel` / `npm run sync:missing` — fetches live Google Trends (3-tier anchored normalization), Hacker News 30-day mentions, GitHub repo metadata, and security/tech RSS feeds into `data/snapshots/v1.json`.
+- `npm run autoloop` — bounded continuous-improvement runner with No-Progress Circuit Breaker (`--cycles`, `--missing-only`, `--skip-trends`, `--push`).
 
 ## Invariants & Tripwires
 

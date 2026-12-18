@@ -55,6 +55,24 @@ export async function loadGateEvidence(repoRoot = REPO_ROOT) {
   }
 }
 
+export async function loadCoverageAudit(repoRoot = REPO_ROOT) {
+  const covPath = path.join(repoRoot, 'data', 'snapshots', 'coverage-audit.json');
+  try {
+    return JSON.parse(await fs.readFile(covPath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+export async function loadAutoloopReport(repoRoot = REPO_ROOT) {
+  const reportPath = path.join(repoRoot, 'data', 'snapshots', 'autoloop-report.json');
+  try {
+    return JSON.parse(await fs.readFile(reportPath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Assemble a complete, enriched Atlas dataset combining `model/` and `data/snapshots/v1.json`.
  */
@@ -62,6 +80,8 @@ export async function loadAtlasDataset(repoRoot = REPO_ROOT) {
   const model = await loadModel(repoRoot);
   const snapshot = await loadSnapshot(repoRoot);
   const gate = await loadGateEvidence(repoRoot);
+  const coverage = await loadCoverageAudit(repoRoot);
+  const autoloop = await loadAutoloopReport(repoRoot);
 
   const trends = detrendTrendsAgainstBenchmark(snapshot?.trends || {});
   const buzz = snapshot?.buzz || {};
@@ -96,6 +116,8 @@ export async function loadAtlasDataset(repoRoot = REPO_ROOT) {
     rankings,
     news,
     gate,
+    coverage,
+    autoloop,
   };
 }
 

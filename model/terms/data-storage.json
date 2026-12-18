@@ -2,13 +2,26 @@
   {
     "id": "relational-sql",
     "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-    "aliases": ["SQL", "PostgreSQL", "MySQL", "RDBMS", "SQL Injection", "RLS"],
+    "aliases": [
+      "SQL",
+      "PostgreSQL",
+      "MySQL",
+      "RDBMS",
+      "SQL Injection",
+      "RLS"
+    ],
     "layer": "data-storage",
     "difficulty": "foundational",
     "trendKeyword": "PostgreSQL",
     "trendTier": "high",
     "bridgeUrgency": 88,
-    "tags": ["sql", "postgres", "sqli", "rls", "acid"],
+    "tags": [
+      "sql",
+      "postgres",
+      "sqli",
+      "rls",
+      "acid"
+    ],
     "glossary": "ACID-compliant structured databases organizing records into strongly typed tables with joins, transactions, Row-Level Security (RLS), and declarative SQL queries.",
     "firstPrinciples": {
       "whyItExists": "Mission-critical business state (ledgers, orders, users) requires atomic consistency, strict schemas, and expressive relational queries without corrupting concurrent writes.",
@@ -27,7 +40,10 @@
         "Database audit logs (`pgaudit` DDL/DCL events, bulk `SELECT` row-count anomalies, failed logins)",
         "WAF/DB firewall SQL syntax anomaly alerts and unusual outbound DB connections"
       ],
-      "frameworks": ["OWASP A03:2021 (Injection)", "CIS PostgreSQL Benchmark"],
+      "frameworks": [
+        "OWASP A03:2021 (Injection)",
+        "CIS PostgreSQL Benchmark"
+      ],
       "questionsForEngineers": [
         "Does the application connect with a least-privilege role (no DDL, no superuser) rather than the schema owner?",
         "Are ALL queries parameterized (including dynamic sort/filter columns validated via strict allowlist) and is TLS enforced?"
@@ -43,8 +59,15 @@
       "securePattern": "Parameterized query (`$1`) + dedicated non-superuser app role + PostgreSQL RLS + `verify-full` TLS",
       "snippet": "// Parameterized SQL guarantees untrusted input is strictly data, never SQL syntax\nconst res = await db.query('SELECT id, email FROM users WHERE tenant_id = $1 AND id = $2', [tenantId, userId]);"
     },
-    "prerequisites": ["tls-13"],
-    "related": ["nosql-document-kv", "encryption-envelope", "backup-immutability", "sqlite-local-first"],
+    "prerequisites": [
+      "tls-13"
+    ],
+    "related": [
+      "nosql-document-kv",
+      "encryption-envelope",
+      "backup-immutability",
+      "sqlite-local-first"
+    ],
     "confusedWith": [
       {
         "termId": "nosql-document-kv",
@@ -52,24 +75,50 @@
       }
     ],
     "repos": [
-      { "name": "postgres/postgres", "url": "https://github.com/postgres/postgres", "why": "World's most advanced open-source relational database supporting RLS, pgvector, and ACID" },
-      { "name": "sqlmapproject/sqlmap", "url": "https://github.com/sqlmapproject/sqlmap", "why": "Automated SQL injection detection and security verification tool" }
+      {
+        "name": "postgres/postgres",
+        "url": "https://github.com/postgres/postgres",
+        "why": "World's most advanced open-source relational database supporting RLS, pgvector, and ACID"
+      },
+      {
+        "name": "sqlmapproject/sqlmap",
+        "url": "https://github.com/sqlmapproject/sqlmap",
+        "why": "Automated SQL injection detection and security verification tool"
+      }
     ],
     "articles": [
-      { "title": "OWASP SQL Injection Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html", "source": "OWASP" },
-      { "title": "PostgreSQL Row Security Policies Documentation", "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html", "source": "PostgreSQL Docs" }
+      {
+        "title": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+        "source": "OWASP"
+      },
+      {
+        "title": "PostgreSQL Row Security Policies Documentation",
+        "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+        "source": "PostgreSQL Docs"
+      }
     ]
   },
   {
     "id": "nosql-document-kv",
     "name": "NoSQL Document & Key-Value Stores (MongoDB / DynamoDB)",
-    "aliases": ["NoSQL", "MongoDB", "DynamoDB", "NoSQL Injection"],
+    "aliases": [
+      "NoSQL",
+      "MongoDB",
+      "DynamoDB",
+      "NoSQL Injection"
+    ],
     "layer": "data-storage",
     "difficulty": "foundational",
     "trendKeyword": "MongoDB",
     "trendTier": "high",
     "bridgeUrgency": 78,
-    "tags": ["nosql", "json", "injection", "cloud-db"],
+    "tags": [
+      "nosql",
+      "json",
+      "injection",
+      "cloud-db"
+    ],
     "glossary": "Horizontally scalable, schema-flexible databases storing nested JSON documents (MongoDB, Firestore) or ultra-fast partition-key items (DynamoDB) without rigid SQL join schemas.",
     "firstPrinciples": {
       "whyItExists": "High-throughput internet apps with rapidly evolving JSON structures need predictable single-digit millisecond key lookups across sharded clusters.",
@@ -88,7 +137,10 @@
         "Database access logs flagging unusual scan/dump queries (`Scan` on DynamoDB, unindexed full collection scans)",
         "CSPM/attack-surface alerts for public ports (`27017`, `9200`) or unencrypted tables"
       ],
-      "frameworks": ["OWASP NoSQL Injection", "CIS MongoDB Benchmark"],
+      "frameworks": [
+        "OWASP NoSQL Injection",
+        "CIS MongoDB Benchmark"
+      ],
       "questionsForEngineers": [
         "Do we validate incoming JSON strictly to primitives (`string`, `number`) with Zod/JSON Schema before building NoSQL filters?",
         "Are server-side JavaScript operators (`$where`) disabled and DB instances kept strictly in private subnets?"
@@ -104,8 +156,14 @@
       "securePattern": "Strict schema parse (`z.string()`) + password hash verification (`argon2`) + explicit field projection + private VPC",
       "snippet": "const input = z.object({ email: z.string().email(), password: z.string().min(8) }).parse(req.body);\nconst user = await db.collection('users').findOne({ email: input.email });"
     },
-    "prerequisites": ["relational-sql"],
-    "related": ["in-memory-cache-redis", "vector-database", "rest-openapi"],
+    "prerequisites": [
+      "relational-sql"
+    ],
+    "related": [
+      "in-memory-cache-redis",
+      "vector-database",
+      "rest-openapi"
+    ],
     "confusedWith": [
       {
         "termId": "in-memory-cache-redis",
@@ -113,24 +171,52 @@
       }
     ],
     "repos": [
-      { "name": "mongodb/mongo", "url": "https://github.com/mongodb/mongo", "why": "Widely deployed open-source JSON/BSON document database" },
-      { "name": "colinhacks/zod", "url": "https://github.com/colinhacks/zod", "why": "TypeScript-first schema validator preventing NoSQL operator injection and mass assignment" }
+      {
+        "name": "mongodb/mongo",
+        "url": "https://github.com/mongodb/mongo",
+        "why": "Widely deployed open-source JSON/BSON document database"
+      },
+      {
+        "name": "colinhacks/zod",
+        "url": "https://github.com/colinhacks/zod",
+        "why": "TypeScript-first schema validator preventing NoSQL operator injection and mass assignment"
+      }
     ],
     "articles": [
-      { "title": "PortSwigger: NoSQL Injection Explained", "url": "https://portswigger.net/web-security/nosql-injection", "source": "PortSwigger" },
-      { "title": "MongoDB Security Checklist", "url": "https://www.mongodb.com/docs/manual/administration/security-checklist/", "source": "MongoDB Docs" }
+      {
+        "title": "PortSwigger: NoSQL Injection Explained",
+        "url": "https://portswigger.net/web-security/nosql-injection",
+        "source": "PortSwigger"
+      },
+      {
+        "title": "MongoDB Security Checklist",
+        "url": "https://www.mongodb.com/docs/manual/administration/security-checklist/",
+        "source": "MongoDB Docs"
+      }
     ]
   },
   {
     "id": "vector-database",
     "name": "Vector Databases & ANN Semantic Retrieval",
-    "aliases": ["Vector DB", "pgvector", "Qdrant", "Milvus", "HNSW"],
+    "aliases": [
+      "Vector DB",
+      "pgvector",
+      "Qdrant",
+      "Milvus",
+      "HNSW"
+    ],
     "layer": "data-storage",
     "difficulty": "intermediate",
     "trendKeyword": "Vector database",
     "trendTier": "mid",
     "bridgeUrgency": 89,
-    "tags": ["ai", "rag", "embeddings", "acl", "poisoning"],
+    "tags": [
+      "ai",
+      "rag",
+      "embeddings",
+      "acl",
+      "poisoning"
+    ],
     "glossary": "Specialized storage indexes (Qdrant, Milvus, pgvector, Pinecone) that store high-dimensional numerical embeddings and perform fast Approximate Nearest Neighbor (ANN) similarity searches powering RAG and semantic search.",
     "firstPrinciples": {
       "whyItExists": "Keyword search misses conceptual meaning ('login bypass' vs 'broken auth'); mapping text/images into dense vector space allows millisecond similarity lookup across millions of chunks.",
@@ -149,7 +235,10 @@
         "Vector query audit logs (caller identity, applied tenant/ACL metadata filter, top-K document IDs returned)",
         "Ingestion pipeline provenance logs tracking who added/modified indexed documents"
       ],
-      "frameworks": ["OWASP LLM08:2025 (Vector and Embedding Weaknesses)", "MITRE ATLAS"],
+      "frameworks": [
+        "OWASP LLM08:2025 (Vector and Embedding Weaknesses)",
+        "MITRE ATLAS"
+      ],
       "questionsForEngineers": [
         "Are tenant and document-level ACLs enforced as mandatory pre-filters INSIDE the vector query before results reach the LLM?",
         "How do we synchronize permission revocations (e.g., when a doc becomes private or a user leaves a group) into the vector index?"
@@ -165,8 +254,15 @@
       "securePattern": "Per-tenant namespaces or mandatory pre-retrieval ACL metadata filters + automated ACL sync + private VPC auth",
       "snippet": "// Always pass caller's verified tenant & ACL groups as a mandatory pre-filter\nconst hits = await qdrant.search('docs', {\n  vector: queryEmbedding,\n  filter: { must: [{ key: 'tenant_id', match: { value: auth.tenantId } }, { key: 'acl', match: { any: auth.groups } }] },\n  limit: 5,\n});"
     },
-    "prerequisites": ["relational-sql", "embeddings-semantic-search"],
-    "related": ["rag", "prompt-injection", "dspm"],
+    "prerequisites": [
+      "relational-sql",
+      "embeddings-semantic-search"
+    ],
+    "related": [
+      "rag",
+      "prompt-injection",
+      "dspm"
+    ],
     "confusedWith": [
       {
         "termId": "embeddings-semantic-search",
@@ -174,24 +270,50 @@
       }
     ],
     "repos": [
-      { "name": "qdrant/qdrant", "url": "https://github.com/qdrant/qdrant", "why": "High-performance Rust vector search engine with payload metadata pre-filtering" },
-      { "name": "pgvector/pgvector", "url": "https://github.com/pgvector/pgvector", "why": "PostgreSQL extension combining vector similarity with native ACID and Row-Level Security" }
+      {
+        "name": "qdrant/qdrant",
+        "url": "https://github.com/qdrant/qdrant",
+        "why": "High-performance Rust vector search engine with payload metadata pre-filtering"
+      },
+      {
+        "name": "pgvector/pgvector",
+        "url": "https://github.com/pgvector/pgvector",
+        "why": "PostgreSQL extension combining vector similarity with native ACID and Row-Level Security"
+      }
     ],
     "articles": [
-      { "title": "OWASP LLM08:2025 Vector and Embedding Weaknesses", "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/", "source": "OWASP GenAI" },
-      { "title": "Qdrant: Multitenancy & Security Filtering Guide", "url": "https://qdrant.tech/documentation/guides/multiple-partitions/", "source": "Qdrant Docs" }
+      {
+        "title": "OWASP LLM08:2025 Vector and Embedding Weaknesses",
+        "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+        "source": "OWASP GenAI"
+      },
+      {
+        "title": "Qdrant: Multitenancy & Security Filtering Guide",
+        "url": "https://qdrant.tech/documentation/guides/multiple-partitions/",
+        "source": "Qdrant Docs"
+      }
     ]
   },
   {
     "id": "object-storage-s3",
     "name": "Cloud Object Storage (S3 / GCS / Azure Blob)",
-    "aliases": ["S3", "Object Storage", "Buckets", "Pre-Signed URLs"],
+    "aliases": [
+      "S3",
+      "Object Storage",
+      "Buckets",
+      "Pre-Signed URLs"
+    ],
     "layer": "data-storage",
     "difficulty": "foundational",
     "trendKeyword": "Amazon S3",
     "trendTier": "high",
     "bridgeUrgency": 91,
-    "tags": ["cloud", "storage", "misconfiguration", "exfiltration"],
+    "tags": [
+      "cloud",
+      "storage",
+      "misconfiguration",
+      "exfiltration"
+    ],
     "glossary": "Virtually infinite, HTTP-addressed blob storage organizing immutable files ('objects') inside buckets with fine-grained resource policies, KMS encryption, versioning, and Object Lock (WORM).",
     "firstPrinciples": {
       "whyItExists": "Decouples cheap, 11-nines durable storage from ephemeral compute servers so backups, data lakes, static sites, and AI datasets scale independently.",
@@ -210,7 +332,10 @@
         "S3 Data Events (mass `GetObject` / `DeleteObject` / `PutBucketPolicy` anomalies in CloudTrail)",
         "Macie / DSPM sensitive-data classification alerts and Block Public Access posture checks"
       ],
-      "frameworks": ["MITRE ATT&CK T1530 (Data from Cloud Storage)", "AWS S3 Security Best Practices"],
+      "frameworks": [
+        "MITRE ATT&CK T1530 (Data from Cloud Storage)",
+        "AWS S3 Security Best Practices"
+      ],
       "questionsForEngineers": [
         "Is Account-Level Block Public Access enabled across all non-CDN accounts, and is `aws:SecureTransport` enforced?",
         "Are critical backup/audit buckets protected with S3 Object Lock (Compliance Mode) and Versioning?"
@@ -226,8 +351,16 @@
       "securePattern": "Account Block Public Access + CDN OAC + KMS encryption + TLS-only policy + Object Lock on backups",
       "snippet": "resource \"aws_s3_bucket_public_access_block\" \"strict\" {\n  bucket                  = aws_s3_bucket.data.id\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}"
     },
-    "prerequisites": ["iam-rbac-abac", "tls-13"],
-    "related": ["dspm", "backup-immutability", "encryption-envelope", "data-lakehouse"],
+    "prerequisites": [
+      "iam-rbac-abac",
+      "tls-13"
+    ],
+    "related": [
+      "dspm",
+      "backup-immutability",
+      "encryption-envelope",
+      "data-lakehouse"
+    ],
     "confusedWith": [
       {
         "termId": "data-lakehouse",
@@ -235,24 +368,51 @@
       }
     ],
     "repos": [
-      { "name": "minio/minio", "url": "https://github.com/minio/minio", "why": "High-performance S3-compatible object storage supporting KMS encryption and WORM Object Lock" },
-      { "name": "prowler-cloud/prowler", "url": "https://github.com/prowler-cloud/prowler", "why": "Open-source cloud security scanner auditing S3/GCS/Blob misconfigurations and public access" }
+      {
+        "name": "minio/minio",
+        "url": "https://github.com/minio/minio",
+        "why": "High-performance S3-compatible object storage supporting KMS encryption and WORM Object Lock"
+      },
+      {
+        "name": "prowler-cloud/prowler",
+        "url": "https://github.com/prowler-cloud/prowler",
+        "why": "Open-source cloud security scanner auditing S3/GCS/Blob misconfigurations and public access"
+      }
     ],
     "articles": [
-      { "title": "AWS S3 Security Best Practices", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html", "source": "AWS Docs" },
-      { "title": "Ransomware Defense for S3 Object Storage (Object Lock)", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html", "source": "AWS Docs" }
+      {
+        "title": "AWS S3 Security Best Practices",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+        "source": "AWS Docs"
+      },
+      {
+        "title": "Ransomware Defense for S3 Object Storage (Object Lock)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+        "source": "AWS Docs"
+      }
     ]
   },
   {
     "id": "event-streaming-kafka",
     "name": "Event Streaming & Message Brokers (Kafka / NATS)",
-    "aliases": ["Kafka", "NATS", "Pub/Sub", "RabbitMQ", "Event Bus"],
+    "aliases": [
+      "Kafka",
+      "NATS",
+      "Pub/Sub",
+      "RabbitMQ",
+      "Event Bus"
+    ],
     "layer": "data-storage",
     "difficulty": "intermediate",
     "trendKeyword": "Apache Kafka",
     "trendTier": "high",
     "bridgeUrgency": 78,
-    "tags": ["streaming", "async", "microservices", "pii"],
+    "tags": [
+      "streaming",
+      "async",
+      "microservices",
+      "pii"
+    ],
     "glossary": "Durable, append-only distributed event logs and pub/sub brokers that decouple high-throughput producers from downstream consumers (analytics, SIEM ingestion, billing, CDC).",
     "firstPrinciples": {
       "whyItExists": "Synchronous REST chains cascade-fail when one service slows down; an append-only event log buffers bursts, lets multiple consumers replay events independently, and scales horizontally.",
@@ -271,7 +431,10 @@
         "Broker authorization denial logs, new consumer group subscriptions on sensitive topics, and schema registry violations",
         "Topic retention & PII DLP scans on streaming events"
       ],
-      "frameworks": ["Apache Kafka Security Architecture", "OWASP Microservices Security"],
+      "frameworks": [
+        "Apache Kafka Security Architecture",
+        "OWASP Microservices Security"
+      ],
       "questionsForEngineers": [
         "Does our Kafka/NATS cluster enforce TLS + SASL/mTLS authentication and per-topic read/write ACLs?",
         "Are event schemas strictly validated (Protobuf/Avro Schema Registry) and scrubbed of raw credentials/PII?"
@@ -287,8 +450,14 @@
       "securePattern": "mTLS/OIDC auth + `allow.everyone.if.no.acl.found=false` + explicit per-topic ACLs + Schema Registry + short retention",
       "snippet": "# Kafka broker security essentials\nallow.everyone.if.no.acl.found=false\nssl.client.auth=required\nauthorizer.class.name=org.apache.kafka.metadata.authorizer.StandardAuthorizer"
     },
-    "prerequisites": ["mtls"],
-    "related": ["cdc-data-pipelines", "opentelemetry", "siem-soar"],
+    "prerequisites": [
+      "mtls"
+    ],
+    "related": [
+      "cdc-data-pipelines",
+      "opentelemetry",
+      "siem-soar"
+    ],
     "confusedWith": [
       {
         "termId": "in-memory-cache-redis",
@@ -296,24 +465,50 @@
       }
     ],
     "repos": [
-      { "name": "apache/kafka", "url": "https://github.com/apache/kafka", "why": "Industry-standard distributed event streaming platform" },
-      { "name": "nats-io/nats-server", "url": "https://github.com/nats-io/nats-server", "why": "Ultralight cloud-native Go messaging/streaming system with built-in decentralized JWT/NKey security" }
+      {
+        "name": "apache/kafka",
+        "url": "https://github.com/apache/kafka",
+        "why": "Industry-standard distributed event streaming platform"
+      },
+      {
+        "name": "nats-io/nats-server",
+        "url": "https://github.com/nats-io/nats-server",
+        "why": "Ultralight cloud-native Go messaging/streaming system with built-in decentralized JWT/NKey security"
+      }
     ],
     "articles": [
-      { "title": "Apache Kafka Security Documentation", "url": "https://kafka.apache.org/documentation/#security", "source": "Apache Kafka" },
-      { "title": "NATS Decentralized JWT Security Model", "url": "https://docs.nats.io/running-a-nats-service/configuration/securing_nats/auth_intro/jwt", "source": "NATS Docs" }
+      {
+        "title": "Apache Kafka Security Documentation",
+        "url": "https://kafka.apache.org/documentation/#security",
+        "source": "Apache Kafka"
+      },
+      {
+        "title": "NATS Decentralized JWT Security Model",
+        "url": "https://docs.nats.io/running-a-nats-service/configuration/securing_nats/auth_intro/jwt",
+        "source": "NATS Docs"
+      }
     ]
   },
   {
     "id": "in-memory-cache-redis",
     "name": "In-Memory Caches (Redis / Valkey)",
-    "aliases": ["Redis", "Valkey", "Memcached", "Session Cache"],
+    "aliases": [
+      "Redis",
+      "Valkey",
+      "Memcached",
+      "Session Cache"
+    ],
     "layer": "data-storage",
     "difficulty": "foundational",
     "trendKeyword": "Redis",
     "trendTier": "high",
     "bridgeUrgency": 82,
-    "tags": ["cache", "sessions", "rate-limiting", "ssrf"],
+    "tags": [
+      "cache",
+      "sessions",
+      "rate-limiting",
+      "ssrf"
+    ],
     "glossary": "Ultra-fast sub-millisecond RAM data-structure stores used for API caching, user session storage, distributed rate limiters, and background job queues.",
     "firstPrinciples": {
       "whyItExists": "Disk-backed databases top out at tens of thousands of reads/sec with millisecond latency; keeping hot state in RAM serves millions of ops/sec in microseconds.",
@@ -332,7 +527,10 @@
         "Redis ACL auth failures, `CONFIG`/`MODULE`/`EVAL` command audit alerts, and unexpected client IPs on `:6379`",
         "Sudden cache eviction/miss spikes signaling cache flush or DoS"
       ],
-      "frameworks": ["Redis Security Model", "MITRE ATT&CK T1190 (Exploit Public-Facing Application)"],
+      "frameworks": [
+        "Redis Security Model",
+        "MITRE ATT&CK T1190 (Exploit Public-Facing Application)"
+      ],
       "questionsForEngineers": [
         "Are Redis/Valkey instances enforcing TLS + Redis ACLs (per-app users with key prefixes and `CONFIG`/`MODULE` disabled)?",
         "Are session tokens stored in Redis separated from generic public cache data?"
@@ -348,8 +546,14 @@
       "securePattern": "Private VPC + TLS + per-service ACL user (`~svc:* +@read +@write -@dangerous`) + isolated session cluster",
       "snippet": "# Redis ACL restricting an app user strictly to its key prefix and safe commands\nuser api-worker on >StrongRandomPass ~api:* +@read +@write -@dangerous -@admin"
     },
-    "prerequisites": ["ssrf-egress-control"],
-    "related": ["nosql-document-kv", "api-gateway", "event-streaming-kafka"],
+    "prerequisites": [
+      "ssrf-egress-control"
+    ],
+    "related": [
+      "nosql-document-kv",
+      "api-gateway",
+      "event-streaming-kafka"
+    ],
     "confusedWith": [
       {
         "termId": "relational-sql",
@@ -357,24 +561,51 @@
       }
     ],
     "repos": [
-      { "name": "valkey-io/valkey", "url": "https://github.com/valkey-io/valkey", "why": "Linux Foundation open-source BSD-licensed fork of Redis backed by major cloud providers" },
-      { "name": "redis/redis", "url": "https://github.com/redis/redis", "why": "Original high-performance in-memory data structure store" }
+      {
+        "name": "valkey-io/valkey",
+        "url": "https://github.com/valkey-io/valkey",
+        "why": "Linux Foundation open-source BSD-licensed fork of Redis backed by major cloud providers"
+      },
+      {
+        "name": "redis/redis",
+        "url": "https://github.com/redis/redis",
+        "why": "Original high-performance in-memory data structure store"
+      }
     ],
     "articles": [
-      { "title": "Redis Official Security Guide", "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/", "source": "Redis Docs" },
-      { "title": "Redis Access Control Lists (ACL) Documentation", "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/", "source": "Redis Docs" }
+      {
+        "title": "Redis Official Security Guide",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/",
+        "source": "Redis Docs"
+      },
+      {
+        "title": "Redis Access Control Lists (ACL) Documentation",
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/",
+        "source": "Redis Docs"
+      }
     ]
   },
   {
     "id": "data-lakehouse",
     "name": "Data Lakehouses (Apache Iceberg / Parquet / DuckDB)",
-    "aliases": ["Lakehouse", "Apache Iceberg", "Parquet", "DuckDB", "Snowflake"],
+    "aliases": [
+      "Lakehouse",
+      "Apache Iceberg",
+      "Parquet",
+      "DuckDB",
+      "Snowflake"
+    ],
     "layer": "data-storage",
     "difficulty": "intermediate",
     "trendKeyword": "Apache Iceberg",
     "trendTier": "mid",
     "bridgeUrgency": 80,
-    "tags": ["analytics", "lakehouse", "iceberg", "exfiltration"],
+    "tags": [
+      "analytics",
+      "lakehouse",
+      "iceberg",
+      "exfiltration"
+    ],
     "glossary": "Open-table analytics architectures combining cheap cloud object storage (Parquet files in S3/GCS) with ACID table metadata (Apache Iceberg/Delta Lake) and vectorized SQL query engines (DuckDB, Trino, Spark, Snowflake).",
     "firstPrinciples": {
       "whyItExists": "Eliminates duplicating petabytes between messy data lakes and expensive proprietary data warehouses—bringing ACID time-travel, schema evolution, and fine-grained governance directly to open object files.",
@@ -393,7 +624,10 @@
         "Query audit logs (full-table scans, `COPY INTO` external stage exports, new IP/tool sign-ins)",
         "Catalog credential-vending logs and DSPM classification across newly landed tables"
       ],
-      "frameworks": ["Cloud Data Security Best Practices", "NIST Privacy Framework"],
+      "frameworks": [
+        "Cloud Data Security Best Practices",
+        "NIST Privacy Framework"
+      ],
       "questionsForEngineers": [
         "Do analysts/services access Parquet files ONLY through catalog credential vending (with direct S3 access blocked)?",
         "Do ALL human and service accounts on our data warehouse require MFA/key-pair auth + network IP allowlists?"
@@ -409,8 +643,15 @@
       "securePattern": "SSO + FIDO2 / OIDC service auth + IP policy + Iceberg catalog column/row governance + automated snapshot expiry",
       "snippet": "-- Enforce Iceberg snapshot expiry to physically purge deleted PII\nCALL catalog.system.expire_snapshots(table => 'prod.customers', older_than => TIMESTAMP '2026-11-17 00:00:00');"
     },
-    "prerequisites": ["object-storage-s3", "relational-sql"],
-    "related": ["dspm", "data-lineage-governance", "cdc-data-pipelines"],
+    "prerequisites": [
+      "object-storage-s3",
+      "relational-sql"
+    ],
+    "related": [
+      "dspm",
+      "data-lineage-governance",
+      "cdc-data-pipelines"
+    ],
     "confusedWith": [
       {
         "termId": "object-storage-s3",
@@ -418,24 +659,50 @@
       }
     ],
     "repos": [
-      { "name": "apache/iceberg", "url": "https://github.com/apache/iceberg", "why": "Leading open table format for petabyte-scale ACID data lakehouses" },
-      { "name": "duckdb/duckdb", "url": "https://github.com/duckdb/duckdb", "why": "Blazingly fast in-process analytical SQL engine reading Parquet and Iceberg natively" }
+      {
+        "name": "apache/iceberg",
+        "url": "https://github.com/apache/iceberg",
+        "why": "Leading open table format for petabyte-scale ACID data lakehouses"
+      },
+      {
+        "name": "duckdb/duckdb",
+        "url": "https://github.com/duckdb/duckdb",
+        "why": "Blazingly fast in-process analytical SQL engine reading Parquet and Iceberg natively"
+      }
     ],
     "articles": [
-      { "title": "Apache Iceberg Architecture & Spec", "url": "https://iceberg.apache.org/spec/", "source": "Apache Iceberg" },
-      { "title": "Mandiant: Hardening Cloud Data Warehouses Against Mass Exfiltration", "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion", "source": "Google Cloud / Mandiant" }
+      {
+        "title": "Apache Iceberg Architecture & Spec",
+        "url": "https://iceberg.apache.org/spec/",
+        "source": "Apache Iceberg"
+      },
+      {
+        "title": "Mandiant: Hardening Cloud Data Warehouses Against Mass Exfiltration",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion",
+        "source": "Google Cloud / Mandiant"
+      }
     ]
   },
   {
     "id": "dspm",
     "name": "Data Security Posture Management (DSPM)",
-    "aliases": ["DSPM", "Shadow Data", "Data Discovery", "Data Classification"],
+    "aliases": [
+      "DSPM",
+      "Shadow Data",
+      "Data Discovery",
+      "Data Classification"
+    ],
     "layer": "data-storage",
     "difficulty": "intermediate",
     "trendKeyword": "DSPM",
     "trendTier": "niche",
     "bridgeUrgency": 88,
-    "tags": ["data-security", "pii", "cloud", "ai-governance"],
+    "tags": [
+      "data-security",
+      "pii",
+      "cloud",
+      "ai-governance"
+    ],
     "glossary": "Automated continuous discovery and classification of sensitive data (PII, PHI, secrets, source code, AI training sets) across cloud buckets, databases, SaaS, and vector stores—mapping who can access it and where shadow copies leaked.",
     "firstPrinciples": {
       "whyItExists": "You cannot protect what you do not know exists: engineers routinely copy production DB snapshots into dev buckets, BI dashboards, and RAG indexes where security controls are weak.",
@@ -454,7 +721,10 @@
         "DSPM toxic-combination findings (Sensitive Data + Public/Over-Permissive Access + Unencrypted)",
         "Cross-account snapshot copy and unexpected prod-to-dev data transfer alerts"
       ],
-      "frameworks": ["NIST Privacy Framework", "Cloud Security Alliance DSPM Guidelines"],
+      "frameworks": [
+        "NIST Privacy Framework",
+        "Cloud Security Alliance DSPM Guidelines"
+      ],
       "questionsForEngineers": [
         "Are staging/dev environments populated strictly with synthetic/anonymized data instead of raw production dumps?",
         "Before enabling enterprise AI search/RAG on SharePoint/Drive/S3, have we audited and locked down overshared sensitive files?"
@@ -470,8 +740,16 @@
       "securePattern": "IaC data-classification tags + synthetic dev fixtures + automated bucket TTL lifecycle + continuous DSPM scans",
       "snippet": "resource \"aws_s3_bucket_lifecycle_configuration\" \"auto_purge_temp\" {\n  bucket = aws_s3_bucket.staging_exports.id\n  rule { id = \"expire-7d\"; status = \"Enabled\"; expiration { days = 7 } }\n}"
     },
-    "prerequisites": ["object-storage-s3", "iam-rbac-abac"],
-    "related": ["dlp-tokenization", "data-lineage-governance", "cnapp-cspm", "vector-database"],
+    "prerequisites": [
+      "object-storage-s3",
+      "iam-rbac-abac"
+    ],
+    "related": [
+      "dlp-tokenization",
+      "data-lineage-governance",
+      "cnapp-cspm",
+      "vector-database"
+    ],
     "confusedWith": [
       {
         "termId": "dlp-tokenization",
@@ -479,24 +757,51 @@
       }
     ],
     "repos": [
-      { "name": "microsoft/presidio", "url": "https://github.com/microsoft/presidio", "why": "Open-source PII detection and anonymization engine widely used in DSPM and AI pipelines" },
-      { "name": "open-metadata/OpenMetadata", "url": "https://github.com/open-metadata/OpenMetadata", "why": "Unified open-source metadata, data discovery, PII tagging, and governance platform" }
+      {
+        "name": "microsoft/presidio",
+        "url": "https://github.com/microsoft/presidio",
+        "why": "Open-source PII detection and anonymization engine widely used in DSPM and AI pipelines"
+      },
+      {
+        "name": "open-metadata/OpenMetadata",
+        "url": "https://github.com/open-metadata/OpenMetadata",
+        "why": "Unified open-source metadata, data discovery, PII tagging, and governance platform"
+      }
     ],
     "articles": [
-      { "title": "AWS Macie & Sensitive Data Discovery Architecture", "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html", "source": "AWS Docs" },
-      { "title": "Microsoft Presidio PII Anonymization Docs", "url": "https://microsoft.github.io/presidio/", "source": "Microsoft" }
+      {
+        "title": "AWS Macie & Sensitive Data Discovery Architecture",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "source": "AWS Docs"
+      },
+      {
+        "title": "Microsoft Presidio PII Anonymization Docs",
+        "url": "https://microsoft.github.io/presidio/",
+        "source": "Microsoft"
+      }
     ]
   },
   {
     "id": "encryption-envelope",
     "name": "Encryption at Rest, Envelope Encryption & Key Rotation",
-    "aliases": ["Envelope Encryption", "AES-256-GCM", "DEK", "KEK", "CSE"],
+    "aliases": [
+      "Envelope Encryption",
+      "AES-256-GCM",
+      "DEK",
+      "KEK",
+      "CSE"
+    ],
     "layer": "data-storage",
     "difficulty": "intermediate",
     "trendKeyword": "Envelope encryption",
     "trendTier": "niche",
     "bridgeUrgency": 80,
-    "tags": ["cryptography", "kms", "aead", "key-rotation"],
+    "tags": [
+      "cryptography",
+      "kms",
+      "aead",
+      "key-rotation"
+    ],
     "glossary": "A two-tier cryptographic pattern where large data is encrypted locally with a unique fast symmetric Data Encryption Key (DEK, e.g., AES-256-GCM), and only the small DEK is encrypted ('wrapped') by a hardware-protected KMS Key Encryption Key (KEK).",
     "firstPrinciples": {
       "whyItExists": "Sending gigabytes of data across the network to an HSM/KMS is impossibly slow, while storing one raw static encryption key in app config makes rotation and compromise recovery catastrophic.",
@@ -515,7 +820,10 @@
         "KMS `GenerateDataKey` and `Decrypt` volume spikes, anomalous caller IAM principals, and key rotation age metrics",
         "Cryptographic linter checks (banning ECB, MD5, SHA-1, static IVs)"
       ],
-      "frameworks": ["NIST SP 800-38D (AES-GCM)", "OWASP Cryptographic Storage Cheat Sheet"],
+      "frameworks": [
+        "NIST SP 800-38D (AES-GCM)",
+        "OWASP Cryptographic Storage Cheat Sheet"
+      ],
       "questionsForEngineers": [
         "For high-sensitivity PII/tokens, are we using application-layer AEAD envelope encryption (Tink/AWS Encryption SDK) with AAD binding rather than disk encryption alone?",
         "Are nonces cryptographically random (96-bit for GCM or 192-bit XChaCha20) and never reused?"
@@ -531,8 +839,14 @@
       "securePattern": "Google Tink / AWS Encryption SDK envelope encryption -> KMS KEK -> AES-256-GCM + random 96-bit nonce + tenant/row AAD",
       "snippet": "const iv = crypto.randomBytes(12);\nconst cipher = crypto.createCipheriv('aes-256-gcm', dek, iv);\ncipher.setAAD(Buffer.from(`${tenantId}:${recordId}`));\nconst ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);\nconst tag = cipher.getAuthTag();"
     },
-    "prerequisites": ["kms-secrets-vault"],
-    "related": ["dlp-tokenization", "object-storage-s3", "post-quantum-crypto"],
+    "prerequisites": [
+      "kms-secrets-vault"
+    ],
+    "related": [
+      "dlp-tokenization",
+      "object-storage-s3",
+      "post-quantum-crypto"
+    ],
     "confusedWith": [
       {
         "termId": "dlp-tokenization",
@@ -540,24 +854,51 @@
       }
     ],
     "repos": [
-      { "name": "tink-crypto/tink", "url": "https://github.com/tink-crypto/tink", "why": "Google's misuse-resistant multi-language cryptography library supporting AEAD and KMS envelope encryption" },
-      { "name": "aws/aws-encryption-sdk-javascript", "url": "https://github.com/aws/aws-encryption-sdk-javascript", "why": "Official client-side envelope encryption library with KMS integration" }
+      {
+        "name": "tink-crypto/tink",
+        "url": "https://github.com/tink-crypto/tink",
+        "why": "Google's misuse-resistant multi-language cryptography library supporting AEAD and KMS envelope encryption"
+      },
+      {
+        "name": "aws/aws-encryption-sdk-javascript",
+        "url": "https://github.com/aws/aws-encryption-sdk-javascript",
+        "why": "Official client-side envelope encryption library with KMS integration"
+      }
     ],
     "articles": [
-      { "title": "OWASP Cryptographic Storage Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html", "source": "OWASP" },
-      { "title": "Google Tink Key Concepts & Envelope Encryption", "url": "https://developers.google.com/tink/key-management-overview", "source": "Google Developers" }
+      {
+        "title": "OWASP Cryptographic Storage Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+        "source": "OWASP"
+      },
+      {
+        "title": "Google Tink Key Concepts & Envelope Encryption",
+        "url": "https://developers.google.com/tink/key-management-overview",
+        "source": "Google Developers"
+      }
     ]
   },
   {
     "id": "dlp-tokenization",
     "name": "DLP, PII Tokenization & Data Masking",
-    "aliases": ["DLP", "Tokenization", "Data Masking", "PII Redaction", "PCI Scope"],
+    "aliases": [
+      "DLP",
+      "Tokenization",
+      "Data Masking",
+      "PII Redaction",
+      "PCI Scope"
+    ],
     "layer": "data-storage",
     "difficulty": "intermediate",
     "trendKeyword": "Data Loss Prevention",
     "trendTier": "mid",
     "bridgeUrgency": 82,
-    "tags": ["privacy", "pii", "pci", "redaction"],
+    "tags": [
+      "privacy",
+      "pii",
+      "pci",
+      "redaction"
+    ],
     "glossary": "Preventing unauthorized exposure of regulated data by either inspecting/blocking sensitive outflows (DLP), replacing raw PII/PANs with meaningless tokens stored in an isolated vault (Tokenization), or scrubbing secrets before logs and LLMs see them.",
     "firstPrinciples": {
       "whyItExists": "Every microservice, log aggregator, analytics table, and LLM prompt that handles raw SSNs, credit cards, or API keys multiplies compliance scope and breach impact.",
@@ -576,7 +917,10 @@
         "Log-pipeline PII scrubber hit counters (catching developers who accidentally log `Authorization` headers or SSNs)",
         "Endpoint/SASE DLP policy blocks and high-volume SaaS export alerts"
       ],
-      "frameworks": ["PCI-DSS Tokenization Guidelines", "GDPR Data Minimization (Art. 5)"],
+      "frameworks": [
+        "PCI-DSS Tokenization Guidelines",
+        "GDPR Data Minimization (Art. 5)"
+      ],
       "questionsForEngineers": [
         "Are credit cards and national IDs tokenized at the edge so core microservices and logs never touch raw values?",
         "Does our OpenTelemetry/logging pipeline automatically redact `Authorization`, cookies, API keys, and PII before shipping?"
@@ -592,8 +936,15 @@
       "securePattern": "Edge tokenization + structured logger redaction allowlist + AI gateway PII scrubbing",
       "snippet": "// Structured logger automatic redaction (never log secrets/PII)\nconst REDACT_KEYS = ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.ssn', '*.token'];"
     },
-    "prerequisites": ["encryption-envelope"],
-    "related": ["dspm", "shadow-ai", "ai-gateway-guardrails", "opentelemetry"],
+    "prerequisites": [
+      "encryption-envelope"
+    ],
+    "related": [
+      "dspm",
+      "shadow-ai",
+      "ai-gateway-guardrails",
+      "opentelemetry"
+    ],
     "confusedWith": [
       {
         "termId": "dspm",
@@ -601,24 +952,51 @@
       }
     ],
     "repos": [
-      { "name": "microsoft/presidio", "url": "https://github.com/microsoft/presidio", "why": "Context-aware PII recognizer and redaction toolkit for text, logs, and AI prompts" },
-      { "name": "pinojs/pino", "url": "https://github.com/pinojs/pino", "why": "Fast Node.js JSON logger with built-in path-based secret/PII redaction" }
+      {
+        "name": "microsoft/presidio",
+        "url": "https://github.com/microsoft/presidio",
+        "why": "Context-aware PII recognizer and redaction toolkit for text, logs, and AI prompts"
+      },
+      {
+        "name": "pinojs/pino",
+        "url": "https://github.com/pinojs/pino",
+        "why": "Fast Node.js JSON logger with built-in path-based secret/PII redaction"
+      }
     ],
     "articles": [
-      { "title": "OWASP Logging Cheat Sheet (Data Redaction)", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html", "source": "OWASP" },
-      { "title": "NIST SP 800-122 Guide to Protecting PII", "url": "https://csrc.nist.gov/pubs/sp/800/122/final", "source": "NIST" }
+      {
+        "title": "OWASP Logging Cheat Sheet (Data Redaction)",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+        "source": "OWASP"
+      },
+      {
+        "title": "NIST SP 800-122 Guide to Protecting PII",
+        "url": "https://csrc.nist.gov/pubs/sp/800/122/final",
+        "source": "NIST"
+      }
     ]
   },
   {
     "id": "backup-immutability",
     "name": "Immutable Backups, WORM & Ransomware Recovery",
-    "aliases": ["Immutable Backups", "WORM", "3-2-1-1-0", "Air-Gapped Backup", "RTO/RPO"],
+    "aliases": [
+      "Immutable Backups",
+      "WORM",
+      "3-2-1-1-0",
+      "Air-Gapped Backup",
+      "RTO/RPO"
+    ],
     "layer": "data-storage",
     "difficulty": "foundational",
     "trendKeyword": "Immutable backups",
     "trendTier": "mid",
     "bridgeUrgency": 89,
-    "tags": ["ransomware", "resilience", "worm", "disaster-recovery"],
+    "tags": [
+      "ransomware",
+      "resilience",
+      "worm",
+      "disaster-recovery"
+    ],
     "glossary": "Write-Once-Read-Many (WORM) backups stored in cryptographically locked, identity-isolated vaults (3-2-1-1-0 rule) so not even a compromised Domain Admin or Cloud Root user can delete or encrypt them before retention expires.",
     "firstPrinciples": {
       "whyItExists": "Modern ransomware operators do NOT start encrypting until they first find and wipe your online backups and cloud snapshots; a backup reachable with the same admin credentials is NOT a backup.",
@@ -637,7 +1015,10 @@
         "Immediate P1 SOC alert on ANY backup deletion, vault lock policy change, or snapshot sharing event",
         "Automated weekly restore-verification pass/fail metrics (measured RTO & RPO)"
       ],
-      "frameworks": ["CISA #StopRansomware Guide", "NIST SP 800-209 Storage Security"],
+      "frameworks": [
+        "CISA #StopRansomware Guide",
+        "NIST SP 800-209 Storage Security"
+      ],
       "questionsForEngineers": [
         "If an attacker compromised our primary production AWS/Azure admin right now, could they delete our backups?",
         "When was the last time we performed a full clean-room restore test from immutable backups, and how long did it take?"
@@ -653,8 +1034,15 @@
       "securePattern": "Cross-account replication -> Compliance-mode WORM Vault Lock + separate IAM + encrypted KMS + monthly automated restore test",
       "snippet": "# AWS S3 Object Lock in COMPLIANCE mode cannot be deleted or shortened even by root\naws s3api put-object-lock-configuration --bucket vault-backups \\\n  --object-lock-configuration '{\"ObjectLockEnabled\":\"Enabled\",\"Rule\":{\"DefaultRetention\":{\"Mode\":\"COMPLIANCE\",\"Days\":30}}}'"
     },
-    "prerequisites": ["object-storage-s3", "pam-jit"],
-    "related": ["incident-response-forensics", "chaos-resilience", "multi-cloud-landing-zone"],
+    "prerequisites": [
+      "object-storage-s3",
+      "pam-jit"
+    ],
+    "related": [
+      "incident-response-forensics",
+      "chaos-resilience",
+      "multi-cloud-landing-zone"
+    ],
     "confusedWith": [
       {
         "termId": "object-storage-s3",
@@ -662,24 +1050,52 @@
       }
     ],
     "repos": [
-      { "name": "restic/restic", "url": "https://github.com/restic/restic", "why": "Fast, authenticated-encrypted open-source backup tool supporting append-only immutable S3 targets" },
-      { "name": "vmware-tanzu/velero", "url": "https://github.com/vmware-tanzu/velero", "why": "Kubernetes cluster and persistent-volume backup/disaster-recovery tool" }
+      {
+        "name": "restic/restic",
+        "url": "https://github.com/restic/restic",
+        "why": "Fast, authenticated-encrypted open-source backup tool supporting append-only immutable S3 targets"
+      },
+      {
+        "name": "vmware-tanzu/velero",
+        "url": "https://github.com/vmware-tanzu/velero",
+        "why": "Kubernetes cluster and persistent-volume backup/disaster-recovery tool"
+      }
     ],
     "articles": [
-      { "title": "CISA StopRansomware Guide (Immutable Backups)", "url": "https://www.cisa.gov/stopransomware/ransomware-guide", "source": "CISA" },
-      { "title": "AWS Backup Vault Lock Compliance Mode", "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html", "source": "AWS Docs" }
+      {
+        "title": "CISA StopRansomware Guide (Immutable Backups)",
+        "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+        "source": "CISA"
+      },
+      {
+        "title": "AWS Backup Vault Lock Compliance Mode",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+        "source": "AWS Docs"
+      }
     ]
   },
   {
     "id": "cdc-data-pipelines",
     "name": "Change Data Capture (CDC) & ETL/ELT Pipelines",
-    "aliases": ["CDC", "Debezium", "ETL", "ELT", "Airflow", "dbt"],
+    "aliases": [
+      "CDC",
+      "Debezium",
+      "ETL",
+      "ELT",
+      "Airflow",
+      "dbt"
+    ],
     "layer": "data-storage",
     "difficulty": "intermediate",
     "trendKeyword": "Change Data Capture",
     "trendTier": "mid",
     "bridgeUrgency": 74,
-    "tags": ["data-engineering", "streaming", "replication", "governance"],
+    "tags": [
+      "data-engineering",
+      "streaming",
+      "replication",
+      "governance"
+    ],
     "glossary": "Streaming every row-level insert, update, and delete directly out of a database's Write-Ahead Log (WAL) in near real time (e.g., Debezium) into Kafka, search indexes, RAG vector stores, or data lakehouses.",
     "firstPrinciples": {
       "whyItExists": "Polling production databases every 5 minutes hammers CPU and misses intermediate deletes; tailing the database's native replication WAL captures every mutation reliably with minimal overhead.",
@@ -698,7 +1114,10 @@
         "Database replication slot creation logs, CDC table/column allowlist diffs, and Airflow DAG deployment approvals",
         "Data quality/drift alerts when unexpected columns or PII appear downstream"
       ],
-      "frameworks": ["Data Governance & Least Privilege", "SLSA for Data Pipelines"],
+      "frameworks": [
+        "Data Governance & Least Privilege",
+        "SLSA for Data Pipelines"
+      ],
       "questionsForEngineers": [
         "Does our CDC connector use an explicit table/column ALLOWLIST so sensitive auth/secret tables are never replicated downstream?",
         "Are Airflow/ETL orchestrator DAGs code-reviewed via GitOps and run with isolated per-job credentials?"
@@ -714,8 +1133,15 @@
       "securePattern": "Explicit table allowlist + column exclusion/hashing SMT + mTLS + per-task isolated orchestrator credentials",
       "snippet": "# Debezium explicit allowlist & sensitive column exclusion\n\"table.include.list\": \"public.orders,public.items\",\n\"column.exclude.list\": \"public.users.password_hash,public.users.mfa_secret\""
     },
-    "prerequisites": ["relational-sql", "event-streaming-kafka"],
-    "related": ["data-lakehouse", "data-lineage-governance", "dspm"],
+    "prerequisites": [
+      "relational-sql",
+      "event-streaming-kafka"
+    ],
+    "related": [
+      "data-lakehouse",
+      "data-lineage-governance",
+      "dspm"
+    ],
     "confusedWith": [
       {
         "termId": "event-streaming-kafka",
@@ -723,24 +1149,51 @@
       }
     ],
     "repos": [
-      { "name": "debezium/debezium", "url": "https://github.com/debezium/debezium", "why": "Leading open-source distributed platform for Change Data Capture" },
-      { "name": "dbt-labs/dbt-core", "url": "https://github.com/dbt-labs/dbt-core", "why": "SQL-first data transformation, testing, and lineage framework" }
+      {
+        "name": "debezium/debezium",
+        "url": "https://github.com/debezium/debezium",
+        "why": "Leading open-source distributed platform for Change Data Capture"
+      },
+      {
+        "name": "dbt-labs/dbt-core",
+        "url": "https://github.com/dbt-labs/dbt-core",
+        "why": "SQL-first data transformation, testing, and lineage framework"
+      }
     ],
     "articles": [
-      { "title": "Debezium Architecture & Column Filtering Docs", "url": "https://debezium.io/documentation/reference/stable/architecture.html", "source": "Debezium Docs" },
-      { "title": "Martin Kleppmann: Turning the Database Inside-Out", "url": "https://www.confluent.io/blog/turning-the-database-inside-out-with-apache-samza/", "source": "Confluent Blog" }
+      {
+        "title": "Debezium Architecture & Column Filtering Docs",
+        "url": "https://debezium.io/documentation/reference/stable/architecture.html",
+        "source": "Debezium Docs"
+      },
+      {
+        "title": "Martin Kleppmann: Turning the Database Inside-Out",
+        "url": "https://www.confluent.io/blog/turning-the-database-inside-out-with-apache-samza/",
+        "source": "Confluent Blog"
+      }
     ]
   },
   {
     "id": "graph-database",
     "name": "Graph Databases & Attack-Path Modeling",
-    "aliases": ["Graph DB", "Neo4j", "Attack Path", "Cypher", "BloodHound"],
+    "aliases": [
+      "Graph DB",
+      "Neo4j",
+      "Attack Path",
+      "Cypher",
+      "BloodHound"
+    ],
     "layer": "data-storage",
     "difficulty": "intermediate",
     "trendKeyword": "Neo4j",
     "trendTier": "mid",
     "bridgeUrgency": 80,
-    "tags": ["graph", "attack-paths", "iam", "fraud"],
+    "tags": [
+      "graph",
+      "attack-paths",
+      "iam",
+      "fraud"
+    ],
     "glossary": "Databases storing entities as nodes and relationships as first-class edges—powering fraud rings, IAM/CNAPP attack-path graphing (BloodHound, Cartography), and knowledge graphs where multi-hop traversals beat SQL joins.",
     "firstPrinciples": {
       "whyItExists": "Defenders think in lists; attackers think in graphs! Finding a 5-hop privilege escalation path (Public VM -> IAM Role -> S3 Bucket -> Lambda -> Admin) is instantaneous on a graph and painful in relational joins.",
@@ -759,7 +1212,10 @@
         "Graph query audit logs (heavy traversal / full-export queries) and BloodHound/CNAPP access alerts",
         "Choke-point remediation trend metrics (count of active paths to Tier-0 assets)"
       ],
-      "frameworks": ["Attack Path Management", "LASR Choke-Points Strategy"],
+      "frameworks": [
+        "Attack Path Management",
+        "LASR Choke-Points Strategy"
+      ],
       "questionsForEngineers": [
         "Do we parameterize all Cypher/GQL queries and disable dangerous plugins (e.g., Neo4j APOC file I/O) in production?",
         "Are we using attack-path graphing (BloodHound/Cartography) to prioritize eliminating top choke points instead of chasing flat CVE lists?"
@@ -775,8 +1231,14 @@
       "securePattern": "Parameterized Cypher + disabled unrestricted APOC + TLS Bolt + Tier-0 access controls on security graphs",
       "snippet": "// Parameterized Cypher query (safe from Cypher injection)\nawait session.run('MATCH (n:Service {id: $id})-[:CALLS*1..3]->(target) RETURN target', { id: serviceId });"
     },
-    "prerequisites": ["relational-sql"],
-    "related": ["entra-id-active-directory", "cnapp-cspm", "threat-modeling-stride"],
+    "prerequisites": [
+      "relational-sql"
+    ],
+    "related": [
+      "entra-id-active-directory",
+      "cnapp-cspm",
+      "threat-modeling-stride"
+    ],
     "confusedWith": [
       {
         "termId": "vector-database",
@@ -784,24 +1246,51 @@
       }
     ],
     "repos": [
-      { "name": "cartography-cncf/cartography", "url": "https://github.com/cartography-cncf/cartography", "why": "CNCF Neo4j-backed infrastructure asset and cloud attack-path mapper originally built at Lyft" },
-      { "name": "neo4j/neo4j", "url": "https://github.com/neo4j/neo4j", "why": "Leading native graph database using the Cypher query language" }
+      {
+        "name": "cartography-cncf/cartography",
+        "url": "https://github.com/cartography-cncf/cartography",
+        "why": "CNCF Neo4j-backed infrastructure asset and cloud attack-path mapper originally built at Lyft"
+      },
+      {
+        "name": "neo4j/neo4j",
+        "url": "https://github.com/neo4j/neo4j",
+        "why": "Leading native graph database using the Cypher query language"
+      }
     ],
     "articles": [
-      { "title": "John Lambert: Defenders Think in Lists, Attackers Think in Graphs", "url": "https://github.com/JohnLaTwC/Shared/blob/master/Defenders%20think%20in%20lists.%20Attackers%20think%20in%20graphs.%20As%20long%20as%20this%20is%20true%2C%20attackers%20win.md", "source": "Microsoft Threat Intel" },
-      { "title": "CNCF Cartography Architecture Docs", "url": "https://cartography-cncf.github.io/cartography/", "source": "CNCF Cartography" }
+      {
+        "title": "John Lambert: Defenders Think in Lists, Attackers Think in Graphs",
+        "url": "https://github.com/JohnLaTwC/Shared/blob/master/Defenders%20think%20in%20lists.%20Attackers%20think%20in%20graphs.%20As%20long%20as%20this%20is%20true%2C%20attackers%20win.md",
+        "source": "Microsoft Threat Intel"
+      },
+      {
+        "title": "CNCF Cartography Architecture Docs",
+        "url": "https://cartography-cncf.github.io/cartography/",
+        "source": "CNCF Cartography"
+      }
     ]
   },
   {
     "id": "sqlite-local-first",
     "name": "Embedded Databases (SQLite & Local-First Storage)",
-    "aliases": ["SQLite", "Local-First", "node:sqlite", "WAL Mode", "SQLCipher"],
+    "aliases": [
+      "SQLite",
+      "Local-First",
+      "node:sqlite",
+      "WAL Mode",
+      "SQLCipher"
+    ],
     "layer": "data-storage",
     "difficulty": "foundational",
     "trendKeyword": "SQLite",
     "trendTier": "high",
     "bridgeUrgency": 76,
-    "tags": ["local-first", "sqlite", "desktop", "embedded"],
+    "tags": [
+      "local-first",
+      "sqlite",
+      "desktop",
+      "embedded"
+    ],
     "glossary": "A self-contained, zero-server ACID relational database stored in a single local file—now built natively into Node 22 (`node:sqlite`) and Python, powering local-first desktop tools, browsers, AI agents, and edge apps.",
     "firstPrinciples": {
       "whyItExists": "Eliminates network hops, external DB credentials, and cloud lock-in: single-file local SQLite reads in microseconds, works offline, and keeps private user data on-device by default.",
@@ -820,7 +1309,10 @@
         "Endpoint EDR detections for unexpected processes opening browser/app SQLite files (`Login Data`, `Cookies`, `state.vscdb`)",
         "File permission audits (`0600`) and `.gitignore` verification for `*.db`/`*.sqlite`"
       ],
-      "frameworks": ["MITRE ATT&CK T1539 (Steal Web Session Cookie)", "Local-First Software Principles"],
+      "frameworks": [
+        "MITRE ATT&CK T1539 (Steal Web Session Cookie)",
+        "Local-First Software Principles"
+      ],
       "questionsForEngineers": [
         "Are local SQLite database files created with `0600` permissions, excluded from Git/cloud sync, and stripped of raw secrets?",
         "Does our desktop/local-first tool store credentials in the OS Keychain rather than inside the SQLite file?"
@@ -836,8 +1328,13 @@
       "securePattern": "Non-secret state in `node:sqlite` (`0600` perms + WAL + prepared statements) + credentials strictly in OS Keychain",
       "snippet": "import { DatabaseSync } from 'node:sqlite';\nconst db = new DatabaseSync(dbPath);\ndb.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');\nconst row = db.prepare('SELECT id, note FROM bookmarks WHERE term_id = ?').get(termId);"
     },
-    "prerequisites": ["relational-sql"],
-    "related": ["encryption-envelope", "kms-secrets-vault"],
+    "prerequisites": [
+      "relational-sql"
+    ],
+    "related": [
+      "encryption-envelope",
+      "kms-secrets-vault"
+    ],
     "confusedWith": [
       {
         "termId": "relational-sql",
@@ -845,24 +1342,51 @@
       }
     ],
     "repos": [
-      { "name": "sqlite/sqlite", "url": "https://github.com/sqlite/sqlite", "why": "Most widely deployed SQL database engine in the world" },
-      { "name": "sqlcipher/sqlcipher", "url": "https://github.com/sqlcipher/sqlcipher", "why": "Open-source transparent 256-bit AES encryption extension for SQLite databases" }
+      {
+        "name": "sqlite/sqlite",
+        "url": "https://github.com/sqlite/sqlite",
+        "why": "Most widely deployed SQL database engine in the world"
+      },
+      {
+        "name": "sqlcipher/sqlcipher",
+        "url": "https://github.com/sqlcipher/sqlcipher",
+        "why": "Open-source transparent 256-bit AES encryption extension for SQLite databases"
+      }
     ],
     "articles": [
-      { "title": "Node.js 22 Native `node:sqlite` Documentation", "url": "https://nodejs.org/api/sqlite.html", "source": "Node.js Docs" },
-      { "title": "SQLite Defense Against the Dark Arts (Security Guide)", "url": "https://www.sqlite.org/security.html", "source": "SQLite.org" }
+      {
+        "title": "Node.js 22 Native `node:sqlite` Documentation",
+        "url": "https://nodejs.org/api/sqlite.html",
+        "source": "Node.js Docs"
+      },
+      {
+        "title": "SQLite Defense Against the Dark Arts (Security Guide)",
+        "url": "https://www.sqlite.org/security.html",
+        "source": "SQLite.org"
+      }
     ]
   },
   {
     "id": "data-lineage-governance",
     "name": "Data Catalogs, Lineage & Privacy Compliance",
-    "aliases": ["Data Lineage", "Data Catalog", "GDPR", "AI Act", "Data Provenance"],
+    "aliases": [
+      "Data Lineage",
+      "Data Catalog",
+      "GDPR",
+      "AI Act",
+      "Data Provenance"
+    ],
     "layer": "data-storage",
     "difficulty": "intermediate",
     "trendKeyword": "Data governance",
     "trendTier": "high",
     "bridgeUrgency": 76,
-    "tags": ["governance", "lineage", "compliance", "ai-training"],
+    "tags": [
+      "governance",
+      "lineage",
+      "compliance",
+      "ai-training"
+    ],
     "glossary": "End-to-end tracking of where data originates, how pipelines transform it, which dashboards or AI models consume it, who owns it, and how legal/privacy constraints (GDPR, HIPAA, EU AI Act) travel with it.",
     "firstPrinciples": {
       "whyItExists": "When a breach, data-poisoning bug, or customer deletion request occurs, you must prove within hours EVERY downstream table, backup, and AI model touched by that data.",
@@ -881,7 +1405,11 @@
         "OpenLineage graph completeness (% of production pipelines emitting provenance)",
         "Automated DSAR/deletion verification reports and unowned-dataset alerts"
       ],
-      "frameworks": ["EU AI Act Data Governance", "NIST AI RMF (Map & Measure)", "GDPR Article 30"],
+      "frameworks": [
+        "EU AI Act Data Governance",
+        "NIST AI RMF (Map & Measure)",
+        "GDPR Article 30"
+      ],
       "questionsForEngineers": [
         "If a customer invokes Right-to-Erasure or a source dataset is poisoned, can we trace every downstream table and AI vector store it fed?",
         "Are explicit consent/training-eligibility tags attached to datasets before ML pipelines ingest them?"
@@ -897,8 +1425,15 @@
       "securePattern": "OpenLineage catalog + mandatory schema ownership/classification + consent-gated AI ingestion + automated TTL",
       "snippet": "# Dataset contract metadata block\nowner: team-payments\nclassification: confidential-pii\nretention_days: 365\nai_training_allowed: false"
     },
-    "prerequisites": ["data-lakehouse", "cdc-data-pipelines"],
-    "related": ["dspm", "dlp-tokenization", "fine-tuning-lora"],
+    "prerequisites": [
+      "data-lakehouse",
+      "cdc-data-pipelines"
+    ],
+    "related": [
+      "dspm",
+      "dlp-tokenization",
+      "fine-tuning-lora"
+    ],
     "confusedWith": [
       {
         "termId": "dspm",
@@ -906,12 +1441,513 @@
       }
     ],
     "repos": [
-      { "name": "OpenLineage/OpenLineage", "url": "https://github.com/OpenLineage/OpenLineage", "why": "LF AI & Data open standard for dataset and pipeline lineage metadata" },
-      { "name": "datahub-project/datahub", "url": "https://github.com/datahub-project/datahub", "why": "Open-source metadata, column-level lineage, and AI data governance catalog" }
+      {
+        "name": "OpenLineage/OpenLineage",
+        "url": "https://github.com/OpenLineage/OpenLineage",
+        "why": "LF AI & Data open standard for dataset and pipeline lineage metadata"
+      },
+      {
+        "name": "datahub-project/datahub",
+        "url": "https://github.com/datahub-project/datahub",
+        "why": "Open-source metadata, column-level lineage, and AI data governance catalog"
+      }
     ],
     "articles": [
-      { "title": "OpenLineage Specification & Architecture", "url": "https://openlineage.io/docs/", "source": "OpenLineage" },
-      { "title": "NIST AI Risk Management Framework (AI RMF 1.0)", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "source": "NIST" }
+      {
+        "title": "OpenLineage Specification & Architecture",
+        "url": "https://openlineage.io/docs/",
+        "source": "OpenLineage"
+      },
+      {
+        "title": "NIST AI Risk Management Framework (AI RMF 1.0)",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "source": "NIST"
+      }
+    ]
+  },
+  {
+    "id": "clickhouse-security-lakes",
+    "name": "Columnar Analytics & Security Data Lakes (ClickHouse)",
+    "aliases": [
+      "ClickHouse",
+      "Security Data Lake",
+      "OLAP",
+      "Columnar Storage"
+    ],
+    "layer": "data-storage",
+    "difficulty": "intermediate",
+    "trendKeyword": "ClickHouse",
+    "trendTier": "high",
+    "bridgeUrgency": 84,
+    "tags": [
+      "analytics",
+      "siem",
+      "columnar",
+      "observability"
+    ],
+    "glossary": "Blazingly fast open-source columnar SQL engines (ClickHouse) compressing petabytes of OTel logs, network flows, and OCSF security telemetry 10–20x—powering modern high-scale, low-cost SIEM and observability data lakes.",
+    "firstPrinciples": {
+      "whyItExists": "Legacy row-oriented SIEMs charge $100k+/TB and choke on 90-day threat hunts; columnar storage reads ONLY the 3 columns a detection query needs with SIMD vectorized speed at a fraction of the cost.",
+      "howItWorks": "Streaming pipelines (Vector/OTel/Kafka) batch-insert OCSF JSON/Parquet into MergeTree columnar partitions sorted by `(event_type, timestamp, actor)` with automatic TTL tiering to cheap S3 object storage.",
+      "mentalModel": "OTel / Vector -> Kafka -> ClickHouse MergeTree (10x Compressed Columns) -> Sub-Second Threat Hunts + S3 Cold Tier",
+      "trustBoundary": "Exposing ClickHouse HTTP (`:8123`) unauthenticated, SQL injection inside dynamic dashboard filters, or enabling table functions (`url()`, `s3()`, `file()`) for untrusted analysts (instant SSRF & local file read!)."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unauthenticated `:8123` / `:9000` ports, ClickHouse `url()` / `s3()` / `remote()` table functions abused for SSRF/credential theft, and unmasked secrets ingested from verbose app logs.",
+      "abuseModes": [
+        "Using ClickHouse `SELECT * FROM url('http://169.254.169.254/...')` via SQL injection or low-privilege analyst role for cloud SSRF",
+        "Querying an entire multi-tenant security lake when ClickHouse Row Policies aren't enforced per customer/workspace",
+        "Resource-exhaustion DoS queries crashing SIEM ingestion when read-only analyst query memory caps aren't set"
+      ],
+      "telemetry": [
+        "ClickHouse `system.query_log` auditing every hunt query, row scan count, and table-function invocation",
+        "Ingestion lag & TTL retention verification metrics"
+      ],
+      "frameworks": [
+        "OCSF Security Data Lake Architecture",
+        "ClickHouse RBAC & Row Policies"
+      ],
+      "questionsForEngineers": [
+        "Are dangerous ClickHouse table functions (`url`, `file`, `hdfs`) disabled for non-admin/analyst roles?",
+        "Are security lake queries capped with `max_memory_usage` and scoped by Row Policies per tenant/team?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Disable arbitrary table functions (`url`, `file`, `remote`) for app/analyst profiles and enforce TLS + RBAC + Row Policies",
+        "Set strict `max_memory_usage` and `max_execution_time` profiles on analyst/dashboard users so ad-hoc queries never starve SIEM ingestion",
+        "Design MergeTree `ORDER BY` keys around your most frequent security hunt predicates (`tenant_id, severity, timestamp`)"
+      ],
+      "antiPattern": "Using the `default` passwordless ClickHouse user for dashboards with unrestricted `url()` table functions",
+      "securePattern": "Dedicated RBAC roles + disabled `url`/`file` functions + Row Policies + query memory/time limits + S3 cold-tier TTL",
+      "snippet": "-- Restrict security analyst role to read-only queries with strict memory cap\nCREATE SETTINGS PROFILE soc_analyst SETTINGS max_memory_usage = 4000000000 READONLY, readonly = 1;"
+    },
+    "prerequisites": [
+      "relational-sql",
+      "object-storage-s3"
+    ],
+    "related": [
+      "siem-soar",
+      "opentelemetry",
+      "data-lakehouse"
+    ],
+    "confusedWith": [
+      {
+        "termId": "data-lakehouse",
+        "distinction": "Apache Iceberg is an open table format on S3; ClickHouse is a real-time columnar OLAP engine that can query BOTH its own ultra-fast MergeTree storage AND Iceberg/Parquet lakes."
+      }
+    ],
+    "repos": [
+      {
+        "name": "ClickHouse/ClickHouse",
+        "url": "https://github.com/ClickHouse/ClickHouse",
+        "why": "Ultra-fast open-source columnar database powering modern observability and security data lakes"
+      },
+      {
+        "name": "hyperdxio/hyperdx",
+        "url": "https://github.com/hyperdxio/hyperdx",
+        "why": "Open-source OpenTelemetry log/trace platform built natively on ClickHouse"
+      }
+    ],
+    "articles": [
+      {
+        "title": "ClickHouse Security & Hardening Guide",
+        "url": "https://clickhouse.com/docs/operations/server-configuration-parameters/settings",
+        "source": "ClickHouse Docs"
+      },
+      {
+        "title": "ClickHouse for Observability & Security Telemetry",
+        "url": "https://clickhouse.com/docs/en/use-cases/observability",
+        "source": "ClickHouse Docs"
+      }
+    ]
+  },
+  {
+    "id": "apache-arrow-flight",
+    "name": "Apache Arrow, Zero-Copy Memory & Arrow Flight RPC",
+    "aliases": [
+      "Apache Arrow",
+      "Arrow Flight",
+      "Zero-Copy",
+      "Columnar Memory"
+    ],
+    "layer": "data-storage",
+    "difficulty": "advanced",
+    "trendKeyword": "Apache Arrow",
+    "trendTier": "mid",
+    "bridgeUrgency": 71,
+    "tags": [
+      "data-engineering",
+      "rpc",
+      "performance",
+      "ipc"
+    ],
+    "glossary": "A language-independent in-memory columnar format enabling zero-copy data sharing between Python, Rust, DuckDB, Spark, and GPUs—paired with Arrow Flight, a high-throughput gRPC data transport replacing slow JDBC/ODBC serialization.",
+    "firstPrinciples": {
+      "whyItExists": "Data and AI pipelines historically burned 70–80% of CPU just serializing/deserializing CSV/JSON/row buffers between Python, Java, and C++ processes; Arrow standardizes the exact RAM byte layout across languages.",
+      "howItWorks": "Systems share Arrow IPC buffers directly in RAM/shared memory or stream parallel RecordBatches over Arrow Flight (gRPC + HTTP/2) authenticated via bearer/mTLS middleware.",
+      "mentalModel": "DuckDB / Spark / Python -> Shared Arrow Columnar RAM Layout (Zero Copy!) --[Arrow Flight gRPC + TLS]--> Downstream Engine",
+      "trustBoundary": "Parsing untrusted Arrow IPC/Parquet buffers in C++ libraries can expose memory bounds bugs, and Arrow Flight servers expose high-bandwidth raw table streams requiring strict mTLS + query authorization."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unauthenticated internal Arrow Flight endpoints streaming gigabytes/second of raw warehouse tables, untrusted Arrow IPC deserialization bugs in C/C++ bindings, and missing audit logging on Flight SQL queries.",
+      "abuseModes": [
+        "Rapid mass exfiltration: dumping tens of gigabytes of customer tables in seconds via an unauthenticated internal Arrow Flight SQL port",
+        "Memory corruption or OOM crashes from crafted malformed Arrow IPC / Parquet buffers sent to unhardened C++ parsers",
+        "Bypassing legacy JDBC firewall monitors that do not inspect binary gRPC Arrow Flight streams"
+      ],
+      "telemetry": [
+        "Arrow Flight ServerMiddleware audit logs recording caller identity, Flight SQL statement, and bytes streamed",
+        "Memory bounds / batch-size limit rejection counters"
+      ],
+      "frameworks": [
+        "Apache Arrow Flight Security Spec",
+        "gRPC Auth Middleware"
+      ],
+      "questionsForEngineers": [
+        "Do Arrow Flight / Flight SQL servers enforce TLS + per-request OAuth/mTLS middleware and emit full query audit logs?",
+        "Are Arrow IPC buffers from untrusted external files validated with strict bounds checks (`arrow-rs` / patched C++ Arrow)?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Enforce TLS + gRPC Auth ServerMiddleware on EVERY Arrow Flight endpoint and log every Flight SQL query + byte volume",
+        "Validate untrusted Arrow IPC / Parquet inputs with full validation enabled (preferring memory-safe `arrow-rs` where feasible)",
+        "Cap maximum batch sizes and concurrent Flight streams per authenticated client to prevent OOM DoS"
+      ],
+      "antiPattern": "Spinning up an internal Arrow Flight SQL server over plaintext gRPC with zero auth middleware",
+      "securePattern": "mTLS + Flight Bearer/OIDC middleware + query audit logging + bounded RecordBatch limits",
+      "snippet": "// Arrow Flight: always attach TLS + Auth middleware on every Flight service\n// Never run grpc+tcp:// plaintext Flight endpoints in shared clusters"
+    },
+    "prerequisites": [
+      "grpc-protobuf",
+      "data-lakehouse"
+    ],
+    "related": [
+      "clickhouse-security-lakes",
+      "memory-safety-rust"
+    ],
+    "confusedWith": [
+      {
+        "termId": "data-lakehouse",
+        "distinction": "Parquet/Iceberg govern compressed storage ON DISK; Apache Arrow standardizes uncompressed columnar layout IN RAM and over the wire via Arrow Flight."
+      }
+    ],
+    "repos": [
+      {
+        "name": "apache/arrow",
+        "url": "https://github.com/apache/arrow",
+        "why": "Cross-language columnar in-memory analytics standard and Arrow Flight RPC"
+      },
+      {
+        "name": "apache/arrow-rs",
+        "url": "https://github.com/apache/arrow-rs",
+        "why": "Memory-safe native Rust implementation of Apache Arrow, Parquet, and Flight"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Apache Arrow Flight RPC Specification",
+        "url": "https://arrow.apache.org/docs/format/Flight.html",
+        "source": "Apache Arrow Docs"
+      },
+      {
+        "title": "Apache Arrow Columnar Format Specification",
+        "url": "https://arrow.apache.org/docs/format/Columnar.html",
+        "source": "Apache Arrow Docs"
+      }
+    ]
+  },
+  {
+    "id": "multi-tenant-saas-isolation",
+    "name": "Multi-Tenant SaaS Data Isolation (Pool, Bridge & Silo)",
+    "aliases": [
+      "Multi-Tenancy",
+      "Tenant Isolation",
+      "Noisy Neighbor",
+      "Cross-Tenant Leak"
+    ],
+    "layer": "data-storage",
+    "difficulty": "intermediate",
+    "trendKeyword": "Multi-tenant architecture",
+    "trendTier": "mid",
+    "bridgeUrgency": 93,
+    "tags": [
+      "saas",
+      "isolation",
+      "rls",
+      "bola",
+      "architecture"
+    ],
+    "glossary": "Architectural patterns preventing Customer A from ever reading, mutating, or starving Customer B's data across shared SaaS databases, caches, S3 buckets, and AI vector stores—choosing cleanly between Silo (dedicated), Bridge (schema), and Pool (RLS-enforced shared tables).",
+    "firstPrinciples": {
+      "whyItExists": "A single cross-tenant data leak is an existential company-ending event for any B2B SaaS; hoping every developer remembers `WHERE tenant_id = ?` on 400 queries, 80 Redis keys, and 12 RAG pipelines WILL eventually fail.",
+      "howItWorks": "Tenant identity is extracted ONLY from a verified cryptographic token (never a request header or body field!) and enforced structurally at the lowest layer: PostgreSQL Row-Level Security (`SET LOCAL app.tenant_id`), key-prefixed Redis ACLs, per-tenant KMS keys (BYOK), or dedicated Silo DBs for Tier-1 enterprises.",
+      "mentalModel": "Verified JWT `tenant_id` -> Request Context -> Structural DB RLS / S3 Prefix / Vector Filter -> Zero Cross-Tenant Bleed!",
+      "trustBoundary": "Shared caches (`cacheKey = userId` missing `tenantId`!), background async workers forgetting tenant context, and shared RAG vector stores are the top 3 real-world sources of cross-tenant breaches."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Missing `tenant_id` predicates in SQL/ORM queries, cache-key collisions serving Tenant A's response to Tenant B, async background jobs running with global DB roles, and unisolated AI RAG/fine-tuning pipelines.",
+      "abuseModes": [
+        "Changing `tenant_id` in a JSON payload or URL query param to access another company's dashboard when the backend trusts client-supplied tenant IDs",
+        "Cache poisoning/collision where Redis key `report:monthly` omits `tenant_id` and serves Company A's revenue report to Company B",
+        "Background export job crashing or leaking Tenant A's pooled DB connection `SET app.tenant_id` state onto Tenant B's next pooled request"
+      ],
+      "telemetry": [
+        "Automated CI cross-tenant isolation tests (running every API route with Tenant A & Tenant B fixtures)",
+        "Database RLS enforcement audits and anomaly alerts if any query scans rows across multiple `tenant_id`s"
+      ],
+      "frameworks": [
+        "AWS SaaS Lens (Well-Architected Framework)",
+        "OWASP API1 (BOLA)"
+      ],
+      "questionsForEngineers": [
+        "Where is `tenant_id` enforced—only in app code, or structurally in PostgreSQL RLS, S3 IAM session tags, and Vector DB pre-filters?",
+        "When using DB connection pooling (PgBouncer), do we use transaction-scoped `SET LOCAL` so tenant context can NEVER bleed across pooled requests?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Derive `tenant_id` strictly from verified server-side auth claims—NEVER from client body/query/header parameters",
+        "Enforce PostgreSQL RLS (`ENABLE` + `FORCE ROW LEVEL SECURITY`) with transaction-scoped `SET LOCAL app.tenant_id` so pooled connections never leak state",
+        "Prefix EVERY cache key, S3 object path, queue message, and vector namespace with `tenant_id`, and run automated cross-tenant negative tests in CI"
+      ],
+      "antiPattern": "Using `SET app.tenant_id` at session scope behind PgBouncer transaction pooling, or caching by `report:${id}` without tenant prefix",
+      "securePattern": "JWT-derived `tenant_id` -> `SET LOCAL` + PostgreSQL `FORCE RLS` + tenant-prefixed Redis/S3/Vector + automated CI cross-tenant suite",
+      "snippet": "ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;\nALTER TABLE invoices FORCE ROW LEVEL SECURITY;\nCREATE POLICY tenant_iso ON invoices USING (tenant_id = current_setting('app.tenant_id', true)::uuid);"
+    },
+    "prerequisites": [
+      "relational-sql",
+      "rest-openapi"
+    ],
+    "related": [
+      "vector-database",
+      "in-memory-cache-redis",
+      "encryption-envelope"
+    ],
+    "confusedWith": [
+      {
+        "termId": "iam-rbac-abac",
+        "distinction": "RBAC controls what ROLE a user has inside a tenant (Admin vs Viewer); Multi-Tenant Isolation enforces hard walls BETWEEN completely separate customer organizations."
+      }
+    ],
+    "repos": [
+      {
+        "name": "aws-samples/aws-saas-factory-ref-solution-serverless-saas",
+        "url": "https://github.com/aws-samples/aws-saas-factory-ref-solution-serverless-saas",
+        "why": "AWS reference architecture demonstrating Pool/Silo tenant isolation and IAM session-tag scoping"
+      },
+      {
+        "name": "supabase/postgres",
+        "url": "https://github.com/supabase/postgres",
+        "why": "Production PostgreSQL setup showcasing JWT-backed Row-Level Security multi-tenancy"
+      }
+    ],
+    "articles": [
+      {
+        "title": "AWS Well-Architected SaaS Lens: Tenant Isolation",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html",
+        "source": "AWS Docs"
+      },
+      {
+        "title": "PostgreSQL Multi-Tenant RLS Best Practices",
+        "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+        "source": "PostgreSQL Docs"
+      }
+    ]
+  },
+  {
+    "id": "secrets-sprawl-ci-artifacts",
+    "name": "Secrets Sprawl in CI Logs, Build Caches & State Files",
+    "aliases": [
+      "Secrets Sprawl",
+      "CI Cache Poisoning",
+      "Log Leakage",
+      "Secret Scanning"
+    ],
+    "layer": "data-storage",
+    "difficulty": "foundational",
+    "trendKeyword": "Secret scanning",
+    "trendTier": "mid",
+    "bridgeUrgency": 92,
+    "tags": [
+      "secrets",
+      "ci-cd",
+      "git",
+      "leakage"
+    ],
+    "glossary": "Credentials leaking far beyond Git commits—silently accumulating inside CI build artifacts, GitHub Actions caches, Docker layer histories, `.tfstate` files, Slack threads, Jira tickets, and observability logs.",
+    "firstPrinciples": {
+      "whyItExists": "Teams scan Git commits for `AKIA...` keys and declare victory, forgetting that ephemeral build logs, uploaded zip artifacts, crash dumps, and IaC state files retain plaintext secrets for 90+ days with broad read access.",
+      "howItWorks": "Defense requires two layers: (1) Eliminate static secrets altogether via OIDC/short-lived leases; (2) Continuously scan ALL secondary surfaces (Git history, CI logs, S3, Slack, Jira, container layers) with verified-live secret scanners (TruffleHog) + automated revocation.",
+      "mentalModel": "Eliminate Static Keys (OIDC) + Mask CI Logs + Scan Git/Slack/S3/Artifacts -> Automated Revoke on Hit!",
+      "trustBoundary": "Base64-encoding or splitting a secret defeats CI log masking (`::add-mask::`), and GitHub Actions caches shared across branches allow cache-poisoning extraction."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Public/internal CI logs printing `env` on debug failure, downloadable build artifacts containing `.env` files, GitHub Actions cache poisoning, and Slack/Confluence/Jira paste sprawl.",
+      "abuseModes": [
+        "Harvesting valid cloud/SaaS tokens from GitHub Actions debug logs (`ACTIONS_STEP_DEBUG=true`) or uploaded Playwright/test failure artifacts",
+        "Extracting secrets baked into intermediate Dockerfile layers via `docker save` / `dive`",
+        "Scraping corporate Slack channels and Jira tickets with a compromised low-privilege employee account to escalate to production admin"
+      ],
+      "telemetry": [
+        "Live-verified secret detection alerts (TruffleHog verifying active vs dead keys!) across Git, Slack, Jira, S3, and CI",
+        "Push-protection block counters (stopping secrets BEFORE they ever hit a Git remote)"
+      ],
+      "frameworks": [
+        "GitHub Secret Scanning & Push Protection",
+        "OWASP Secrets Management"
+      ],
+      "questionsForEngineers": [
+        "Is GitHub Push Protection enabled across our entire organization to block secrets before they ever reach a commit?",
+        "Are we scanning build artifacts, container layers, Slack, and `.tfstate`—not only Git source files?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Enable GitHub Push Protection + pre-commit Gitleaks/TruffleHog across every repo, and use OIDC instead of static CI secrets",
+        "NEVER dump `env` or raw request objects in CI logs, and explicitly exclude `.env*` / `*.db` / `*.key` from build artifacts and `.dockerignore`",
+        "Verify newly built container images with `trivy image --scanners secret` in CI before pushing to registries"
+      ],
+      "antiPattern": "Adding `run: env` while debugging a failing GitHub Action and leaving `.env` inside uploaded test artifacts",
+      "securePattern": "OIDC keyless CI + Push Protection + `.dockerignore` hygiene + `trivy` secret scan on final images + Slack/S3 continuous scanning",
+      "snippet": "# Scan final container image AND filesystem for leaked secrets in CI\ntrivy fs --scanners secret --exit-code 1 ."
+    },
+    "prerequisites": [
+      "kms-secrets-vault",
+      "cicd-pipelines"
+    ],
+    "related": [
+      "iac-terraform",
+      "non-human-identity",
+      "dlp-tokenization"
+    ],
+    "confusedWith": [
+      {
+        "termId": "kms-secrets-vault",
+        "distinction": "Vault/KMS is the secure storage & dynamic leasing engine; Secrets Sprawl is the operational leakage problem across Git, CI artifacts, logs, and chat tools."
+      }
+    ],
+    "repos": [
+      {
+        "name": "trufflesecurity/trufflehog",
+        "url": "https://github.com/trufflesecurity/trufflehog",
+        "why": "Scans Git, S3, Docker images, Slack, and Jira AND verifies whether leaked secrets are live"
+      },
+      {
+        "name": "gitleaks/gitleaks",
+        "url": "https://github.com/gitleaks/gitleaks",
+        "why": "Fast pre-commit and CI secret scanner preventing credential commits"
+      }
+    ],
+    "articles": [
+      {
+        "title": "GitHub Secret Scanning & Push Protection Docs",
+        "url": "https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning",
+        "source": "GitHub Docs"
+      },
+      {
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+        "source": "OWASP"
+      }
+    ]
+  },
+  {
+    "id": "differential-privacy-federated",
+    "name": "Differential Privacy, Federated Learning & Synthetic Data",
+    "aliases": [
+      "Differential Privacy",
+      "Federated Learning",
+      "Synthetic Data",
+      "Privacy Budget"
+    ],
+    "layer": "data-storage",
+    "difficulty": "advanced",
+    "trendKeyword": "Differential privacy",
+    "trendTier": "mid",
+    "bridgeUrgency": 73,
+    "tags": [
+      "privacy",
+      "ai-training",
+      "cryptography",
+      "anonymization"
+    ],
+    "glossary": "Mathematically provable privacy guarantees (Differential Privacy adds calibrated noise bounded by epsilon ε) and decentralized training (Federated Learning) so analytics and AI models learn population patterns without memorizing or exposing any individual person's record.",
+    "firstPrinciples": {
+      "whyItExists": "Naive \"anonymization\" (removing names and SSNs) fails catastrophically: 87% of US citizens are uniquely identifiable from just ZIP code + birth date + gender when joined with public datasets!",
+      "howItWorks": "Differential Privacy injects calibrated Laplace/Gaussian noise into aggregate queries or training gradients (DP-SGD), mathematically bounding how much any single person's presence can change the output; Federated Learning ships model updates instead of raw user records.",
+      "mentalModel": "Sensitive User Records -> Calibrated Noise (Privacy Budget ε) / Local Gradients -> Safe Aggregate / AI Model (Re-ID Blocked!)",
+      "trustBoundary": "Unbounded repeated queries drain the privacy budget ε (an attacker averaging 10,000 noisy answers cancels the noise!), and raw unclipped Federated Learning gradients can STILL be inverted back into training images/text unless combined with DP + Secure Aggregation."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Pseudo-anonymized datasets easily re-identified via linkage attacks, missing privacy-budget accounting (infinite ε queries), and raw Federated Learning gradient inversion attacks.",
+      "abuseModes": [
+        "Re-identifying \"anonymized\" medical or location datasets by joining quasi-identifiers against voter rolls or data brokers",
+        "Membership inference attacks proving whether a specific patient's record was included in an AI training cohort",
+        "Gradient inversion reconstructing raw private text/images from unencrypted Federated Learning weight updates"
+      ],
+      "telemetry": [
+        "Cumulative privacy budget (ε, δ) consumption ledger per dataset/analyst",
+        "Automated membership-inference & synthetic-data memorization audits prior to release"
+      ],
+      "frameworks": [
+        "NIST SP 800-226 (Guidelines for Evaluating Differential Privacy)",
+        "GDPR Anonymization Standards"
+      ],
+      "questionsForEngineers": [
+        "Are we assuming \"we stripped email and name\" equals anonymized, or applying true Differential Privacy / audited synthetic generators?",
+        "In Federated Learning, are client gradients protected with Secure Aggregation AND DP-SGD clipping?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use vetted Differential Privacy libraries (Google DP, OpenDP, Opacus DP-SGD) with strict per-dataset ε budget tracking—never hand-roll ad-hoc noise",
+        "Generate realistic synthetic datasets for dev/staging and QA instead of copying masked production tables",
+        "Combine Federated Learning with Secure Aggregation + DP clipping so the central server cannot invert individual client updates"
+      ],
+      "antiPattern": "Calling a CSV \"anonymized\" after dropping the `name` column while leaving exact timestamps, ZIP codes, and transaction amounts",
+      "securePattern": "Audited DP library (OpenDP/Opacus) + tracked privacy budget ε + memorization testing on synthetic/ML outputs",
+      "snippet": "# PyTorch Opacus DP-SGD bounds individual sample memorization mathematically\nmodel, optimizer, loader = privacy_engine.make_private_with_epsilon(\n  module=model, optimizer=optimizer, data_loader=loader, target_epsilon=3.0, target_delta=1e-5, max_grad_norm=1.0)"
+    },
+    "prerequisites": [
+      "data-lineage-governance",
+      "fine-tuning-lora"
+    ],
+    "related": [
+      "dspm",
+      "dlp-tokenization",
+      "zero-knowledge-proofs"
+    ],
+    "confusedWith": [
+      {
+        "termId": "dlp-tokenization",
+        "distinction": "Tokenization replaces individual identifiers for operational storage while keeping exact 1:1 records; Differential Privacy adds mathematical noise to aggregates/ML models so no individual can be inferred."
+      }
+    ],
+    "repos": [
+      {
+        "name": "google/differential-privacy",
+        "url": "https://github.com/google/differential-privacy",
+        "why": "Google's battle-tested open-source libraries for differentially private SQL and statistics"
+      },
+      {
+        "name": "pytorch/opacus",
+        "url": "https://github.com/pytorch/opacus",
+        "why": "PyTorch library for training deep learning models with mathematical Differential Privacy (DP-SGD)"
+      }
+    ],
+    "articles": [
+      {
+        "title": "NIST SP 800-226: Evaluating Differential Privacy Guarantees",
+        "url": "https://csrc.nist.gov/pubs/sp/800/226/final",
+        "source": "NIST"
+      },
+      {
+        "title": "OpenDP Project Documentation",
+        "url": "https://docs.opendp.org/",
+        "source": "Harvard OpenDP"
+      }
     ]
   }
 ]

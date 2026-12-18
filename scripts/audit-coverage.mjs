@@ -1,0 +1,507 @@
+#!/usr/bin/env node
+/* global document, window */
+/**
+ * Playwright E2E + Browser V8 JS/CSS Coverage + Node c8 Coverage Audit (`npm run audit:coverage`)
+ *
+ * Audits BOTH deployment modes:
+ *   1. Static GitHub Pages Mode (`_site/` served over pure static HTTP with zero `/api/*` backend)
+ *   2. Local Hub Mode (`host/server.mjs` with live Node 22 `node:sqlite`, plugin RPC & SSE)
+ *
+ * Verifies:
+ *   - ZERO console errors, ZERO uncaught page errors, ZERO 4xx/5xx network responses
+ *   - ZERO horizontal layout overflow at Desktop (1280x800) AND Mobile (390x844) across every plugin tab
+ *   - Real interactive state: IME-safe search inputs, filters, SVG comparison chart + hover tooltip,
+ *     Dual/Sec/Eng lens switch, mastery + notes persistence across page reload, URL hash deep-links,
+ *     Command Palette (Ctrl+K), Plugin Inspector toggles, Export Studio 5 formats, Incident Simulator drill,
+ *     and Dark/Light theme toggle.
+ *   - Collects merged V8 JS & CSS browser coverage + Node c8 coverage -> `data/snapshots/coverage-audit.json`.
+ */
+
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { chromium } from 'playwright';
+import { REPO_ROOT, writeJsonAtomic } from '../kernel/model-loader.mjs';
+import { startHubServer } from '../host/server.mjs';
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+};
+
+async function findChromeExecutable() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+  for (const p of candidates) {
+    try {
+      await fs.access(p);
+      return p;
+    } catch {
+      // keep looking
+    }
+  }
+  return undefined; // fall back to Playwright's bundled Chromium (e.g. in GitHub Actions)
+}
+
+async function startStaticSiteServer(siteDir) {
+  const server = http.createServer(async (req, res) => {
+    const url = new URL(req.url || '/', 'http://127.0.0.1');
+    const rel = url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\/+/, '');
+    const target = path.resolve(siteDir, rel);
+    if (!target.startsWith(siteDir)) {
+      res.writeHead(403).end('Forbidden');
+      return;
+    }
+    try {
+      const data = await fs.readFile(target);
+      const ext = path.extname(target).toLowerCase();
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+      res.end(data);
+    } catch {
+      res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not Found');
+    }
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  return {
+    url: `http://127.0.0.1:${port}`,
+    stop: () => new Promise(resolve => server.close(resolve)),
+  };
+}
+
+function mergeCoveredIntervals(ranges) {
+  if (!ranges.length) return 0;
+  const sorted = [...ranges].sort((a, b) => a[0] - b[0]);
+  let covered = 0;
+  let [curS, curE] = sorted[0];
+  for (let i = 1; i < sorted.length; i++) {
+    const [s, e] = sorted[i];
+    if (s <= curE) {
+      curE = Math.max(curE, e);
+    } else {
+      covered += Math.max(0, curE - curS);
+      [curS, curE] = [s, e];
+    }
+  }
+  covered += Math.max(0, curE - curS);
+  return covered;
+}
+
+function summarizeJsCoverage(entries) {
+  let totalBytes = 0;
+  let usedBytes = 0;
+  let totalFunctions = 0;
+  let usedFunctions = 0;
+  const files = [];
+
+  for (const entry of entries) {
+    if (!entry.url || !entry.url.includes('atlas.js')) continue;
+    const textLen = typeof entry.source === 'string' ? entry.source.length : (entry.text?.length || 0);
+    if (textLen === 0) continue;
+    const intervals = [];
+    let fnCount = 0;
+    let fnUsed = 0;
+    for (const fn of entry.functions || []) {
+      fnCount++;
+      const positive = (fn.ranges || []).filter(r => r.count > 0);
+      if (positive.length > 0) fnUsed++;
+      for (const r of positive) {
+        // Ignore top-level script wrapper covering whole file when computing true used byte intervals
+        if (fn.functionName === '' && r.startOffset === 0 && r.endOffset === textLen) continue;
+        intervals.push([r.startOffset, r.endOffset]);
+      }
+    }
+    const used = mergeCoveredIntervals(intervals);
+    totalBytes += textLen;
+    usedBytes += used;
+    totalFunctions += fnCount;
+    usedFunctions += fnUsed;
+    files.push({
+      file: entry.url.split('/').at(-1).split('?')[0],
+      totalBytes: textLen,
+      usedBytes: used,
+      bytePct: Math.round((used / Math.max(1, textLen)) * 1000) / 10,
+      functionsPct: Math.round((fnUsed / Math.max(1, fnCount)) * 1000) / 10,
+    });
+  }
+
+  return {
+    totalBytes,
+    usedBytes,
+    bytePct: Math.round((usedBytes / Math.max(1, totalBytes)) * 1000) / 10,
+    totalFunctions,
+    usedFunctions,
+    functionsPct: Math.round((usedFunctions / Math.max(1, totalFunctions)) * 1000) / 10,
+    files,
+  };
+}
+
+function summarizeCssCoverage(entries) {
+  let totalBytes = 0;
+  let usedBytes = 0;
+  for (const entry of entries) {
+    if (!entry.url || !entry.url.includes('atlas.css')) continue;
+    const textLen = entry.text?.length || 0;
+    const used = mergeCoveredIntervals((entry.ranges || []).map(r => [r.start, r.end]));
+    totalBytes += textLen;
+    usedBytes += used;
+  }
+  return {
+    totalBytes,
+    usedBytes,
+    bytePct: Math.round((usedBytes / Math.max(1, totalBytes)) * 1000) / 10,
+  };
+}
+
+function runNodeCoverage() {
+  execFileSync('npx', ['c8', 'node', '--test', 'tests/*.test.mjs'], {
+    cwd: REPO_ROOT,
+    stdio: 'inherit',
+  });
+}
+
+async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCoverage = false }) {
+  const checks = [];
+  const failures = [];
+  const assertCheck = (name, ok, detail) => {
+    checks.push({ name: `${modeName}:${name}`, passed: Boolean(ok), detail });
+    if (!ok) failures.push(`${modeName}:${name} -> ${detail}`);
+  };
+
+  const context = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+  const page = await context.newPage();
+
+  const consoleErrors = [];
+  const pageErrors = [];
+  const badResponses = [];
+  page.on('console', m => {
+    if (m.type() === 'error') consoleErrors.push(m.text());
+  });
+  page.on('pageerror', err => pageErrors.push(err.message));
+  page.on('response', res => {
+    if (res.status() >= 400) badResponses.push(`${res.status()} ${res.url()}`);
+  });
+
+  if (collectCoverage) {
+    await page.coverage.startJSCoverage({ resetOnNavigation: false });
+    await page.coverage.startCSSCoverage({ resetOnNavigation: false });
+  }
+
+  // 1. Load homepage
+  await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+  await page.waitForSelector('.atlas-watchdog', { timeout: 10000 });
+  await page.waitForTimeout(300);
+
+  const watchdog = (await page.locator('.atlas-watchdog').textContent()) || '';
+  assertCheck(
+    'initial_load_watchdog',
+    watchdog.includes('terms') && watchdog.includes('GATE PASS'),
+    watchdog.trim()
+  );
+
+  const expectedModeText = modeName === 'hub' ? 'LOCAL HUB (SQLite)' : 'STATIC SNAPSHOT';
+  assertCheck('mode_detection', watchdog.includes(expectedModeText), `Expected "${expectedModeText}", got "${watchdog.trim()}"`);
+
+  // 2. Click EVERY plugin tab at desktop 1280px and verify non-empty render + zero horizontal overflow
+  const tabLabels = await page.locator('.atlas-tab').allTextContents();
+  assertCheck('plugins_tabs_loaded', tabLabels.length >= 8, `${tabLabels.length} tabs: ${tabLabels.join(', ')}`);
+
+  for (const label of tabLabels) {
+    await page.locator('.atlas-tab', { hasText: label }).click();
+    await page.waitForTimeout(180);
+    const len = (await page.locator('.atlas-plugin-stage').innerText()).trim().length;
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assertCheck(`desktop_tab_${label.replace(/\W+/g, '_').toLowerCase()}`, len > 100 && !overflow, `textLen=${len}, overflow=${overflow}`);
+  }
+
+  // 3. Heat & Trends deep interaction test (search without losing focus, sort, tier filter, checkbox, chart hover)
+  await page.locator('.atlas-tab', { hasText: 'Heat & Trends' }).click();
+  await page.waitForTimeout(200);
+  const gtrSearch = page.locator('.gtr-search');
+  await gtrSearch.click();
+  await gtrSearch.type('kube', { delay: 20 });
+  await page.waitForTimeout(150);
+  const gtrRows = await page.locator('.gtr-table tbody tr').count();
+  const stillFocused = await page.evaluate(() => document.activeElement?.classList.contains('gtr-search'));
+  assertCheck('trends_search_ime_safe', gtrRows >= 1 && gtrRows < 20 && stillFocused, `rows=${gtrRows}, focused=${stillFocused}`);
+  await gtrSearch.fill('');
+  await page.waitForTimeout(120);
+
+  // Test tier filter & sort select
+  await page.locator('.gtr-pill', { hasText: 'BREAKOUT' }).click();
+  await page.waitForTimeout(100);
+  const breakoutCount = await page.locator('.gtr-table tbody tr').count();
+  assertCheck('trends_tier_filter', breakoutCount >= 1, `breakout rows=${breakoutCount}`);
+  await page.locator('.gtr-pill', { hasText: 'All Tiers' }).click();
+  await page.locator('.gtr-select').selectOption('velocity');
+  await page.waitForTimeout(100);
+
+  // Test checkbox compare toggle + hover tooltip on comparison SVG
+  const firstCb = page.locator('input[data-toggle-compare]').first();
+  const cbBefore = await firstCb.isChecked();
+  await firstCb.click();
+  await page.waitForTimeout(100);
+  const cbAfter = await page.locator('input[data-toggle-compare]').first().isChecked();
+  assertCheck('trends_compare_checkbox', cbBefore !== cbAfter, `before=${cbBefore}, after=${cbAfter}`);
+
+  const svgBox = await page.locator('.gtr-compare-svg').boundingBox();
+  if (svgBox) {
+    await page.mouse.move(svgBox.x + svgBox.width * 0.6, svgBox.y + svgBox.height * 0.5);
+    await page.waitForTimeout(120);
+  }
+
+  // 4. Click a term row -> verify Dictionary loads scrolled to top + URL hash deep link
+  await page.locator('.gtr-table tbody tr').first().click();
+  await page.waitForTimeout(250);
+  const scrollY = await page.evaluate(() => window.scrollY);
+  const currentHash = await page.evaluate(() => window.location.hash);
+  assertCheck('row_click_navigation_and_scroll_top', scrollY === 0 && currentHash.includes('view=dictionary'), `scrollY=${scrollY}, hash=${currentHash}`);
+
+  // Test Dual / Sec / Eng lens switch
+  await page.locator('.atlas-lens-switch button', { hasText: 'Sec' }).click();
+  await page.waitForTimeout(100);
+  const secOnlyEngCount = await page.locator('.lens-eng').count();
+  await page.locator('.atlas-lens-switch button', { hasText: 'Eng' }).click();
+  await page.waitForTimeout(100);
+  const engOnlySecCount = await page.locator('.lens-sec').count();
+  await page.locator('.atlas-lens-switch button', { hasText: 'Dual' }).click();
+  await page.waitForTimeout(100);
+  const dualBothCount = (await page.locator('.lens-sec').count()) + (await page.locator('.lens-eng').count());
+  assertCheck('dual_lens_toggle', secOnlyEngCount === 0 && engOnlySecCount === 0 && dualBothCount === 2, `secOnlyEng=${secOnlyEngCount}, engOnlySec=${engOnlySecCount}, dual=${dualBothCount}`);
+
+  // Test Mastery bookmark + Personal Note persistence across full reload!
+  await page.locator('button[data-set-mastery="mastered"]').click();
+  const noteBox = page.locator('.dic-note-input');
+  if (await noteBox.count()) {
+    await noteBox.fill('Playwright audit note verified');
+    await page.locator('.dic-note-save').click();
+  }
+  await page.waitForTimeout(250);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('.dic-detail-head h2', { timeout: 10000 });
+  const reloadedWatchdog = (await page.locator('.atlas-watchdog').textContent()) || '';
+  const reloadedNote = (await page.locator('.dic-note-input').count()) ? await page.locator('.dic-note-input').inputValue() : 'n/a';
+  assertCheck(
+    'bookmark_and_deeplink_persistence',
+    reloadedWatchdog.includes('1 mastered') && (reloadedNote === 'n/a' || reloadedNote.includes('Playwright audit')),
+    `watchdog="${reloadedWatchdog.trim()}", note="${reloadedNote}"`
+  );
+
+  // Test Brief A-Z Glossary mode + copy snippet
+  await page.locator('button[data-mode="glossary"]').click();
+  await page.waitForTimeout(150);
+  const glossRows = await page.locator('.dic-glossary-table tbody tr').count();
+  assertCheck('brief_glossary_mode', glossRows >= 140, `glossary rows=${glossRows}`);
+  await page.locator('.dic-glossary-table tbody tr').first().click();
+  await page.waitForTimeout(150);
+
+  // Test News & Buzz filter
+  await page.locator('.atlas-tab', { hasText: 'News & Buzz' }).click();
+  await page.waitForTimeout(180);
+  await page.locator('.tnp-pill', { hasText: 'Security' }).click();
+  await page.waitForTimeout(120);
+  const secNewsCount = await page.locator('.tnp-card').count();
+  assertCheck('news_security_filter', secNewsCount >= 1, `security news cards=${secNewsCount}`);
+
+  // Test Sec <-> IT Bridge confused pairs search
+  await page.locator('.atlas-tab', { hasText: 'Bridge' }).click();
+  await page.waitForTimeout(180);
+  await page.locator('.sib-search').fill('OAuth');
+  await page.waitForTimeout(120);
+  const pairCount = await page.locator('.sib-pair').count();
+  assertCheck('bridge_confused_pairs_search', pairCount >= 1, `OAuth pairs=${pairCount}`);
+
+  // Test 7-Layer Map pathfinder
+  await page.locator('.atlas-tab', { hasText: '7-Layer Map' }).click();
+  await page.waitForTimeout(180);
+  await page.locator('.kgr-select').selectOption('service-mesh');
+  await page.waitForTimeout(120);
+  const chainSteps = await page.locator('.kgr-chain-step').count();
+  assertCheck('knowledge_graph_pathfinder', chainSteps >= 3, `service-mesh prereq steps=${chainSteps}`);
+
+  // Test Incident Simulator plugin (SOC & PR drill + feedback + deep link)
+  const simTab = page.locator('.atlas-tab', { hasText: 'Incident Drill' });
+  await simTab.click();
+  await page.waitForTimeout(180);
+  await page.locator('.sim-option').nth(1).click();
+  await page.waitForTimeout(150);
+  const hasFeedback = (await page.locator('.sim-feedback').count()) > 0;
+  assertCheck('incident_simulator_drill', hasFeedback, `feedback rendered=${hasFeedback}`);
+
+  // Test Health & Audit watchdog plugin (coverage telemetry + filter pills)
+  const healthTab = page.locator('.atlas-tab', { hasText: 'Health & Audit' });
+  await healthTab.click();
+  await page.waitForTimeout(180);
+  const kpiCards = await page.locator('.cw-kpi').count();
+  await page.locator('button[data-cw-filter="static"]').click();
+  await page.waitForTimeout(80);
+  await page.locator('button[data-cw-filter="all"]').click();
+  assertCheck('coverage_watchdog_panel', kpiCards === 4, `kpi cards=${kpiCards}`);
+
+  // Test Export Studio all 5 formats
+  await page.locator('.atlas-tab', { hasText: 'Export' }).click();
+  await page.waitForTimeout(180);
+  for (const fmt of ['anki-tsv', 'llms-txt', 'obsidian-md', 'json', 'glossary-md']) {
+    await page.locator(`button[data-format="${fmt}"]`).click();
+    await page.waitForTimeout(80);
+  }
+  const previewLen = (await page.locator('.exp-preview').innerText()).length;
+  assertCheck('export_studio_all_formats', previewLen > 200, `previewLen=${previewLen}`);
+
+  // Test Command Palette (Ctrl+K) + Plugin Inspector + Light/Dark Theme toggle
+  await page.keyboard.press('Control+k');
+  await page.waitForTimeout(120);
+  const cmdVisible = await page.locator('.atlas-modal').isVisible();
+  await page.locator('.atlas-modal input').fill('eBPF');
+  await page.waitForTimeout(120);
+  const cmdHits = await page.locator('.atlas-cmd-row').count();
+  await page.keyboard.press('Escape');
+  assertCheck('command_palette_search', cmdVisible && cmdHits >= 1, `visible=${cmdVisible}, eBPF hits=${cmdHits}`);
+
+  await page.locator('button', { hasText: 'Plugins (' }).click();
+  await page.waitForTimeout(120);
+  const pluginModalRows = await page.locator('.atlas-plugin-row').count();
+  await page.keyboard.press('Escape');
+  assertCheck('plugin_inspector_modal', pluginModalRows >= 8, `plugin rows=${pluginModalRows}`);
+
+  // Toggle theme dark -> light -> dark
+  await page.locator('button[title="Toggle Dark/Light Theme"]').click();
+  const lightTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.locator('button[title="Toggle Dark/Light Theme"]').click();
+  const darkTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+  assertCheck('theme_toggle', lightTheme === 'light' && darkTheme === 'dark', `${lightTheme} -> ${darkTheme}`);
+
+  // 5. Mobile 390x844 responsive overflow check across EVERY tab!
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(150);
+  for (const label of tabLabels) {
+    await page.locator('.atlas-tab', { hasText: label }).click();
+    await page.waitForTimeout(180);
+    const { sw, cw } = await page.evaluate(() => ({
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth,
+    }));
+    assertCheck(`mobile_390_no_overflow_${label.replace(/\W+/g, '_').toLowerCase()}`, sw <= cw, `scrollW=${sw}, clientW=${cw}`);
+  }
+
+  // 6. Zero console errors, zero page errors, zero 4xx/5xx responses!
+  assertCheck('zero_console_errors', consoleErrors.length === 0, consoleErrors.join(' | ') || 'none');
+  assertCheck('zero_page_errors', pageErrors.length === 0, pageErrors.join(' | ') || 'none');
+  assertCheck('zero_http_4xx_5xx', badResponses.length === 0, badResponses.join(' | ') || 'none');
+
+  let browserCoverage = null;
+  if (collectCoverage) {
+    const jsCov = await page.coverage.stopJSCoverage();
+    const cssCov = await page.coverage.stopCSSCoverage();
+    browserCoverage = {
+      js: summarizeJsCoverage(jsCov),
+      css: summarizeCssCoverage(cssCov),
+    };
+  }
+
+  await context.close();
+  return { checks, failures, browserCoverage };
+}
+
+async function main() {
+  const t0 = Date.now();
+  console.log('[audit:coverage] Step 1/3: Running Node c8 coverage over unit & integration tests...');
+  runNodeCoverage();
+  const nodeSummary = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'coverage', 'coverage-summary.json'), 'utf8'));
+
+  console.log('[audit:coverage] Step 2/3: Launching Playwright Chromium for Static + Local Hub E2E & V8 browser coverage...');
+  const executablePath = await findChromeExecutable();
+  const browser = await chromium.launch({
+    ...(executablePath ? { executablePath } : {}),
+    headless: true,
+    args: ['--no-sandbox', '--disable-gpu'],
+  });
+
+  const siteDir = path.join(REPO_ROOT, '_site');
+  const staticSrv = await startStaticSiteServer(siteDir);
+  const tmpData = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-pw-hub-'));
+  const hub = await startHubServer({
+    port: 0,
+    host: '127.0.0.1',
+    dataDir: tmpData,
+    dbPath: path.join(tmpData, 'pw.db'),
+  });
+
+  let staticAudit;
+  let hubAudit;
+  try {
+    staticAudit = await auditSiteWithPlaywright({
+      baseUrl: staticSrv.url,
+      modeName: 'static',
+      browser,
+      collectCoverage: true,
+    });
+    hubAudit = await auditSiteWithPlaywright({
+      baseUrl: hub.url,
+      modeName: 'hub',
+      browser,
+      collectCoverage: false,
+    });
+  } finally {
+    await browser.close();
+    await staticSrv.stop();
+    await hub.stop();
+    await fs.rm(tmpData, { recursive: true, force: true });
+  }
+
+  const allChecks = [...staticAudit.checks, ...hubAudit.checks];
+  const allFailures = [...staticAudit.failures, ...hubAudit.failures];
+
+  const report = {
+    version: 1,
+    auditedAt: new Date().toISOString(),
+    durationMs: Date.now() - t0,
+    passed: allFailures.length === 0,
+    nodeCoverage: {
+      linesPct: nodeSummary.total.lines.pct,
+      statementsPct: nodeSummary.total.statements.pct,
+      functionsPct: nodeSummary.total.functions.pct,
+      branchesPct: nodeSummary.total.branches.pct,
+    },
+    browserCoverage: staticAudit.browserCoverage,
+    playwright: {
+      totalChecks: allChecks.length,
+      passedChecks: allChecks.filter(c => c.passed).length,
+      failedChecks: allFailures.length,
+      failures: allFailures,
+    },
+    checks: allChecks,
+  };
+
+  const outPath = path.join(REPO_ROOT, 'data', 'snapshots', 'coverage-audit.json');
+  await writeJsonAtomic(outPath, report);
+
+  console.log('\n=== PLAYWRIGHT & CODE COVERAGE AUDIT SUMMARY ===');
+  console.log(`Node c8 Coverage:    lines=${report.nodeCoverage.linesPct}%  funcs=${report.nodeCoverage.functionsPct}%  branches=${report.nodeCoverage.branchesPct}%`);
+  console.log(`Browser JS Coverage: funcs=${report.browserCoverage.js.functionsPct}%  bytes=${report.browserCoverage.js.bytePct}%`);
+  console.log(`Browser CSS Coverage: bytes=${report.browserCoverage.css.bytePct}%`);
+  console.log(`Playwright E2E:      ${report.playwright.passedChecks}/${report.playwright.totalChecks} checks passed (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+
+  if (allFailures.length > 0) {
+    console.error('\nFAILED PLAYWRIGHT CHECKS:');
+    for (const f of allFailures) console.error('  ✗', f);
+    process.exit(1);
+  }
+  console.log(`[audit:coverage] PASS — Report written to ${outPath}`);
+}
+
+main().catch(err => {
+  console.error('[audit:coverage] Fatal error:', err);
+  process.exit(1);
+});

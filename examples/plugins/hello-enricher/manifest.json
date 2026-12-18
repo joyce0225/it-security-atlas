@@ -1,0 +1,15 @@
+{
+  "atlasApi": 1,
+  "id": "hello-enricher",
+  "name": "Hello Enricher (Example)",
+  "version": "1.0.0",
+  "description": "Minimal enricher plugin demonstrating how to attach internal runbook links and owner tags to existing Atlas terms.",
+  "kind": "enricher",
+  "author": "example",
+  "order": 92,
+  "backend": "backend.mjs",
+  "files": ["backend.mjs"],
+  "hooks": ["enrich"],
+  "permissions": ["data:read"],
+  "defaults": { "enabled": true, "background": false }
+}

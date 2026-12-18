@@ -2,13 +2,24 @@
   {
     "id": "dns-dnssec",
     "name": "DNS, DoH/DoT & DNSSEC",
-    "aliases": ["DNS", "DNSSEC", "DoH", "DoT", "Dangling DNS"],
+    "aliases": [
+      "DNS",
+      "DNSSEC",
+      "DoH",
+      "DoT",
+      "Dangling DNS"
+    ],
     "layer": "network-transport",
     "difficulty": "foundational",
     "trendKeyword": "DNSSEC",
     "trendTier": "mid",
     "bridgeUrgency": 82,
-    "tags": ["networking", "dns", "exfiltration", "subdomain-takeover"],
+    "tags": [
+      "networking",
+      "dns",
+      "exfiltration",
+      "subdomain-takeover"
+    ],
     "glossary": "The distributed hierarchical directory translating human domain names into IP addresses and service records; DNSSEC adds cryptographic signatures to prevent spoofing while DoH/DoT encrypts queries in transit.",
     "firstPrinciples": {
       "whyItExists": "Humans and dynamic cloud services cannot hardcode shifting IP addresses; a globally cached naming tree decouples identity from routing.",
@@ -27,7 +38,10 @@
         "Recursive DNS query logs (NXDOMAIN spikes, long/high-entropy query names, rare TLDs)",
         "DNS zone change audit logs (Route53/Cloudflare) and passive DNS history"
       ],
-      "frameworks": ["MITRE ATT&CK T1071.004 (DNS C2)", "MITRE ATT&CK T1048 (Exfiltration over DNS)"],
+      "frameworks": [
+        "MITRE ATT&CK T1071.004 (DNS C2)",
+        "MITRE ATT&CK T1048 (Exfiltration over DNS)"
+      ],
       "questionsForEngineers": [
         "Do we automatically delete DNS records in IaC when tearing down cloud buckets, CDNs, or apps?",
         "Are workloads forced to resolve through internal monitored resolvers rather than arbitrary external UDP/53?"
@@ -44,7 +58,12 @@
       "snippet": "# CAA record restricts which Certificate Authorities may issue TLS certs for your domain\nexample.com. 3600 IN CAA 0 issue \"letsencrypt.org\"\nexample.com. 3600 IN CAA 0 iodef \"mailto:security@example.com\""
     },
     "prerequisites": [],
-    "related": ["tls-13", "bgp-anycast", "cdn-ddos", "ssrf-egress-control"],
+    "related": [
+      "tls-13",
+      "bgp-anycast",
+      "cdn-ddos",
+      "ssrf-egress-control"
+    ],
     "confusedWith": [
       {
         "termId": "tls-13",
@@ -52,24 +71,50 @@
       }
     ],
     "repos": [
-      { "name": "coredns/coredns", "url": "https://github.com/coredns/coredns", "why": "CNCF pluggable DNS server powering Kubernetes cluster resolution" },
-      { "name": "AdguardTeam/AdGuardHome", "url": "https://github.com/AdguardTeam/AdGuardHome", "why": "Open-source network-wide DNS resolver supporting DoH, DoT, and DNSSEC" }
+      {
+        "name": "coredns/coredns",
+        "url": "https://github.com/coredns/coredns",
+        "why": "CNCF pluggable DNS server powering Kubernetes cluster resolution"
+      },
+      {
+        "name": "AdguardTeam/AdGuardHome",
+        "url": "https://github.com/AdguardTeam/AdGuardHome",
+        "why": "Open-source network-wide DNS resolver supporting DoH, DoT, and DNSSEC"
+      }
     ],
     "articles": [
-      { "title": "Cloudflare: How DNSSEC Works", "url": "https://www.cloudflare.com/dns/dnssec/how-dnssec-works/", "source": "Cloudflare" },
-      { "title": "RFC 8484: DNS Queries over HTTPS (DoH)", "url": "https://datatracker.ietf.org/doc/html/rfc8484", "source": "IETF RFC" }
+      {
+        "title": "Cloudflare: How DNSSEC Works",
+        "url": "https://www.cloudflare.com/dns/dnssec/how-dnssec-works/",
+        "source": "Cloudflare"
+      },
+      {
+        "title": "RFC 8484: DNS Queries over HTTPS (DoH)",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8484",
+        "source": "IETF RFC"
+      }
     ]
   },
   {
     "id": "bgp-anycast",
     "name": "BGP Routing, RPKI & Anycast",
-    "aliases": ["BGP", "RPKI", "Anycast", "Autonomous System"],
+    "aliases": [
+      "BGP",
+      "RPKI",
+      "Anycast",
+      "Autonomous System"
+    ],
     "layer": "network-transport",
     "difficulty": "advanced",
     "trendKeyword": "BGP routing",
     "trendTier": "mid",
     "bridgeUrgency": 68,
-    "tags": ["internet", "routing", "rpki", "resilience"],
+    "tags": [
+      "internet",
+      "routing",
+      "rpki",
+      "resilience"
+    ],
     "glossary": "The Border Gateway Protocol (BGP) is the trust-based routing protocol connecting Autonomous Systems across the internet; RPKI adds cryptographic origin validation and Anycast advertises one IP from many global PoPs.",
     "firstPrinciples": {
       "whyItExists": "No single organization controls the internet; independent networks (ASNs) must dynamically announce which IP prefixes they can reach and reroute around fiber cuts.",
@@ -88,7 +133,10 @@
         "Public BGP monitoring streams (RIPE RIS, RouteViews, BGPalerter) alerting on unexpected origin ASNs",
         "Certificate Transparency (CT) logs alerting on unauthorized certificates issued during route anomalies"
       ],
-      "frameworks": ["MANRS (Mutually Agreed Norms for Routing Security)", "NIST SP 800-189 Resilient Interdomain Traffic Exchange"],
+      "frameworks": [
+        "MANRS (Mutually Agreed Norms for Routing Security)",
+        "NIST SP 800-189 Resilient Interdomain Traffic Exchange"
+      ],
       "questionsForEngineers": [
         "Are RPKI ROAs published for 100% of our owned IPv4/IPv6 prefixes, and do our upstream ISPs enforce ROV?",
         "Do we run automated BGP hijack alerting (BGPalerter) wired to our SOC?"
@@ -104,8 +152,13 @@
       "securePattern": "Strict RPKI ROAs + upstream ROV filtering + BGPalerter + TLS 1.3 + CT log alerting",
       "snippet": "# Check RPKI validation state for a prefix via Cloudflare RPKI portal or rpki-client\nrpki-client -v"
     },
-    "prerequisites": ["dns-dnssec"],
-    "related": ["cdn-ddos", "tls-13"],
+    "prerequisites": [
+      "dns-dnssec"
+    ],
+    "related": [
+      "cdn-ddos",
+      "tls-13"
+    ],
     "confusedWith": [
       {
         "termId": "dns-dnssec",
@@ -113,24 +166,51 @@
       }
     ],
     "repos": [
-      { "name": "nttgin/BGPalerter", "url": "https://github.com/nttgin/BGPalerter", "why": "Self-hosted real-time BGP hijack, visibility loss, and RPKI alerting daemon" },
-      { "name": "NLnetLabs/routinator", "url": "https://github.com/NLnetLabs/routinator", "why": "Rust-based RPKI Relying Party software validating cryptographic route origins" }
+      {
+        "name": "nttgin/BGPalerter",
+        "url": "https://github.com/nttgin/BGPalerter",
+        "why": "Self-hosted real-time BGP hijack, visibility loss, and RPKI alerting daemon"
+      },
+      {
+        "name": "NLnetLabs/routinator",
+        "url": "https://github.com/NLnetLabs/routinator",
+        "why": "Rust-based RPKI Relying Party software validating cryptographic route origins"
+      }
     ],
     "articles": [
-      { "title": "Cloudflare: What is RPKI?", "url": "https://www.cloudflare.com/learning/network-layer/what-is-rpki/", "source": "Cloudflare" },
-      { "title": "NIST SP 800-189 BGP Security Guide", "url": "https://csrc.nist.gov/pubs/sp/800/189/final", "source": "NIST" }
+      {
+        "title": "Cloudflare: What is RPKI?",
+        "url": "https://www.cloudflare.com/learning/network-layer/what-is-rpki/",
+        "source": "Cloudflare"
+      },
+      {
+        "title": "NIST SP 800-189 BGP Security Guide",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6811",
+        "source": "NIST"
+      }
     ]
   },
   {
     "id": "tls-13",
     "name": "TLS 1.3 & Certificate Transparency",
-    "aliases": ["TLS", "TLS 1.3", "HTTPS", "SSL", "Certificate Transparency"],
+    "aliases": [
+      "TLS",
+      "TLS 1.3",
+      "HTTPS",
+      "SSL",
+      "Certificate Transparency"
+    ],
     "layer": "network-transport",
     "difficulty": "foundational",
     "trendKeyword": "TLS 1.3",
     "trendTier": "mid",
     "bridgeUrgency": 84,
-    "tags": ["crypto", "transport", "https", "certificates"],
+    "tags": [
+      "crypto",
+      "transport",
+      "https",
+      "certificates"
+    ],
     "glossary": "The modern cryptographic transport protocol providing confidentiality, integrity, and server authentication in a single round trip with mandatory Forward Secrecy and removal of legacy weak ciphers.",
     "firstPrinciples": {
       "whyItExists": "Network links between client and server are untrusted; any router, Wi-Fi hotspot, or ISP can eavesdrop or inject traffic without authenticated encryption.",
@@ -149,7 +229,10 @@
         "Certificate Transparency (CT) log monitors for newly issued certs matching corporate domains",
         "TLS handshake telemetry (JA4/JA4+ fingerprints, TLS version, SNI, cipher suite)"
       ],
-      "frameworks": ["NIST SP 800-52 Rev 2", "OWASP Transport Layer Security Cheat Sheet"],
+      "frameworks": [
+        "NIST SP 800-52 Rev 2",
+        "OWASP Transport Layer Security Cheat Sheet"
+      ],
       "questionsForEngineers": [
         "Have we scanned repos for `verify=False` or `InsecureSkipVerify: true` disabling TLS validation?",
         "Is HSTS enabled, TLS 1.0/1.1 disabled, and hybrid post-quantum key exchange (X25519MLKEM768) planned?"
@@ -165,8 +248,15 @@
       "securePattern": "Automated ACME/cert-manager certificates + TLS 1.3 + strict HSTS + explicit CA trust bundle",
       "snippet": "ssl_protocols TLSv1.3 TLSv1.2;\nadd_header Strict-Transport-Security \"max-age=63072000; includeSubDomains; preload\" always;"
     },
-    "prerequisites": ["dns-dnssec"],
-    "related": ["mtls", "pki-x509", "quic-http3", "post-quantum-crypto"],
+    "prerequisites": [
+      "dns-dnssec"
+    ],
+    "related": [
+      "mtls",
+      "pki-x509",
+      "quic-http3",
+      "post-quantum-crypto"
+    ],
     "confusedWith": [
       {
         "termId": "mtls",
@@ -174,24 +264,49 @@
       }
     ],
     "repos": [
-      { "name": "rustls/rustls", "url": "https://github.com/rustls/rustls", "why": "Modern memory-safe TLS library written in Rust" },
-      { "name": "drwetter/testssl.sh", "url": "https://github.com/drwetter/testssl.sh", "why": "Comprehensive CLI tool auditing TLS/SSL ciphers, protocols, and misconfigurations" }
+      {
+        "name": "rustls/rustls",
+        "url": "https://github.com/rustls/rustls",
+        "why": "Modern memory-safe TLS library written in Rust"
+      },
+      {
+        "name": "drwetter/testssl.sh",
+        "url": "https://github.com/drwetter/testssl.sh",
+        "why": "Comprehensive CLI tool auditing TLS/SSL ciphers, protocols, and misconfigurations"
+      }
     ],
     "articles": [
-      { "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3", "url": "https://datatracker.ietf.org/doc/html/rfc8446", "source": "IETF RFC" },
-      { "title": "Mozilla SSL Configuration Generator", "url": "https://ssl-config.mozilla.org/", "source": "Mozilla Security" }
+      {
+        "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8446",
+        "source": "IETF RFC"
+      },
+      {
+        "title": "Mozilla SSL Configuration Generator",
+        "url": "https://ssl-config.mozilla.org/",
+        "source": "Mozilla Security"
+      }
     ]
   },
   {
     "id": "quic-http3",
     "name": "QUIC & HTTP/3",
-    "aliases": ["QUIC", "HTTP/3", "UDP 443"],
+    "aliases": [
+      "QUIC",
+      "HTTP/3",
+      "UDP 443"
+    ],
     "layer": "network-transport",
     "difficulty": "intermediate",
     "trendKeyword": "HTTP/3",
     "trendTier": "mid",
     "bridgeUrgency": 71,
-    "tags": ["transport", "udp", "http3", "performance"],
+    "tags": [
+      "transport",
+      "udp",
+      "http3",
+      "performance"
+    ],
     "glossary": "A multiplexed, always-encrypted transport protocol built over UDP with TLS 1.3 baked in from the start, eliminating TCP head-of-line blocking and supporting seamless connection migration across Wi-Fi/cellular switches.",
     "firstPrinciples": {
       "whyItExists": "TCP suffers from head-of-line blocking (one lost packet stalls all HTTP/2 streams) and ossified middleboxes; rebuilding transport in user space over UDP + mandatory TLS 1.3 solves both.",
@@ -210,7 +325,10 @@
         "UDP/443 flow logs, JA4 / QUIC SNI visibility, and reverse proxy HTTP/3 access logs",
         "Firewall policy checks ensuring QUIC is either inspected or gracefully downgraded to inspected TLS/TCP"
       ],
-      "frameworks": ["RFC 9000 (QUIC Transport)", "RFC 9114 (HTTP/3)"],
+      "frameworks": [
+        "RFC 9000 (QUIC Transport)",
+        "RFC 9114 (HTTP/3)"
+      ],
       "questionsForEngineers": [
         "Have we disabled 0-RTT early data on non-idempotent POST/PUT/DELETE endpoints?",
         "Does our egress/WAF stack inspect HTTP/3 over UDP/443 with parity to HTTP/2 over TCP?"
@@ -226,8 +344,14 @@
       "securePattern": "HTTP/3 with 1-RTT for mutating APIs + unified L7 WAF/telemetry across TCP and UDP listeners",
       "snippet": "# Nginx HTTP/3 without unsafe 0-RTT replay on mutating routes\nlisten 443 quic reuseport;\nssl_early_data off;"
     },
-    "prerequisites": ["tls-13"],
-    "related": ["cdn-ddos", "reverse-proxy-load-balancer", "grpc-protobuf"],
+    "prerequisites": [
+      "tls-13"
+    ],
+    "related": [
+      "cdn-ddos",
+      "reverse-proxy-load-balancer",
+      "grpc-protobuf"
+    ],
     "confusedWith": [
       {
         "termId": "tls-13",
@@ -235,24 +359,51 @@
       }
     ],
     "repos": [
-      { "name": "cloudflare/quiche", "url": "https://github.com/cloudflare/quiche", "why": "Memory-safe Rust implementation of QUIC and HTTP/3" },
-      { "name": "quic-go/quic-go", "url": "https://github.com/quic-go/quic-go", "why": "Pure-Go QUIC and HTTP/3 implementation" }
+      {
+        "name": "cloudflare/quiche",
+        "url": "https://github.com/cloudflare/quiche",
+        "why": "Memory-safe Rust implementation of QUIC and HTTP/3"
+      },
+      {
+        "name": "quic-go/quic-go",
+        "url": "https://github.com/quic-go/quic-go",
+        "why": "Pure-Go QUIC and HTTP/3 implementation"
+      }
     ],
     "articles": [
-      { "title": "RFC 9000: QUIC UDP-Based Multiplexed Secure Transport", "url": "https://datatracker.ietf.org/doc/html/rfc9000", "source": "IETF RFC" },
-      { "title": "HTTP/3 Explained (Daniel Stenberg)", "url": "https://http3-explained.haxx.se/en", "source": "haxx.se" }
+      {
+        "title": "RFC 9000: QUIC UDP-Based Multiplexed Secure Transport",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9000",
+        "source": "IETF RFC"
+      },
+      {
+        "title": "HTTP/3 Explained (Daniel Stenberg)",
+        "url": "https://http3-explained.haxx.se/en",
+        "source": "haxx.se"
+      }
     ]
   },
   {
     "id": "reverse-proxy-load-balancer",
     "name": "Reverse Proxies & L7 Load Balancers (Envoy / Nginx)",
-    "aliases": ["Envoy", "Nginx", "HAProxy", "Reverse Proxy", "Ingress"],
+    "aliases": [
+      "Envoy",
+      "Nginx",
+      "HAProxy",
+      "Reverse Proxy",
+      "Ingress"
+    ],
     "layer": "network-transport",
     "difficulty": "foundational",
     "trendKeyword": "Nginx",
     "trendTier": "high",
     "bridgeUrgency": 83,
-    "tags": ["proxy", "ingress", "http-smuggling", "choke-point"],
+    "tags": [
+      "proxy",
+      "ingress",
+      "http-smuggling",
+      "choke-point"
+    ],
     "glossary": "An intermediary server sitting in front of backend applications to terminate TLS, route HTTP/gRPC traffic, balance load across healthy replicas, and act as a central security choke point.",
     "firstPrinciples": {
       "whyItExists": "Decouples clients from ephemeral backend servers while centralizing TLS termination, connection pooling, timeouts, logging, and header normalization.",
@@ -271,7 +422,10 @@
         "Structured proxy access logs (upstream status, latency, client IP, TLS version, route ID)",
         "400/499/502 error bursts signaling request smuggling probes or upstream exhaustion"
       ],
-      "frameworks": ["OWASP HTTP Request Smuggling", "LASR Choke-Points Strategy"],
+      "frameworks": [
+        "OWASP HTTP Request Smuggling",
+        "LASR Choke-Points Strategy"
+      ],
       "questionsForEngineers": [
         "Does the proxy strip and overwrite untrusted `X-Forwarded-*` headers and normalize URL paths strictly before ACL checks?",
         "Are Envoy/Nginx admin/metrics ports completely blocked from external ingress?"
@@ -287,8 +441,15 @@
       "securePattern": "Strict path normalization + trusted-hop proxy count + private admin listener + upstream mTLS",
       "snippet": "# Envoy strict path normalization prevents proxy-vs-backend ACL bypasses\nnormalize_path: true\nmerge_slashes: true\npath_with_escaped_slashes_action: UNESCAPE_AND_REDIRECT"
     },
-    "prerequisites": ["tls-13"],
-    "related": ["api-gateway", "waf", "service-mesh", "quic-http3"],
+    "prerequisites": [
+      "tls-13"
+    ],
+    "related": [
+      "api-gateway",
+      "waf",
+      "service-mesh",
+      "quic-http3"
+    ],
     "confusedWith": [
       {
         "termId": "api-gateway",
@@ -296,24 +457,50 @@
       }
     ],
     "repos": [
-      { "name": "envoyproxy/envoy", "url": "https://github.com/envoyproxy/envoy", "why": "CNCF L7 proxy powering modern ingress controllers, API gateways, and service meshes" },
-      { "name": "caddyserver/caddy", "url": "https://github.com/caddyserver/caddy", "why": "Memory-safe Go web server and reverse proxy with automatic HTTPS by default" }
+      {
+        "name": "envoyproxy/envoy",
+        "url": "https://github.com/envoyproxy/envoy",
+        "why": "CNCF L7 proxy powering modern ingress controllers, API gateways, and service meshes"
+      },
+      {
+        "name": "caddyserver/caddy",
+        "url": "https://github.com/caddyserver/caddy",
+        "why": "Memory-safe Go web server and reverse proxy with automatic HTTPS by default"
+      }
     ],
     "articles": [
-      { "title": "PortSwigger: HTTP Request Smuggling Explained", "url": "https://portswigger.net/web-security/request-smuggling", "source": "PortSwigger" },
-      { "title": "Envoy Proxy Security Threat Model", "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/security/threat_model", "source": "Envoy Docs" }
+      {
+        "title": "PortSwigger: HTTP Request Smuggling Explained",
+        "url": "https://portswigger.net/web-security/request-smuggling",
+        "source": "PortSwigger"
+      },
+      {
+        "title": "Envoy Proxy Security Threat Model",
+        "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/security/threat_model",
+        "source": "Envoy Docs"
+      }
     ]
   },
   {
     "id": "api-gateway",
     "name": "API Gateways & Rate Limiting",
-    "aliases": ["API Gateway", "Kong", "Rate Limiting", "Shadow API"],
+    "aliases": [
+      "API Gateway",
+      "Kong",
+      "Rate Limiting",
+      "Shadow API"
+    ],
     "layer": "network-transport",
     "difficulty": "intermediate",
     "trendKeyword": "API Gateway",
     "trendTier": "high",
     "bridgeUrgency": 85,
-    "tags": ["api", "choke-point", "rate-limiting", "auth"],
+    "tags": [
+      "api",
+      "choke-point",
+      "rate-limiting",
+      "auth"
+    ],
     "glossary": "A centralized application-layer entry point that enforces authentication, OpenAPI schema validation, per-client rate limiting, and observability across all exposed APIs.",
     "firstPrinciples": {
       "whyItExists": "Asking 50 microservice teams to independently reimplement JWT verification, throttling, CORS, and audit logging guarantees inconsistent gaps and forgotten shadow APIs.",
@@ -332,7 +519,10 @@
         "Gateway 401/403/429 spikes by client ID, API key, and ASN",
         "Schema validation rejections and unmapped-route 404/200 drift reports"
       ],
-      "frameworks": ["OWASP API4:2023 (Unrestricted Resource Consumption)", "OWASP API9:2023 (Improper Inventory Management)"],
+      "frameworks": [
+        "OWASP API4:2023 (Unrestricted Resource Consumption)",
+        "OWASP API9:2023 (Improper Inventory Management)"
+      ],
       "questionsForEngineers": [
         "Does the gateway enforce an explicit OpenAPI schema allowlist and reject undocumented routes?",
         "Are rate limits keyed by authenticated user/tenant ID (not just IP) on sensitive endpoints?"
@@ -348,8 +538,16 @@
       "securePattern": "Spec-driven route allowlist + JWT signature validation + per-user/cost quotas + backend object authz",
       "snippet": "# Explicit per-user rate limit & request size guard\nrate_limit:\n  key: jwt.sub\n  requests_per_minute: 120\n  max_body_bytes: 1048576"
     },
-    "prerequisites": ["reverse-proxy-load-balancer", "rest-openapi"],
-    "related": ["waf", "ai-gateway-guardrails", "jwt", "oauth2"],
+    "prerequisites": [
+      "reverse-proxy-load-balancer",
+      "rest-openapi"
+    ],
+    "related": [
+      "waf",
+      "ai-gateway-guardrails",
+      "jwt",
+      "oauth2"
+    ],
     "confusedWith": [
       {
         "termId": "waf",
@@ -357,24 +555,50 @@
       }
     ],
     "repos": [
-      { "name": "Kong/kong", "url": "https://github.com/Kong/kong", "why": "Cloud-native pluggable API gateway" },
-      { "name": "apache/apisix", "url": "https://github.com/apache/apisix", "why": "Dynamic high-performance Apache API gateway" }
+      {
+        "name": "Kong/kong",
+        "url": "https://github.com/Kong/kong",
+        "why": "Cloud-native pluggable API gateway"
+      },
+      {
+        "name": "apache/apisix",
+        "url": "https://github.com/apache/apisix",
+        "why": "Dynamic high-performance Apache API gateway"
+      }
     ],
     "articles": [
-      { "title": "OWASP API Security Top 10", "url": "https://owasp.org/API-Security/", "source": "OWASP" },
-      { "title": "Martin Fowler: API Gateway Pattern", "url": "https://microservices.io/patterns/apigateway.html", "source": "microservices.io" }
+      {
+        "title": "OWASP API Security Top 10",
+        "url": "https://owasp.org/API-Security/",
+        "source": "OWASP"
+      },
+      {
+        "title": "Martin Fowler: API Gateway Pattern",
+        "url": "https://microservices.io/patterns/apigateway.html",
+        "source": "microservices.io"
+      }
     ]
   },
   {
     "id": "waf",
     "name": "Web Application Firewall (WAF & WAAP)",
-    "aliases": ["WAF", "WAAP", "ModSecurity", "OWASP CRS"],
+    "aliases": [
+      "WAF",
+      "WAAP",
+      "ModSecurity",
+      "OWASP CRS"
+    ],
     "layer": "network-transport",
     "difficulty": "foundational",
     "trendKeyword": "Web Application Firewall",
     "trendTier": "mid",
     "bridgeUrgency": 76,
-    "tags": ["defense-in-depth", "http", "bot-mitigation", "virtual-patching"],
+    "tags": [
+      "defense-in-depth",
+      "http",
+      "bot-mitigation",
+      "virtual-patching"
+    ],
     "glossary": "An L7 inline HTTP/HTTPS filter that inspects incoming requests against signature rulesets (like OWASP CRS), anomaly scores, and bot heuristics to block common web exploits and buy time via virtual patching.",
     "firstPrinciples": {
       "whyItExists": "Provides immediate emergency mitigation ('virtual patching') against mass-exploited CVEs and noisy scanners while engineering fixes the root vulnerability in code.",
@@ -393,7 +617,10 @@
         "WAF block/challenge telemetry correlated with backend 5xx errors and anomaly rule IDs",
         "False-positive exception audit logs (ensuring broad exclusions don't blind critical routes)"
       ],
-      "frameworks": ["OWASP Core Rule Set (CRS)", "PCI-DSS Requirement 6.4"],
+      "frameworks": [
+        "OWASP Core Rule Set (CRS)",
+        "PCI-DSS Requirement 6.4"
+      ],
       "questionsForEngineers": [
         "When we add a WAF virtual patch for a CVE, is there a tracked ticket to fix the underlying code?",
         "Are payloads larger than the WAF's inspection body limit rejected rather than silently passed through?"
@@ -409,8 +636,14 @@
       "securePattern": "Code-level fix + WAF in blocking mode on tuned OWASP CRS + origin lockdown + strict body size cap",
       "snippet": "# Reject oversized JSON payloads so attackers cannot pad past WAF inspection limits\nclient_max_body_size 1m;"
     },
-    "prerequisites": ["reverse-proxy-load-balancer"],
-    "related": ["api-gateway", "cdn-ddos", "owasp-frameworks"],
+    "prerequisites": [
+      "reverse-proxy-load-balancer"
+    ],
+    "related": [
+      "api-gateway",
+      "cdn-ddos",
+      "owasp-frameworks"
+    ],
     "confusedWith": [
       {
         "termId": "api-gateway",
@@ -418,24 +651,50 @@
       }
     ],
     "repos": [
-      { "name": "coreruleset/coreruleset", "url": "https://github.com/coreruleset/coreruleset", "why": "OWASP Core Rule Set — the industry-standard open-source WAF rule collection" },
-      { "name": "corazawaf/coraza", "url": "https://github.com/corazawaf/coraza", "why": "Modern Go OWASP WAF engine compatible with Envoy and Caddy" }
+      {
+        "name": "coreruleset/coreruleset",
+        "url": "https://github.com/coreruleset/coreruleset",
+        "why": "OWASP Core Rule Set — the industry-standard open-source WAF rule collection"
+      },
+      {
+        "name": "corazawaf/coraza",
+        "url": "https://github.com/corazawaf/coraza",
+        "why": "Modern Go OWASP WAF engine compatible with Envoy and Caddy"
+      }
     ],
     "articles": [
-      { "title": "OWASP Core Rule Set Documentation", "url": "https://coreruleset.org/docs/", "source": "OWASP CRS" },
-      { "title": "Cloudflare: How a WAF Works", "url": "https://www.cloudflare.com/learning/ddos/glossary/web-application-firewall-waf/", "source": "Cloudflare" }
+      {
+        "title": "OWASP Core Rule Set Documentation",
+        "url": "https://coreruleset.org/docs/",
+        "source": "OWASP CRS"
+      },
+      {
+        "title": "Cloudflare: How a WAF Works",
+        "url": "https://www.cloudflare.com/learning/ddos/glossary/web-application-firewall-waf/",
+        "source": "Cloudflare"
+      }
     ]
   },
   {
     "id": "service-mesh",
     "name": "Service Mesh (Istio / Cilium / Linkerd)",
-    "aliases": ["Service Mesh", "Istio", "Linkerd", "East-West Security"],
+    "aliases": [
+      "Service Mesh",
+      "Istio",
+      "Linkerd",
+      "East-West Security"
+    ],
     "layer": "network-transport",
     "difficulty": "advanced",
     "trendKeyword": "Istio",
     "trendTier": "mid",
     "bridgeUrgency": 80,
-    "tags": ["kubernetes", "mtls", "east-west", "zero-trust"],
+    "tags": [
+      "kubernetes",
+      "mtls",
+      "east-west",
+      "zero-trust"
+    ],
     "glossary": "An infrastructure layer providing automatic mutual TLS (mTLS), cryptographic workload identity, L7 authorization policies, and uniform telemetry for service-to-service ('east-west') traffic without changing application code.",
     "firstPrinciples": {
       "whyItExists": "Flat internal cluster networks allow one compromised microservice to talk freely to every other service; embedding crypto and policy uniformly at the proxy/node layer enforces Zero Trust east-west.",
@@ -454,7 +713,10 @@
         "Uniform L7 east-west access logs (source SPIFFE ID, destination service, HTTP method/path, RBAC deny code)",
         "Certificate rotation logs and mTLS mode posture metrics"
       ],
-      "frameworks": ["NIST SP 800-204A (Service Mesh Security)", "Zero Trust Architecture (NIST SP 800-207)"],
+      "frameworks": [
+        "NIST SP 800-204A (Service Mesh Security)",
+        "Zero Trust Architecture (NIST SP 800-207)"
+      ],
       "questionsForEngineers": [
         "Is `PeerAuthentication` enforced to `STRICT` mTLS across production namespaces?",
         "Do we enforce default-deny L7 `AuthorizationPolicy` restricting which exact caller identities can hit sensitive endpoints?"
@@ -470,8 +732,16 @@
       "securePattern": "STRICT mTLS + default-deny L7 AuthorizationPolicy scoped to exact SPIFFE service identities",
       "snippet": "apiVersion: security.istio.io/v1\nkind: PeerAuthentication\nmetadata: { name: default, namespace: prod }\nspec:\n  mtls: { mode: STRICT }"
     },
-    "prerequisites": ["mtls", "kubernetes", "reverse-proxy-load-balancer"],
-    "related": ["spiffe-spire", "cni-cilium", "opentelemetry"],
+    "prerequisites": [
+      "mtls",
+      "kubernetes",
+      "reverse-proxy-load-balancer"
+    ],
+    "related": [
+      "spiffe-spire",
+      "cni-cilium",
+      "opentelemetry"
+    ],
     "confusedWith": [
       {
         "termId": "api-gateway",
@@ -479,24 +749,50 @@
       }
     ],
     "repos": [
-      { "name": "istio/istio", "url": "https://github.com/istio/istio", "why": "CNCF graduated service mesh supporting sidecar and Ambient sidecarless modes" },
-      { "name": "linkerd/linkerd2", "url": "https://github.com/linkerd/linkerd2", "why": "Ultralight Rust-proxy service mesh with zero-config mTLS" }
+      {
+        "name": "istio/istio",
+        "url": "https://github.com/istio/istio",
+        "why": "CNCF graduated service mesh supporting sidecar and Ambient sidecarless modes"
+      },
+      {
+        "name": "linkerd/linkerd2",
+        "url": "https://github.com/linkerd/linkerd2",
+        "why": "Ultralight Rust-proxy service mesh with zero-config mTLS"
+      }
     ],
     "articles": [
-      { "title": "Istio Security Architecture", "url": "https://istio.io/latest/docs/concepts/security/", "source": "Istio Docs" },
-      { "title": "NIST SP 800-204A Building Secure Microservices with Service Mesh", "url": "https://csrc.nist.gov/pubs/sp/800/204a/final", "source": "NIST" }
+      {
+        "title": "Istio Security Architecture",
+        "url": "https://istio.io/latest/docs/concepts/security/",
+        "source": "Istio Docs"
+      },
+      {
+        "title": "NIST SP 800-204A Building Secure Microservices with Service Mesh",
+        "url": "https://istio.io/latest/docs/concepts/security/",
+        "source": "NIST"
+      }
     ]
   },
   {
     "id": "ztna",
     "name": "Zero Trust Network Access (ZTNA)",
-    "aliases": ["ZTNA", "Zero Trust", "BeyondCorp", "IAP"],
+    "aliases": [
+      "ZTNA",
+      "Zero Trust",
+      "BeyondCorp",
+      "IAP"
+    ],
     "layer": "network-transport",
     "difficulty": "foundational",
     "trendKeyword": "Zero Trust",
     "trendTier": "mid",
     "bridgeUrgency": 90,
-    "tags": ["zero-trust", "identity", "access", "perimeter"],
+    "tags": [
+      "zero-trust",
+      "identity",
+      "access",
+      "perimeter"
+    ],
     "glossary": "An access model that grants per-application, least-privilege connectivity based on continuously verified user identity, phishing-resistant MFA, and device security posture—never implicit trust from a corporate network IP or VPN.",
     "firstPrinciples": {
       "whyItExists": "Once employees work remotely and apps live in SaaS/multi-cloud, the castle-and-moat VPN puts every compromised laptop directly onto the internal corporate LAN.",
@@ -515,7 +811,10 @@
         "Per-request ZTNA policy decision logs (user, device ID, posture score, app, allow/deny)",
         "Device posture drift alerts (EDR disabled, disk encryption off, OS out of date)"
       ],
-      "frameworks": ["NIST SP 800-207 (Zero Trust Architecture)", "CISA Zero Trust Maturity Model"],
+      "frameworks": [
+        "NIST SP 800-207 (Zero Trust Architecture)",
+        "CISA Zero Trust Maturity Model"
+      ],
       "questionsForEngineers": [
         "Are internal admin panels protected by identity + device-posture ZTNA proxies with direct network access closed?",
         "Does our ZTNA enforce phishing-resistant MFA (WebAuthn/Passkeys) and short session lifetimes?"
@@ -531,8 +830,16 @@
       "securePattern": "Per-app identity-aware broker (Cloudflare Access / Teleport / Pomerium) + WebAuthn + device posture + closed origin",
       "snippet": "# Pomerium identity-aware route policy example\n- from: https://grafana.internal.example.com\n  to: http://grafana.monitoring.svc:3000\n  policy:\n    - allow:\n        and: [{ domain: { is: example.com } }, { claim/groups: sre }]"
     },
-    "prerequisites": ["oidc", "tls-13"],
-    "related": ["sase", "wireguard-mesh-vpn", "passkeys-webauthn", "pam-jit"],
+    "prerequisites": [
+      "oidc",
+      "tls-13"
+    ],
+    "related": [
+      "sase",
+      "wireguard-mesh-vpn",
+      "passkeys-webauthn",
+      "pam-jit"
+    ],
     "confusedWith": [
       {
         "termId": "wireguard-mesh-vpn",
@@ -540,24 +847,52 @@
       }
     ],
     "repos": [
-      { "name": "pomerium/pomerium", "url": "https://github.com/pomerium/pomerium", "why": "Open-source identity-aware Zero Trust access proxy" },
-      { "name": "gravitational/teleport", "url": "https://github.com/gravitational/teleport", "why": "Zero Trust identity-native access plane for SSH, Kubernetes, databases, and web apps" }
+      {
+        "name": "pomerium/pomerium",
+        "url": "https://github.com/pomerium/pomerium",
+        "why": "Open-source identity-aware Zero Trust access proxy"
+      },
+      {
+        "name": "gravitational/teleport",
+        "url": "https://github.com/gravitational/teleport",
+        "why": "Zero Trust identity-native access plane for SSH, Kubernetes, databases, and web apps"
+      }
     ],
     "articles": [
-      { "title": "NIST SP 800-207 Zero Trust Architecture", "url": "https://csrc.nist.gov/pubs/sp/800/207/final", "source": "NIST" },
-      { "title": "Google BeyondCorp Research Papers", "url": "https://cloud.google.com/beyondcorp", "source": "Google Cloud" }
+      {
+        "title": "NIST SP 800-207 Zero Trust Architecture",
+        "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+        "source": "NIST"
+      },
+      {
+        "title": "Google BeyondCorp Research Papers",
+        "url": "https://cloud.google.com/beyondcorp",
+        "source": "Google Cloud"
+      }
     ]
   },
   {
     "id": "sase",
     "name": "SASE (Secure Access Service Edge)",
-    "aliases": ["SASE", "SSE", "SWG", "CASB", "SD-WAN"],
+    "aliases": [
+      "SASE",
+      "SSE",
+      "SWG",
+      "CASB",
+      "SD-WAN"
+    ],
     "layer": "network-transport",
     "difficulty": "intermediate",
     "trendKeyword": "SASE security",
     "trendTier": "mid",
     "bridgeUrgency": 75,
-    "tags": ["enterprise", "edge", "swg", "casb", "dlp"],
+    "tags": [
+      "enterprise",
+      "edge",
+      "swg",
+      "casb",
+      "dlp"
+    ],
     "glossary": "A cloud-delivered architecture converging wide-area networking (SD-WAN) with security services (ZTNA, Secure Web Gateway, CASB, FWaaS, and DLP) at global edge PoPs close to users and branch offices.",
     "firstPrinciples": {
       "whyItExists": "Backhauling remote users' cloud/SaaS traffic through a central corporate datacenter VPN kills performance and creates massive blind spots over SaaS and Shadow AI.",
@@ -576,7 +911,10 @@
         "Unified SWG HTTP/DNS logs, CASB Shadow SaaS/AI discovery reports, and DLP violation events",
         "Endpoint agent tamper/disconnect alerts"
       ],
-      "frameworks": ["Gartner SASE/SSE Framework", "CISA Zero Trust Network Pillar"],
+      "frameworks": [
+        "Gartner SASE/SSE Framework",
+        "CISA Zero Trust Network Pillar"
+      ],
       "questionsForEngineers": [
         "Are corporate SaaS tenants (GitHub, M365, Google Workspace) restricted via Conditional Access so users must route through managed devices/SASE?",
         "How do we handle developer CLI tools (npm, pip, git, Docker) cleanly with TLS inspection without encouraging `NODE_TLS_REJECT_UNAUTHORIZED=0`?"
@@ -592,8 +930,15 @@
       "securePattern": "Automated OS/dev-toolchain CA injection + SaaS tenant restrictions + Shadow AI governance",
       "snippet": "# Properly trust an enterprise proxy CA in Node.js (NEVER set NODE_TLS_REJECT_UNAUTHORIZED=0)\nexport NODE_EXTRA_CA_CERTS=/etc/ssl/certs/corp-sase-root.pem"
     },
-    "prerequisites": ["ztna", "dns-dnssec"],
-    "related": ["shadow-ai", "dlp-tokenization", "cdn-ddos"],
+    "prerequisites": [
+      "ztna",
+      "dns-dnssec"
+    ],
+    "related": [
+      "shadow-ai",
+      "dlp-tokenization",
+      "cdn-ddos"
+    ],
     "confusedWith": [
       {
         "termId": "ztna",
@@ -601,24 +946,51 @@
       }
     ],
     "repos": [
-      { "name": "openziti/ziti", "url": "https://github.com/openziti/ziti", "why": "Open-source Zero Trust overlay networking platform embeddable directly into applications" },
-      { "name": "cloudflare/cloudflared", "url": "https://github.com/cloudflare/cloudflared", "why": "Lightweight outbound-only tunnel daemon connecting private origins to edge SASE/ZTNA" }
+      {
+        "name": "openziti/ziti",
+        "url": "https://github.com/openziti/ziti",
+        "why": "Open-source Zero Trust overlay networking platform embeddable directly into applications"
+      },
+      {
+        "name": "cloudflare/cloudflared",
+        "url": "https://github.com/cloudflare/cloudflared",
+        "why": "Lightweight outbound-only tunnel daemon connecting private origins to edge SASE/ZTNA"
+      }
     ],
     "articles": [
-      { "title": "Cloudflare: What is SASE?", "url": "https://www.cloudflare.com/learning/access-management/what-is-sase/", "source": "Cloudflare" },
-      { "title": "CISA Zero Trust Maturity Model v2", "url": "https://www.cisa.gov/zero-trust-maturity-model", "source": "CISA" }
+      {
+        "title": "Cloudflare: What is SASE?",
+        "url": "https://www.cloudflare.com/learning/access-management/what-is-sase/",
+        "source": "Cloudflare"
+      },
+      {
+        "title": "CISA Zero Trust Maturity Model v2",
+        "url": "https://www.cisa.gov/zero-trust-maturity-model",
+        "source": "CISA"
+      }
     ]
   },
   {
     "id": "wireguard-mesh-vpn",
     "name": "WireGuard & Mesh VPNs (Tailscale / NetBird)",
-    "aliases": ["WireGuard", "Tailscale", "NetBird", "Headscale", "Overlay VPN"],
+    "aliases": [
+      "WireGuard",
+      "Tailscale",
+      "NetBird",
+      "Headscale",
+      "Overlay VPN"
+    ],
     "layer": "network-transport",
     "difficulty": "intermediate",
     "trendKeyword": "WireGuard",
     "trendTier": "mid",
     "bridgeUrgency": 78,
-    "tags": ["vpn", "crypto", "mesh", "peer-to-peer"],
+    "tags": [
+      "vpn",
+      "crypto",
+      "mesh",
+      "peer-to-peer"
+    ],
     "glossary": "A lean (~4,000 LoC) modern kernel VPN protocol using Noise_IK and ChaCha20-Poly1305; mesh platforms like Tailscale and NetBird layer SSO identity, key rotation, NAT traversal, and ACLs on top.",
     "firstPrinciples": {
       "whyItExists": "Legacy IPsec/OpenVPN stacks carry hundreds of thousands of lines of C code, complex cipher negotiation, and central hub bottlenecks.",
@@ -637,7 +1009,10 @@
         "Control plane audit logs (node registration, key expiry, ACL edits, subnet router approvals)",
         "Network flow logs between tagged mesh groups (`tag:dev` -> `tag:prod`)"
       ],
-      "frameworks": ["WireGuard Whitepaper Security Model", "NIST SP 800-207"],
+      "frameworks": [
+        "WireGuard Whitepaper Security Model",
+        "NIST SP 800-207"
+      ],
       "questionsForEngineers": [
         "Have we replaced the default allow-all mesh policy with tag-based least-privilege ACLs?",
         "Are ephemeral single-use keys + mandatory node key expiry enabled for all servers and laptops?"
@@ -653,8 +1028,14 @@
       "securePattern": "Tag-based micro-segmented ACLs + OIDC SSO + short key expiry + SSH session recording",
       "snippet": "{\n  \"acls\": [\n    { \"action\": \"accept\", \"src\": [\"group:sre\"], \"dst\": [\"tag:prod-db:5432\"] }\n  ]\n}"
     },
-    "prerequisites": ["tls-13"],
-    "related": ["ztna", "cni-cilium", "mtls"],
+    "prerequisites": [
+      "tls-13"
+    ],
+    "related": [
+      "ztna",
+      "cni-cilium",
+      "mtls"
+    ],
     "confusedWith": [
       {
         "termId": "ztna",
@@ -662,24 +1043,50 @@
       }
     ],
     "repos": [
-      { "name": "tailscale/tailscale", "url": "https://github.com/tailscale/tailscale", "why": "Identity-driven WireGuard mesh VPN client and networking primitives" },
-      { "name": "netbirdio/netbird", "url": "https://github.com/netbirdio/netbird", "why": "Open-source self-hostable WireGuard Zero Trust mesh overlay" }
+      {
+        "name": "tailscale/tailscale",
+        "url": "https://github.com/tailscale/tailscale",
+        "why": "Identity-driven WireGuard mesh VPN client and networking primitives"
+      },
+      {
+        "name": "netbirdio/netbird",
+        "url": "https://github.com/netbirdio/netbird",
+        "why": "Open-source self-hostable WireGuard Zero Trust mesh overlay"
+      }
     ],
     "articles": [
-      { "title": "WireGuard Technical Whitepaper", "url": "https://www.wireguard.com/papers/wireguard.pdf", "source": "WireGuard" },
-      { "title": "Tailscale Security Architecture", "url": "https://tailscale.com/security", "source": "Tailscale" }
+      {
+        "title": "WireGuard Technical Whitepaper",
+        "url": "https://www.wireguard.com/papers/wireguard.pdf",
+        "source": "WireGuard"
+      },
+      {
+        "title": "Tailscale Security Architecture",
+        "url": "https://tailscale.com/security",
+        "source": "Tailscale"
+      }
     ]
   },
   {
     "id": "cdn-ddos",
     "name": "CDN & L3/L4/L7 DDoS Mitigation",
-    "aliases": ["CDN", "DDoS", "Anycast Scrubbing", "HTTP/2 Rapid Reset"],
+    "aliases": [
+      "CDN",
+      "DDoS",
+      "Anycast Scrubbing",
+      "HTTP/2 Rapid Reset"
+    ],
     "layer": "network-transport",
     "difficulty": "foundational",
     "trendKeyword": "DDoS attack",
     "trendTier": "high",
     "bridgeUrgency": 79,
-    "tags": ["availability", "cdn", "ddos", "edge"],
+    "tags": [
+      "availability",
+      "cdn",
+      "ddos",
+      "edge"
+    ],
     "glossary": "Globally distributed Anycast edge networks that cache content near users and absorb volumetric (L3/L4) and application-layer (L7) Distributed Denial-of-Service floods before they overwhelm origin servers.",
     "firstPrinciples": {
       "whyItExists": "A single datacenter uplink cannot survive multi-terabit botnet floods or hundreds of millions of HTTP/2 requests per second; Anycast spreads and scrubs attack traffic across hundreds of edge PoPs.",
@@ -698,7 +1105,10 @@
         "Edge bandwidth/RPS spikes, cache hit-ratio drops, ASN/JA4 concentration metrics, and origin CPU saturation",
         "HTTP/2 stream reset rate and 429/503 error rate alerts"
       ],
-      "frameworks": ["MITRE ATT&CK T1498 (Network DoS)", "MITRE ATT&CK T1499 (Endpoint DoS)"],
+      "frameworks": [
+        "MITRE ATT&CK T1498 (Network DoS)",
+        "MITRE ATT&CK T1499 (Endpoint DoS)"
+      ],
       "questionsForEngineers": [
         "Can our origin servers ONLY accept traffic from our CDN/tunnel ranges, or is the raw IP exposed?",
         "Are high-cost endpoints (search, auth, AI chat) rate-limited and protected from cache-busting floods?"
@@ -714,8 +1124,15 @@
       "securePattern": "Origin firewall locked to CDN/tunnel + normalized cache keys + adaptive L7 rate limits + automated failover",
       "snippet": "# Restrict origin ingress strictly to CDN proxy CIDR or tunnel interface\n# Never expose origin IP in SPF/MX records or public DNS"
     },
-    "prerequisites": ["bgp-anycast", "dns-dnssec"],
-    "related": ["waf", "edge-compute", "quic-http3"],
+    "prerequisites": [
+      "bgp-anycast",
+      "dns-dnssec"
+    ],
+    "related": [
+      "waf",
+      "edge-compute",
+      "quic-http3"
+    ],
     "confusedWith": [
       {
         "termId": "waf",
@@ -723,24 +1140,50 @@
       }
     ],
     "repos": [
-      { "name": "xdp-project/xdp-tools", "url": "https://github.com/xdp-project/xdp-tools", "why": "Linux XDP/eBPF utilities for line-rate packet dropping and DDoS scrubbing" },
-      { "name": "varnishcache/varnish-cache", "url": "https://github.com/varnishcache/varnish-cache", "why": "High-performance HTTP reverse-proxy cache shielding origin workloads" }
+      {
+        "name": "xdp-project/xdp-tools",
+        "url": "https://github.com/xdp-project/xdp-tools",
+        "why": "Linux XDP/eBPF utilities for line-rate packet dropping and DDoS scrubbing"
+      },
+      {
+        "name": "varnishcache/varnish-cache",
+        "url": "https://github.com/varnishcache/varnish-cache",
+        "why": "High-performance HTTP reverse-proxy cache shielding origin workloads"
+      }
     ],
     "articles": [
-      { "title": "Cloudflare: HTTP/2 Rapid Reset DDoS Deep Dive", "url": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/", "source": "Cloudflare Blog" },
-      { "title": "CISA Understanding and Responding to DDoS Attacks", "url": "https://www.cisa.gov/resources-tools/resources/understanding-and-responding-distributed-denial-service-attacks", "source": "CISA" }
+      {
+        "title": "Cloudflare: HTTP/2 Rapid Reset DDoS Deep Dive",
+        "url": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/",
+        "source": "Cloudflare Blog"
+      },
+      {
+        "title": "CISA Understanding and Responding to DDoS Attacks",
+        "url": "https://www.cisa.gov/resources-tools/resources/understanding-and-responding-distributed-denial-service-attacks",
+        "source": "CISA"
+      }
     ]
   },
   {
     "id": "ssrf-egress-control",
     "name": "Egress Filtering, NAT Gateways & SSRF Containment",
-    "aliases": ["SSRF", "IMDSv2", "Egress Filtering", "VPC Endpoint"],
+    "aliases": [
+      "SSRF",
+      "IMDSv2",
+      "Egress Filtering",
+      "VPC Endpoint"
+    ],
     "layer": "network-transport",
     "difficulty": "intermediate",
     "trendKeyword": "SSRF",
     "trendTier": "mid",
     "bridgeUrgency": 88,
-    "tags": ["ssrf", "egress", "cloud-metadata", "exfiltration"],
+    "tags": [
+      "ssrf",
+      "egress",
+      "cloud-metadata",
+      "exfiltration"
+    ],
     "glossary": "Controlling outbound ('egress') connections from servers and workloads so compromised apps or Server-Side Request Forgery (SSRF) bugs cannot reach internal metadata APIs, private admin panels, or attacker C2 servers.",
     "firstPrinciples": {
       "whyItExists": "Most teams obsess over inbound firewalls while letting every server make unrestricted outbound requests to the entire internal VPC and internet—turning any URL-fetching feature into a proxy inside the perimeter.",
@@ -759,7 +1202,10 @@
         "VPC Flow Logs, egress proxy domain logs, and CloudTrail alerts for IAM role credentials used from outside the host IP",
         "IMDSv1 usage metrics (`MetadataNoToken` in AWS CloudWatch)"
       ],
-      "frameworks": ["OWASP A10:2021 (SSRF)", "MITRE ATT&CK T1552.005 (Cloud Instance Metadata API)"],
+      "frameworks": [
+        "OWASP A10:2021 (SSRF)",
+        "MITRE ATT&CK T1552.005 (Cloud Instance Metadata API)"
+      ],
       "questionsForEngineers": [
         "Is IMDSv2 strictly required (IMDSv1 disabled) with hop-limit=1 across all compute instances?",
         "Do URL-fetching features (webhooks, RAG web loaders) route through a dedicated isolated egress proxy that blocks RFC1918/link-local IPs?"
@@ -775,8 +1221,15 @@
       "securePattern": "IMDSv2-only + isolated egress proxy rejecting RFC1918/169.254.0.0/16 at socket connect time + Kubernetes egress NetworkPolicy",
       "snippet": "# Terraform AWS EC2 launch template enforcing IMDSv2\nmetadata_options {\n  http_endpoint               = \"enabled\"\n  http_tokens                 = \"required\"\n  http_put_response_hop_limit = 1\n}"
     },
-    "prerequisites": ["dns-dnssec", "reverse-proxy-load-balancer"],
-    "related": ["iam-rbac-abac", "cni-cilium", "agentic-workflows"],
+    "prerequisites": [
+      "dns-dnssec",
+      "reverse-proxy-load-balancer"
+    ],
+    "related": [
+      "iam-rbac-abac",
+      "cni-cilium",
+      "agentic-workflows"
+    ],
     "confusedWith": [
       {
         "termId": "waf",
@@ -784,24 +1237,50 @@
       }
     ],
     "repos": [
-      { "name": "stripe/smokescreen", "url": "https://github.com/stripe/smokescreen", "why": "Stripe's battle-tested outbound HTTP/HTTPS egress proxy built specifically to prevent SSRF" },
-      { "name": "projectdiscovery/interactsh", "url": "https://github.com/projectdiscovery/interactsh", "why": "Out-of-band interaction server used by AppSec engineers to test blind SSRF safely" }
+      {
+        "name": "stripe/smokescreen",
+        "url": "https://github.com/stripe/smokescreen",
+        "why": "Stripe's battle-tested outbound HTTP/HTTPS egress proxy built specifically to prevent SSRF"
+      },
+      {
+        "name": "projectdiscovery/interactsh",
+        "url": "https://github.com/projectdiscovery/interactsh",
+        "why": "Out-of-band interaction server used by AppSec engineers to test blind SSRF safely"
+      }
     ],
     "articles": [
-      { "title": "OWASP Server-Side Request Forgery Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html", "source": "OWASP" },
-      { "title": "AWS IMDSv2 Defense-in-Depth Architecture", "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html", "source": "AWS Docs" }
+      {
+        "title": "OWASP Server-Side Request Forgery Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+        "source": "OWASP"
+      },
+      {
+        "title": "AWS IMDSv2 Defense-in-Depth Architecture",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html",
+        "source": "AWS Docs"
+      }
     ]
   },
   {
     "id": "websockets-sse",
     "name": "WebSockets, SSE & Real-Time Streaming",
-    "aliases": ["WebSockets", "SSE", "Server-Sent Events", "Real-Time"],
+    "aliases": [
+      "WebSockets",
+      "SSE",
+      "Server-Sent Events",
+      "Real-Time"
+    ],
     "layer": "network-transport",
     "difficulty": "intermediate",
     "trendKeyword": "WebSockets",
     "trendTier": "high",
     "bridgeUrgency": 74,
-    "tags": ["streaming", "realtime", "mcp", "cswh"],
+    "tags": [
+      "streaming",
+      "realtime",
+      "mcp",
+      "cswh"
+    ],
     "glossary": "Persistent connection protocols enabling real-time bidirectional messaging (WebSockets over `wss://`) or server-to-client push streams (Server-Sent Events over standard HTTP/HTTPS), widely used by chat UIs, dashboards, and AI/MCP streaming.",
     "firstPrinciples": {
       "whyItExists": "Repeated HTTP polling wastes bandwidth and adds latency when servers need to push live events, telemetry, or LLM token streams immediately.",
@@ -820,7 +1299,10 @@
         "Active concurrent socket counts per user/IP, handshake `Origin` header mismatches, and unexpected message rate spikes",
         "Session-revocation disconnect logs"
       ],
-      "frameworks": ["OWASP WebSocket Security Cheat Sheet", "CWE-1385 (Missing Origin Validation in WebSockets)"],
+      "frameworks": [
+        "OWASP WebSocket Security Cheat Sheet",
+        "CWE-1385 (Missing Origin Validation in WebSockets)"
+      ],
       "questionsForEngineers": [
         "Does the WebSocket server strictly validate the `Origin` header and use short-lived handshake tickets instead of ambient cookies?",
         "Are open WebSocket/SSE streams terminated immediately when a user's session or permission is revoked?"
@@ -836,8 +1318,15 @@
       "securePattern": "Strict `Origin` allowlist + short-lived ticket auth + per-message schema/authz + idle timeout & revocation hook",
       "snippet": "if (!ALLOWED_ORIGINS.has(req.headers.origin)) {\n  socket.write('HTTP/1.1 403 Forbidden\\r\\n\\r\\n');\n  return socket.destroy();\n}"
     },
-    "prerequisites": ["tls-13", "browser-security-model"],
-    "related": ["mcp", "api-gateway", "rest-openapi"],
+    "prerequisites": [
+      "tls-13",
+      "browser-security-model"
+    ],
+    "related": [
+      "mcp",
+      "api-gateway",
+      "rest-openapi"
+    ],
     "confusedWith": [
       {
         "termId": "grpc-protobuf",
@@ -845,24 +1334,50 @@
       }
     ],
     "repos": [
-      { "name": "websockets/ws", "url": "https://github.com/websockets/ws", "why": "Fast, standard Node.js WebSocket client and server library" },
-      { "name": "centrifugal/centrifugo", "url": "https://github.com/centrifugal/centrifugo", "why": "Scalable real-time WebSocket/SSE messaging server with JWT channel authorization" }
+      {
+        "name": "websockets/ws",
+        "url": "https://github.com/websockets/ws",
+        "why": "Fast, standard Node.js WebSocket client and server library"
+      },
+      {
+        "name": "centrifugal/centrifugo",
+        "url": "https://github.com/centrifugal/centrifugo",
+        "why": "Scalable real-time WebSocket/SSE messaging server with JWT channel authorization"
+      }
     ],
     "articles": [
-      { "title": "PortSwigger: Cross-Site WebSocket Hijacking", "url": "https://portswigger.net/web-security/websockets/cross-site-websocket-hijacking", "source": "PortSwigger" },
-      { "title": "MDN Server-Sent Events Guide", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events", "source": "MDN Web Docs" }
+      {
+        "title": "PortSwigger: Cross-Site WebSocket Hijacking",
+        "url": "https://portswigger.net/web-security/websockets/cross-site-websocket-hijacking",
+        "source": "PortSwigger"
+      },
+      {
+        "title": "MDN Server-Sent Events Guide",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+        "source": "MDN Web Docs"
+      }
     ]
   },
   {
     "id": "cni-cilium",
     "name": "Container Networking (CNI & Cilium eBPF)",
-    "aliases": ["CNI", "Cilium", "NetworkPolicy", "Hubble"],
+    "aliases": [
+      "CNI",
+      "Cilium",
+      "NetworkPolicy",
+      "Hubble"
+    ],
     "layer": "network-transport",
     "difficulty": "advanced",
     "trendKeyword": "Cilium",
     "trendTier": "niche",
     "bridgeUrgency": 83,
-    "tags": ["kubernetes", "ebpf", "microsegmentation", "network-policy"],
+    "tags": [
+      "kubernetes",
+      "ebpf",
+      "microsegmentation",
+      "network-policy"
+    ],
     "glossary": "The Container Network Interface (CNI) plugs pods into cluster networking; Cilium replaces slow iptables chains with eBPF kernel programs delivering identity-aware L3/L4/L7 microsegmentation and deep flow visibility (Hubble).",
     "firstPrinciples": {
       "whyItExists": "Kubernetes defaults to a completely flat network where every pod can talk to every other pod; IP-based iptables rules break down at scale when ephemeral pod IPs churn constantly.",
@@ -881,7 +1396,10 @@
         "Hubble L3/L4/L7 & DNS flow logs showing exact source pod identity, destination FQDN, and policy verdicts",
         "Cilium policy drop counters highlighting unauthorized lateral scanning inside clusters"
       ],
-      "frameworks": ["CIS Kubernetes Benchmark (Section 5.3)", "NSA/CISA Kubernetes Hardening Guide"],
+      "frameworks": [
+        "CIS Kubernetes Benchmark (Section 5.3)",
+        "NSA/CISA Kubernetes Hardening Guide"
+      ],
       "questionsForEngineers": [
         "Does every production namespace enforce a default-deny ingress AND egress NetworkPolicy?",
         "Is transparent node-to-node WireGuard/IPsec encryption enabled in our CNI?"
@@ -897,8 +1415,15 @@
       "securePattern": "Default-deny CiliumNetworkPolicy + identity-based ingress + FQDN-allowlisted egress + WireGuard encryption",
       "snippet": "apiVersion: cilium.io/v2\nkind: CiliumNetworkPolicy\nmetadata: { name: allow-api-egress }\nspec:\n  endpointSelector: { matchLabels: { app: checkout } }\n  egress:\n    - toFQDNs: [{ matchName: \"api.stripe.com\" }]\n      toPorts: [{ ports: [{ port: \"443\", protocol: \"TCP\" }] }]"
     },
-    "prerequisites": ["ebpf", "kubernetes"],
-    "related": ["service-mesh", "ssrf-egress-control", "wireguard-mesh-vpn"],
+    "prerequisites": [
+      "ebpf",
+      "kubernetes"
+    ],
+    "related": [
+      "service-mesh",
+      "ssrf-egress-control",
+      "wireguard-mesh-vpn"
+    ],
     "confusedWith": [
       {
         "termId": "service-mesh",
@@ -906,12 +1431,516 @@
       }
     ],
     "repos": [
-      { "name": "cilium/cilium", "url": "https://github.com/cilium/cilium", "why": "CNCF graduated eBPF-based networking, observability, and security CNI" },
-      { "name": "cilium/hubble", "url": "https://github.com/cilium/hubble", "why": "Distributed network and security observability layer built on Cilium eBPF" }
+      {
+        "name": "cilium/cilium",
+        "url": "https://github.com/cilium/cilium",
+        "why": "CNCF graduated eBPF-based networking, observability, and security CNI"
+      },
+      {
+        "name": "cilium/hubble",
+        "url": "https://github.com/cilium/hubble",
+        "why": "Distributed network and security observability layer built on Cilium eBPF"
+      }
     ],
     "articles": [
-      { "title": "Cilium Architecture & Security Concepts", "url": "https://docs.cilium.io/en/stable/overview/intro/", "source": "Cilium Docs" },
-      { "title": "Kubernetes Network Policies Official Guide", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/", "source": "Kubernetes Docs" }
+      {
+        "title": "Cilium Architecture & Security Concepts",
+        "url": "https://docs.cilium.io/en/stable/overview/intro/",
+        "source": "Cilium Docs"
+      },
+      {
+        "title": "Kubernetes Network Policies Official Guide",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+        "source": "Kubernetes Docs"
+      }
+    ]
+  },
+  {
+    "id": "kubernetes-gateway-api",
+    "name": "Kubernetes Gateway API & Next-Gen Ingress",
+    "aliases": [
+      "Gateway API",
+      "HTTPRoute",
+      "Ingress Replacement",
+      "ReferenceGrant"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "trendKeyword": "Kubernetes Gateway API",
+    "trendTier": "niche",
+    "bridgeUrgency": 82,
+    "tags": [
+      "kubernetes",
+      "ingress",
+      "rbac",
+      "routing"
+    ],
+    "glossary": "The role-oriented, strictly typed Kubernetes successor to legacy Ingress—separating cluster-wide TLS/gateway ownership (Platform team) from per-namespace HTTP/gRPC routing (App teams) and eliminating dangerous annotation-injection CVEs.",
+    "firstPrinciples": {
+      "whyItExists": "Legacy Kubernetes Ingress crammed raw Nginx/Lua config snippets into untrusted developer annotations (`configuration-snippet`), causing recurring cluster-takeover CVEs (`IngressNightmare`!).",
+      "howItWorks": "Platform admins define `GatewayClass` & `Gateway` (listeners, TLS certs, allowed namespaces); app teams attach `HTTPRoute`s safely within their own namespace, while cross-namespace routing requires an explicit opt-in `ReferenceGrant`.",
+      "mentalModel": "Platform Owns Gateway (TLS + Allowed Namespaces) <--[Explicit ReferenceGrant]--> App Team Owns HTTPRoute",
+      "trustBoundary": "Legacy Ingress annotation snippets let any namespace developer inject raw Nginx directives to read ALL cluster TLS keys; Gateway API eliminates arbitrary snippet injection via typed CRDs and `ReferenceGrant`."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Legacy `ingress-nginx` annotation snippet injection CVEs, permissive `allowedRoutes: All` letting low-trust namespaces hijack shared production hostnames, and wildcard `ReferenceGrant` objects.",
+      "abuseModes": [
+        "IngressNightmare-class RCE/secret theft by injecting malicious directives via legacy Ingress annotations",
+        "Hostname hijacking: a compromised dev namespace registering an `HTTPRoute` matching `login.company.com` when `Gateway.listeners.allowedRoutes` isn't namespace-restricted",
+        "Cross-namespace backend theft via overly broad `ReferenceGrant` wildcards"
+      ],
+      "telemetry": [
+        "Kubernetes audit logs for `Gateway`, `HTTPRoute`, and `ReferenceGrant` creations/modifications",
+        "Policy-as-Code alerts banning legacy Ingress snippet annotations during migration"
+      ],
+      "frameworks": [
+        "Kubernetes SIG-Network Gateway API Security Model",
+        "CIS Kubernetes Benchmark"
+      ],
+      "questionsForEngineers": [
+        "Are we migrating off annotation-heavy `ingress-nginx` to typed Kubernetes Gateway API (Envoy Gateway / Cilium)?",
+        "Do our `Gateway` listeners restrict `allowedRoutes.namespaces` strictly by label selector rather than `All`?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Adopt Kubernetes Gateway API (Envoy Gateway / Cilium Gateway) to replace raw Ingress annotations and eliminate config-snippet injection",
+        "Restrict `Gateway.spec.listeners[].allowedRoutes.namespaces.from` to `Selector` (never `All`) on shared clusters",
+        "Keep `ReferenceGrant` narrowly scoped to specific service names and namespaces"
+      ],
+      "antiPattern": "Enabling `allow-snippet-annotations: true` on shared `ingress-nginx` controllers across multi-tenant namespaces",
+      "securePattern": "Gateway API with typed `HTTPRoute` + label-selected `allowedRoutes` + explicit scoped `ReferenceGrant`",
+      "snippet": "listeners:\n  - name: https\n    protocol: HTTPS\n    port: 443\n    allowedRoutes:\n      namespaces: { from: Selector, selector: { matchLabels: { ingress-tier: prod } } }"
+    },
+    "prerequisites": [
+      "kubernetes",
+      "reverse-proxy-load-balancer"
+    ],
+    "related": [
+      "api-gateway",
+      "cni-cilium",
+      "service-mesh"
+    ],
+    "confusedWith": [
+      {
+        "termId": "reverse-proxy-load-balancer",
+        "distinction": "Envoy/Nginx are the underlying data-plane proxy binaries; Kubernetes Gateway API is the standardized, role-separated Kubernetes control-plane API configuring them safely."
+      }
+    ],
+    "repos": [
+      {
+        "name": "kubernetes-sigs/gateway-api",
+        "url": "https://github.com/kubernetes-sigs/gateway-api",
+        "why": "Official Kubernetes SIG-Network Gateway API specification and CRDs"
+      },
+      {
+        "name": "envoyproxy/gateway",
+        "url": "https://github.com/envoyproxy/gateway",
+        "why": "CNCF Envoy-backed implementation of Kubernetes Gateway API"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Kubernetes Gateway API Security Model",
+        "url": "https://gateway-api.sigs.k8s.io/concepts/security-model/",
+        "source": "Kubernetes SIG-Network"
+      },
+      {
+        "title": "Wiz: IngressNightmare Vulnerability Research",
+        "url": "https://www.wiz.io/blog/ingress-nginx-kubernetes-vulnerabilities",
+        "source": "Wiz Research"
+      }
+    ]
+  },
+  {
+    "id": "webrtc-realtime-security",
+    "name": "WebRTC, ICE/STUN/TURN & Real-Time Media Security",
+    "aliases": [
+      "WebRTC",
+      "DTLS-SRTP",
+      "TURN Server",
+      "ICE",
+      "Real-Time Voice AI"
+    ],
+    "layer": "network-transport",
+    "difficulty": "advanced",
+    "trendKeyword": "WebRTC",
+    "trendTier": "mid",
+    "bridgeUrgency": 76,
+    "tags": [
+      "realtime",
+      "voice-ai",
+      "dtls",
+      "ssrf"
+    ],
+    "glossary": "Low-latency peer-to-peer and server-relayed audio/video/data transport powering video conferencing and real-time voice AI agents—encrypting all media via mandatory DTLS-SRTP while traversing NATs with ICE, STUN, and TURN servers.",
+    "firstPrinciples": {
+      "whyItExists": "TCP retransmission jitter ruins live human/AI voice conversations; WebRTC streams UDP media directly over the shortest verified path with mandatory end-to-end transport encryption.",
+      "howItWorks": "Peers exchange SDP session offers over an authenticated signaling channel -> ICE discovers candidate IPs via STUN/TURN -> DTLS performs mutual fingerprint handshake -> SRTP encrypts audio/video frames.",
+      "mentalModel": "Authenticated Signaling (SDP + Cert Fingerprint) -> ICE/TURN Relay -> Mandatory DTLS-SRTP Encrypted Media",
+      "trustBoundary": "Open or misconfigured TURN relay servers act as instant SSRF proxies straight into internal VPCs (`169.254.169.254` & localhost!), and unauthenticated signaling leaks room audio/video."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Misconfigured TURN servers (coturn) allowing relay to internal RFC1918/loopback/metadata IPs (TURN SSRF!), IP address leakage via WebRTC ICE candidates in browsers, and hijacked signaling rooms.",
+      "abuseModes": [
+        "TURN Server SSRF: abusing a public coturn server lacking `denied-peer-ip` rules to scan internal VPC databases and cloud metadata",
+        "De-anonymizing VPN users via browser WebRTC local/STUN ICE candidate leakage",
+        "Eavesdropping on live AI voice/video rooms when signaling tokens aren't bound to short-lived scoped room grants"
+      ],
+      "telemetry": [
+        "TURN server relay allocation logs (flagging any peer allocation targeting private/link-local CIDRs)",
+        "Signaling server room-join authorization logs and DTLS fingerprint mismatch errors"
+      ],
+      "frameworks": [
+        "RFC 8827 (WebRTC Security Architecture)",
+        "IETF ICE/TURN Security Considerations"
+      ],
+      "questionsForEngineers": [
+        "Does our TURN server explicitly deny relaying to loopback (`127.0.0.0/8`), RFC1918, and link-local (`169.254.0.0/16`) ranges?",
+        "Are TURN credentials time-limited HMAC ephemeral tokens (RFC 8489) rather than static shared passwords?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Configure `denied-peer-ip` on every TURN server (coturn/LiveKit) to block `127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`, and IPv6 ULA/loopback",
+        "Issue short-lived HMAC time-limited TURN credentials and per-room scoped JWTs over TLS signaling",
+        "Enable End-to-End Media Encryption (Insertable Streams / E2EE) when SFU relays must not decrypt sensitive audio/video"
+      ],
+      "antiPattern": "Deploying default `coturn` with static credentials and zero `denied-peer-ip` egress blocks inside a cloud VPC",
+      "securePattern": "Ephemeral HMAC TURN credentials + strict `denied-peer-ip` RFC1918/IMDS blocklist + scoped room JWTs + DTLS-SRTP",
+      "snippet": "# coturn turnserver.conf — block TURN-based SSRF into private cloud networks\ndenied-peer-ip=10.0.0.0-10.255.255.255\ndenied-peer-ip=169.254.0.0-169.254.255.255\ndenied-peer-ip=127.0.0.0-127.255.255.255"
+    },
+    "prerequisites": [
+      "tls-13",
+      "ssrf-egress-control"
+    ],
+    "related": [
+      "websockets-sse",
+      "multimodal-voice-agent-security"
+    ],
+    "confusedWith": [
+      {
+        "termId": "websockets-sse",
+        "distinction": "WebSockets run reliable ordered TCP messages suited for chat/events; WebRTC runs low-latency UDP DTLS-SRTP media & data channels with ICE/TURN NAT traversal."
+      }
+    ],
+    "repos": [
+      {
+        "name": "livekit/livekit",
+        "url": "https://github.com/livekit/livekit",
+        "why": "Open-source WebRTC SFU server powering modern video apps and real-time voice AI agents"
+      },
+      {
+        "name": "pion/webrtc",
+        "url": "https://github.com/pion/webrtc",
+        "why": "Pure-Go memory-safe implementation of the WebRTC stack"
+      }
+    ],
+    "articles": [
+      {
+        "title": "RFC 8827: WebRTC Security Architecture",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8827",
+        "source": "IETF RFC"
+      },
+      {
+        "title": "RTCQuick: TURN Server SSRF Hardening Guide",
+        "url": "https://webrtc-security.github.io/",
+        "source": "RTCSec"
+      }
+    ]
+  },
+  {
+    "id": "enterprise-browser-isolation",
+    "name": "Enterprise Browsers & Remote Browser Isolation (RBI)",
+    "aliases": [
+      "Enterprise Browser",
+      "RBI",
+      "Browser Security",
+      "Chrome Enterprise"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "trendKeyword": "Browser isolation",
+    "trendTier": "mid",
+    "bridgeUrgency": 85,
+    "tags": [
+      "browser",
+      "zero-trust",
+      "dlp",
+      "shadow-ai",
+      "phishing"
+    ],
+    "glossary": "Enforcing Zero Trust controls, clipboard/upload DLP, extension allowlists, and phishing/infostealer protection directly inside the managed browser (or remote pixel-streamed RBI container) where 90% of modern SaaS & AI work actually happens.",
+    "firstPrinciples": {
+      "whyItExists": "TLS 1.3, QUIC, and SPA SaaS apps make network-only proxy inspection blind to clipboard pastes, Shadow AI prompts, and rogue Chrome extensions—moving enforcement to the browser DOM sees everything BEFORE encryption.",
+      "howItWorks": "Managed Enterprise Browsers (Chrome Enterprise Premium, Edge for Business, Island) enforce profile-level extension allowlists, block copy/paste of sensitive SaaS data into unmanaged tabs/AI apps, and inspect downloads locally without breaking TLS.",
+      "mentalModel": "User -> Managed Enterprise Browser [Extension Allowlist + Tab DLP + Phishing Guard + Device Cert] -> Corporate SaaS",
+      "trustBoundary": "Unmanaged personal browsers signing into corporate SaaS! If Conditional Access does not block unmanaged browsers/profiles, users simply open personal Firefox/Chrome and bypass every enterprise browser policy."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Malicious Chrome/Edge extensions harvesting cookies across all tabs, infostealer malware dumping browser SQLite profiles, unmanaged personal browsers accessing corporate SaaS, and browser-in-the-browser phishing.",
+      "abuseModes": [
+        "Malicious browser extension bought/hijacked via Chrome Web Store update silently stealing corporate session cookies & SaaS tokens",
+        "Contractors on BYOD laptops downloading entire Salesforce/GitHub datasets when RBI/browser-download restrictions aren't enforced",
+        "Pasting source code into consumer AI tabs bypassing network SWG policies"
+      ],
+      "telemetry": [
+        "Browser telemetry: installed extension inventory & permission diffs, blocked sensitive paste/upload events, and phishing interstitial overrides",
+        "IdP Conditional Access logs verifying managed browser/device posture"
+      ],
+      "frameworks": [
+        "Chrome Enterprise Browser Security",
+        "CISA Zero Trust Application & Workload Pillar"
+      ],
+      "questionsForEngineers": [
+        "Are browser extensions managed by allowlist (blocking unvetted high-permission extensions) on corporate laptops?",
+        "Do contractors and high-risk web tasks use isolated browser profiles or Remote Browser Isolation without raw file downloads?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Enforce managed browser extension allowlists (block-by-default) and disable password-manager plaintext export on corporate profiles",
+        "Bind corporate SaaS access via Conditional Access to managed browser profiles with hardware device certificates",
+        "Use browser-native DLP coaching to stop accidental secret/PII paste into personal AI/pastebin tabs without breaking dev TLS tooling"
+      ],
+      "antiPattern": "Allowing every employee to install arbitrary unvetted Chrome extensions with `<all_urls>` permission on corporate sessions",
+      "securePattern": "Extension allowlist + managed browser profile bound to IdP Conditional Access + tab-level paste/download DLP + rapid auto-updates",
+      "snippet": "// Chrome Enterprise Policy: deny all extensions by default, allowlist vetted IDs\n{ \"ExtensionInstallBlocklist\": [\"*\"], \"ExtensionInstallAllowlist\": [\"nngceckbapebfimnlniiiahkandclblb\"] }"
+    },
+    "prerequisites": [
+      "browser-security-model",
+      "ztna"
+    ],
+    "related": [
+      "sase",
+      "shadow-ai",
+      "dlp-tokenization"
+    ],
+    "confusedWith": [
+      {
+        "termId": "sase",
+        "distinction": "SASE enforces network/edge proxy controls over traffic in transit; Enterprise Browsers & RBI enforce controls inside the browser runtime (DOM, extensions, clipboard, downloads) before TLS encryption."
+      }
+    ],
+    "repos": [
+      {
+        "name": "chromium/chromium",
+        "url": "https://github.com/chromium/chromium",
+        "why": "Open-source browser engine underlying Chrome Enterprise, Edge, and modern site-isolation architecture"
+      },
+      {
+        "name": "kasmtech/workspaces-images",
+        "url": "https://github.com/kasmtech/workspaces-images",
+        "why": "Containerized disposable Remote Browser Isolation (RBI) workspace images"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Chromium Site Isolation Architecture",
+        "url": "https://www.chromium.org/Home/chromium-security/site-isolation/",
+        "source": "Chromium Security"
+      },
+      {
+        "title": "Google Chrome Enterprise Browser Security Guide",
+        "url": "https://chromeenterprise.google/products/chrome-enterprise-core/",
+        "source": "Google Chrome Enterprise"
+      }
+    ]
+  },
+  {
+    "id": "http-request-smuggling",
+    "name": "HTTP/1.1, HTTP/2 & HTTP/3 Request Desync (Smuggling)",
+    "aliases": [
+      "Request Smuggling",
+      "HTTP Desync",
+      "CL.TE",
+      "H2.CL",
+      "Connection Reuse"
+    ],
+    "layer": "network-transport",
+    "difficulty": "advanced",
+    "trendKeyword": "HTTP request smuggling",
+    "trendTier": "niche",
+    "bridgeUrgency": 84,
+    "tags": [
+      "http",
+      "proxy",
+      "desync",
+      "appsec"
+    ],
+    "glossary": "A subtle protocol-boundary flaw where a front-end CDN/load balancer and a back-end app server disagree on where one HTTP request ends and the next begins—letting an attacker prepend a hidden malicious request onto another user's pooled TCP connection.",
+    "firstPrinciples": {
+      "whyItExists": "To avoid TCP handshake overhead, proxies multiplex many users' HTTP requests over ONE persistent keep-alive backend socket; if front-end and back-end parse framing headers (`Content-Length` vs `Transfer-Encoding`, or HTTP/2 -> HTTP/1.1 downgrade) differently, User A's bytes spill into User B's request!",
+      "howItWorks": "Attacker sends an ambiguous request (e.g., HTTP/2 request downgraded to HTTP/1.1 with an injected CRLF or mismatched `Content-Length`). The front-end sees 1 request; the back-end sees 1.5 requests—prepending the leftover `.5` onto the next victim's session!",
+      "mentalModel": "Attacker Ambiguous Frame -> CDN/Proxy (Parses Length A) ===Shared Backend Socket===> App Server (Parses Length B -> Poisons Next User!)",
+      "trustBoundary": "Protocol downgrading (accepting HTTP/2 or HTTP/3 at the edge and translating down to HTTP/1.1 toward the origin) is the #1 root cause of modern Request Smuggling!"
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Multi-tier proxy chains (CDN -> ALB -> Nginx -> App), HTTP/2-to-HTTP/1.1 downgrades, non-RFC-compliant custom HTTP servers, and WebSocket/pause-based desync paths.",
+      "abuseModes": [
+        "Stealing another user's `Authorization` header or session cookie by smuggling a partial POST that captures the next victim's request into an attacker-readable comment/profile field",
+        "Bypassing CDN WAF or reverse-proxy `/admin` ACL checks completely",
+        "Poisoning shared CDN caches for every visitor on the site"
+      ],
+      "telemetry": [
+        "Anomalous bursts of HTTP `400 Bad Request` / `408 Timeout` / `502` on upstream proxy pools",
+        "Strict RFC 9112 framing violation counters in Envoy/HAProxy/Nginx logs"
+      ],
+      "frameworks": [
+        "PortSwigger HTTP/2 Desync Research",
+        "RFC 9112 (HTTP/1.1 Message Syntax)"
+      ],
+      "questionsForEngineers": [
+        "Do our edge proxies speak HTTP/2 end-to-end to backend origins rather than downgrading HTTP/2 to HTTP/1.1?",
+        "Are front-end proxies configured to reject ambiguous requests carrying BOTH `Content-Length` and `Transfer-Encoding`?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Use HTTP/2 end-to-end between CDN/Load Balancer and backend servers so HTTP/2-to-HTTP/1.1 downgrade desync cannot exist",
+        "Keep Node.js, Go, Envoy, Nginx, and HAProxy patched to strict RFC 9112 parsing (rejecting dual CL+TE headers and whitespace/CRLF quirks)",
+        "Disable connection reuse on legacy untrusted backend hops if HTTP/1.1 framing cannot be strictly normalized"
+      ],
+      "antiPattern": "Terminating HTTP/2 at a cloud proxy and forwarding downgraded HTTP/1.1 to a lenient custom backend over a shared keep-alive socket",
+      "securePattern": "End-to-end HTTP/2 + up-to-date Envoy/Nginx strict header validation + automated Burp/Nuclei desync regression checks",
+      "snippet": "# Node.js strict HTTP parser defaults: never set insecureHTTPParser: true!\nconst server = http.createServer({ insecureHTTPParser: false, maxHeaderSize: 8192 }, handler);"
+    },
+    "prerequisites": [
+      "reverse-proxy-load-balancer",
+      "quic-http3"
+    ],
+    "related": [
+      "cdn-ddos",
+      "waf",
+      "api-gateway"
+    ],
+    "confusedWith": [
+      {
+        "termId": "ssrf-egress-control",
+        "distinction": "SSRF tricks a server into making an outbound request to an internal host; Request Smuggling corrupts inbound framing across a proxy-to-backend keep-alive socket."
+      }
+    ],
+    "repos": [
+      {
+        "name": "PortSwigger/http-request-smuggler",
+        "url": "https://github.com/PortSwigger/http-request-smuggler",
+        "why": "Canonical research extension for detecting HTTP/1.1 and HTTP/2 desync vulnerabilities"
+      },
+      {
+        "name": "haproxy/haproxy",
+        "url": "https://github.com/haproxy/haproxy",
+        "why": "Battle-tested L7 proxy with strict RFC 9112/HTX request normalization"
+      }
+    ],
+    "articles": [
+      {
+        "title": "PortSwigger: HTTP/2 The Sequel is Always Worse",
+        "url": "https://portswigger.net/web-security/request-smuggling/advanced",
+        "source": "PortSwigger Research"
+      },
+      {
+        "title": "RFC 9112: HTTP/1.1 Message Framing Security",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9112",
+        "source": "IETF RFC"
+      }
+    ]
+  },
+  {
+    "id": "external-attack-surface-easm",
+    "name": "External Attack Surface Management (EASM & Shadow Assets)",
+    "aliases": [
+      "EASM",
+      "ASM",
+      "Shadow IT",
+      "Asset Discovery",
+      "Nuclei"
+    ],
+    "layer": "network-transport",
+    "difficulty": "foundational",
+    "trendKeyword": "Attack surface management",
+    "trendTier": "mid",
+    "bridgeUrgency": 87,
+    "tags": [
+      "recon",
+      "inventory",
+      "shadow-it",
+      "exposure"
+    ],
+    "glossary": "Continuously discovering an organization's internet-facing domains, cloud IPs, forgotten staging servers, dangling DNS records, and exposed admin panels from an attacker's outside-in perspective—before ransomware crews find them first.",
+    "firstPrinciples": {
+      "whyItExists": "Attackers never breach your pristine, well-documented flagship production app if they can instead walk into a forgotten marketing WordPress server, exposed Ray/Ollama port, or staging VPN left online by an ex-contractor.",
+      "howItWorks": "Continuously enumerates ASN ranges, Certificate Transparency logs, passive DNS, and cloud APIs -> fingerprints open ports/TLS/HTTP banners -> scans for KEV CVEs & misconfigs -> diffs daily to alert on newly exposed shadow assets.",
+      "mentalModel": "CT Logs + Passive DNS + Cloud IPs -> Daily Outside-In Discovery -> Diff New Exposure -> Route to Owner & Close!",
+      "trustBoundary": "Unknown ownership! Discovering 300 exposed subdomains accomplishes nothing unless every discovered asset maps back to an accountable engineering team and IaC repository."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Forgotten dev/staging subdomains, acquired-subsidiary infrastructure, unauthenticated admin/DB/AI ports (`22`, `3389`, `6379`, `8265`, `11434`), and dangling CNAME takeovers.",
+      "abuseModes": [
+        "Initial access brokers mass-scanning Shodan/Censys for newly exposed VPN appliances, Jenkins, or Ray/Ollama endpoints within hours of launch",
+        "Subdomain takeover on abandoned marketing microsites hosting credential-stealing phishing pages under your real brand domain",
+        "Bypassing corporate WAF/CDN by discovering unfirewalled raw origin IPs via certificate/favicon hashes"
+      ],
+      "telemetry": [
+        "Daily delta alerts for ANY new public IP, open sensitive port, TLS certificate, or CISA KEV signature on your perimeter",
+        "Mean Time to Close (MTTC) for accidental public exposures"
+      ],
+      "frameworks": [
+        "CISA Cyber Hygiene Vulnerability Scanning",
+        "NIST CSF ID.AM (Asset Management)"
+      ],
+      "questionsForEngineers": [
+        "When a developer spins up a quick public demo or staging box, does our EASM alert within 24 hours and tag the owner?",
+        "Are all public DNS entries and external load balancers provisioned strictly through reviewed IaC with automatic teardown TTLs?"
+      ]
+    },
+    "forEngineers": {
+      "hardeningRules": [
+        "Default every new staging/dev workload to private VPC / ZTNA access—never attach public IPs unless explicitly justified in IaC",
+        "Automate daily outside-in checks (`subfinder` + `httpx` + `nuclei`) reconciled against your Terraform/cloud asset inventory",
+        "Require mandatory `owner` and `ttl` tags on temporary cloud sandboxes so forgotten demos self-destruct"
+      ],
+      "antiPattern": "Assuming security only needs to scan the 3 main production URLs listed in a yearly pentest spreadsheet",
+      "securePattern": "Automated continuous EASM (CT logs + DNS + cloud APIs) + delta alerting on new ports/KEVs + IaC owner attribution",
+      "snippet": "# Lightweight continuous open-source perimeter discovery pipeline\nsubfinder -d example.com -silent | httpx -silent -status-code -title | nuclei -severity critical,high"
+    },
+    "prerequisites": [
+      "dns-dnssec",
+      "tls-13"
+    ],
+    "related": [
+      "cnapp-cspm",
+      "sbom-vex-vuln-mgmt",
+      "cdn-ddos"
+    ],
+    "confusedWith": [
+      {
+        "termId": "cnapp-cspm",
+        "distinction": "CNAPP inspects cloud accounts from the INSIDE via authenticated cloud APIs; EASM discovers shadow accounts, subsidiaries, and exposed ports from the OUTSIDE like an attacker."
+      }
+    ],
+    "repos": [
+      {
+        "name": "projectdiscovery/subfinder",
+        "url": "https://github.com/projectdiscovery/subfinder",
+        "why": "Fast passive subdomain discovery tool for continuous attack surface enumeration"
+      },
+      {
+        "name": "projectdiscovery/httpx",
+        "url": "https://github.com/projectdiscovery/httpx",
+        "why": "Multi-purpose HTTP probing and fingerprinting toolkit for EASM pipelines"
+      }
+    ],
+    "articles": [
+      {
+        "title": "CISA Attack Surface Management & Cyber Hygiene",
+        "url": "https://www.cisa.gov/cyber-hygiene-services",
+        "source": "CISA"
+      },
+      {
+        "title": "OWASP Amass & Attack Surface Mapping Guide",
+        "url": "https://owasp.org/www-project-amass/",
+        "source": "OWASP"
+      }
     ]
   }
 ]

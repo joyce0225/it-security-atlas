@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-18T05:01:19.800Z",
+  "finishedAt": "2026-12-18T05:02:41.477Z",
+  "status": "PASS",
+  "cyclesRequested": 1,
+  "cyclesCompleted": 1,
+  "cycles": [
+    {
+      "cycle": 1,
+      "ok": true,
+      "durationMs": 81674,
+      "steps": [
+        {
+          "name": "sync:intel",
+          "ok": true,
+          "durationMs": 47282
+        },
+        {
+          "name": "build:model",
+          "ok": true,
+          "durationMs": 168
+        },
+        {
+          "name": "build:site",
+          "ok": true,
+          "durationMs": 316
+        },
+        {
+          "name": "lint",
+          "ok": true,
+          "durationMs": 1487
+        },
+        {
+          "name": "typecheck",
+          "ok": true,
+          "durationMs": 477
+        },
+        {
+          "name": "verify:plugins",
+          "ok": true,
+          "durationMs": 197
+        },
+        {
+          "name": "test:gate",
+          "ok": true,
+          "durationMs": 140
+        },
+        {
+          "name": "audit:coverage",
+          "ok": true,
+          "durationMs": 31284
+        },
+        {
+          "name": "build:site:final",
+          "ok": true,
+          "durationMs": 323
+        }
+      ],
+      "pushed": false
+    }
+  ]
+}

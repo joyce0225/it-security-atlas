@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Live URL & GitHub Repository Verifier (`npm run sync:links`).
- * Audits every GitHub repo and article URL across all 105 terms so zero dead or hallucinated links ship.
+ * Audits EVERY GitHub repo AND EVERY authoritative article URL across all terms so zero 404 links ship.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -22,12 +22,15 @@ async function main() {
   const token = getGitHubToken();
   const ghHeaders = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'IT-Security-Atlas-LinkCheck/1.0',
+    'User-Agent': 'IT-Security-Atlas-LinkCheck/2.0',
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
   const repoEntries = [];
   const seenRepos = new Set();
+  const articleEntries = [];
+  const seenArticles = new Set();
+
   for (const t of model.terms) {
     for (const r of t.repos || []) {
       if (!seenRepos.has(r.url)) {
@@ -35,13 +38,19 @@ async function main() {
         repoEntries.push({ termId: t.id, name: r.name, url: r.url });
       }
     }
+    for (const a of t.articles || []) {
+      if (!seenArticles.has(a.url)) {
+        seenArticles.add(a.url);
+        articleEntries.push({ termId: t.id, title: a.title, url: a.url });
+      }
+    }
   }
 
   const brokenRepos = [];
-  const queue = [...repoEntries];
+  const repoQueue = [...repoEntries];
   async function repoWorker() {
-    while (queue.length > 0) {
-      const entry = queue.shift();
+    while (repoQueue.length > 0) {
+      const entry = repoQueue.shift();
       const m = entry.url.match(/^https:\/\/github\.com\/([^/]+)\/([^/#?]+)/);
       if (!m) {
         brokenRepos.push({ ...entry, error: 'Non-GitHub URL' });
@@ -52,19 +61,52 @@ async function main() {
           headers: ghHeaders,
           signal: AbortSignal.timeout(10000),
         });
-        if (res.status === 404) {
-          brokenRepos.push({ ...entry, status: 404 });
-        }
+        if (res.status === 404) brokenRepos.push({ ...entry, status: 404 });
       } catch (err) {
         brokenRepos.push({ ...entry, error: err.message });
       }
     }
   }
 
-  await Promise.all(Array.from({ length: 8 }, () => repoWorker()));
-  console.log(`[verify-links] Checked ${repoEntries.length} unique GitHub repos -> ${brokenRepos.length} broken`);
-  if (brokenRepos.length > 0) {
+  const brokenArticles = [];
+  const artQueue = [...articleEntries];
+  async function articleWorker() {
+    while (artQueue.length > 0) {
+      const entry = artQueue.shift();
+      try {
+        let res = await fetch(entry.url, {
+          method: 'HEAD',
+          redirect: 'follow',
+          headers: { 'User-Agent': 'Mozilla/5.0' },
+          signal: AbortSignal.timeout(10000),
+        });
+        if (res.status === 405 || res.status === 403) {
+          res = await fetch(entry.url, {
+            method: 'GET',
+            redirect: 'follow',
+            headers: { 'User-Agent': 'Mozilla/5.0' },
+            signal: AbortSignal.timeout(10000),
+          });
+        }
+        if (res.status === 404 || res.status === 410) {
+          brokenArticles.push({ ...entry, status: res.status });
+        }
+      } catch (err) {
+        brokenArticles.push({ ...entry, error: err.message });
+      }
+    }
+  }
+
+  await Promise.all([
+    ...Array.from({ length: 8 }, () => repoWorker()),
+    ...Array.from({ length: 12 }, () => articleWorker()),
+  ]);
+
+  console.log(`[verify-links] GitHub repos: ${repoEntries.length} checked, ${brokenRepos.length} broken`);
+  console.log(`[verify-links] Article URLs: ${articleEntries.length} checked, ${brokenArticles.length} broken`);
+  if (brokenRepos.length > 0 || brokenArticles.length > 0) {
     for (const b of brokenRepos) console.error('  BROKEN REPO:', b);
+    for (const b of brokenArticles) console.error('  BROKEN ARTICLE:', b);
     process.exit(1);
   }
 }

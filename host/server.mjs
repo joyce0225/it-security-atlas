@@ -196,12 +196,18 @@ export async function startHubServer({
           const filePath = stat.isDirectory() ? path.join(resolved, 'index.html') : resolved;
           const content = await fs.readFile(filePath);
           const ext = path.extname(filePath).toLowerCase();
+          if (ext === '.html') {
+            const injected = content.toString('utf8').replace('</head>', '<script>window.__ATLAS_HUB__=true;</script></head>');
+            res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] });
+            return res.end(req.method === 'HEAD' ? undefined : injected);
+          }
           res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
           return res.end(req.method === 'HEAD' ? undefined : content);
         } catch {
           // SPA fallback to index.html
           try {
-            const indexHtml = await fs.readFile(path.join(siteDir, 'index.html'));
+            const indexHtml = (await fs.readFile(path.join(siteDir, 'index.html'), 'utf8'))
+              .replace('</head>', '<script>window.__ATLAS_HUB__=true;</script></head>');
             res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
             return res.end(indexHtml);
           } catch {

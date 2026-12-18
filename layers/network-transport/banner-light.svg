@@ -9,7 +9,7 @@
   <rect x="1" y="1" width="1198" height="218" rx="15" fill="url(#g-network-transport-light)" stroke="rgba(15,23,42,0.12)"/>
   <rect x="0" y="0" width="8" height="220" rx="4" fill="#c2410c"/>
   <rect x="44" y="34" width="122" height="28" rx="7" fill="#ffffff" stroke="#c2410c" stroke-opacity="0.5"/>
-  <text x="105" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#c2410c">LAYER 06 · 15 TERMS</text>
+  <text x="105" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#c2410c">LAYER 06 · 20 TERMS</text>
   <text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="34" font-weight="800" fill="#0f172a">Network &amp; Transport</text>
   <text x="44" y="142" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" fill="#475569">How do bytes traverse untrusted networks while preserving authenticity, confidentiality, and segmentation?</text>
   <text x="44" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#c2410c">Primary failure mode: Lateral movement, SSRF into internal metadata, TLS misconfiguration, and proxy/WAF bypasses</text>

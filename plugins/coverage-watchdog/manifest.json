@@ -1,0 +1,38 @@
+{
+  "atlasApi": 1,
+  "id": "coverage-watchdog",
+  "name": "System Health & Coverage Audit",
+  "version": "1.0.0",
+  "description": "Live Playwright dual-mode E2E audit, Node c8 & Browser V8 coverage telemetry, deterministic CI gate evidence, and live Google Trends/RSS source health.",
+  "kind": "surface",
+  "author": "joyce0225",
+  "icon": "health",
+  "order": 8,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "watchdog"
+  ],
+  "permissions": [
+    "data:read",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "system-health",
+      "title": "Health & Audit",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

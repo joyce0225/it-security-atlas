@@ -107,3 +107,49 @@ test('loaded model passes validateTerm, graph integrity, and dual-lens search', 
   });
   assert.ok(validRec.ok);
 });
+
+test('validateTerm and validateTrendRecord catch malformed records and missing required sections', () => {
+  const badTerm = validateTerm({
+    id: 'BAD ID!',
+    name: '',
+    layer: 'nonexistent-layer',
+    difficulty: 'invalid',
+    glossary: 'short',
+    trendKeyword: '',
+    firstPrinciples: {},
+    forSecurityAnalysts: { abuseModes: [], telemetry: [], questionsForEngineers: [] },
+    forEngineers: { hardeningRules: [] },
+    repos: [{ name: 'bad', url: 'http://not-github.example' }],
+    articles: [{ title: 'bad', url: 'ftp://bad' }],
+  });
+  assert.equal(badTerm.ok, false);
+  assert.ok(badTerm.errors.length >= 6);
+
+  const badTrend = validateTrendRecord({
+    keyword: '',
+    relativeVolume: -5,
+    velocityPct: Number.NaN,
+    timeline: [{ date: '2026-01-01', value: 150 }],
+  });
+  assert.equal(badTrend.ok, false);
+  assert.ok(badTrend.errors.length >= 3);
+});
+
+test('searchTerms filters by layer, difficulty, lens, and sorts cleanly without query', async () => {
+  const model = await loadModel();
+  const byLayer = searchTerms(model.terms, { layer: 'ai-agents', difficulty: 'advanced' });
+  assert.ok(byLayer.length >= 1);
+  assert.ok(byLayer.every(t => t.layer === 'ai-agents' && t.difficulty === 'advanced'));
+
+  const engHits = searchTerms(model.terms, { query: 'pin', lens: 'engineer' });
+  assert.ok(engHits.length >= 1);
+
+  const emptyHits = searchTerms(model.terms, { query: 'zzzz-unmatched-token-999' });
+  assert.equal(emptyHits.length, 0);
+
+  const graph = buildKnowledgeGraph(model.terms);
+  assert.ok(graph.getUnlockedTerms('linux-kernel').length >= 1);
+  assert.ok(graph.getConfusedPairs().length >= 30);
+  assert.ok(graph.getStats().nodes >= 140);
+});
+

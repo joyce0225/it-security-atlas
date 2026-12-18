@@ -44,7 +44,7 @@ export async function createGoogleTrendsSession(request = fetch) {
 /**
  * Fetch 52-week multi-keyword timeline (1 to 5 keywords) from Google Trends API.
  */
-export async function fetchMultilineBatch(session, keywords, { geo = '', time = 'today 12-m', retries = 3 } = {}) {
+export async function fetchMultilineBatch(session, keywords, { geo = '', time = 'today 12-m', retries = 3, retryBaseMs = 3500 } = {}) {
   const reqPayload = JSON.stringify({
     comparisonItem: keywords.map(keyword => ({ keyword, geo, time })),
     category: 0,
@@ -64,8 +64,8 @@ export async function fetchMultilineBatch(session, keywords, { geo = '', time = 
       });
 
       if (r1.status === 429) {
-        const waitMs = 3500 * attempt + Math.floor(Math.random() * 1500);
-        await sleep(waitMs);
+        const waitMs = retryBaseMs * attempt + (retryBaseMs > 0 ? Math.floor(Math.random() * 1500) : 0);
+        if (waitMs > 0) await sleep(waitMs);
         // Refresh cookie on rate limit
         const refreshed = await createGoogleTrendsSession(session.request);
         session.cookieHeader = refreshed.cookieHeader;
@@ -87,7 +87,7 @@ export async function fetchMultilineBatch(session, keywords, { geo = '', time = 
         signal: AbortSignal.timeout(15000),
       });
       if (r2.status === 429) {
-        await sleep(3500 * attempt);
+        if (retryBaseMs > 0) await sleep(retryBaseMs * attempt);
         continue;
       }
       if (!r2.ok) throw new Error(`Google Trends multiline HTTP ${r2.status}`);
@@ -113,7 +113,7 @@ export async function fetchMultilineBatch(session, keywords, { geo = '', time = 
       if (attempt === retries) {
         return { ok: false, error: err.message, seriesByKeyword: {} };
       }
-      await sleep(1800 * attempt);
+      if (retryBaseMs > 0) await sleep(Math.round(retryBaseMs * 0.5) * attempt);
     }
   }
   return { ok: false, error: 'Exhausted retries', seriesByKeyword: {} };
@@ -134,41 +134,74 @@ function normalizeToSelf100(points) {
 }
 
 /**
- * Sync live Google Trends for all terms using 3-tier anchor bridging.
- * Gracefully preserves any existing cached records if a batch hits rate limits.
+ * Sync live Google Trends for all terms (or only missing terms when `missingOnly: true`)
+ * using 3-tier anchor bridging. Gracefully preserves existing cached records on rate limits.
  */
 export async function syncAllGoogleTrends(terms, {
   existingTrends = {},
+  existingCalibration = null,
+  missingOnly = false,
   request = fetch,
   delayMs = 1100,
+  retryBaseMs = 3500,
   onProgress = null,
 } = {}) {
-  const session = await createGoogleTrendsSession(request);
   const results = { ...existingTrends };
+  const targetTerms = missingOnly
+    ? terms.filter(t => {
+        const cur = results[t.id];
+        return !(cur && Array.isArray(cur.timeline) && cur.timeline.length >= 20 && cur.source === 'google-trends-live');
+      })
+    : terms;
 
-  // Step 1: Calibrate tier bridges (Kubernetes -> Zero Trust -> eBPF)
   const ANCHOR_HIGH = 'Kubernetes';
   const ANCHOR_MID = 'Zero Trust';
   const ANCHOR_NICHE = 'eBPF';
 
-  let midToHighRatio = 0.22;
-  let nicheToMidRatio = 0.14;
+  let midToHighRatio = existingCalibration?.midToHighRatio || 0.22;
+  let nicheToMidRatio = existingCalibration?.nicheToMidRatio || 0.14;
 
-  const cal1 = await fetchMultilineBatch(session, [ANCHOR_HIGH, ANCHOR_MID]);
-  if (cal1.ok) {
-    const hMean = Math.max(1, meanComplete(cal1.seriesByKeyword[ANCHOR_HIGH]));
-    const mMean = meanComplete(cal1.seriesByKeyword[ANCHOR_MID]);
-    if (mMean > 0) midToHighRatio = mMean / hMean;
+  if (targetTerms.length === 0) {
+    const totalLive = terms.filter(t => results[t.id]?.source === 'google-trends-live' && results[t.id]?.timeline?.length >= 20).length;
+    return {
+      trends: results,
+      stats: {
+        total: terms.length,
+        fetchedLive: totalLive,
+        newlyFetched: 0,
+        failed: 0,
+        missingOnly,
+        calibration: {
+          anchorHigh: ANCHOR_HIGH,
+          anchorMid: ANCHOR_MID,
+          anchorNiche: ANCHOR_NICHE,
+          midToHighRatio,
+          nicheToMidRatio,
+        },
+      },
+    };
   }
-  await sleep(delayMs);
 
-  const cal2 = await fetchMultilineBatch(session, [ANCHOR_MID, ANCHOR_NICHE]);
-  if (cal2.ok) {
-    const mMean = Math.max(1, meanComplete(cal2.seriesByKeyword[ANCHOR_MID]));
-    const nMean = meanComplete(cal2.seriesByKeyword[ANCHOR_NICHE]);
-    if (nMean > 0) nicheToMidRatio = nMean / mMean;
+  const session = await createGoogleTrendsSession(request);
+
+  // Step 1: Calibrate tier bridges unless reusing fresh calibration during missing-only backfill
+  if (!missingOnly || !existingCalibration?.midToHighRatio) {
+    const cal1 = await fetchMultilineBatch(session, [ANCHOR_HIGH, ANCHOR_MID], { retryBaseMs });
+    if (cal1.ok) {
+      const hMean = Math.max(1, meanComplete(cal1.seriesByKeyword[ANCHOR_HIGH]));
+      const mMean = meanComplete(cal1.seriesByKeyword[ANCHOR_MID]);
+      if (mMean > 0) midToHighRatio = mMean / hMean;
+    }
+    if (delayMs > 0) await sleep(delayMs);
+
+    const cal2 = await fetchMultilineBatch(session, [ANCHOR_MID, ANCHOR_NICHE], { retryBaseMs });
+    if (cal2.ok) {
+      const mMean = Math.max(1, meanComplete(cal2.seriesByKeyword[ANCHOR_MID]));
+      const nMean = meanComplete(cal2.seriesByKeyword[ANCHOR_NICHE]);
+      if (nMean > 0) nicheToMidRatio = nMean / mMean;
+    }
+    if (delayMs > 0) await sleep(delayMs);
   }
-  await sleep(delayMs);
 
   const tierAnchor = {
     anchor: { kw: ANCHOR_HIGH, scaleVsHigh: 1.0 },
@@ -177,28 +210,33 @@ export async function syncAllGoogleTrends(terms, {
     niche: { kw: ANCHOR_NICHE, scaleVsHigh: midToHighRatio * nicheToMidRatio },
   };
 
-  // Group terms by trendTier so peers share a comparable scale without quantization collapse
+  // Group target terms by trendTier so peers share a comparable scale without quantization collapse
   const groups = { high: [], mid: [], niche: [] };
-  for (const term of terms) {
+  for (const term of targetTerms) {
     const tier = term.trendTier === 'anchor' ? 'high' : (groups[term.trendTier] ? term.trendTier : 'mid');
     groups[tier].push(term);
   }
 
   let fetchedCount = 0;
   let failedCount = 0;
+  let consecutiveBatchFailures = 0;
+  let circuitBroken = false;
 
   for (const [tierKey, tierTerms] of Object.entries(groups)) {
+    if (circuitBroken) break;
     const { kw: anchorKw, scaleVsHigh } = tierAnchor[tierKey];
     // Batch up to 4 terms + 1 tier anchor = 5 keywords per Google Trends request
     for (let i = 0; i < tierTerms.length; i += 4) {
+      if (circuitBroken) break;
       const batchTerms = tierTerms.slice(i, i + 4);
       const batchKeywords = [anchorKw];
       for (const t of batchTerms) {
         if (!batchKeywords.includes(t.trendKeyword)) batchKeywords.push(t.trendKeyword);
       }
 
-      const res = await fetchMultilineBatch(session, batchKeywords);
+      const res = await fetchMultilineBatch(session, batchKeywords, { retryBaseMs });
       if (res.ok) {
+        consecutiveBatchFailures = 0;
         const anchorSeries = res.seriesByKeyword[anchorKw];
         const anchorMean = Math.max(0.5, meanComplete(anchorSeries));
 
@@ -233,21 +271,30 @@ export async function syncAllGoogleTrends(terms, {
         }
       } else {
         failedCount += batchTerms.length;
+        consecutiveBatchFailures++;
+        if (consecutiveBatchFailures >= 2) {
+          circuitBroken = true;
+        }
       }
 
       if (typeof onProgress === 'function') {
-        onProgress({ tier: tierKey, fetchedCount, failedCount, total: terms.length });
+        onProgress({ tier: tierKey, fetchedCount, failedCount, total: targetTerms.length, circuitBroken });
       }
-      await sleep(delayMs);
+      if (!circuitBroken && delayMs > 0) await sleep(delayMs);
     }
   }
+
+  const totalLive = terms.filter(t => results[t.id]?.source === 'google-trends-live' && results[t.id]?.timeline?.length >= 20).length;
 
   return {
     trends: results,
     stats: {
       total: terms.length,
-      fetchedLive: fetchedCount,
+      fetchedLive: totalLive,
+      newlyFetched: fetchedCount,
       failed: failedCount,
+      missingOnly,
+      circuitBroken,
       calibration: {
         anchorHigh: ANCHOR_HIGH,
         anchorMid: ANCHOR_MID,

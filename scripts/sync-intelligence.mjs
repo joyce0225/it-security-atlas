@@ -86,6 +86,9 @@ async function fetchGitHubRepoMetadata(terms, existingRepoMeta = {}) {
 
 async function main() {
   const skipTrends = process.argv.includes('--skip-trends');
+  const missingOnly = process.argv.includes('--missing-only');
+  const delayArg = process.argv.find(a => a.startsWith('--delay-ms='));
+  const delayMs = delayArg ? Math.max(500, Number(delayArg.split('=')[1]) || 1800) : (missingOnly ? 2200 : 1600);
   const t0 = Date.now();
   const model = await loadModel(REPO_ROOT);
   const previous = await loadSnapshot(REPO_ROOT);
@@ -142,17 +145,20 @@ async function main() {
     };
   }
 
-  // Fetch live 3-tier anchored Google Trends for all 105 terms
+  // Fetch live 3-tier anchored Google Trends
   let trends = previous?.trends || {};
-  let trendStats = { fetchedLive: 0, total: model.terms.length, skipped: skipTrends };
+  const existingLiveCount = Object.values(trends).filter(t => t?.source === 'google-trends-live' && t?.timeline?.length >= 20).length;
+  let trendStats = { fetchedLive: existingLiveCount, total: model.terms.length, skipped: skipTrends, missingOnly };
   if (!skipTrends) {
-    console.log('[sync:intel] Fetching live 52-week Google Trends (3-tier anchor bridge: Kubernetes -> Zero Trust -> eBPF)...');
+    console.log(`[sync:intel] Fetching live 52-week Google Trends (${missingOnly ? 'missing-only backfill' : 'full 3-tier anchor bridge'}, delay=${delayMs}ms)...`);
     const tr = await syncAllGoogleTrends(model.terms, {
       existingTrends: trends,
-      delayMs: 1200,
+      existingCalibration: previous?.sources?.googleTrends?.calibration || null,
+      missingOnly,
+      delayMs,
       onProgress: ({ tier, fetchedCount, failedCount, total }) => {
-        if (fetchedCount % 12 === 0 || fetchedCount + failedCount === total) {
-          console.log(`  [google-trends:${tier}] live=${fetchedCount} failed=${failedCount} / ${total}`);
+        if (fetchedCount % 8 === 0 || fetchedCount + failedCount === total) {
+          console.log(`  [google-trends:${tier}] newlyFetched=${fetchedCount} failed=${failedCount} / ${total}`);
         }
       },
     });

@@ -103,18 +103,84 @@ test('plugin runtime + packager + local HTTP hub work end-to-end', async () => {
     const bmList = await (await fetch(`${hub.url}/api/bookmarks`)).json();
     assert.equal(bmList.bookmarks.length, 1);
     assert.equal(bmList.bookmarks[0].termId, 'ebpf');
+
+    // Exercise additional Hub endpoints: snapshot, reload, plugins list, plugin toggle, runs, delete bookmark, bad POST, 404
+    const snap = await (await fetch(`${hub.url}/api/snapshot`)).json();
+    assert.ok(snap.terms.length >= 140);
+
+    const reload = await (await fetch(`${hub.url}/api/reload`, { method: 'POST' })).json();
+    assert.equal(reload.ok, true);
+
+    const plugs = await (await fetch(`${hub.url}/api/plugins`)).json();
+    assert.ok(plugs.plugins.length >= 8);
+
+    const togOff = await (await fetch(`${hub.url}/api/plugins/export-studio/toggle`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled: false }),
+    })).json();
+    assert.equal(togOff.ok, true);
+    assert.equal(togOff.plugin.enabled, false);
+
+    const togOn = await (await fetch(`${hub.url}/api/plugins/export-studio/toggle`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled: true }),
+    })).json();
+    assert.equal(togOn.plugin.enabled, true);
+
+    const runs = await (await fetch(`${hub.url}/api/runs`)).json();
+    assert.ok(Array.isArray(runs.runs) && runs.runs.length >= 1);
+
+    const badBm = await fetch(`${hub.url}/api/bookmarks`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(badBm.status, 400);
+
+    const delBm = await (await fetch(`${hub.url}/api/bookmarks/ebpf`, { method: 'DELETE' })).json();
+    assert.equal(delBm.ok, true);
+    const bmAfterDel = await (await fetch(`${hub.url}/api/bookmarks`)).json();
+    assert.equal(bmAfterDel.bookmarks.length, 0);
+
+    // Test SSE endpoint connects and streams event
+    const sseAbort = new AbortController();
+    const sseRes = await fetch(`${hub.url}/api/events`, { signal: sseAbort.signal });
+    assert.equal(sseRes.status, 200);
+    const reader = sseRes.body.getReader();
+    const firstChunk = await reader.read();
+    assert.match(new TextDecoder().decode(firstChunk.value), /connected/);
+    sseAbort.abort();
+
+    // Test static HTML serves __ATLAS_HUB__ injection + unknown POST returns 404
+    const htmlRes = await fetch(`${hub.url}/`);
+    assert.equal(htmlRes.status, 200);
+    const htmlText = await htmlRes.text();
+    assert.match(htmlText, /window\.__ATLAS_HUB__=true/);
+
+    const post404 = await fetch(`${hub.url}/api/nonexistent`, { method: 'POST' });
+    assert.equal(post404.status, 404);
   } finally {
     if (hub) await hub.stop();
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
 });
 
-test('plugin runtime toggles disable/enable cleanly', async () => {
+test('plugin runtime toggles disable/enable cleanly and store lists plugin states', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-rt-test-'));
+  const store = createAtlasStore(':memory:');
   try {
+    store.setPluginState('export-studio', { enabled: true, settings: { fmt: 'json' }, lastStatus: 'active' });
+    assert.equal(store.listPluginStates().length, 1);
+    store.upsertBookmark('mcp', { mastery: 'learning', note: 'test' });
+    store.removeBookmark('mcp');
+    assert.equal(store.listBookmarks().length, 0);
+
     const rt = createPluginRuntime({
       pluginDirs: [path.join(REPO_ROOT, 'plugins')],
       dataRoot: tmpDir,
+      store,
       getDataset: async () => ({ terms: [], layers: [], rankings: [], trends: {}, buzz: {}, news: [] }),
     });
     await rt.init();
@@ -126,6 +192,8 @@ test('plugin runtime toggles disable/enable cleanly', async () => {
     assert.equal(reenabled.enabled, true);
     await rt.disposeAll();
   } finally {
+    store.close();
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
 });
+

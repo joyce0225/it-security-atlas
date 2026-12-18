@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1342" viewBox="0 0 1600 1342" role="img" aria-label="IT &amp; Security Atlas Poster">
-  <rect width="1600" height="1342" fill="#07080b"/>
-  <text x="44" y="58" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700" fill="#22d3ee">FIRST-PRINCIPLES IT &amp; SECURITY KNOWLEDGE ATLAS · 105 MECHANISMS · 7 LAYERS</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1622" viewBox="0 0 1600 1622" role="img" aria-label="IT &amp; Security Atlas Poster">
+  <rect width="1600" height="1622" fill="#07080b"/>
+  <text x="44" y="58" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700" fill="#22d3ee">FIRST-PRINCIPLES IT &amp; SECURITY KNOWLEDGE ATLAS · 140 MECHANISMS · 7 LAYERS</text>
   <text x="44" y="102" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="36" font-weight="800" fill="#f4f8ff">Bridging Security Analysts &amp; Software Engineers</text>
-  <text x="44" y="128" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="15" fill="#9aa7b8">Every security breach is a broken assumption inside an IT mechanism. Numbers (#1–#105) show live Google Trends + Community Heat Rank.</text>
+  <text x="44" y="128" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="15" fill="#9aa7b8">Every security breach is a broken assumption inside an IT mechanism. Numbers (#1–#140) show live Google Trends + Community Heat Rank.</text>
   <g>
-      <rect x="40" y="148" width="1520" height="146" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
-      <rect x="40" y="148" width="8" height="146" rx="4" fill="#a78bfa"/>
-      <text x="66" y="178" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#a78bfa">LAYER 01</text>
-      <text x="66" y="204" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f4f8ff">AI &amp; Agents</text>
-      <text x="66" y="230" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">LLMs, RAG, MCP tool calling, autonomous agents, </text>
-      <text x="66" y="248" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">guardrails, model supply chains, and Shadow AI</text>
-      <text x="66" y="274" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#a78bfa">Fails: Indirect prompt injection, confused-deputy t...</text>
+      <rect x="40" y="148" width="1520" height="186" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
+      <rect x="40" y="148" width="8" height="186" rx="4" fill="#a78bfa"/>
+      <text x="66" y="182" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#a78bfa">LAYER 01 · 20 TERMS</text>
+      <text x="66" y="210" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f4f8ff">AI &amp; Agents</text>
+      <text x="66" y="240" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">LLMs, RAG, MCP tool calling, autonomous agents, </text>
+      <text x="66" y="258" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">guardrails, model supply chains, and Shadow AI</text>
+      <text x="66" y="294" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#a78bfa">Fails: Indirect prompt injection, confused-deputy t...</text>
       <g>
         <rect x="390" y="166" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
         <text x="400" y="185" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Agentic AI Workflows, To</text>
@@ -39,7 +39,7 @@
 <g>
         <rect x="390" y="204" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
         <text x="400" y="223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Large Language Models &amp; </text>
-        <text x="604" y="223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#27</text>
+        <text x="604" y="223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#30</text>
       </g>
 <g>
         <rect x="624" y="204" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
@@ -53,543 +53,718 @@
       </g>
 <g>
         <rect x="1092" y="204" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
-        <text x="1102" y="223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">AI Red Teaming, Jailbrea</text>
-        <text x="1306" y="223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#69</text>
+        <text x="1102" y="223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Small Language Models</text>
+        <text x="1306" y="223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#55</text>
       </g>
 <g>
         <rect x="1326" y="204" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
-        <text x="1336" y="223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Retrieval-Augmented Gene</text>
+        <text x="1336" y="223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">AI Red Teaming, Jailbrea</text>
         <text x="1540" y="223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#72</text>
       </g>
 <g>
         <rect x="390" y="242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
-        <text x="400" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">AI Coding Agents &amp; Autom</text>
-        <text x="604" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#73</text>
+        <text x="400" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Retrieval-Augmented Gene</text>
+        <text x="604" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#75</text>
       </g>
 <g>
         <rect x="624" y="242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
-        <text x="634" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Model Weights, Safetenso</text>
-        <text x="838" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#78</text>
+        <text x="634" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">AI Coding Agents &amp; Autom</text>
+        <text x="838" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#77</text>
       </g>
 <g>
         <rect x="858" y="242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
-        <text x="868" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Embeddings, Chunking &amp; S</text>
-        <text x="1072" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#96</text>
+        <text x="868" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Model Weights, Safetenso</text>
+        <text x="1072" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#81</text>
       </g>
 <g>
         <rect x="1092" y="242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
-        <text x="1102" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Fine-Tuning, LoRA &amp; RLHF</text>
-        <text x="1306" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#98</text>
+        <text x="1102" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Multimodal, Vision &amp; Voi</text>
+        <text x="1306" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#101</text>
       </g>
 <g>
         <rect x="1326" y="242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
-        <text x="1336" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Multi-Agent Protocols</text>
-        <text x="1540" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#99</text>
+        <text x="1336" y="261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Autonomous SOC &amp; AI Aler</text>
+        <text x="1540" y="261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#103</text>
+      </g>
+<g>
+        <rect x="390" y="280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
+        <text x="400" y="299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">AI Output Watermarking, </text>
+        <text x="604" y="299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#110</text>
+      </g>
+<g>
+        <rect x="624" y="280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
+        <text x="634" y="299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Structured Outputs &amp; Gra</text>
+        <text x="838" y="299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#116</text>
+      </g>
+<g>
+        <rect x="858" y="280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
+        <text x="868" y="299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Embeddings, Chunking &amp; S</text>
+        <text x="1072" y="299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#131</text>
+      </g>
+<g>
+        <rect x="1092" y="280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
+        <text x="1102" y="299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Multi-Agent Protocols</text>
+        <text x="1306" y="299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#132</text>
+      </g>
+<g>
+        <rect x="1326" y="280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#a78bfa" stroke-opacity="0.35"/>
+        <text x="1336" y="299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Fine-Tuning, LoRA &amp; RLHF</text>
+        <text x="1540" y="299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#a78bfa">#133</text>
       </g>
     </g>
 <g>
-      <rect x="40" y="308" width="1520" height="146" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
-      <rect x="40" y="308" width="8" height="146" rx="4" fill="#38bdf8"/>
-      <text x="66" y="338" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#38bdf8">LAYER 02</text>
-      <text x="66" y="364" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f4f8ff">Apps &amp; SecOps</text>
-      <text x="66" y="390" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">REST/GraphQL/gRPC APIs, browsers, OpenTelemetry,</text>
-      <text x="66" y="408" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8"> SIEM/XDR, AppSec scanners, ATT&amp;CK, and IR</text>
-      <text x="66" y="434" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#38bdf8">Fails: Broken authorization (BOLA), blind spots in ...</text>
+      <rect x="40" y="348" width="1520" height="186" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
+      <rect x="40" y="348" width="8" height="186" rx="4" fill="#38bdf8"/>
+      <text x="66" y="382" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#38bdf8">LAYER 02 · 20 TERMS</text>
+      <text x="66" y="410" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f4f8ff">Apps &amp; SecOps</text>
+      <text x="66" y="440" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">REST/GraphQL/gRPC APIs, browsers, OpenTelemetry,</text>
+      <text x="66" y="458" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8"> SIEM/XDR, AppSec scanners, ATT&amp;CK, and IR</text>
+      <text x="66" y="494" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#38bdf8">Fails: Broken authorization (BOLA), blind spots in ...</text>
       <g>
-        <rect x="390" y="326" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="400" y="345" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SIEM, SOAR &amp; Detection-a</text>
-        <text x="604" y="345" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#13</text>
+        <rect x="390" y="366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="400" y="385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SIEM, SOAR &amp; Detection-a</text>
+        <text x="604" y="385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#14</text>
       </g>
 <g>
-        <rect x="624" y="326" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="634" y="345" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">REST APIs, OpenAPI &amp; BOL</text>
-        <text x="838" y="345" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#17</text>
+        <rect x="624" y="366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="634" y="385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">REST APIs, OpenAPI &amp; BOL</text>
+        <text x="838" y="385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#18</text>
       </g>
 <g>
-        <rect x="858" y="326" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="868" y="345" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">AppSec Testing</text>
-        <text x="1072" y="345" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#22</text>
+        <rect x="858" y="366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="868" y="385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">AppSec Testing</text>
+        <text x="1072" y="385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#22</text>
       </g>
 <g>
-        <rect x="1092" y="326" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="1102" y="345" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Incident Response, Conta</text>
-        <text x="1306" y="345" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#28</text>
+        <rect x="1092" y="366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="1102" y="385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Incident Response, Conta</text>
+        <text x="1306" y="385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#27</text>
       </g>
 <g>
-        <rect x="1326" y="326" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="1336" y="345" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OpenTelemetry</text>
-        <text x="1540" y="345" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#34</text>
+        <rect x="1326" y="366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="1336" y="385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OpenTelemetry</text>
+        <text x="1540" y="385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#33</text>
       </g>
 <g>
-        <rect x="390" y="364" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="400" y="383" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">GraphQL Schemas, Introsp</text>
-        <text x="604" y="383" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#35</text>
+        <rect x="390" y="404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="400" y="423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">GraphQL Schemas, Introsp</text>
+        <text x="604" y="423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#34</text>
       </g>
 <g>
-        <rect x="624" y="364" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="634" y="383" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">gRPC, Protocol Buffers &amp;</text>
-        <text x="838" y="383" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#40</text>
+        <rect x="624" y="404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="634" y="423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">gRPC, Protocol Buffers &amp;</text>
+        <text x="838" y="423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#40</text>
       </g>
 <g>
-        <rect x="858" y="364" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="868" y="383" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">DevSecOps Paved Roads &amp; </text>
-        <text x="1072" y="383" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#49</text>
+        <rect x="858" y="404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="868" y="423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">DevSecOps Paved Roads &amp; </text>
+        <text x="1072" y="423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#49</text>
       </g>
 <g>
-        <rect x="1092" y="364" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="1102" y="383" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OWASP Top 10</text>
-        <text x="1306" y="383" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#63</text>
+        <rect x="1092" y="404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="1102" y="423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OWASP Top 10</text>
+        <text x="1306" y="423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#64</text>
       </g>
 <g>
-        <rect x="1326" y="364" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="1336" y="383" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Threat Modeling</text>
-        <text x="1540" y="383" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#65</text>
+        <rect x="1326" y="404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="1336" y="423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Threat Modeling</text>
+        <text x="1540" y="423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#68</text>
       </g>
 <g>
-        <rect x="390" y="402" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="400" y="421" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">EDR, XDR &amp; Endpoint Tele</text>
-        <text x="604" y="421" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#68</text>
+        <rect x="390" y="442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="400" y="461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">EDR, XDR &amp; Endpoint Tele</text>
+        <text x="604" y="461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#71</text>
       </g>
 <g>
-        <rect x="624" y="402" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="634" y="421" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Vulnerability Prioritiza</text>
-        <text x="838" y="421" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#76</text>
+        <rect x="624" y="442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="634" y="461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Vulnerability Prioritiza</text>
+        <text x="838" y="461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#76</text>
       </g>
 <g>
-        <rect x="858" y="402" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="868" y="421" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">MITRE ATT&amp;CK &amp; D3FEND Be</text>
-        <text x="1072" y="421" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#79</text>
+        <rect x="858" y="442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="868" y="461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">MITRE ATT&amp;CK &amp; D3FEND Be</text>
+        <text x="1072" y="461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#82</text>
       </g>
 <g>
-        <rect x="1092" y="402" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="1102" y="421" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Browser Security Model</text>
-        <text x="1306" y="421" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#84</text>
+        <rect x="1092" y="442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="1102" y="461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Browser Security Model</text>
+        <text x="1306" y="461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#88</text>
       </g>
 <g>
-        <rect x="1326" y="402" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="1336" y="421" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Chaos Engineering &amp; Blas</text>
-        <text x="1540" y="421" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#93</text>
+        <rect x="1326" y="442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="1336" y="461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Vulnerability Disclosure</text>
+        <text x="1540" y="461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#92</text>
+      </g>
+<g>
+        <rect x="390" y="480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="400" y="499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Purple Teaming &amp; Continu</text>
+        <text x="604" y="499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#112</text>
+      </g>
+<g>
+        <rect x="624" y="480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="634" y="499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Cyber Deception, Honeyto</text>
+        <text x="838" y="499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#119</text>
+      </g>
+<g>
+        <rect x="858" y="480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="868" y="499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Chaos Engineering &amp; Blas</text>
+        <text x="1072" y="499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#123</text>
+      </g>
+<g>
+        <rect x="1092" y="480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="1102" y="499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Shadow / Zombie API Disc</text>
+        <text x="1306" y="499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#121</text>
+      </g>
+<g>
+        <rect x="1326" y="480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-opacity="0.35"/>
+        <text x="1336" y="499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Threat Intelligence Shar</text>
+        <text x="1540" y="499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#38bdf8">#126</text>
       </g>
     </g>
 <g>
-      <rect x="40" y="468" width="1520" height="146" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
-      <rect x="40" y="468" width="8" height="146" rx="4" fill="#22d3ee"/>
-      <text x="66" y="498" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#22d3ee">LAYER 03</text>
-      <text x="66" y="524" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f4f8ff">Cloud &amp; Supply Chain</text>
-      <text x="66" y="550" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">Kubernetes, IaC, GitOps, CI/CD runners, SBOM, SL</text>
-      <text x="66" y="568" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">SA, Sigstore, registries, CNAPP, and FinOps</text>
-      <text x="66" y="594" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#22d3ee">Fails: Compromised CI/CD runners, poisoned dependen...</text>
+      <rect x="40" y="548" width="1520" height="186" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
+      <rect x="40" y="548" width="8" height="186" rx="4" fill="#22d3ee"/>
+      <text x="66" y="582" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#22d3ee">LAYER 03 · 20 TERMS</text>
+      <text x="66" y="610" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f4f8ff">Cloud &amp; Supply Chain</text>
+      <text x="66" y="640" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">Kubernetes, IaC, GitOps, CI/CD runners, SBOM, SL</text>
+      <text x="66" y="658" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">SA, Sigstore, registries, CNAPP, and FinOps</text>
+      <text x="66" y="694" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#22d3ee">Fails: Compromised CI/CD runners, poisoned dependen...</text>
       <g>
-        <rect x="390" y="486" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="400" y="505" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Kubernetes Control Plane</text>
-        <text x="604" y="505" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#4</text>
+        <rect x="390" y="566" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="400" y="585" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Kubernetes Control Plane</text>
+        <text x="604" y="585" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#4</text>
       </g>
 <g>
-        <rect x="624" y="486" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="634" y="505" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Infrastructure as Code</text>
-        <text x="838" y="505" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#5</text>
+        <rect x="624" y="566" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="634" y="585" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Infrastructure as Code</text>
+        <text x="838" y="585" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#5</text>
       </g>
 <g>
-        <rect x="858" y="486" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="868" y="505" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">CI/CD Pipelines</text>
-        <text x="1072" y="505" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#14</text>
+        <rect x="858" y="566" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="868" y="585" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">CI/CD Pipelines</text>
+        <text x="1072" y="585" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#15</text>
       </g>
 <g>
-        <rect x="1092" y="486" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="1102" y="505" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Software Bill of Materia</text>
-        <text x="1306" y="505" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#37</text>
+        <rect x="1092" y="566" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="1102" y="585" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Software Bill of Materia</text>
+        <text x="1306" y="585" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#37</text>
       </g>
 <g>
-        <rect x="1326" y="486" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="1336" y="505" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">FinOps, Cloud Metering &amp;</text>
-        <text x="1540" y="505" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#45</text>
+        <rect x="1326" y="566" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="1336" y="585" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">FinOps, Cloud Metering &amp;</text>
+        <text x="1540" y="585" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#46</text>
       </g>
 <g>
-        <rect x="390" y="524" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="400" y="543" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Platform Engineering &amp; I</text>
-        <text x="604" y="543" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#51</text>
+        <rect x="390" y="604" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="400" y="623" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Platform Engineering &amp; I</text>
+        <text x="604" y="623" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#51</text>
       </g>
 <g>
-        <rect x="624" y="524" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="634" y="543" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">CNAPP, CSPM &amp; Cloud Work</text>
-        <text x="838" y="543" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#56</text>
+        <rect x="624" y="604" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="634" y="623" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">CNAPP, CSPM &amp; Cloud Work</text>
+        <text x="838" y="623" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#58</text>
       </g>
 <g>
-        <rect x="858" y="524" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="868" y="543" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Package Registries</text>
-        <text x="1072" y="543" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#80</text>
+        <rect x="858" y="604" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="868" y="623" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OCI Container Registries</text>
+        <text x="1072" y="623" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#83</text>
       </g>
 <g>
-        <rect x="1092" y="524" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="1102" y="543" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OCI Container Registries</text>
-        <text x="1306" y="543" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#81</text>
+        <rect x="1092" y="604" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="1102" y="623" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Package Registries</text>
+        <text x="1306" y="623" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#85</text>
       </g>
 <g>
-        <rect x="1326" y="524" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="1336" y="543" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Cloud Landing Zones, Org</text>
-        <text x="1540" y="543" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#87</text>
+        <rect x="1326" y="604" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="1336" y="623" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Cloud Landing Zones, Org</text>
+        <text x="1540" y="623" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#91</text>
       </g>
 <g>
-        <rect x="390" y="562" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="400" y="581" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">GitOps</text>
-        <text x="604" y="581" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#88</text>
+        <rect x="390" y="642" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="400" y="661" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OpenSSF Scorecard, OSV D</text>
+        <text x="604" y="661" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#95</text>
       </g>
 <g>
-        <rect x="624" y="562" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="634" y="581" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Policy-as-Code</text>
-        <text x="838" y="581" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#94</text>
+        <rect x="624" y="642" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="634" y="661" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">GitOps</text>
+        <text x="838" y="661" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#96</text>
       </g>
 <g>
-        <rect x="858" y="562" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="868" y="581" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Sigstore, Cosign &amp; Keyle</text>
-        <text x="1072" y="581" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#100</text>
+        <rect x="858" y="642" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="868" y="661" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Reproducible Builds &amp; In</text>
+        <text x="1072" y="661" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#99</text>
       </g>
 <g>
-        <rect x="1092" y="562" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="1102" y="581" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Immutable Infrastructure</text>
-        <text x="1306" y="581" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#101</text>
+        <rect x="1092" y="642" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="1102" y="661" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Cross-Account Cloud Trus</text>
+        <text x="1306" y="661" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#115</text>
       </g>
 <g>
-        <rect x="1326" y="562" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
-        <text x="1336" y="581" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SLSA</text>
-        <text x="1540" y="581" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#105</text>
+        <rect x="1326" y="642" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="1336" y="661" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Infrastructure Drift Det</text>
+        <text x="1540" y="661" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#122</text>
+      </g>
+<g>
+        <rect x="390" y="680" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="400" y="699" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Container BuildKit, Secr</text>
+        <text x="604" y="699" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#125</text>
+      </g>
+<g>
+        <rect x="624" y="680" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="634" y="699" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Policy-as-Code</text>
+        <text x="838" y="699" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#128</text>
+      </g>
+<g>
+        <rect x="858" y="680" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="868" y="699" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Immutable Infrastructure</text>
+        <text x="1072" y="699" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#135</text>
+      </g>
+<g>
+        <rect x="1092" y="680" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="1102" y="699" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Sigstore, Cosign &amp; Keyle</text>
+        <text x="1306" y="699" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#136</text>
+      </g>
+<g>
+        <rect x="1326" y="680" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#22d3ee" stroke-opacity="0.35"/>
+        <text x="1336" y="699" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SLSA</text>
+        <text x="1540" y="699" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#22d3ee">#140</text>
       </g>
     </g>
 <g>
-      <rect x="40" y="628" width="1520" height="146" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
-      <rect x="40" y="628" width="8" height="146" rx="4" fill="#34d399"/>
-      <text x="66" y="658" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#34d399">LAYER 04</text>
-      <text x="66" y="684" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f4f8ff">Data &amp; Storage</text>
-      <text x="66" y="710" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">SQL, NoSQL, vector DBs, S3 object stores, Kafka </text>
-      <text x="66" y="728" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">streams, Redis caches, lakehouses, DSPM, and bac</text>
-      <text x="66" y="754" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#34d399">Fails: Injection, public buckets, unauthenticated c...</text>
+      <rect x="40" y="748" width="1520" height="186" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
+      <rect x="40" y="748" width="8" height="186" rx="4" fill="#34d399"/>
+      <text x="66" y="782" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#34d399">LAYER 04 · 20 TERMS</text>
+      <text x="66" y="810" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f4f8ff">Data &amp; Storage</text>
+      <text x="66" y="840" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">SQL, NoSQL, vector DBs, S3 object stores, Kafka </text>
+      <text x="66" y="858" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">streams, Redis caches, lakehouses, DSPM, and bac</text>
+      <text x="66" y="894" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#34d399">Fails: Injection, public buckets, unauthenticated c...</text>
       <g>
-        <rect x="390" y="646" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="400" y="665" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Relational Databases</text>
-        <text x="604" y="665" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#6</text>
+        <rect x="390" y="766" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="400" y="785" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Relational Databases</text>
+        <text x="604" y="785" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#6</text>
       </g>
 <g>
-        <rect x="624" y="646" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="634" y="665" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Embedded Databases</text>
-        <text x="838" y="665" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#8</text>
+        <rect x="624" y="766" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="634" y="785" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Embedded Databases</text>
+        <text x="838" y="785" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#8</text>
       </g>
 <g>
-        <rect x="858" y="646" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="868" y="665" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">In-Memory Caches</text>
-        <text x="1072" y="665" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#10</text>
+        <rect x="858" y="766" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="868" y="785" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">In-Memory Caches</text>
+        <text x="1072" y="785" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#9</text>
       </g>
 <g>
-        <rect x="1092" y="646" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="1102" y="665" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">NoSQL Document &amp; Key-Val</text>
-        <text x="1306" y="665" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#11</text>
+        <rect x="1092" y="766" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="1102" y="785" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">NoSQL Document &amp; Key-Val</text>
+        <text x="1306" y="785" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#11</text>
       </g>
 <g>
-        <rect x="1326" y="646" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="1336" y="665" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Cloud Object Storage</text>
-        <text x="1540" y="665" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#33</text>
+        <rect x="1326" y="766" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="1336" y="785" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Cloud Object Storage</text>
+        <text x="1540" y="785" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#32</text>
       </g>
 <g>
-        <rect x="390" y="684" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="400" y="703" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Graph Databases &amp; Attack</text>
-        <text x="604" y="703" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#36</text>
+        <rect x="390" y="804" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="400" y="823" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Graph Databases &amp; Attack</text>
+        <text x="604" y="823" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#35</text>
       </g>
 <g>
-        <rect x="624" y="684" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="634" y="703" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Data Catalogs, Lineage &amp;</text>
-        <text x="838" y="703" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#42</text>
+        <rect x="624" y="804" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="634" y="823" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Data Catalogs, Lineage &amp;</text>
+        <text x="838" y="823" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#42</text>
       </g>
 <g>
-        <rect x="858" y="684" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="868" y="703" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Vector Databases &amp; ANN S</text>
-        <text x="1072" y="703" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#53</text>
+        <rect x="858" y="804" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="868" y="823" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Vector Databases &amp; ANN S</text>
+        <text x="1072" y="823" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#53</text>
       </g>
 <g>
-        <rect x="1092" y="684" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="1102" y="703" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Data Security Posture Ma</text>
-        <text x="1306" y="703" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#54</text>
+        <rect x="1092" y="804" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="1102" y="823" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Data Security Posture Ma</text>
+        <text x="1306" y="823" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#54</text>
       </g>
 <g>
-        <rect x="1326" y="684" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="1336" y="703" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Event Streaming &amp; Messag</text>
-        <text x="1540" y="703" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#64</text>
+        <rect x="1326" y="804" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="1336" y="823" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Event Streaming &amp; Messag</text>
+        <text x="1540" y="823" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#66</text>
       </g>
 <g>
-        <rect x="390" y="722" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="400" y="741" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">DLP, PII Tokenization &amp; </text>
-        <text x="604" y="741" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#67</text>
+        <rect x="390" y="842" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="400" y="861" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Columnar Analytics &amp; Sec</text>
+        <text x="604" y="861" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#67</text>
       </g>
 <g>
-        <rect x="624" y="722" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="634" y="741" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Immutable Backups, WORM </text>
-        <text x="838" y="741" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#70</text>
+        <rect x="624" y="842" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="634" y="861" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">DLP, PII Tokenization &amp; </text>
+        <text x="838" y="861" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#70</text>
       </g>
 <g>
-        <rect x="858" y="722" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="868" y="741" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Data Lakehouses</text>
-        <text x="1072" y="741" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#83</text>
+        <rect x="858" y="842" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="868" y="861" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Immutable Backups, WORM </text>
+        <text x="1072" y="861" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#73</text>
       </g>
 <g>
-        <rect x="1092" y="722" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="1102" y="741" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Change Data Capture</text>
-        <text x="1306" y="741" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#85</text>
+        <rect x="1092" y="842" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="1102" y="861" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Data Lakehouses</text>
+        <text x="1306" y="861" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#87</text>
       </g>
 <g>
-        <rect x="1326" y="722" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="1336" y="741" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Encryption at Rest, Enve</text>
-        <text x="1540" y="741" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#102</text>
+        <rect x="1326" y="842" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="1336" y="861" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Change Data Capture</text>
+        <text x="1540" y="861" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#89</text>
+      </g>
+<g>
+        <rect x="390" y="880" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="400" y="899" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Secrets Sprawl in CI Log</text>
+        <text x="604" y="899" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#102</text>
+      </g>
+<g>
+        <rect x="624" y="880" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="634" y="899" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Multi-Tenant SaaS Data I</text>
+        <text x="838" y="899" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#108</text>
+      </g>
+<g>
+        <rect x="858" y="880" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="868" y="899" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Apache Arrow, Zero-Copy </text>
+        <text x="1072" y="899" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#113</text>
+      </g>
+<g>
+        <rect x="1092" y="880" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="1102" y="899" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Differential Privacy, Fe</text>
+        <text x="1306" y="899" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#130</text>
+      </g>
+<g>
+        <rect x="1326" y="880" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-opacity="0.35"/>
+        <text x="1336" y="899" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Encryption at Rest, Enve</text>
+        <text x="1540" y="899" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#34d399">#137</text>
       </g>
     </g>
 <g>
-      <rect x="40" y="788" width="1520" height="146" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
-      <rect x="40" y="788" width="8" height="146" rx="4" fill="#fbbf24"/>
-      <text x="66" y="818" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#fbbf24">LAYER 05</text>
-      <text x="66" y="844" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f4f8ff">Identity &amp; Crypto</text>
-      <text x="66" y="870" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">OAuth 2.1, OIDC, SAML, JWT, Passkeys, mTLS, SPIF</text>
-      <text x="66" y="888" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">FE, IAM/PAM, PKI, KMS/Vault, and Post-Quantum</text>
-      <text x="66" y="914" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#fbbf24">Fails: Stolen bearer tokens, over-privileged non-hu...</text>
+      <rect x="40" y="948" width="1520" height="186" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
+      <rect x="40" y="948" width="8" height="186" rx="4" fill="#fbbf24"/>
+      <text x="66" y="982" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#fbbf24">LAYER 05 · 20 TERMS</text>
+      <text x="66" y="1010" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f4f8ff">Identity &amp; Crypto</text>
+      <text x="66" y="1040" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">OAuth 2.1, OIDC, SAML, JWT, Passkeys, mTLS, SPIF</text>
+      <text x="66" y="1058" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">FE, IAM/PAM, PKI, KMS/Vault, and Post-Quantum</text>
+      <text x="66" y="1094" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#fbbf24">Fails: Stolen bearer tokens, over-privileged non-hu...</text>
       <g>
-        <rect x="390" y="806" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="400" y="825" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Post-Quantum Cryptograph</text>
-        <text x="604" y="825" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#15</text>
+        <rect x="390" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="400" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Post-Quantum Cryptograph</text>
+        <text x="604" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#16</text>
       </g>
 <g>
-        <rect x="624" y="806" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="634" y="825" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Passkeys, FIDO2 &amp; WebAut</text>
-        <text x="838" y="825" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#18</text>
+        <rect x="624" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="634" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Passkeys, FIDO2 &amp; WebAut</text>
+        <text x="838" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#17</text>
       </g>
 <g>
-        <rect x="858" y="806" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="868" y="825" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SAML 2.0 Enterprise Fede</text>
-        <text x="1072" y="825" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#25</text>
+        <rect x="858" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="868" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SAML 2.0 Enterprise Fede</text>
+        <text x="1072" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#25</text>
       </g>
 <g>
-        <rect x="1092" y="806" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="1102" y="825" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Mutual TLS</text>
-        <text x="1306" y="825" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#38</text>
+        <rect x="1092" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="1102" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Mutual TLS</text>
+        <text x="1306" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#38</text>
       </g>
 <g>
-        <rect x="1326" y="806" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="1336" y="825" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Active Directory, Kerber</text>
-        <text x="1540" y="825" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#44</text>
+        <rect x="1326" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="1336" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Active Directory, Kerber</text>
+        <text x="1540" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#44</text>
       </g>
 <g>
-        <rect x="390" y="844" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="400" y="863" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">KMS, HSM &amp; Secrets Manag</text>
-        <text x="604" y="863" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#46</text>
+        <rect x="390" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="400" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Cloud IAM, RBAC, ABAC &amp; </text>
+        <text x="604" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#45</text>
       </g>
 <g>
-        <rect x="624" y="844" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="634" y="863" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Cloud IAM, RBAC, ABAC &amp; </text>
-        <text x="838" y="863" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#47</text>
+        <rect x="624" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="634" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">KMS, HSM &amp; Secrets Manag</text>
+        <text x="838" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#47</text>
       </g>
 <g>
-        <rect x="858" y="844" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="868" y="863" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OAuth 2.0 / 2.1 Delegate</text>
-        <text x="1072" y="863" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#59</text>
+        <rect x="858" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="868" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Non-Human Identities</text>
+        <text x="1072" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#63</text>
       </g>
 <g>
-        <rect x="1092" y="844" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="1102" y="863" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Non-Human Identities</text>
-        <text x="1306" y="863" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#62</text>
+        <rect x="1092" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="1102" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OAuth 2.0 / 2.1 Delegate</text>
+        <text x="1306" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#65</text>
       </g>
 <g>
-        <rect x="1326" y="844" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="1336" y="863" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Privileged Access Manage</text>
-        <text x="1540" y="863" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#66</text>
+        <rect x="1326" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="1336" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Privileged Access Manage</text>
+        <text x="1540" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#69</text>
       </g>
 <g>
-        <rect x="390" y="882" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="400" y="901" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SPIFFE &amp; SPIRE Workload </text>
-        <text x="604" y="901" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#74</text>
+        <rect x="390" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="400" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SPIFFE &amp; SPIRE Workload </text>
+        <text x="604" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#78</text>
       </g>
 <g>
-        <rect x="624" y="882" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="634" y="901" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OpenID Connect</text>
-        <text x="838" y="901" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#86</text>
+        <rect x="624" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="634" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Hardware Security Keys</text>
+        <text x="838" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#86</text>
       </g>
 <g>
-        <rect x="858" y="882" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="868" y="901" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Public Key Infrastructur</text>
-        <text x="1072" y="901" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#95</text>
+        <rect x="858" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="868" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OpenID Connect</text>
+        <text x="1072" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#90</text>
       </g>
 <g>
-        <rect x="1092" y="882" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="1102" y="901" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">JSON Web Tokens</text>
-        <text x="1306" y="901" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#103</text>
+        <rect x="1092" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="1102" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">OAuth Device Authorizati</text>
+        <text x="1306" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#93</text>
       </g>
 <g>
-        <rect x="1326" y="882" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
-        <text x="1336" y="901" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Zero-Knowledge Proofs &amp; </text>
-        <text x="1540" y="901" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#104</text>
+        <rect x="1326" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="1336" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Zero-Downtime Cryptograp</text>
+        <text x="1540" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#94</text>
+      </g>
+<g>
+        <rect x="390" y="1080" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="400" y="1099" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">DPoP &amp; Sender-Constraine</text>
+        <text x="604" y="1099" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#109</text>
+      </g>
+<g>
+        <rect x="624" y="1080" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="634" y="1099" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">NTLM Deprecation, Pass-t</text>
+        <text x="838" y="1099" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#120</text>
+      </g>
+<g>
+        <rect x="858" y="1080" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="868" y="1099" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Public Key Infrastructur</text>
+        <text x="1072" y="1099" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#129</text>
+      </g>
+<g>
+        <rect x="1092" y="1080" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="1102" y="1099" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">JSON Web Tokens</text>
+        <text x="1306" y="1099" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#138</text>
+      </g>
+<g>
+        <rect x="1326" y="1080" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fbbf24" stroke-opacity="0.35"/>
+        <text x="1336" y="1099" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Zero-Knowledge Proofs &amp; </text>
+        <text x="1540" y="1099" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fbbf24">#139</text>
       </g>
     </g>
 <g>
-      <rect x="40" y="948" width="1520" height="146" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
-      <rect x="40" y="948" width="8" height="146" rx="4" fill="#fb923c"/>
-      <text x="66" y="978" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#fb923c">LAYER 06</text>
-      <text x="66" y="1004" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f4f8ff">Network &amp; Transport</text>
-      <text x="66" y="1030" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">DNS, BGP, TLS 1.3, QUIC/HTTP3, Envoy proxies, AP</text>
-      <text x="66" y="1048" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">I gateways, WAF, Service Mesh, ZTNA, and WireGua</text>
-      <text x="66" y="1074" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#fb923c">Fails: Lateral movement, SSRF into internal metadat...</text>
+      <rect x="40" y="1148" width="1520" height="186" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
+      <rect x="40" y="1148" width="8" height="186" rx="4" fill="#fb923c"/>
+      <text x="66" y="1182" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#fb923c">LAYER 06 · 20 TERMS</text>
+      <text x="66" y="1210" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f4f8ff">Network &amp; Transport</text>
+      <text x="66" y="1240" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">DNS, BGP, TLS 1.3, QUIC/HTTP3, Envoy proxies, AP</text>
+      <text x="66" y="1258" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">I gateways, WAF, Service Mesh, ZTNA, and WireGua</text>
+      <text x="66" y="1294" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#fb923c">Fails: Lateral movement, SSRF into internal metadat...</text>
       <g>
-        <rect x="390" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="400" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Reverse Proxies &amp; L7 Loa</text>
-        <text x="604" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#3</text>
+        <rect x="390" y="1166" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="400" y="1185" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Reverse Proxies &amp; L7 Loa</text>
+        <text x="604" y="1185" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#3</text>
       </g>
 <g>
-        <rect x="624" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="634" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">WireGuard &amp; Mesh VPNs</text>
-        <text x="838" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#7</text>
+        <rect x="624" y="1166" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="634" y="1185" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">WireGuard &amp; Mesh VPNs</text>
+        <text x="838" y="1185" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#7</text>
       </g>
 <g>
-        <rect x="858" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="868" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Zero Trust Network Acces</text>
-        <text x="1072" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#29</text>
+        <rect x="858" y="1166" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="868" y="1185" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Zero Trust Network Acces</text>
+        <text x="1072" y="1185" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#28</text>
       </g>
 <g>
-        <rect x="1092" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="1102" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">DNS, DoH/DoT &amp; DNSSEC</text>
-        <text x="1306" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#41</text>
+        <rect x="1092" y="1166" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="1102" y="1185" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">DNS, DoH/DoT &amp; DNSSEC</text>
+        <text x="1306" y="1185" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#41</text>
       </g>
 <g>
-        <rect x="1326" y="966" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="1336" y="985" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">TLS 1.3 &amp; Certificate Tr</text>
-        <text x="1540" y="985" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#43</text>
+        <rect x="1326" y="1166" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="1336" y="1185" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">TLS 1.3 &amp; Certificate Tr</text>
+        <text x="1540" y="1185" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#43</text>
       </g>
 <g>
-        <rect x="390" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="400" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">API Gateways &amp; Rate Limi</text>
-        <text x="604" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#48</text>
+        <rect x="390" y="1204" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="400" y="1223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">API Gateways &amp; Rate Limi</text>
+        <text x="604" y="1223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#48</text>
       </g>
 <g>
-        <rect x="624" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="634" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Web Application Firewall</text>
-        <text x="838" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#57</text>
+        <rect x="624" y="1204" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="634" y="1223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">WebRTC, ICE/STUN/TURN &amp; </text>
+        <text x="838" y="1223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#56</text>
       </g>
 <g>
-        <rect x="858" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="868" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Egress Filtering, NAT Ga</text>
-        <text x="1072" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#58</text>
+        <rect x="858" y="1204" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="868" y="1223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Web Application Firewall</text>
+        <text x="1072" y="1223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#59</text>
       </g>
 <g>
-        <rect x="1092" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="1102" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Service Mesh</text>
-        <text x="1306" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#60</text>
+        <rect x="1092" y="1204" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="1102" y="1223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Egress Filtering, NAT Ga</text>
+        <text x="1306" y="1223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#60</text>
       </g>
 <g>
-        <rect x="1326" y="1004" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="1336" y="1023" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">WebSockets, SSE &amp; Real-T</text>
-        <text x="1540" y="1023" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#71</text>
+        <rect x="1326" y="1204" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="1336" y="1223" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Service Mesh</text>
+        <text x="1540" y="1223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#61</text>
       </g>
 <g>
-        <rect x="390" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="400" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">BGP Routing, RPKI &amp; Anyc</text>
-        <text x="604" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#75</text>
+        <rect x="390" y="1242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="400" y="1261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">WebSockets, SSE &amp; Real-T</text>
+        <text x="604" y="1261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#74</text>
       </g>
 <g>
-        <rect x="624" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="634" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">CDN &amp; L3/L4/L7 DDoS Miti</text>
-        <text x="838" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#77</text>
+        <rect x="624" y="1242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="634" y="1261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">BGP Routing, RPKI &amp; Anyc</text>
+        <text x="838" y="1261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#79</text>
       </g>
 <g>
-        <rect x="858" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="868" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SASE</text>
-        <text x="1072" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#82</text>
+        <rect x="858" y="1242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="868" y="1261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">CDN &amp; L3/L4/L7 DDoS Miti</text>
+        <text x="1072" y="1261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#80</text>
       </g>
 <g>
-        <rect x="1092" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="1102" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">QUIC &amp; HTTP/3</text>
-        <text x="1306" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#89</text>
+        <rect x="1092" y="1242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="1102" y="1261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">SASE</text>
+        <text x="1306" y="1261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#84</text>
       </g>
 <g>
-        <rect x="1326" y="1042" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
-        <text x="1336" y="1061" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Container Networking</text>
-        <text x="1540" y="1061" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#90</text>
+        <rect x="1326" y="1242" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="1336" y="1261" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">QUIC &amp; HTTP/3</text>
+        <text x="1540" y="1261" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#97</text>
+      </g>
+<g>
+        <rect x="390" y="1280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="400" y="1299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Container Networking</text>
+        <text x="604" y="1299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#98</text>
+      </g>
+<g>
+        <rect x="624" y="1280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="634" y="1299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Kubernetes Gateway API &amp;</text>
+        <text x="838" y="1299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#107</text>
+      </g>
+<g>
+        <rect x="858" y="1280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="868" y="1299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">External Attack Surface </text>
+        <text x="1072" y="1299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#114</text>
+      </g>
+<g>
+        <rect x="1092" y="1280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="1102" y="1299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Enterprise Browsers &amp; Re</text>
+        <text x="1306" y="1299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#117</text>
+      </g>
+<g>
+        <rect x="1326" y="1280" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#fb923c" stroke-opacity="0.35"/>
+        <text x="1336" y="1299" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">HTTP/1.1, HTTP/2 &amp; HTTP/</text>
+        <text x="1540" y="1299" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#fb923c">#124</text>
       </g>
     </g>
 <g>
-      <rect x="40" y="1108" width="1520" height="146" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
-      <rect x="40" y="1108" width="8" height="146" rx="4" fill="#f472b6"/>
-      <text x="66" y="1138" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#f472b6">LAYER 07</text>
-      <text x="66" y="1164" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f4f8ff">Compute &amp; Execution</text>
-      <text x="66" y="1190" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">Linux kernel, eBPF, OCI containers, Firecracker </text>
-      <text x="66" y="1208" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">microVMs, WebAssembly, GPUs, Rust, seccomp, and </text>
-      <text x="66" y="1234" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#f472b6">Fails: Container escapes, kernel privilege escalati...</text>
+      <rect x="40" y="1348" width="1520" height="186" rx="14" fill="#12161f" stroke="rgba(255,255,255,0.12)"/>
+      <rect x="40" y="1348" width="8" height="186" rx="4" fill="#f472b6"/>
+      <text x="66" y="1382" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700" fill="#f472b6">LAYER 07 · 20 TERMS</text>
+      <text x="66" y="1410" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f4f8ff">Compute &amp; Execution</text>
+      <text x="66" y="1440" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">Linux kernel, eBPF, OCI containers, Firecracker </text>
+      <text x="66" y="1458" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" fill="#9aa7b8">microVMs, WebAssembly, GPUs, Rust, seccomp, and </text>
+      <text x="66" y="1494" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#f472b6">Fails: Container escapes, kernel privilege escalati...</text>
       <g>
-        <rect x="390" y="1126" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="400" y="1145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Containers &amp; OCI Runtime</text>
-        <text x="604" y="1145" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#2</text>
+        <rect x="390" y="1366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="400" y="1385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Containers &amp; OCI Runtime</text>
+        <text x="604" y="1385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#2</text>
       </g>
 <g>
-        <rect x="624" y="1126" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="634" y="1145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Linux Kernel, Namespaces</text>
-        <text x="838" y="1145" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#9</text>
+        <rect x="624" y="1366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="634" y="1385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Linux Kernel, Namespaces</text>
+        <text x="838" y="1385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#10</text>
       </g>
 <g>
-        <rect x="858" y="1126" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="868" y="1145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Managed Runtimes</text>
-        <text x="1072" y="1145" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#16</text>
+        <rect x="858" y="1366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="868" y="1385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Managed Runtimes</text>
+        <text x="1072" y="1385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#13</text>
       </g>
 <g>
-        <rect x="1092" y="1126" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="1102" y="1145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">GPU Inference Runtimes</text>
-        <text x="1306" y="1145" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#19</text>
+        <rect x="1092" y="1366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="1102" y="1385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">GPU Inference Runtimes</text>
+        <text x="1306" y="1385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#19</text>
       </g>
 <g>
-        <rect x="1326" y="1126" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="1336" y="1145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Hypervisors &amp; Hardware V</text>
-        <text x="1540" y="1145" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#23</text>
+        <rect x="1326" y="1366" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="1336" y="1385" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Hypervisors &amp; Hardware V</text>
+        <text x="1540" y="1385" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#23</text>
       </g>
 <g>
-        <rect x="390" y="1164" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="400" y="1183" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">WebAssembly</text>
-        <text x="604" y="1183" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#24</text>
+        <rect x="390" y="1404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="400" y="1423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">WebAssembly</text>
+        <text x="604" y="1423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#24</text>
       </g>
 <g>
-        <rect x="624" y="1164" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="634" y="1183" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Init Systems, systemd &amp; </text>
-        <text x="838" y="1183" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#30</text>
+        <rect x="624" y="1404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="634" y="1423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Init Systems, systemd &amp; </text>
+        <text x="838" y="1423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#29</text>
       </g>
 <g>
-        <rect x="858" y="1164" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="868" y="1183" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Firmware, UEFI Secure Bo</text>
-        <text x="1072" y="1183" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#31</text>
+        <rect x="858" y="1404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="868" y="1423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Serverless &amp; FaaS</text>
+        <text x="1072" y="1423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#31</text>
       </g>
 <g>
-        <rect x="1092" y="1164" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="1102" y="1183" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Serverless &amp; FaaS</text>
-        <text x="1306" y="1183" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#32</text>
+        <rect x="1092" y="1404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="1102" y="1423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Firmware, UEFI Secure Bo</text>
+        <text x="1306" y="1423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#36</text>
       </g>
 <g>
-        <rect x="1326" y="1164" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="1336" y="1183" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Edge Compute &amp; V8 Isolat</text>
-        <text x="1540" y="1183" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#50</text>
+        <rect x="1326" y="1404" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="1336" y="1423" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Edge Compute &amp; V8 Isolat</text>
+        <text x="1540" y="1423" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#50</text>
       </g>
 <g>
-        <rect x="390" y="1202" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="400" y="1221" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Linux Sandboxing</text>
-        <text x="604" y="1221" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#55</text>
+        <rect x="390" y="1442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="400" y="1461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Linux Sandboxing</text>
+        <text x="604" y="1461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#57</text>
       </g>
 <g>
-        <rect x="624" y="1202" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="634" y="1221" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">eBPF</text>
-        <text x="838" y="1221" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#61</text>
+        <rect x="624" y="1442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="634" y="1461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">eBPF</text>
+        <text x="838" y="1461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#62</text>
       </g>
 <g>
-        <rect x="858" y="1202" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="868" y="1221" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Confidential Computing &amp;</text>
-        <text x="1072" y="1221" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#91</text>
+        <rect x="858" y="1442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="868" y="1461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Unikernels &amp; Single-Addr</text>
+        <text x="1072" y="1461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#100</text>
       </g>
 <g>
-        <rect x="1092" y="1202" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="1102" y="1221" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">MicroVMs</text>
-        <text x="1306" y="1221" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#92</text>
+        <rect x="1092" y="1442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="1102" y="1461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Hardware Memory Protecti</text>
+        <text x="1306" y="1461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#104</text>
       </g>
 <g>
-        <rect x="1326" y="1202" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
-        <text x="1336" y="1221" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Memory Safety, Rust &amp; He</text>
-        <text x="1540" y="1221" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#97</text>
+        <rect x="1326" y="1442" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="1336" y="1461" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Confidential Computing &amp;</text>
+        <text x="1540" y="1461" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#105</text>
+      </g>
+<g>
+        <rect x="390" y="1480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="400" y="1499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Agent &amp; CLI Sandboxing</text>
+        <text x="604" y="1499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#106</text>
+      </g>
+<g>
+        <rect x="624" y="1480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="634" y="1499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Distributed AI Compute</text>
+        <text x="838" y="1499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#111</text>
+      </g>
+<g>
+        <rect x="858" y="1480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="868" y="1499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">MicroVMs</text>
+        <text x="1072" y="1499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#118</text>
+      </g>
+<g>
+        <rect x="1092" y="1480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="1102" y="1499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">GPU Multi-Tenancy</text>
+        <text x="1306" y="1499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#127</text>
+      </g>
+<g>
+        <rect x="1326" y="1480" width="224" height="30" rx="7" fill="rgba(255,255,255,0.05)" stroke="#f472b6" stroke-opacity="0.35"/>
+        <text x="1336" y="1499" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600" fill="#f4f8ff">Memory Safety, Rust &amp; He</text>
+        <text x="1540" y="1499" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" fill="#f472b6">#134</text>
       </g>
     </g>
-  <text x="44" y="1314" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" fill="#9aa7b8">Generated deterministically from model/atlas.json · github.com/joyce0225/it-security-atlas · MIT License</text>
+  <text x="44" y="1594" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" fill="#9aa7b8">Generated deterministically from model/atlas.json · github.com/joyce0225/it-security-atlas · MIT License</text>
 </svg>

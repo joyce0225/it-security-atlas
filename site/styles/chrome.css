@@ -181,7 +181,9 @@ button, input, select { font-family: inherit; }
   width: var(--maxw);
   margin: 16px auto 32px;
   flex: 1;
+  min-width: 0;
 }
+.atlas-plugin-stage { min-width: 0; max-width: 100%; }
 
 .atlas-footer {
   border-top: 1px solid var(--surface-border);

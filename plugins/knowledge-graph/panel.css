@@ -1,9 +1,12 @@
-.kgr-root { display: flex; flex-direction: column; gap: 18px; }
+.kgr-root { display: flex; flex-direction: column; gap: 18px; min-width: 0; max-width: 100%; }
 .kgr-path-card, .kgr-hubs-card {
   background: var(--surface);
   border: 1px solid var(--surface-border);
   border-radius: var(--r-md);
   padding: 16px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 .kgr-path-head {
   display: flex;

@@ -1,0 +1,15 @@
+{
+  "atlasApi": 1,
+  "id": "hello-exporter",
+  "name": "Hello Exporter (Example)",
+  "version": "1.0.0",
+  "description": "Minimal exporter plugin generating Slack Block Kit trend digests from ranked Atlas snapshots.",
+  "kind": "exporter",
+  "author": "example",
+  "order": 93,
+  "backend": "backend.mjs",
+  "files": ["backend.mjs"],
+  "hooks": ["export"],
+  "permissions": ["data:read", "export:files"],
+  "defaults": { "enabled": true, "background": false }
+}
