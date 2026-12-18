@@ -1,29 +1,28 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T13:30:02.414Z",
-  "durationMs": 8338,
+  "generatedAt": "2026-12-18T17:42:41.458Z",
+  "durationMs": 790,
   "scalability": {
-    "mode": "missing-only",
+    "mode": "rolling-window",
     "totalTerms": 215,
-    "trendsBudgetPerRun": 215,
-    "trendsRefreshed": 5,
-    "trendsCacheReused": 210,
+    "trendsBudgetPerRun": 80,
+    "trendsRefreshed": 0,
+    "trendsCacheReused": 215,
     "trendsStaleRemaining": 0,
-    "reposLiveQueried": 3,
-    "reposCacheReused": 333,
-    "hnLiveQueried": 100,
-    "hnCacheReused": 115
+    "reposLiveQueried": 0,
+    "reposCacheReused": 336,
+    "hnLiveQueried": 15,
+    "hnCacheReused": 200
   },
   "sources": {
     "googleTrends": {
       "total": 215,
       "fetchedLive": 215,
-      "newlyFetched": 5,
-      "cacheReused": 210,
+      "newlyFetched": 0,
+      "cacheReused": 215,
       "staleRemaining": 0,
       "failed": 0,
-      "missingOnly": true,
-      "circuitBroken": false,
+      "missingOnly": false,
       "calibration": {
         "anchorHigh": "Kubernetes",
         "anchorMid": "Zero Trust",
@@ -40,22 +39,10 @@
         "count": 15
       },
       {
-        "id": "thn",
-        "name": "The Hacker News",
-        "ok": true,
-        "count": 15
-      },
-      {
         "id": "krebs",
         "name": "Krebs on Security",
         "ok": true,
         "count": 10
-      },
-      {
-        "id": "cloudflare",
-        "name": "Cloudflare Blog",
-        "ok": true,
-        "count": 15
       },
       {
         "id": "cisa",
@@ -64,8 +51,20 @@
         "count": 15
       },
       {
+        "id": "cloudflare",
+        "name": "Cloudflare Blog",
+        "ok": true,
+        "count": 15
+      },
+      {
         "id": "aws-sec",
         "name": "AWS Security Blog",
+        "ok": true,
+        "count": 15
+      },
+      {
+        "id": "thn",
+        "name": "The Hacker News",
         "ok": true,
         "count": 15
       },
@@ -49335,7 +49334,7 @@
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 0,
+      "newsMentions": 1,
       "topRepoStars": 1045
     },
     "tls-13": {
@@ -49489,7 +49488,7 @@
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 0,
+      "newsMentions": 1,
       "topRepoStars": 592
     },
     "acme-cert-manager-automation": {
@@ -49629,7 +49628,7 @@
       "hnHits30d": 78,
       "hnPoints30d": 3995,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 11,
+      "newsMentions": 10,
       "topRepoStars": 3260
     },
     "zero-knowledge-proofs": {
@@ -50517,105 +50516,105 @@
     "deception-canary-tokens": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 3217
     },
     "stix-taxii-threat-intel": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 10642
     },
     "api-shadow-drift-discovery": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 1561
     },
     "bug-bounty-vdp-triage": {
       "hnHits30d": 4,
       "hnPoints30d": 12,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 1892
     },
     "purple-teaming-continuous-validation": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 7645
     },
     "epss-kev-risk-prioritization": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 1,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 164
     },
     "oscal-compliance-as-code": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 991
     },
     "sigma-yara-detection-rules": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 11737
     },
     "osquery-wazuh-host-telemetry": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 23886
     },
     "bola-idor-object-authorization": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 6291
     },
     "xss-trusted-types-csp": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 2,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 17593
     },
     "csrf-samesite-fetch-metadata": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 34523
     },
     "deserialization-prototype-pollution": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 44591
     },
     "bloodhound-attack-path-mgmt": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 4242
     },
     "detection-as-code-ci": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T17:42:41.456Z",
       "newsMentions": 0,
       "topRepoStars": 475
     }
@@ -53313,6 +53312,17 @@
   "news": [
     {
       "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "Chatbots Are Your Frontline and Your Biggest Risk",
+      "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-18T15:00:10.000Z",
+      "points": 0,
+      "summary": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously up",
+      "linkedTerms": []
+    },
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
       "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
       "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
       "source": "BleepingComputer",
@@ -53472,200 +53482,6 @@
       ]
     },
     {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "New GhostBroker Android malware uses 133 exploits to root devices",
-      "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
-      "source": "BleepingComputer",
-      "category": "security",
-      "publishedAt": "2026-12-17T10:00:00.000Z",
-      "points": 0,
-      "summary": "A new Android malware called GhostBroker, distributed through a fraudulent investment platform, is packing more than 100 exploits to root devices. [...]",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
-      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T12:02:23.000Z",
-      "points": 0,
-      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five",
-      "linkedTerms": [
-        "ai-gateway-guardrails"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
-      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T11:37:38.000Z",
-      "points": 0,
-      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
-      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T11:25:19.000Z",
-      "points": 0,
-      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to ",
-      "linkedTerms": [
-        "ai-gateway-guardrails",
-        "edr-xdr"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T11:13:35.000Z",
-      "points": 0,
-      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests pas",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T08:56:08.000Z",
-      "points": 0,
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, ci",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T06:04:58.000Z",
-      "points": 0,
-      "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published ",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T06:00:54.000Z",
-      "points": 0,
-      "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an ",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:21:43.000Z",
-      "points": 0,
-      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:21:26.000Z",
-      "points": 0,
-      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
-      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:18:19.000Z",
-      "points": 0,
-      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code ",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T19:48:21.000Z",
-      "points": 0,
-      "summary": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went",
-      "linkedTerms": [
-        "jvm-v8-runtime"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
-      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T18:55:47.000Z",
-      "points": 0,
-      "summary": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the te",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
-      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T14:55:00.000Z",
-      "points": 0,
-      "summary": "The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories publishe",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
-      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T14:49:19.000Z",
-      "points": 0,
-      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without ",
-      "linkedTerms": [
-        "package-supply-chain",
-        "agentic-workflows"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
-      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T14:24:20.000Z",
-      "points": 0,
-      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it",
-      "linkedTerms": []
-    },
-    {
       "id": "krebs:aHR0cHM6Ly9rcmVi",
       "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
       "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
@@ -53778,184 +53594,6 @@
       "points": 0,
       "summary": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and co",
       "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "A year in milliseconds: 2026 Radar Year in Review",
-      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T14:01:07.000Z",
-      "points": 0,
-      "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
-      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T14:00:00.000Z",
-      "points": 0,
-      "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
-      "linkedTerms": [
-        "oidc",
-        "llm-transformer"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
-      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T14:00:00.000Z",
-      "points": 0,
-      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
-      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-14T17:16:25.000Z",
-      "points": 0,
-      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
-      "linkedTerms": [
-        "websockets-sse"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Programmable Flow Protection is now generally available",
-      "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-14T14:00:00.000Z",
-      "points": 0,
-      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally, replay PCAPs, and roll out rules safely for gaming, media, QUIC, and VPNs.",
-      "linkedTerms": [
-        "quic-http3"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
-      "url": "https://blog.cloudflare.com/pq-your-domain/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-11T15:59:41.000Z",
-      "points": 0,
-      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
-      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-11T14:00:00.000Z",
-      "points": 0,
-      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re open-sourcing it as a reference implementation and sharing what we learned.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "What we learned from scaling Git to 40 million repos in 3 months",
-      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T14:02:57.000Z",
-      "points": 0,
-      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
-      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T14:00:00.000Z",
-      "points": 0,
-      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls before they take effect.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
-      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T10:00:00.000Z",
-      "points": 0,
-      "summary": "On January 9, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the",
-      "linkedTerms": [
-        "dns-dnssec"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
-      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-09T20:27:24.000Z",
-      "points": 0,
-      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
-      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-09T14:00:00.000Z",
-      "points": 0,
-      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
-      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-09T14:00:00.000Z",
-      "points": 0,
-      "summary": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House’s Freedom on the Net report.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Making sites using Cloudflare easier to find",
-      "url": "https://blog.cloudflare.com/ai-discovery/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-08T19:06:08.000Z",
-      "points": 0,
-      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-      "url": "https://blog.cloudflare.com/project-quantum-leap/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-03T12:13:29.000Z",
-      "points": 0,
-      "summary": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to 2027",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
     },
     {
       "id": "cisa:aHR0cHM6Ly93d3cu",
@@ -54128,6 +53766,185 @@
       "publishedAt": "2026-12-15T12:00:00.000Z",
       "points": 0,
       "summary": "View CSAF Summary A security bypass vulnerability exists in the Block Password function of GX Works3. Successful exploitation of this vulnerability could allow a local attacker to bypass Block Password authentication by directly opening the",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Observing BGP during an RPKI outage",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-18T16:45:08.000Z",
+      "points": 0,
+      "summary": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the future.",
+      "linkedTerms": [
+        "bgp-anycast",
+        "bgp-rpki-roa-routing"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "A year in milliseconds: 2026 Radar Year in Review",
+      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T14:01:07.000Z",
+      "points": 0,
+      "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "points": 0,
+      "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+      "linkedTerms": [
+        "oidc",
+        "llm-transformer"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "points": 0,
+      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-14T17:16:25.000Z",
+      "points": 0,
+      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
+      "linkedTerms": [
+        "websockets-sse"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Programmable Flow Protection is now generally available",
+      "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-14T14:00:00.000Z",
+      "points": 0,
+      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally, replay PCAPs, and roll out rules safely for gaming, media, QUIC, and VPNs.",
+      "linkedTerms": [
+        "quic-http3"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-11T15:59:41.000Z",
+      "points": 0,
+      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-11T14:00:00.000Z",
+      "points": 0,
+      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re open-sourcing it as a reference implementation and sharing what we learned.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T14:02:57.000Z",
+      "points": 0,
+      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "points": 0,
+      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls before they take effect.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T10:00:00.000Z",
+      "points": 0,
+      "summary": "On January 9, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the",
+      "linkedTerms": [
+        "dns-dnssec"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-09T20:27:24.000Z",
+      "points": 0,
+      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "points": 0,
+      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "points": 0,
+      "summary": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House’s Freedom on the Net report.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Making sites using Cloudflare easier to find",
+      "url": "https://blog.cloudflare.com/ai-discovery/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-08T19:06:08.000Z",
+      "points": 0,
+      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
       "linkedTerms": []
     },
     {
@@ -54324,6 +54141,189 @@
       "linkedTerms": [
         "post-quantum-crypto"
       ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T12:02:23.000Z",
+      "points": 0,
+      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five",
+      "linkedTerms": [
+        "ai-gateway-guardrails"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:37:38.000Z",
+      "points": 0,
+      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
+      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:25:19.000Z",
+      "points": 0,
+      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to ",
+      "linkedTerms": [
+        "ai-gateway-guardrails",
+        "edr-xdr"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:13:35.000Z",
+      "points": 0,
+      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests pas",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T08:56:08.000Z",
+      "points": 0,
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, ci",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T06:04:58.000Z",
+      "points": 0,
+      "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published ",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T06:00:54.000Z",
+      "points": 0,
+      "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an ",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:21:43.000Z",
+      "points": 0,
+      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:21:26.000Z",
+      "points": 0,
+      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:18:19.000Z",
+      "points": 0,
+      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code ",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T19:48:21.000Z",
+      "points": 0,
+      "summary": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went",
+      "linkedTerms": [
+        "jvm-v8-runtime"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T18:55:47.000Z",
+      "points": 0,
+      "summary": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the te",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T14:55:00.000Z",
+      "points": 0,
+      "summary": "The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories publishe",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T14:49:19.000Z",
+      "points": 0,
+      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without ",
+      "linkedTerms": [
+        "package-supply-chain",
+        "agentic-workflows"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T14:24:20.000Z",
+      "points": 0,
+      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it",
+      "linkedTerms": []
     },
     {
       "id": "trailofbits:aHR0cHM6Ly9ibG9n",
