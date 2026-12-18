@@ -74,7 +74,7 @@ async function main() {
 
   // 6. Plugin manifest integrity
   const { plugins, invalid } = await discoverPlugins(path.join(REPO_ROOT, 'plugins'));
-  record('plugin_manifests', invalid.length === 0 && plugins.length >= 8, `${plugins.length} valid plugins, ${invalid.length} invalid`);
+  record('plugin_manifests', invalid.length === 0 && plugins.length >= 9, `${plugins.length} valid plugins, ${invalid.length} invalid`);
 
   const evidence = {
     version: 1,

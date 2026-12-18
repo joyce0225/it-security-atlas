@@ -93,15 +93,16 @@ node bin/atlas.mjs status                    # Snapshot freshness, live Trends c
 ```
 
 ### 4. Build Your Own Plugin on Top (`atlasApi: 1`)
-Every feature is a modular plugin under `plugins/<id>/` (**8 official built-in plugins**):
-- `plugins/google-trends-radar` — Live 3-tier anchored Google Trends fetcher, interactive 52w SVG hover comparator & Heat Leaderboard
+Every feature is a modular plugin under `plugins/<id>/` (**9 official built-in plugins**):
+- `plugins/google-trends-radar` — Live 3-tier anchored Google Trends fetcher, animated 52w SVG hover comparator & Heat Leaderboard
 - `plugins/dictionary-core` — Dual-lens 140-term dictionary, personal study notes, snippet copy & compact A–Z brief glossary
 - `plugins/tech-news-pulse` — Live HN + Security/Cloud RSS radar linked directly to dictionary mechanisms
 - `plugins/security-it-bridge` — Role fast-tracks, 100+ Commonly Confused Pairs comparator & 6 Bridge Strategies
 - `plugins/knowledge-graph` — Visual 7-Layer Stack Explorer & interactive Prerequisite Pathfinder
 - `plugins/export-studio` — One-click `GLOSSARY.md`, Anki `.tsv`, `llms.txt`, Obsidian vault & JSON API exporter
 - `plugins/incident-simulator` — 12 interactive SOC Alert & Engineering PR security diagnosis drills with first-principles walkthroughs
-- `plugins/coverage-watchdog` — Live Node `c8` coverage, Playwright Dual-Mode E2E audit, Browser V8 JS/CSS coverage & CI gate telemetry
+- `plugins/coverage-watchdog` — Live Node `c8` coverage, Playwright Dual-Mode E2E audit, Auto-Ingestion Candidate Radar & CI gate telemetry
+- `plugins/daily-quest` — Duolingo-style 3-min Daily Micro-Quest with streaks, streak freezes, hearts, XP ranks, SM-2 spaced-repetition flashcards, 7-layer SVG mastery rings, badges & Weekly Team SaaS Slack/Email Digest
 
 Scaffold a brand-new plugin in 5 seconds:
 ```bash
@@ -121,16 +122,16 @@ layers/             Auto-generated per-layer GitHub READMEs + dark/light SVG ban
 poster/             Auto-generated dark & light 7-layer architecture SVG posters (all 140 terms)
 strategies/         6 First-Principles Cross-Domain Bridge Strategies
 workshop/           60-minute Security ↔ Engineer cross-team workshop templates
-kernel/             Zero-dependency core (schema, ranking, graph, search, node:sqlite store)
+kernel/             Zero-dependency core (schema, ranking, graph, search, ingest, node:sqlite store)
 protocol/           Versioned atlasApi:1 plugin contract & deterministic event bus
 host/               Local-first HTTP + SSE Hub server, plugin runtime & .atlasplugin packager
 bin/ & cli/         Executable CLI subcommands + Ink 8 interactive terminal dashboard
-plugins/            8 official built-in plugins (manifest.json + backend.mjs + ui.mjs + panel.css)
+plugins/            9 official built-in plugins (manifest.json + backend.mjs + ui.mjs + panel.css)
 site/               React 19 + esbuild + vanilla CSS web app (auto-bundles all plugins into _site/)
 examples/           Cross-layer incident scenarios, 4 starter plugin archetypes & runnable recipes
 skills/             AI Agent skill pack (SKILL.md) for Claude Code / Codex / Antigravity
-data/snapshots/     Live-synced Google Trends + HN + RSS + GitHub snapshot, CI gate & coverage audit
-scripts/            Model generator, intel harvester, Playwright coverage auditor & autoloop runner
+data/snapshots/     Live-synced Google Trends + HN + RSS + GitHub snapshot, candidates & coverage audit
+scripts/            Model generator, intel harvester, term ingestor, Playwright auditor & autoloop runner
 tests/              Node 22 native node:test + c8 coverage suite
 ```
 

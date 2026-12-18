@@ -148,6 +148,16 @@ test('plugin runtime + packager + local HTTP hub work end-to-end', async () => {
     const bmAfterDel = await (await fetch(`${hub.url}/api/bookmarks`)).json();
     assert.equal(bmAfterDel.bookmarks.length, 0);
 
+    const progSave = await (await fetch(`${hub.url}/api/progress`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ progress: { xp: 155, streak: 2 } }),
+    })).json();
+    assert.equal(progSave.ok, true);
+    const progRead = await (await fetch(`${hub.url}/api/progress`)).json();
+    assert.equal(progRead.progress.xp, 155);
+    assert.equal(progRead.progress.streak, 2);
+
     // Test SSE endpoint connects and streams event
     const sseAbort = new AbortController();
     const sseRes = await fetch(`${hub.url}/api/events`, { signal: sseAbort.signal });

@@ -67,7 +67,7 @@ test('CLI commands execute cleanly across help, rank, explain, trends, search, n
   assert.match(newsOut, /Live Tech & Security News Pulse/);
 
   const pluginsOut = await captureCli(['plugins']);
-  assert.match(pluginsOut, /Discovered 8 valid plugins/);
+  assert.match(pluginsOut, /Discovered 9 valid plugins/);
 
   const discoverOut = await captureCli(['discover']);
   assert.match(discoverOut, /Auto-Ingestion Candidate Radar/);

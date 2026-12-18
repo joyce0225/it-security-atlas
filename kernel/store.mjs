@@ -56,6 +56,12 @@ export function createAtlasStore(dbPath) {
       duration_ms INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS progress_kv (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
   `);
 
   const stmts = {
@@ -100,6 +106,14 @@ export function createAtlasStore(dbPath) {
       VALUES (?, ?, ?, ?, ?)
     `),
     listRuns: db.prepare(`SELECT * FROM runs ORDER BY id DESC LIMIT ?`),
+    getProgress: db.prepare(`SELECT value, updated_at FROM progress_kv WHERE key = ?`),
+    upsertProgress: db.prepare(`
+      INSERT INTO progress_kv (key, value, updated_at)
+      VALUES (?, ?, ?)
+      ON CONFLICT(key) DO UPDATE SET
+        value = excluded.value,
+        updated_at = excluded.updated_at
+    `),
   };
 
   function saveSnapshot(snapshot) {
@@ -207,6 +221,18 @@ export function createAtlasStore(dbPath) {
     }));
   }
 
+  function getProgress(key = 'daily-quest') {
+    const row = stmts.getProgress.get(key);
+    if (!row) return null;
+    return { ...JSON.parse(row.value), updatedAt: row.updated_at };
+  }
+
+  function saveProgress(key = 'daily-quest', payload = {}) {
+    const updatedAt = new Date().toISOString();
+    stmts.upsertProgress.run(key, JSON.stringify(payload), updatedAt);
+    return { ...payload, updatedAt };
+  }
+
   function close() {
     db.close();
   }
@@ -224,6 +250,8 @@ export function createAtlasStore(dbPath) {
     listPluginStates,
     recordRun,
     listRuns,
+    getProgress,
+    saveProgress,
     close,
   };
 }

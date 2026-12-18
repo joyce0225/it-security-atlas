@@ -1,41 +1,41 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-18T07:20:42.442Z",
-  "durationMs": 44719,
+  "auditedAt": "2026-12-18T07:42:46.100Z",
+  "durationMs": 55567,
   "passed": true,
   "nodeCoverage": {
-    "linesPct": 94.05,
-    "statementsPct": 94.05,
-    "functionsPct": 89.47,
-    "branchesPct": 69.6
+    "linesPct": 94.58,
+    "statementsPct": 94.58,
+    "functionsPct": 91.41,
+    "branchesPct": 69.32
   },
   "browserCoverage": {
     "js": {
-      "totalBytes": 336907,
-      "usedBytes": 304075,
-      "bytePct": 90.3,
-      "totalFunctions": 1148,
-      "usedFunctions": 577,
-      "functionsPct": 50.3,
+      "totalBytes": 366055,
+      "usedBytes": 331059,
+      "bytePct": 90.4,
+      "totalFunctions": 1239,
+      "usedFunctions": 659,
+      "functionsPct": 53.2,
       "files": [
         {
           "file": "atlas.js",
-          "totalBytes": 336907,
-          "usedBytes": 304075,
-          "bytePct": 90.3,
-          "functionsPct": 50.3
+          "totalBytes": 366055,
+          "usedBytes": 331059,
+          "bytePct": 90.4,
+          "functionsPct": 53.2
         }
       ]
     },
     "css": {
-      "totalBytes": 107262,
-      "usedBytes": 49570,
-      "bytePct": 46.2
+      "totalBytes": 131340,
+      "usedBytes": 61049,
+      "bytePct": 46.5
     }
   },
   "playwright": {
-    "totalChecks": 76,
-    "passedChecks": 76,
+    "totalChecks": 86,
+    "passedChecks": 86,
     "failedChecks": 0,
     "failures": []
   },
@@ -53,7 +53,7 @@
     {
       "name": "static:plugins_tabs_loaded",
       "passed": true,
-      "detail": "8 tabs: Heat & Trends, Dictionary & Glossary, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, Health & Audit"
+      "detail": "9 tabs: Heat & Trends, Dictionary & Glossary, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, Health & Audit, Daily Quest"
     },
     {
       "name": "static:desktop_tab_heat_trends",
@@ -68,7 +68,7 @@
     {
       "name": "static:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12672, overflow=false"
+      "detail": "textLen=12670, overflow=false"
     },
     {
       "name": "static:desktop_tab_sec_it_bridge",
@@ -93,7 +93,12 @@
     {
       "name": "static:desktop_tab_health_audit",
       "passed": true,
-      "detail": "textLen=10230, overflow=false"
+      "detail": "textLen=10281, overflow=false"
+    },
+    {
+      "name": "static:desktop_tab_daily_quest",
+      "passed": true,
+      "detail": "textLen=1160, overflow=false"
     },
     {
       "name": "static:trends_search_ime_safe",
@@ -156,6 +161,21 @@
       "detail": "kpi cards=4, candidate radar cards=8"
     },
     {
+      "name": "static:daily_quest_streak_and_xp",
+      "passed": true,
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 25 XP\""
+    },
+    {
+      "name": "static:daily_quest_srs_review",
+      "passed": true,
+      "detail": "toast=\"✓ Review recorded (+15 XP)\""
+    },
+    {
+      "name": "static:daily_quest_team_readiness_and_digest",
+      "passed": true,
+      "detail": "rings=7, badges=8, digestLen=1637"
+    },
+    {
       "name": "static:export_studio_all_formats",
       "passed": true,
       "detail": "previewLen=8065"
@@ -168,7 +188,7 @@
     {
       "name": "static:plugin_inspector_modal",
       "passed": true,
-      "detail": "plugin rows=8"
+      "detail": "plugin rows=9"
     },
     {
       "name": "static:theme_toggle",
@@ -216,6 +236,11 @@
       "detail": "scrollW=390, clientW=390"
     },
     {
+      "name": "static:mobile_390_no_overflow_daily_quest",
+      "passed": true,
+      "detail": "scrollW=390, clientW=390"
+    },
+    {
       "name": "static:zero_console_errors",
       "passed": true,
       "detail": "none"
@@ -243,7 +268,7 @@
     {
       "name": "hub:plugins_tabs_loaded",
       "passed": true,
-      "detail": "8 tabs: Heat & Trends, Dictionary & Glossary, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, Health & Audit"
+      "detail": "9 tabs: Heat & Trends, Dictionary & Glossary, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, Health & Audit, Daily Quest"
     },
     {
       "name": "hub:desktop_tab_heat_trends",
@@ -258,7 +283,7 @@
     {
       "name": "hub:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12672, overflow=false"
+      "detail": "textLen=12670, overflow=false"
     },
     {
       "name": "hub:desktop_tab_sec_it_bridge",
@@ -283,7 +308,12 @@
     {
       "name": "hub:desktop_tab_health_audit",
       "passed": true,
-      "detail": "textLen=10230, overflow=false"
+      "detail": "textLen=10281, overflow=false"
+    },
+    {
+      "name": "hub:desktop_tab_daily_quest",
+      "passed": true,
+      "detail": "textLen=1160, overflow=false"
     },
     {
       "name": "hub:trends_search_ime_safe",
@@ -346,6 +376,21 @@
       "detail": "kpi cards=4, candidate radar cards=8"
     },
     {
+      "name": "hub:daily_quest_streak_and_xp",
+      "passed": true,
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 25 XP\""
+    },
+    {
+      "name": "hub:daily_quest_srs_review",
+      "passed": true,
+      "detail": "toast=\"✓ Review recorded (+15 XP)\""
+    },
+    {
+      "name": "hub:daily_quest_team_readiness_and_digest",
+      "passed": true,
+      "detail": "rings=7, badges=8, digestLen=1637"
+    },
+    {
       "name": "hub:export_studio_all_formats",
       "passed": true,
       "detail": "previewLen=8065"
@@ -358,7 +403,7 @@
     {
       "name": "hub:plugin_inspector_modal",
       "passed": true,
-      "detail": "plugin rows=8"
+      "detail": "plugin rows=9"
     },
     {
       "name": "hub:theme_toggle",
@@ -402,6 +447,11 @@
     },
     {
       "name": "hub:mobile_390_no_overflow_health_audit",
+      "passed": true,
+      "detail": "scrollW=390, clientW=390"
+    },
+    {
+      "name": "hub:mobile_390_no_overflow_daily_quest",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
     },

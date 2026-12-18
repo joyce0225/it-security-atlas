@@ -28,6 +28,7 @@ const BACKEND_SMOKE_CALLS = {
   'export-studio': [['formats', {}], ['generate', { format: 'glossary-md', layer: 'ai-agents' }]],
   'incident-simulator': [['listScenarios', {}], ['evaluateAnswer', { id: 'mcp-tool-poisoning', optionId: 'b' }], ['stats', {}]],
   'coverage-watchdog': [['summary', {}], ['checks', { mode: 'all' }], ['gateEvidence', {}]],
+  'daily-quest': [['dailyQuest', { dateKey: '2026-12-18' }], ['weeklyDigest', {}], ['readiness', {}]],
 };
 
 async function verifyUiModule(plugin) {
@@ -54,8 +55,8 @@ async function main() {
     if (invalid.length > 0) {
       throw new Error(`Invalid plugin manifests found:\n${JSON.stringify(invalid, null, 2)}`);
     }
-    if (plugins.length < 8) {
-      throw new Error(`Expected >= 8 official plugins, found ${plugins.length}`);
+    if (plugins.length < 9) {
+      throw new Error(`Expected >= 9 official plugins, found ${plugins.length}`);
     }
 
     const runtime = createPluginRuntime({

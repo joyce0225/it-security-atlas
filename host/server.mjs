@@ -167,6 +167,17 @@ export async function startHubServer({
         return sendJson(res, 200, { ok: true });
       }
 
+      if (pathname === '/api/progress' && req.method === 'GET') {
+        return sendJson(res, 200, { progress: store.getProgress('daily-quest') });
+      }
+
+      if (pathname === '/api/progress' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const saved = store.saveProgress('daily-quest', body.progress || body);
+        eventBus.emit('progress:updated', { xp: saved.xp || 0, streak: saved.streak || 0 });
+        return sendJson(res, 200, { ok: true, progress: saved });
+      }
+
       if (pathname === '/api/runs' && req.method === 'GET') {
         return sendJson(res, 200, { runs: store.listRuns(30) });
       }

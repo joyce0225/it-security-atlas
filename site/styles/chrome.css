@@ -149,6 +149,33 @@ button, input, select { font-family: inherit; }
 }
 .atlas-icon-btn:hover { border-color: var(--accent); background: var(--surface-2); transform: translateY(-1px); }
 .atlas-icon-btn:active { transform: translateY(0); }
+.atlas-streak-btn {
+  height: 31px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 146, 60, 0.45);
+  background: rgba(251, 146, 60, 0.12);
+  color: var(--text-strong);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.atlas-streak-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  border-color: #fb923c;
+  box-shadow: 0 4px 14px rgba(251, 146, 60, 0.25);
+}
+.atlas-streak-btn.is-lit {
+  background: linear-gradient(90deg, rgba(251, 146, 60, 0.24), rgba(34, 211, 238, 0.18));
+  border-color: #fb923c;
+}
 .atlas-kbd {
   font-family: var(--mono);
   font-size: 10.5px;

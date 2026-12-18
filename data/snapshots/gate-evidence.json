@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-18T07:19:55.575Z",
+  "evaluatedAt": "2026-12-18T07:44:24.296Z",
   "passed": true,
   "summary": {
     "terms": 140,
@@ -9,7 +9,7 @@
     "confusedPairs": 128,
     "googleTrendsLive": 140,
     "newsItems": 175,
-    "plugins": 8,
+    "plugins": 9,
     "topRanked": [
       {
         "rank": 1,
@@ -92,7 +92,7 @@
     {
       "name": "plugin_manifests",
       "passed": true,
-      "detail": "8 valid plugins, 0 invalid"
+      "detail": "9 valid plugins, 0 invalid"
     }
   ]
 }

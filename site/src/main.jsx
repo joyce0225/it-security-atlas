@@ -4,6 +4,7 @@ import { PLUGINS } from './generated-plugins.mjs';
 import { createBrowserPluginHost } from './pluginHost.mjs';
 
 const STORAGE_BOOKMARKS = 'it-security-atlas:bookmarks:v1';
+const STORAGE_PROGRESS = 'it-security-atlas:progress:v1';
 const STORAGE_PLUGINS = 'it-security-atlas:disabled-plugins:v1';
 const STORAGE_THEME = 'it-security-atlas:theme:v1';
 
@@ -42,7 +43,7 @@ function writeHashState(view, termId, lens) {
   }
 }
 
-function PluginSurface({ pluginEntry, host, dataset, lens, bookmarks, params }) {
+function PluginSurface({ pluginEntry, host, dataset, lens, bookmarks, progress, params }) {
   const containerRef = useRef(null);
   const instanceRef = useRef(null);
 
@@ -56,6 +57,7 @@ function PluginSurface({ pluginEntry, host, dataset, lens, bookmarks, params }) 
       dataset,
       lens,
       bookmarks,
+      progress,
       params,
     });
     instanceRef.current = mounted;
@@ -72,8 +74,8 @@ function PluginSurface({ pluginEntry, host, dataset, lens, bookmarks, params }) 
 
   useEffect(() => {
     if (!instanceRef.current?.update || !dataset) return;
-    instanceRef.current.update({ dataset, lens, bookmarks, params });
-  }, [dataset, lens, bookmarks, params]);
+    instanceRef.current.update({ dataset, lens, bookmarks, progress, params });
+  }, [dataset, lens, bookmarks, progress, params]);
 
   return <div ref={containerRef} className="atlas-plugin-stage" />;
 }
@@ -87,6 +89,7 @@ function AtlasApp() {
   const [lens, setLens] = useState(() => initialHash.lens || 'both');
   const [disabledPlugins, setDisabledPlugins] = useState(() => readJsonLocal(STORAGE_PLUGINS, []));
   const [bookmarks, setBookmarks] = useState(() => readJsonLocal(STORAGE_BOOKMARKS, {}));
+  const [progress, setProgress] = useState(() => readJsonLocal(STORAGE_PROGRESS, { xp: 0, streak: 0 }));
   const [activeView, setActiveView] = useState(() => initialHash.view || 'trends-radar');
   const [viewParams, setViewParams] = useState(() => (initialHash.termId ? { termId: initialHash.termId } : {}));
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -128,12 +131,19 @@ function AtlasApp() {
             if (!cancelled) {
               setDataset(data);
               setHubMode('hub');
-              const bmRes = await fetch('./api/bookmarks', { cache: 'no-store' });
-              if (bmRes.ok) {
+              const [bmRes, progRes] = await Promise.all([
+                fetch('./api/bookmarks', { cache: 'no-store' }).catch(() => null),
+                fetch('./api/progress', { cache: 'no-store' }).catch(() => null),
+              ]);
+              if (bmRes?.ok) {
                 const bmJson = await bmRes.json();
                 const map = {};
                 for (const b of bmJson.bookmarks || []) map[b.termId] = b;
                 setBookmarks(map);
+              }
+              if (progRes?.ok) {
+                const progJson = await progRes.json();
+                if (progJson.progress) setProgress(progJson.progress);
               }
               return;
             }
@@ -180,8 +190,8 @@ function AtlasApp() {
   );
 
   // Keep latest callbacks in refs so `pluginHost` stays a true singleton without stale closures
-  const latestRef = useRef({ hubMode, bookmarks, lens });
-  latestRef.current = { hubMode, bookmarks, lens };
+  const latestRef = useRef({ hubMode, bookmarks, lens, progress });
+  latestRef.current = { hubMode, bookmarks, lens, progress };
 
   const navigate = (viewId, params = {}, { scrollTop = true } = {}) => {
     setActiveView(viewId);
@@ -211,6 +221,19 @@ function AtlasApp() {
         }).catch(() => {});
       }
       return record;
+    }
+    if (method === 'saveProgress') {
+      const next = { ...args, updatedAt: new Date().toISOString() };
+      setProgress(next);
+      localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(next));
+      if (latestRef.current.hubMode === 'hub') {
+        await fetch('./api/progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ progress: next }),
+        }).catch(() => {});
+      }
+      return next;
     }
     return null;
   };
@@ -295,6 +318,13 @@ function AtlasApp() {
           </nav>
 
           <div className="atlas-actions">
+            <button
+              className={`atlas-streak-btn ${(progress?.streak || 0) > 0 ? 'is-lit' : ''}`}
+              onClick={() => navigate('daily-quest')}
+              title="Open Daily 3-Min Security & IT Quest"
+            >
+              🔥 {progress?.streak || 0}d · ⚡ {progress?.xp || 0} XP
+            </button>
             <div className="atlas-lens-switch" title="Switch primary explanation perspective">
               <button className={lens === 'both' ? 'is-active' : ''} onClick={() => setLens('both')}>Dual</button>
               <button className={lens === 'security' ? 'is-active' : ''} onClick={() => setLens('security')}>🛡️ Sec</button>
@@ -347,6 +377,7 @@ function AtlasApp() {
             dataset={dataset}
             lens={lens}
             bookmarks={bookmarks}
+            progress={progress}
             params={viewParams}
           />
         ) : (

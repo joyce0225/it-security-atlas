@@ -215,7 +215,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
 
   // 2. Click EVERY plugin tab at desktop 1280px and verify non-empty render + zero horizontal overflow
   const tabLabels = await page.locator('.atlas-tab').allTextContents();
-  assertCheck('plugins_tabs_loaded', tabLabels.length >= 8, `${tabLabels.length} tabs: ${tabLabels.join(', ')}`);
+  assertCheck('plugins_tabs_loaded', tabLabels.length >= 9, `${tabLabels.length} tabs: ${tabLabels.join(', ')}`);
 
   for (const label of tabLabels) {
     await page.locator('.atlas-tab', { hasText: label }).click();
@@ -350,6 +350,45 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.locator('button[data-cw-filter="all"]').click();
   assertCheck('coverage_watchdog_panel', kpiCards === 4 && candCards >= 1, `kpi cards=${kpiCards}, candidate radar cards=${candCards}`);
 
+  // Test Daily Quest plugin (Duolingo 5-Q loop, Streak Flame update, SRS flashcards & Team SaaS Digest)
+  await page.locator('.atlas-streak-btn').click();
+  await page.waitForTimeout(200);
+  for (let step = 0; step < 5; step++) {
+    await page.locator('.dq-option').first().click();
+    await page.waitForTimeout(80);
+    await page.locator('[data-dq-next]').click();
+    await page.waitForTimeout(80);
+  }
+  const celebVisible = (await page.locator('.dq-celebrate').count()) > 0;
+  const topbarStreakText = (await page.locator('.atlas-streak-btn').textContent()) || '';
+  assertCheck(
+    'daily_quest_streak_and_xp',
+    celebVisible && topbarStreakText.includes('1d'),
+    `celebrate=${celebVisible}, topbar="${topbarStreakText.trim()}"`
+  );
+
+  // Test Spaced-Repetition flashcard reveal + rating
+  await page.locator('[data-dq-tab="srs"]').first().click();
+  await page.waitForTimeout(120);
+  await page.locator('[data-srs-flip]').click();
+  await page.waitForTimeout(100);
+  await page.locator('[data-srs-rate="good"]').click();
+  await page.waitForTimeout(120);
+  const srsToast = (await page.locator('.dq-toast').textContent()) || '';
+  assertCheck('daily_quest_srs_review', srsToast.includes('+15 XP'), `toast="${srsToast.trim()}"`);
+
+  // Test Readiness Rings, Badges & Team SaaS Digest
+  await page.locator('[data-dq-tab="team"]').click();
+  await page.waitForTimeout(150);
+  const ringCount = await page.locator('.dq-ring-card').count();
+  const badgeCount = await page.locator('.dq-badge-card').count();
+  const digestLen = (await page.locator('.dq-digest-box').innerText()).length;
+  assertCheck(
+    'daily_quest_team_readiness_and_digest',
+    ringCount === 7 && badgeCount === 8 && digestLen > 200,
+    `rings=${ringCount}, badges=${badgeCount}, digestLen=${digestLen}`
+  );
+
   // Test Export Studio all 5 formats
   await page.locator('.atlas-tab', { hasText: 'Export' }).click();
   await page.waitForTimeout(180);
@@ -374,7 +413,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.waitForTimeout(120);
   const pluginModalRows = await page.locator('.atlas-plugin-row').count();
   await page.keyboard.press('Escape');
-  assertCheck('plugin_inspector_modal', pluginModalRows >= 8, `plugin rows=${pluginModalRows}`);
+  assertCheck('plugin_inspector_modal', pluginModalRows >= 9, `plugin rows=${pluginModalRows}`);
 
   // Toggle theme dark -> light -> dark
   await page.locator('button[title="Toggle Dark/Light Theme"]').click();

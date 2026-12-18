@@ -1,0 +1,38 @@
+{
+  "atlasApi": 1,
+  "id": "daily-quest",
+  "name": "Daily Quest, Streaks & Team Readiness",
+  "version": "1.0.0",
+  "description": "Duolingo-style 3-minute daily security & IT micro-quests with streaks, hearts, XP ranks, spaced-repetition flashcards, achievement badges, and Slack/Email weekly team SaaS digests.",
+  "kind": "surface",
+  "author": "joyce0225",
+  "icon": "flame",
+  "order": 9,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "retention"
+  ],
+  "permissions": [
+    "data:read",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "daily-quest",
+      "title": "Daily Quest",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}
