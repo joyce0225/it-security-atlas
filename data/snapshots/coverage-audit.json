@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-18T05:02:41.131Z",
-  "durationMs": 30586,
+  "auditedAt": "2026-12-18T05:12:14.291Z",
+  "durationMs": 30849,
   "passed": true,
   "nodeCoverage": {
-    "linesPct": 93.54,
-    "statementsPct": 93.54,
+    "linesPct": 93.49,
+    "statementsPct": 93.49,
     "functionsPct": 88.88,
-    "branchesPct": 72.71
+    "branchesPct": 71.99
   },
   "browserCoverage": {
     "js": {
@@ -29,8 +29,8 @@
     },
     "css": {
       "totalBytes": 93786,
-      "usedBytes": 44406,
-      "bytePct": 47.3
+      "usedBytes": 44487,
+      "bytePct": 47.4
     }
   },
   "playwright": {
@@ -58,17 +58,17 @@
     {
       "name": "static:desktop_tab_heat_trends",
       "passed": true,
-      "detail": "textLen=46079, overflow=false"
+      "detail": "textLen=46219, overflow=false"
     },
     {
       "name": "static:desktop_tab_dictionary_glossary",
       "passed": true,
-      "detail": "textLen=14690, overflow=false"
+      "detail": "textLen=14798, overflow=false"
     },
     {
       "name": "static:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12853, overflow=false"
+      "detail": "textLen=12865, overflow=false"
     },
     {
       "name": "static:desktop_tab_sec_it_bridge",
@@ -93,7 +93,7 @@
     {
       "name": "static:desktop_tab_health_audit",
       "passed": true,
-      "detail": "textLen=6809, overflow=false"
+      "detail": "textLen=6881, overflow=false"
     },
     {
       "name": "static:trends_search_ime_safe",
@@ -103,7 +103,7 @@
     {
       "name": "static:trends_tier_filter",
       "passed": true,
-      "detail": "breakout rows=34"
+      "detail": "breakout rows=49"
     },
     {
       "name": "static:trends_compare_checkbox",
@@ -113,7 +113,7 @@
     {
       "name": "static:row_click_navigation_and_scroll_top",
       "passed": true,
-      "detail": "scrollY=0, hash=#view=dictionary&term=sast-dast-sca"
+      "detail": "scrollY=0, hash=#view=dictionary&term=hardware-security-keys-piv"
     },
     {
       "name": "static:dual_lens_toggle",
@@ -248,17 +248,17 @@
     {
       "name": "hub:desktop_tab_heat_trends",
       "passed": true,
-      "detail": "textLen=46079, overflow=false"
+      "detail": "textLen=46219, overflow=false"
     },
     {
       "name": "hub:desktop_tab_dictionary_glossary",
       "passed": true,
-      "detail": "textLen=14690, overflow=false"
+      "detail": "textLen=14798, overflow=false"
     },
     {
       "name": "hub:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12853, overflow=false"
+      "detail": "textLen=12865, overflow=false"
     },
     {
       "name": "hub:desktop_tab_sec_it_bridge",
@@ -283,7 +283,7 @@
     {
       "name": "hub:desktop_tab_health_audit",
       "passed": true,
-      "detail": "textLen=6809, overflow=false"
+      "detail": "textLen=6881, overflow=false"
     },
     {
       "name": "hub:trends_search_ime_safe",
@@ -293,7 +293,7 @@
     {
       "name": "hub:trends_tier_filter",
       "passed": true,
-      "detail": "breakout rows=34"
+      "detail": "breakout rows=49"
     },
     {
       "name": "hub:trends_compare_checkbox",
@@ -303,7 +303,7 @@
     {
       "name": "hub:row_click_navigation_and_scroll_top",
       "passed": true,
-      "detail": "scrollY=0, hash=#view=dictionary&term=sast-dast-sca"
+      "detail": "scrollY=0, hash=#view=dictionary&term=hardware-security-keys-piv"
     },
     {
       "name": "hub:dual_lens_toggle",

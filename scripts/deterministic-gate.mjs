@@ -63,7 +63,7 @@ async function main() {
   const coveragePct = Math.round((validTrends.length / Math.max(1, ds.terms.length)) * 1000) / 10;
   record(
     'google_trends_coverage',
-    validTrends.length >= 100 && coveragePct >= 70,
+    coveragePct >= 95,
     `${validTrends.length}/${ds.terms.length} valid (${coveragePct}%, ${liveTrends.length} live Google Trends)`
   );
 

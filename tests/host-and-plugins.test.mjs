@@ -72,12 +72,16 @@ test('plugin runtime + packager + local HTTP hub work end-to-end', async () => {
     assert.equal(bundle.format, 'atlasplugin-v1');
     assert.ok(bundle.checksums['manifest.json']);
 
-    // Test local Hub server on ephemeral port 0
+    // Test local Hub server on ephemeral port 0 with self-contained static fixture
+    const tmpSite = path.join(tmpDir, 'site');
+    await fs.mkdir(tmpSite, { recursive: true });
+    await fs.writeFile(path.join(tmpSite, 'index.html'), '<!doctype html><html><head><title>Atlas</title></head><body></body></html>', 'utf8');
     hub = await startHubServer({
       port: 0,
       host: '127.0.0.1',
       dataDir: tmpDir,
       dbPath: path.join(tmpDir, 'test.db'),
+      siteDir: tmpSite,
     });
 
     const health = await (await fetch(`${hub.url}/api/health`)).json();

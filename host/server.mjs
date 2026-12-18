@@ -63,6 +63,7 @@ export async function startHubServer({
   repoRoot = REPO_ROOT,
   dataDir = path.join(repoRoot, '.atlas-data'),
   dbPath = path.join(dataDir, 'atlas.db'),
+  siteDir = path.join(repoRoot, '_site'),
 } = {}) {
   const store = createAtlasStore(dbPath);
   const eventBus = createEventBus({
@@ -103,8 +104,6 @@ export async function startHubServer({
       }
     }
   });
-
-  const siteDir = path.join(repoRoot, '_site');
 
   const server = http.createServer(async (req, res) => {
     try {
