@@ -1,50 +1,50 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-18T11:21:39.902Z",
+  "evaluatedAt": "2026-12-18T11:24:10.369Z",
   "passed": true,
   "summary": {
     "terms": 210,
     "layers": 7,
     "edges": 1079,
     "confusedPairs": 129,
-    "googleTrendsLive": 140,
-    "newsItems": 175,
+    "googleTrendsLive": 210,
+    "newsItems": 179,
     "plugins": 10,
     "topRanked": [
       {
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 92,
+        "composite": 92.9,
         "tier": "BREAKOUT"
       },
       {
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 86.2,
+        "composite": 87.4,
         "tier": "BREAKOUT"
       },
       {
         "rank": 3,
-        "id": "reverse-proxy-load-balancer",
-        "name": "Reverse Proxies & L7 Load Balancers (Envoy / Nginx)",
-        "composite": 81.7,
+        "id": "kubernetes",
+        "name": "Kubernetes Control Plane & Cluster Architecture",
+        "composite": 82.8,
         "tier": "BREAKOUT"
       },
       {
         "rank": 4,
-        "id": "kubernetes",
-        "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 80.1,
-        "tier": "SURGING"
+        "id": "tailscale-headscale-overlay",
+        "name": "Tailscale & Headscale (WireGuard + DERP Mesh Overlays)",
+        "composite": 82.6,
+        "tier": "BREAKOUT"
       },
       {
         "rank": 5,
-        "id": "iac-terraform",
-        "name": "Infrastructure as Code (Terraform / OpenTofu)",
-        "composite": 79.9,
-        "tier": "SURGING"
+        "id": "reverse-proxy-load-balancer",
+        "name": "Reverse Proxies & L7 Load Balancers (Envoy / Nginx)",
+        "composite": 82.5,
+        "tier": "BREAKOUT"
       }
     ]
   },
@@ -77,17 +77,17 @@
     {
       "name": "google_trends_coverage",
       "passed": true,
-      "detail": "140/210 valid (66.7%, 140 live Google Trends)"
+      "detail": "210/210 valid (100%, 210 live Google Trends)"
     },
     {
       "name": "github_repos_verified",
       "passed": true,
-      "detail": "263/263 verified, 0 broken"
+      "detail": "333/333 verified, 0 broken"
     },
     {
       "name": "live_news_signals",
       "passed": true,
-      "detail": "175 live ranked tech & security news items"
+      "detail": "179 live ranked tech & security news items"
     },
     {
       "name": "plugin_manifests",
