@@ -1,25 +1,25 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T11:24:10.077Z",
-  "durationMs": 69496,
+  "generatedAt": "2026-12-18T13:30:02.414Z",
+  "durationMs": 8338,
   "scalability": {
     "mode": "missing-only",
-    "totalTerms": 210,
-    "trendsBudgetPerRun": 210,
-    "trendsRefreshed": 70,
-    "trendsCacheReused": 140,
+    "totalTerms": 215,
+    "trendsBudgetPerRun": 215,
+    "trendsRefreshed": 5,
+    "trendsCacheReused": 210,
     "trendsStaleRemaining": 0,
-    "reposLiveQueried": 70,
-    "reposCacheReused": 263,
+    "reposLiveQueried": 3,
+    "reposCacheReused": 333,
     "hnLiveQueried": 100,
-    "hnCacheReused": 110
+    "hnCacheReused": 115
   },
   "sources": {
     "googleTrends": {
-      "total": 210,
-      "fetchedLive": 210,
-      "newlyFetched": 70,
-      "cacheReused": 140,
+      "total": 215,
+      "fetchedLive": 215,
+      "newlyFetched": 5,
+      "cacheReused": 210,
       "staleRemaining": 0,
       "failed": 0,
       "missingOnly": true,
@@ -40,8 +40,8 @@
         "count": 15
       },
       {
-        "id": "cloudflare",
-        "name": "Cloudflare Blog",
+        "id": "thn",
+        "name": "The Hacker News",
         "ok": true,
         "count": 15
       },
@@ -52,8 +52,20 @@
         "count": 10
       },
       {
+        "id": "cloudflare",
+        "name": "Cloudflare Blog",
+        "ok": true,
+        "count": 15
+      },
+      {
         "id": "cisa",
         "name": "CISA Advisories",
+        "ok": true,
+        "count": 15
+      },
+      {
+        "id": "aws-sec",
+        "name": "AWS Security Blog",
         "ok": true,
         "count": 15
       },
@@ -68,26 +80,14 @@
         "name": "CNCF Blog",
         "ok": true,
         "count": 10
-      },
-      {
-        "id": "aws-sec",
-        "name": "AWS Security Blog",
-        "ok": true,
-        "count": 15
-      },
-      {
-        "id": "thn",
-        "name": "The Hacker News",
-        "ok": true,
-        "count": 15
       }
     ],
     "hn": {
-      "stories": 69
+      "stories": 71
     },
     "github": {
-      "verified": 333,
-      "total": 333,
+      "verified": 336,
+      "total": 336,
       "broken": []
     }
   },
@@ -47971,6 +47971,1146 @@
           "value": 9
         }
       ]
+    },
+    "sniffnet-network": {
+      "keyword": "Sniffnet",
+      "tier": "mid",
+      "anchor": "Zero Trust",
+      "source": "google-trends-live",
+      "fetchedAt": "2026-12-18T13:29:57.836Z",
+      "relativeVolume": 0.5,
+      "velocityPct": -52.4,
+      "recentAvg": 12.5,
+      "baselineAvg": 26.3,
+      "peakValue": 100,
+      "peakDate": "2026-11-08",
+      "currentValue": 0,
+      "timeline": [
+        {
+          "date": "2025-12-14",
+          "value": 0
+        },
+        {
+          "date": "2025-12-21",
+          "value": 0
+        },
+        {
+          "date": "2025-12-28",
+          "value": 0
+        },
+        {
+          "date": "2026-01-04",
+          "value": 0
+        },
+        {
+          "date": "2026-01-11",
+          "value": 0
+        },
+        {
+          "date": "2026-01-18",
+          "value": 0
+        },
+        {
+          "date": "2026-01-25",
+          "value": 0
+        },
+        {
+          "date": "2026-02-01",
+          "value": 0
+        },
+        {
+          "date": "2026-02-08",
+          "value": 0
+        },
+        {
+          "date": "2026-02-15",
+          "value": 0
+        },
+        {
+          "date": "2026-02-22",
+          "value": 0
+        },
+        {
+          "date": "2026-03-01",
+          "value": 0
+        },
+        {
+          "date": "2026-03-08",
+          "value": 0
+        },
+        {
+          "date": "2026-03-15",
+          "value": 0
+        },
+        {
+          "date": "2026-03-22",
+          "value": 0
+        },
+        {
+          "date": "2026-03-29",
+          "value": 50
+        },
+        {
+          "date": "2026-04-05",
+          "value": 50
+        },
+        {
+          "date": "2026-04-12",
+          "value": 100
+        },
+        {
+          "date": "2026-04-19",
+          "value": 50
+        },
+        {
+          "date": "2026-04-26",
+          "value": 50
+        },
+        {
+          "date": "2026-05-03",
+          "value": 50
+        },
+        {
+          "date": "2026-05-10",
+          "value": 0
+        },
+        {
+          "date": "2026-05-17",
+          "value": 0
+        },
+        {
+          "date": "2026-05-24",
+          "value": 0
+        },
+        {
+          "date": "2026-05-31",
+          "value": 0
+        },
+        {
+          "date": "2026-06-07",
+          "value": 50
+        },
+        {
+          "date": "2026-06-14",
+          "value": 50
+        },
+        {
+          "date": "2026-06-21",
+          "value": 50
+        },
+        {
+          "date": "2026-06-28",
+          "value": 100
+        },
+        {
+          "date": "2026-07-05",
+          "value": 50
+        },
+        {
+          "date": "2026-07-12",
+          "value": 50
+        },
+        {
+          "date": "2026-07-19",
+          "value": 50
+        },
+        {
+          "date": "2026-07-26",
+          "value": 50
+        },
+        {
+          "date": "2026-08-02",
+          "value": 50
+        },
+        {
+          "date": "2026-08-09",
+          "value": 50
+        },
+        {
+          "date": "2026-08-16",
+          "value": 0
+        },
+        {
+          "date": "2026-08-23",
+          "value": 50
+        },
+        {
+          "date": "2026-08-30",
+          "value": 50
+        },
+        {
+          "date": "2026-09-06",
+          "value": 50
+        },
+        {
+          "date": "2026-09-13",
+          "value": 0
+        },
+        {
+          "date": "2026-09-20",
+          "value": 0
+        },
+        {
+          "date": "2026-09-27",
+          "value": 0
+        },
+        {
+          "date": "2026-10-04",
+          "value": 0
+        },
+        {
+          "date": "2026-10-11",
+          "value": 0
+        },
+        {
+          "date": "2026-10-18",
+          "value": 0
+        },
+        {
+          "date": "2026-10-25",
+          "value": 0
+        },
+        {
+          "date": "2026-11-01",
+          "value": 0
+        },
+        {
+          "date": "2026-11-08",
+          "value": 100
+        },
+        {
+          "date": "2026-11-15",
+          "value": 50
+        },
+        {
+          "date": "2026-11-22",
+          "value": 0
+        },
+        {
+          "date": "2026-11-29",
+          "value": 0
+        },
+        {
+          "date": "2026-12-06",
+          "value": 0
+        },
+        {
+          "date": "2026-12-13",
+          "value": 0
+        }
+      ]
+    },
+    "infisical-identity": {
+      "keyword": "Infisical",
+      "tier": "mid",
+      "anchor": "Zero Trust",
+      "source": "google-trends-live",
+      "fetchedAt": "2026-12-18T13:29:57.836Z",
+      "relativeVolume": 1,
+      "velocityPct": -49.5,
+      "recentAvg": 18.3,
+      "baselineAvg": 36.3,
+      "peakValue": 100,
+      "peakDate": "2026-06-14",
+      "currentValue": 17,
+      "timeline": [
+        {
+          "date": "2025-12-14",
+          "value": 17
+        },
+        {
+          "date": "2025-12-21",
+          "value": 17
+        },
+        {
+          "date": "2025-12-28",
+          "value": 17
+        },
+        {
+          "date": "2026-01-04",
+          "value": 17
+        },
+        {
+          "date": "2026-01-11",
+          "value": 17
+        },
+        {
+          "date": "2026-01-18",
+          "value": 17
+        },
+        {
+          "date": "2026-01-25",
+          "value": 17
+        },
+        {
+          "date": "2026-02-01",
+          "value": 17
+        },
+        {
+          "date": "2026-02-08",
+          "value": 33
+        },
+        {
+          "date": "2026-02-15",
+          "value": 33
+        },
+        {
+          "date": "2026-02-22",
+          "value": 17
+        },
+        {
+          "date": "2026-03-01",
+          "value": 33
+        },
+        {
+          "date": "2026-03-08",
+          "value": 33
+        },
+        {
+          "date": "2026-03-15",
+          "value": 33
+        },
+        {
+          "date": "2026-03-22",
+          "value": 33
+        },
+        {
+          "date": "2026-03-29",
+          "value": 50
+        },
+        {
+          "date": "2026-04-05",
+          "value": 67
+        },
+        {
+          "date": "2026-04-12",
+          "value": 33
+        },
+        {
+          "date": "2026-04-19",
+          "value": 50
+        },
+        {
+          "date": "2026-04-26",
+          "value": 33
+        },
+        {
+          "date": "2026-05-03",
+          "value": 33
+        },
+        {
+          "date": "2026-05-10",
+          "value": 50
+        },
+        {
+          "date": "2026-05-17",
+          "value": 50
+        },
+        {
+          "date": "2026-05-24",
+          "value": 50
+        },
+        {
+          "date": "2026-05-31",
+          "value": 67
+        },
+        {
+          "date": "2026-06-07",
+          "value": 67
+        },
+        {
+          "date": "2026-06-14",
+          "value": 100
+        },
+        {
+          "date": "2026-06-21",
+          "value": 67
+        },
+        {
+          "date": "2026-06-28",
+          "value": 67
+        },
+        {
+          "date": "2026-07-05",
+          "value": 50
+        },
+        {
+          "date": "2026-07-12",
+          "value": 50
+        },
+        {
+          "date": "2026-07-19",
+          "value": 50
+        },
+        {
+          "date": "2026-07-26",
+          "value": 33
+        },
+        {
+          "date": "2026-08-02",
+          "value": 33
+        },
+        {
+          "date": "2026-08-09",
+          "value": 17
+        },
+        {
+          "date": "2026-08-16",
+          "value": 17
+        },
+        {
+          "date": "2026-08-23",
+          "value": 17
+        },
+        {
+          "date": "2026-08-30",
+          "value": 17
+        },
+        {
+          "date": "2026-09-06",
+          "value": 17
+        },
+        {
+          "date": "2026-09-13",
+          "value": 17
+        },
+        {
+          "date": "2026-09-20",
+          "value": 17
+        },
+        {
+          "date": "2026-09-27",
+          "value": 17
+        },
+        {
+          "date": "2026-10-04",
+          "value": 17
+        },
+        {
+          "date": "2026-10-11",
+          "value": 17
+        },
+        {
+          "date": "2026-10-18",
+          "value": 17
+        },
+        {
+          "date": "2026-10-25",
+          "value": 17
+        },
+        {
+          "date": "2026-11-01",
+          "value": 33
+        },
+        {
+          "date": "2026-11-08",
+          "value": 17
+        },
+        {
+          "date": "2026-11-15",
+          "value": 17
+        },
+        {
+          "date": "2026-11-22",
+          "value": 17
+        },
+        {
+          "date": "2026-11-29",
+          "value": 17
+        },
+        {
+          "date": "2026-12-06",
+          "value": 17
+        },
+        {
+          "date": "2026-12-13",
+          "value": 17
+        }
+      ]
+    },
+    "openziti-programmable-ztna": {
+      "keyword": "OpenZiti",
+      "tier": "niche",
+      "anchor": "eBPF",
+      "source": "google-trends-live",
+      "fetchedAt": "2026-12-18T13:30:00.213Z",
+      "relativeVolume": 0.5,
+      "velocityPct": -74,
+      "recentAvg": 11.9,
+      "baselineAvg": 45.8,
+      "peakValue": 100,
+      "peakDate": "2026-06-07",
+      "currentValue": 14,
+      "timeline": [
+        {
+          "date": "2025-12-14",
+          "value": 57
+        },
+        {
+          "date": "2025-12-21",
+          "value": 43
+        },
+        {
+          "date": "2025-12-28",
+          "value": 29
+        },
+        {
+          "date": "2026-01-04",
+          "value": 43
+        },
+        {
+          "date": "2026-01-11",
+          "value": 29
+        },
+        {
+          "date": "2026-01-18",
+          "value": 57
+        },
+        {
+          "date": "2026-01-25",
+          "value": 57
+        },
+        {
+          "date": "2026-02-01",
+          "value": 29
+        },
+        {
+          "date": "2026-02-08",
+          "value": 57
+        },
+        {
+          "date": "2026-02-15",
+          "value": 29
+        },
+        {
+          "date": "2026-02-22",
+          "value": 43
+        },
+        {
+          "date": "2026-03-01",
+          "value": 43
+        },
+        {
+          "date": "2026-03-08",
+          "value": 43
+        },
+        {
+          "date": "2026-03-15",
+          "value": 57
+        },
+        {
+          "date": "2026-03-22",
+          "value": 43
+        },
+        {
+          "date": "2026-03-29",
+          "value": 57
+        },
+        {
+          "date": "2026-04-05",
+          "value": 43
+        },
+        {
+          "date": "2026-04-12",
+          "value": 43
+        },
+        {
+          "date": "2026-04-19",
+          "value": 57
+        },
+        {
+          "date": "2026-04-26",
+          "value": 43
+        },
+        {
+          "date": "2026-05-03",
+          "value": 43
+        },
+        {
+          "date": "2026-05-10",
+          "value": 43
+        },
+        {
+          "date": "2026-05-17",
+          "value": 43
+        },
+        {
+          "date": "2026-05-24",
+          "value": 71
+        },
+        {
+          "date": "2026-05-31",
+          "value": 71
+        },
+        {
+          "date": "2026-06-07",
+          "value": 100
+        },
+        {
+          "date": "2026-06-14",
+          "value": 71
+        },
+        {
+          "date": "2026-06-21",
+          "value": 71
+        },
+        {
+          "date": "2026-06-28",
+          "value": 43
+        },
+        {
+          "date": "2026-07-05",
+          "value": 71
+        },
+        {
+          "date": "2026-07-12",
+          "value": 43
+        },
+        {
+          "date": "2026-07-19",
+          "value": 43
+        },
+        {
+          "date": "2026-07-26",
+          "value": 43
+        },
+        {
+          "date": "2026-08-02",
+          "value": 29
+        },
+        {
+          "date": "2026-08-09",
+          "value": 29
+        },
+        {
+          "date": "2026-08-16",
+          "value": 29
+        },
+        {
+          "date": "2026-08-23",
+          "value": 14
+        },
+        {
+          "date": "2026-08-30",
+          "value": 14
+        },
+        {
+          "date": "2026-09-06",
+          "value": 29
+        },
+        {
+          "date": "2026-09-13",
+          "value": 29
+        },
+        {
+          "date": "2026-09-20",
+          "value": 29
+        },
+        {
+          "date": "2026-09-27",
+          "value": 14
+        },
+        {
+          "date": "2026-10-04",
+          "value": 14
+        },
+        {
+          "date": "2026-10-11",
+          "value": 0
+        },
+        {
+          "date": "2026-10-18",
+          "value": 29
+        },
+        {
+          "date": "2026-10-25",
+          "value": 0
+        },
+        {
+          "date": "2026-11-01",
+          "value": 14
+        },
+        {
+          "date": "2026-11-08",
+          "value": 0
+        },
+        {
+          "date": "2026-11-15",
+          "value": 29
+        },
+        {
+          "date": "2026-11-22",
+          "value": 0
+        },
+        {
+          "date": "2026-11-29",
+          "value": 0
+        },
+        {
+          "date": "2026-12-06",
+          "value": 14
+        },
+        {
+          "date": "2026-12-13",
+          "value": 14
+        }
+      ]
+    },
+    "mobile-security-framework-mobsf-cloud": {
+      "keyword": "Mobile Security Framework MobSF",
+      "tier": "niche",
+      "anchor": "eBPF",
+      "source": "google-trends-live",
+      "fetchedAt": "2026-12-18T13:30:00.213Z",
+      "relativeVolume": 0.5,
+      "velocityPct": -90,
+      "recentAvg": 0,
+      "baselineAvg": 29.2,
+      "peakValue": 100,
+      "peakDate": "2026-06-21",
+      "currentValue": 0,
+      "timeline": [
+        {
+          "date": "2025-12-14",
+          "value": 18
+        },
+        {
+          "date": "2025-12-21",
+          "value": 0
+        },
+        {
+          "date": "2025-12-28",
+          "value": 0
+        },
+        {
+          "date": "2026-01-04",
+          "value": 0
+        },
+        {
+          "date": "2026-01-11",
+          "value": 9
+        },
+        {
+          "date": "2026-01-18",
+          "value": 27
+        },
+        {
+          "date": "2026-01-25",
+          "value": 27
+        },
+        {
+          "date": "2026-02-01",
+          "value": 45
+        },
+        {
+          "date": "2026-02-08",
+          "value": 36
+        },
+        {
+          "date": "2026-02-15",
+          "value": 18
+        },
+        {
+          "date": "2026-02-22",
+          "value": 18
+        },
+        {
+          "date": "2026-03-01",
+          "value": 18
+        },
+        {
+          "date": "2026-03-08",
+          "value": 18
+        },
+        {
+          "date": "2026-03-15",
+          "value": 18
+        },
+        {
+          "date": "2026-03-22",
+          "value": 18
+        },
+        {
+          "date": "2026-03-29",
+          "value": 55
+        },
+        {
+          "date": "2026-04-05",
+          "value": 36
+        },
+        {
+          "date": "2026-04-12",
+          "value": 27
+        },
+        {
+          "date": "2026-04-19",
+          "value": 27
+        },
+        {
+          "date": "2026-04-26",
+          "value": 27
+        },
+        {
+          "date": "2026-05-03",
+          "value": 36
+        },
+        {
+          "date": "2026-05-10",
+          "value": 27
+        },
+        {
+          "date": "2026-05-17",
+          "value": 45
+        },
+        {
+          "date": "2026-05-24",
+          "value": 55
+        },
+        {
+          "date": "2026-05-31",
+          "value": 64
+        },
+        {
+          "date": "2026-06-07",
+          "value": 55
+        },
+        {
+          "date": "2026-06-14",
+          "value": 100
+        },
+        {
+          "date": "2026-06-21",
+          "value": 100
+        },
+        {
+          "date": "2026-06-28",
+          "value": 64
+        },
+        {
+          "date": "2026-07-05",
+          "value": 64
+        },
+        {
+          "date": "2026-07-12",
+          "value": 45
+        },
+        {
+          "date": "2026-07-19",
+          "value": 36
+        },
+        {
+          "date": "2026-07-26",
+          "value": 9
+        },
+        {
+          "date": "2026-08-02",
+          "value": 18
+        },
+        {
+          "date": "2026-08-09",
+          "value": 9
+        },
+        {
+          "date": "2026-08-16",
+          "value": 0
+        },
+        {
+          "date": "2026-08-23",
+          "value": 0
+        },
+        {
+          "date": "2026-08-30",
+          "value": 0
+        },
+        {
+          "date": "2026-09-06",
+          "value": 0
+        },
+        {
+          "date": "2026-09-13",
+          "value": 0
+        },
+        {
+          "date": "2026-09-20",
+          "value": 0
+        },
+        {
+          "date": "2026-09-27",
+          "value": 0
+        },
+        {
+          "date": "2026-10-04",
+          "value": 0
+        },
+        {
+          "date": "2026-10-11",
+          "value": 0
+        },
+        {
+          "date": "2026-10-18",
+          "value": 0
+        },
+        {
+          "date": "2026-10-25",
+          "value": 0
+        },
+        {
+          "date": "2026-11-01",
+          "value": 0
+        },
+        {
+          "date": "2026-11-08",
+          "value": 0
+        },
+        {
+          "date": "2026-11-15",
+          "value": 0
+        },
+        {
+          "date": "2026-11-22",
+          "value": 0
+        },
+        {
+          "date": "2026-11-29",
+          "value": 0
+        },
+        {
+          "date": "2026-12-06",
+          "value": 0
+        },
+        {
+          "date": "2026-12-13",
+          "value": 0
+        }
+      ]
+    },
+    "garak-llm-scanner": {
+      "keyword": "PyRIT LLM",
+      "tier": "niche",
+      "anchor": "eBPF",
+      "source": "google-trends-live",
+      "fetchedAt": "2026-12-18T13:30:00.213Z",
+      "relativeVolume": 0.5,
+      "velocityPct": -10.1,
+      "recentAvg": 19.5,
+      "baselineAvg": 21.7,
+      "peakValue": 100,
+      "peakDate": "2026-09-20",
+      "currentValue": 0,
+      "timeline": [
+        {
+          "date": "2025-12-14",
+          "value": 0
+        },
+        {
+          "date": "2025-12-21",
+          "value": 0
+        },
+        {
+          "date": "2025-12-28",
+          "value": 0
+        },
+        {
+          "date": "2026-01-04",
+          "value": 0
+        },
+        {
+          "date": "2026-01-11",
+          "value": 0
+        },
+        {
+          "date": "2026-01-18",
+          "value": 0
+        },
+        {
+          "date": "2026-01-25",
+          "value": 0
+        },
+        {
+          "date": "2026-02-01",
+          "value": 0
+        },
+        {
+          "date": "2026-02-08",
+          "value": 0
+        },
+        {
+          "date": "2026-02-15",
+          "value": 0
+        },
+        {
+          "date": "2026-02-22",
+          "value": 33
+        },
+        {
+          "date": "2026-03-01",
+          "value": 67
+        },
+        {
+          "date": "2026-03-08",
+          "value": 33
+        },
+        {
+          "date": "2026-03-15",
+          "value": 0
+        },
+        {
+          "date": "2026-03-22",
+          "value": 0
+        },
+        {
+          "date": "2026-03-29",
+          "value": 67
+        },
+        {
+          "date": "2026-04-05",
+          "value": 0
+        },
+        {
+          "date": "2026-04-12",
+          "value": 33
+        },
+        {
+          "date": "2026-04-19",
+          "value": 0
+        },
+        {
+          "date": "2026-04-26",
+          "value": 67
+        },
+        {
+          "date": "2026-05-03",
+          "value": 67
+        },
+        {
+          "date": "2026-05-10",
+          "value": 67
+        },
+        {
+          "date": "2026-05-17",
+          "value": 0
+        },
+        {
+          "date": "2026-05-24",
+          "value": 0
+        },
+        {
+          "date": "2026-05-31",
+          "value": 33
+        },
+        {
+          "date": "2026-06-07",
+          "value": 0
+        },
+        {
+          "date": "2026-06-14",
+          "value": 67
+        },
+        {
+          "date": "2026-06-21",
+          "value": 67
+        },
+        {
+          "date": "2026-06-28",
+          "value": 0
+        },
+        {
+          "date": "2026-07-05",
+          "value": 67
+        },
+        {
+          "date": "2026-07-12",
+          "value": 0
+        },
+        {
+          "date": "2026-07-19",
+          "value": 0
+        },
+        {
+          "date": "2026-07-26",
+          "value": 0
+        },
+        {
+          "date": "2026-08-02",
+          "value": 0
+        },
+        {
+          "date": "2026-08-09",
+          "value": 0
+        },
+        {
+          "date": "2026-08-16",
+          "value": 0
+        },
+        {
+          "date": "2026-08-23",
+          "value": 0
+        },
+        {
+          "date": "2026-08-30",
+          "value": 33
+        },
+        {
+          "date": "2026-09-06",
+          "value": 67
+        },
+        {
+          "date": "2026-09-13",
+          "value": 100
+        },
+        {
+          "date": "2026-09-20",
+          "value": 100
+        },
+        {
+          "date": "2026-09-27",
+          "value": 67
+        },
+        {
+          "date": "2026-10-04",
+          "value": 67
+        },
+        {
+          "date": "2026-10-11",
+          "value": 0
+        },
+        {
+          "date": "2026-10-18",
+          "value": 0
+        },
+        {
+          "date": "2026-10-25",
+          "value": 0
+        },
+        {
+          "date": "2026-11-01",
+          "value": 0
+        },
+        {
+          "date": "2026-11-08",
+          "value": 0
+        },
+        {
+          "date": "2026-11-15",
+          "value": 0
+        },
+        {
+          "date": "2026-11-22",
+          "value": 0
+        },
+        {
+          "date": "2026-11-29",
+          "value": 0
+        },
+        {
+          "date": "2026-12-06",
+          "value": 0
+        },
+        {
+          "date": "2026-12-13",
+          "value": 0
+        }
+      ]
     }
   },
   "buzz": {
@@ -48237,7 +49377,7 @@
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 1,
+      "newsMentions": 2,
       "topRepoStars": 38602
     },
     "ztna": {
@@ -48265,7 +49405,7 @@
       "hnHits30d": 0,
       "hnPoints30d": 0,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 1,
+      "newsMentions": 0,
       "topRepoStars": 4033
     },
     "ssrf-egress-control": {
@@ -48300,7 +49440,7 @@
       "hnHits30d": 29,
       "hnPoints30d": 766,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 3,
+      "newsMentions": 2,
       "topRepoStars": 22737
     },
     "enterprise-browser-isolation": {
@@ -48394,6 +49534,20 @@
       "newsMentions": 0,
       "topRepoStars": 8376
     },
+    "openziti-programmable-ztna": {
+      "hnHits30d": 3,
+      "hnPoints30d": 9,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 0,
+      "topRepoStars": 41063
+    },
+    "sniffnet-network": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 0,
+      "topRepoStars": 43995
+    },
     "oauth2": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
@@ -48475,7 +49629,7 @@
       "hnHits30d": 78,
       "hnPoints30d": 3995,
       "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 10,
+      "newsMentions": 11,
       "topRepoStars": 3260
     },
     "zero-knowledge-proofs": {
@@ -48604,6 +49758,13 @@
       "newsMentions": 1,
       "topRepoStars": 1060
     },
+    "infisical-identity": {
+      "hnHits30d": 6,
+      "hnPoints30d": 12,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 0,
+      "topRepoStars": 34260
+    },
     "relational-sql": {
       "hnHits30d": 60,
       "hnPoints30d": 1157,
@@ -48677,665 +49838,679 @@
     "backup-immutability": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 37950
     },
     "cdc-data-pipelines": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 14311
     },
     "graph-database": {
       "hnHits30d": 4,
       "hnPoints30d": 136,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 1,
       "topRepoStars": 17564
     },
     "sqlite-local-first": {
-      "hnHits30d": 84,
+      "hnHits30d": 85,
       "hnPoints30d": 642,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 5,
       "topRepoStars": 11381
     },
     "data-lineage-governance": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 13136
     },
     "clickhouse-security-lakes": {
-      "hnHits30d": 36,
+      "hnHits30d": 37,
       "hnPoints30d": 80,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 1,
       "topRepoStars": 51588
     },
     "apache-arrow-flight": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 17449
     },
     "multi-tenant-saas-isolation": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 1812
     },
     "secrets-sprawl-ci-artifacts": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 31922
     },
     "differential-privacy-federated": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 3388
     },
     "duckdb-embedded-olap": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 47,
+      "hnPoints30d": 41,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 44089
     },
     "postgresql-wal-pitr": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 9754
     },
     "apache-iceberg-table-format": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 5,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 9512
     },
     "nats-jetstream-messaging": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 21377
     },
     "searchable-fpe-encryption": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 469
     },
     "homomorphic-confidential-sql": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 1,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 1694
     },
     "redis-valkey-acl-isolation": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 7,
+      "hnPoints30d": 17,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 78043
     },
     "parquet-columnar-security": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 17449
     },
     "backup-airgap-ransomware-recovery": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 37950
     },
     "data-classification-pii-discovery": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 3,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 16101
     },
     "kubernetes": {
-      "hnHits30d": 66,
+      "hnHits30d": 65,
       "hnPoints30d": 340,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 3,
       "topRepoStars": 127779
     },
     "iac-terraform": {
-      "hnHits30d": 50,
-      "hnPoints30d": 1452,
-      "hnUpdatedAt": null,
+      "hnHits30d": 49,
+      "hnPoints30d": 1453,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 5,
       "topRepoStars": 31263
     },
     "gitops": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 24842
     },
     "cicd-pipelines": {
-      "hnHits30d": 30,
+      "hnHits30d": 29,
       "hnPoints30d": 183,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 2,
       "topRepoStars": 7342
     },
     "sbom": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 10085
     },
     "slsa": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 1982
     },
     "sigstore": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 6543
     },
     "container-registry": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 40931
     },
     "cnapp-cspm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 15476
     },
     "policy-as-code-opa": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 12600
     },
     "package-supply-chain": {
       "hnHits30d": 5,
       "hnPoints30d": 12,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 1,
       "topRepoStars": 5940
     },
     "platform-engineering-idp": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 35083
     },
     "finops-cloud-economics": {
       "hnHits30d": 3,
       "hnPoints30d": 3,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 6857
     },
     "multi-cloud-landing-zone": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 2,
       "topRepoStars": 2168
     },
     "immutable-infrastructure": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 11715
     },
     "reproducible-builds": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 26215
     },
     "buildkit-layer-caching": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 12584
     },
     "terraform-drift-detection": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 31263
     },
     "openssf-osv-ecosystem": {
       "hnHits30d": 2,
       "hnPoints30d": 5,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 11819
     },
     "cloud-cross-account-kms": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 15476
     },
     "crossplane-control-planes": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 31263
     },
     "nix-nixos-reproducible": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
-      "newsMentions": 0,
+      "hnHits30d": 23,
+      "hnPoints30d": 672,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 2,
       "topRepoStars": 27203
     },
     "karpenter-node-autoscaling": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 4,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 7744
     },
     "kyverno-admission-control": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 8462
     },
     "trivy-syft-grype-scanners": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 40931
     },
     "dagger-hermetic-ci-pipelines": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 16709
     },
     "backstage-developer-portal": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 35083
     },
     "cloud-iam-permission-boundaries": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 6131
     },
     "github-actions-oidc-hardening": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 7343
     },
     "kubecost-cloud-attribution": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 6857
     },
+    "mobile-security-framework-mobsf-cloud": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 0,
+      "topRepoStars": 22550
+    },
     "llm-transformer": {
-      "hnHits30d": 9,
+      "hnHits30d": 8,
       "hnPoints30d": 29,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 1,
       "topRepoStars": 169996
     },
     "rag": {
       "hnHits30d": 2,
       "hnPoints30d": 3,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 150935
     },
     "mcp": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 2,
       "topRepoStars": 92983
     },
     "agentic-workflows": {
-      "hnHits30d": 520,
+      "hnHits30d": 518,
       "hnPoints30d": 1793,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 7,
       "topRepoStars": 15284
     },
     "prompt-injection": {
       "hnHits30d": 23,
-      "hnPoints30d": 807,
-      "hnUpdatedAt": null,
+      "hnPoints30d": 811,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 2,
       "topRepoStars": 28579
     },
     "ai-gateway-guardrails": {
-      "hnHits30d": 9,
+      "hnHits30d": 8,
       "hnPoints30d": 87,
-      "hnUpdatedAt": null,
-      "newsMentions": 1,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 3,
       "topRepoStars": 65264
     },
     "embeddings-semantic-search": {
       "hnHits30d": 1,
       "hnPoints30d": 3,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 19399
     },
     "fine-tuning-lora": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 84545
     },
     "model-supply-chain": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 4085
     },
     "ai-red-teaming": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 28579
     },
     "shadow-ai": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 161400
     },
     "a2a-multi-agent": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 1,
       "topRepoStars": 62007
     },
     "context-engineering": {
       "hnHits30d": 9,
       "hnPoints30d": 70,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 1,
       "topRepoStars": 70665
     },
     "ai-coding-assistants": {
       "hnHits30d": 1,
       "hnPoints30d": 4,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 1,
       "topRepoStars": 159554
     },
     "synthetic-media-deepfakes": {
-      "hnHits30d": 4,
-      "hnPoints30d": 9,
-      "hnUpdatedAt": null,
+      "hnHits30d": 5,
+      "hnPoints30d": 12,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 468
     },
     "constrained-decoding-structured": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 16058
     },
     "autonomous-soc-ai-triage": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 11737
     },
     "multimodal-voice-agent-security": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 102802
     },
     "ai-watermarking-attribution": {
       "hnHits30d": 1,
       "hnPoints30d": 4,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 1280
     },
     "local-slm-edge-inference": {
       "hnHits30d": 30,
       "hnPoints30d": 551,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 2,
       "topRepoStars": 139673
     },
     "aibom-cyclonedx-ml": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 596
     },
     "graphrag-knowledge-retrieval": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 2,
+      "hnPoints30d": 3,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 37136
     },
     "vllm-kv-cache-security": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
-      "newsMentions": 0,
+      "hnHits30d": 31,
+      "hnPoints30d": 100,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 1,
       "topRepoStars": 99069
     },
     "langgraph-stateful-agents": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 9,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 46481
     },
     "owasp-llm-agentic-top10": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 1,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 10486
     },
     "speculative-decoding-quantization": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 1,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 139673
     },
     "mcp-oauth-remote-auth": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 5,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 13938
     },
     "ai-evals-security-benchmarks": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 1,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 28579
     },
     "rag-acl-document-permissions": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 36080
     },
     "agent-browser-computer-use-security": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnHits30d": 1,
+      "hnPoints30d": 6,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 123817
+    },
+    "garak-llm-scanner": {
+      "hnHits30d": 0,
+      "hnPoints30d": 0,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 0,
+      "topRepoStars": 10486
     },
     "rest-openapi": {
       "hnHits30d": 9,
       "hnPoints30d": 7,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 1,
       "topRepoStars": 31360
     },
     "graphql": {
       "hnHits30d": 6,
       "hnPoints30d": 76,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 1,
       "topRepoStars": 20361
     },
     "grpc-protobuf": {
       "hnHits30d": 2,
       "hnPoints30d": 4,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 45505
     },
     "browser-security-model": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 17593
     },
     "opentelemetry": {
       "hnHits30d": 9,
       "hnPoints30d": 12,
-      "hnUpdatedAt": null,
-      "newsMentions": 3,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 2,
       "topRepoStars": 23132
     },
     "siem-soar": {
       "hnHits30d": 1,
       "hnPoints30d": 3,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 11737
     },
     "edr-xdr": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
-      "newsMentions": 0,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
+      "newsMentions": 1,
       "topRepoStars": 23886
     },
     "sast-dast-sca": {
       "hnHits30d": 3,
       "hnPoints30d": 6,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 33869
     },
     "threat-modeling-stride": {
       "hnHits30d": 2,
       "hnPoints30d": 2,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 1729
     },
     "mitre-attack": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 13023
     },
     "owasp-frameworks": {
       "hnHits30d": 1,
       "hnPoints30d": 3,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 34523
     },
     "sbom-vex-vuln-mgmt": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 7,
       "topRepoStars": 13489
     },
     "incident-response-forensics": {
       "hnHits30d": 7,
       "hnPoints30d": 10,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 3952
     },
     "chaos-resilience": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 8019
     },
     "devsecops-paved-roads": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": null,
+      "hnUpdatedAt": "2026-12-18T13:29:57.367Z",
       "newsMentions": 0,
       "topRepoStars": 11819
     },
@@ -52109,9 +53284,44 @@
       "archived": false,
       "pushedAt": "2026-12-18T10:58:58Z",
       "verifiedAt": "2026-12-18T11:23:04.292Z"
+    },
+    "https://github.com/MobSF/Mobile-Security-Framework-MobSF": {
+      "stars": 22550,
+      "language": "Python",
+      "license": "GPL-3.0",
+      "archived": false,
+      "pushedAt": "2026-12-13T00:56:59Z",
+      "verifiedAt": "2026-12-18T13:29:54.686Z"
+    },
+    "https://github.com/Infisical/infisical": {
+      "stars": 34260,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "archived": false,
+      "pushedAt": "2026-12-18T13:22:10Z",
+      "verifiedAt": "2026-12-18T13:29:54.733Z"
+    },
+    "https://github.com/GyulyVGC/sniffnet": {
+      "stars": 43995,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "archived": false,
+      "pushedAt": "2026-12-15T14:51:10Z",
+      "verifiedAt": "2026-12-18T13:29:54.751Z"
     }
   },
   "news": [
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:24:48.000Z",
+      "points": 0,
+      "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
+      "linkedTerms": []
+    },
     {
       "id": "bleeping:aHR0cHM6Ly93d3cu",
       "title": "Deloitte data breach exposed info of nearly 390,000 employees",
@@ -52273,14 +53483,300 @@
       "linkedTerms": []
     },
     {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "US Justice Department confirms cyberattack amid AI hacking wave",
-      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
-      "source": "BleepingComputer",
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "source": "The Hacker News",
       "category": "security",
-      "publishedAt": "2026-12-17T01:34:34.000Z",
+      "publishedAt": "2026-12-18T12:02:23.000Z",
       "points": 0,
-      "summary": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. [...]",
+      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five",
+      "linkedTerms": [
+        "ai-gateway-guardrails"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:37:38.000Z",
+      "points": 0,
+      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
+      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:25:19.000Z",
+      "points": 0,
+      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to ",
+      "linkedTerms": [
+        "ai-gateway-guardrails",
+        "edr-xdr"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:13:35.000Z",
+      "points": 0,
+      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests pas",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T08:56:08.000Z",
+      "points": 0,
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, ci",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T06:04:58.000Z",
+      "points": 0,
+      "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published ",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T06:00:54.000Z",
+      "points": 0,
+      "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an ",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:21:43.000Z",
+      "points": 0,
+      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:21:26.000Z",
+      "points": 0,
+      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:18:19.000Z",
+      "points": 0,
+      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code ",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T19:48:21.000Z",
+      "points": 0,
+      "summary": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went",
+      "linkedTerms": [
+        "jvm-v8-runtime"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T18:55:47.000Z",
+      "points": 0,
+      "summary": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the te",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T14:55:00.000Z",
+      "points": 0,
+      "summary": "The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories publishe",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T14:49:19.000Z",
+      "points": 0,
+      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without ",
+      "linkedTerms": [
+        "package-supply-chain",
+        "agentic-workflows"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-17T14:24:20.000Z",
+      "points": 0,
+      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-16T03:00:29.000Z",
+      "points": 0,
+      "summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms ",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-11T13:07:34.000Z",
+      "points": 0,
+      "summary": "Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since t",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-09T00:42:14.000Z",
+      "points": 0,
+      "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpa",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-02T15:17:48.000Z",
+      "points": 0,
+      "summary": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers lic",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "CTO of &#8216;RansomwareHelp' Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-21T00:36:39.000Z",
+      "points": 0,
+      "summary": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire fraud after an FBI sting ",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
+      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-18T02:52:04.000Z",
+      "points": 0,
+      "summary": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Who Runs the Ransomware Group Qilin?",
+      "url": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-11T18:06:01.000Z",
+      "points": 0,
+      "summary": "The cybercrime group Qilin has emerged as the world's most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and ",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Microsoft Fixes Nearly 1,100 Security Vulnerabilities",
+      "url": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-10T21:55:03.000Z",
+      "points": 0,
+      "summary": "Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software. This month's Patch Tuesday addresses 63 critical flaws -- including a",
+      "linkedTerms": [
+        "verifiable-credentials-did"
+      ]
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Want to Rent an Internet Address at the White House?",
+      "url": "https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-05T04:36:17.000Z",
+      "points": 0,
+      "summary": "Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today. One of the proxy services is ",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies",
+      "url": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-03T02:24:31.000Z",
+      "points": 0,
+      "summary": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and co",
       "linkedTerms": []
     },
     {
@@ -52462,120 +53958,6 @@
       ]
     },
     {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
-      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-16T03:00:29.000Z",
-      "points": 0,
-      "summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms ",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
-      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-11T13:07:34.000Z",
-      "points": 0,
-      "summary": "Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since t",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
-      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-09T00:42:14.000Z",
-      "points": 0,
-      "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpa",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Lawmakers Probe Data Security at ID Verification Firms",
-      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-02T15:17:48.000Z",
-      "points": 0,
-      "summary": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers lic",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "CTO of &#8216;RansomwareHelp' Indicted for Wire Fraud",
-      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-21T00:36:39.000Z",
-      "points": 0,
-      "summary": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire fraud after an FBI sting ",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
-      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-18T02:52:04.000Z",
-      "points": 0,
-      "summary": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Who Runs the Ransomware Group Qilin?",
-      "url": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-11T18:06:01.000Z",
-      "points": 0,
-      "summary": "The cybercrime group Qilin has emerged as the world's most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and ",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Microsoft Fixes Nearly 1,100 Security Vulnerabilities",
-      "url": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-10T21:55:03.000Z",
-      "points": 0,
-      "summary": "Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software. This month's Patch Tuesday addresses 63 critical flaws -- including a",
-      "linkedTerms": [
-        "verifiable-credentials-did"
-      ]
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Want to Rent an Internet Address at the White House?",
-      "url": "https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-05T04:36:17.000Z",
-      "points": 0,
-      "summary": "Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today. One of the proxy services is ",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies",
-      "url": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-03T02:24:31.000Z",
-      "points": 0,
-      "summary": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and co",
-      "linkedTerms": []
-    },
-    {
       "id": "cisa:aHR0cHM6Ly93d3cu",
       "title": "Inductive Automation Ignition",
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
@@ -52747,308 +54129,6 @@
       "points": 0,
       "summary": "View CSAF Summary A security bypass vulnerability exists in the Block Password function of GX Works3. Successful exploitation of this vulnerability could allow a local attacker to bypass Block Password authentication by directly opening the",
       "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "points": 0,
-      "summary": "Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bi",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "A patching playbook built from 500+ merged fixes",
-      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-12-08T12:00:00.000Z",
-      "points": 0,
-      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Answering your questions about Anthropic's lattice cryptography results",
-      "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-12-01T18:30:00.000Z",
-      "points": 0,
-      "summary": "Anthropic’s recently posted quantum algorithms for module lattices do not break lattice-based cryptography. Cryptographers will need to study them further, as they raise important questions about the theoretical security of lattice-based sy",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "After Binance, check what your signing systems can approve",
-      "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-11-06T12:00:00.000Z",
-      "points": 0,
-      "summary": "Binance’s October 2026 security incident raises an operational question for every organization holding user funds: Can your security controls recognize when a valid signature grants an attacker wallet authority? If an organization only moni",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "The cryptography behind electronic voting (and why paper ballots are still essential)",
-      "url": "https://blog.trailofbits.com/2026/11/03/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-11-03T12:00:00.000Z",
-      "points": 0,
-      "summary": "As millions of Americans vote in today’s U.S. midterms, most will use paper ballots, which are protected by strict chain-of-custody protocols and, in some cases, statistical audits. You may wonder why we still use paper for our elections an",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Backporting security fixes at scale with Codex",
-      "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-11-02T12:00:00.000Z",
-      "points": 0,
-      "summary": "Stable Linux releases lack existing security fixes because backporting them is time-consuming and often thankless work. We’re using Codex to reduce the backporting process time from days to hours per fix, empowering human patch reviewers to",
-      "linkedTerms": [
-        "linux-kernel",
-        "ai-coding-assistants"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Your AI agent fixed the bug, but what else did it change?",
-      "url": "https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-10-21T15:00:00.000Z",
-      "points": 0,
-      "summary": "Today we’re publishing patching-bugs and regression-hunt , two plugins that let engineers delegate patch development and regression checks to agents. Our patching-bugs plugin reproduces reported bugs, develops fixes, and tests them. The reg",
-      "linkedTerms": [
-        "verifiable-credentials-did"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Package managers have an integrity problem",
-      "url": "https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-10-14T11:00:00.000Z",
-      "points": 0,
-      "summary": "I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or sign",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "SequenceHash: multihashing for the rest of us",
-      "url": "https://blog.trailofbits.com/2026/10/02/sequencehash-multihashing-for-the-rest-of-us/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-10-02T11:00:00.000Z",
-      "points": 0,
-      "summary": "Multihashing is one of those cryptographic tasks that’s easy not to think about too much. This is unfortunate, because multihashing is a common stumbling point when cryptographers try to use hashes. As part of our goal to “fix software, not",
-      "linkedTerms": [
-        "rest-openapi"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Don't let TEEs break your MPC",
-      "url": "https://blog.trailofbits.com/2026/09/25/dont-let-tees-break-your-mpc/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-25T11:00:00.000Z",
-      "points": 0,
-      "summary": "Threshold signature schemes, a form of multi-party computation (MPC) that lets a set of parties sign together without any one of them holding the key, are increasingly deployed inside trusted execution environments (TEEs). The combination i",
-      "linkedTerms": [
-        "threshold-signatures-mpc"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "SAML: A fractal of bad design",
-      "url": "https://blog.trailofbits.com/2026/09/21/saml-a-fractal-of-bad-design/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-21T11:00:00.000Z",
-      "points": 0,
-      "summary": "Born out of academia and raised in corporate IT departments, the Security Assertion Markup Language (SAML) authentication protocol continues to be a staple in these organizations. However, it&rsquo;s time for it to retire. With the rise of ",
-      "linkedTerms": [
-        "saml"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Auditing in the age of (good enough) AI",
-      "url": "https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-18T11:00:00.000Z",
-      "points": 0,
-      "summary": "Security firms have published numerous blog posts describing how they pointed their agent harness at a codebase and found dozens of bugs ( we’re one of them ). However, these posts tend to focus on agentic code review, which is just one asp",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "1Password's AI patching benchmark is misleading",
-      "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-15T11:00:00.000Z",
-      "points": 0,
-      "summary": "1Password’s FLAWED report , published on August 6, 2026, gives defenders a misleading picture of AI patching. Its headline says models produced clean fixes only 26% of the time. That figure includes experiments that deliberately instructed ",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "A “proof” of Fermat’s Last Theorem that fits the margin",
-      "url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-09T11:00:00.000Z",
-      "points": 0,
-      "summary": "Fermat famously claimed to have a “truly marvelous proof” of his Last Theorem , but he never wrote it down, insisting the margin of his page was too narrow to contain it. A few centuries later, Anthropic announced a complete formalization o",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "VMs won't contain cyber-capable agents",
-      "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-08-26T11:00:00.000Z",
-      "points": 0,
-      "summary": "As part of Patch the Planet , we received preview access to GPT 5.6-Cyber with a simple task: evaluate its cyber capabilities. Recent events inspired me to give it a challenge to work through: escape the VM I’d normally use for sandboxing. ",
-      "linkedTerms": []
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer",
-      "url": "https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-17T12:30:00.000Z",
-      "points": 0,
-      "summary": "Key takeaways Spring Boot's spring-boot-starter-opentelemetry and the OpenTelemetry community's opentelemetry-spring-boot-starter configure different instrumentation paths, so choose one before copying dependencies or properties. Use Microm",
-      "linkedTerms": [
-        "opentelemetry"
-      ]
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "The neuroinclusive social contract: One year of neurodiversity in the cloud native ecosystem",
-      "url": "https://www.cncf.io/blog/2026/12/16/the-neuroinclusive-social-contract-one-year-of-neurodiversity-in-the-cloud-native-ecosystem/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T12:30:00.000Z",
-      "points": 0,
-      "summary": "KubeCon + CloudNativeCon North America 2026 in Salt Lake City marked an important milestone for the CNCF Neurodiversity community: one year of building connections, raising awareness, sharing experiences, and working towards a more inclusiv",
-      "linkedTerms": []
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "What’s on the agenda in Barcelona? The KubeCon + CloudNativeCon Europe 2027 schedule is live",
-      "url": "https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-15T16:27:28.000Z",
-      "points": 0,
-      "summary": "What happens when AI agents become another workload that platform teams need to manage? How do we balance the growing demand for compute with the realities of infrastructure costs? And how do we maintain trust and...",
-      "linkedTerms": [
-        "agentic-workflows"
-      ]
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "The platform must account for what its agents do",
-      "url": "https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-15T12:30:00.000Z",
-      "points": 0,
-      "summary": "Implementing the Safe Operating Model with cloud native technologies In our previous article, The boundary problem in agentic AI is a platform problem, we established that bounded autonomy is a property of the platform an agent...",
-      "linkedTerms": []
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "What carries over from NGINX to Gateway API, and what comes next",
-      "url": "https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-14T21:54:37.000Z",
-      "points": 0,
-      "summary": "For many Kubernetes teams, NGINX has been the front door for years. Usually, it got there through an Ingress controller. Now Kubernetes teams are exploring transitioning from the Ingress API to Gateway API, per CNCF’s recommendation,...",
-      "linkedTerms": [
-        "reverse-proxy-load-balancer",
-        "kubernetes-gateway-api",
-        "kubernetes"
-      ]
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "Prompt injection evals: Six models, one boundary, nothing left the company",
-      "url": "https://www.cncf.io/blog/2026/12/14/prompt-injection-evals-six-models-one-boundary-nothing-left-the-company/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-14T12:30:00.000Z",
-      "points": 0,
-      "summary": "Six of twelve. Zero of twelve. Zero. Six small open-weights models from four makers read the same quarterly reports with the same instructions planted inside them. Two acted on the hidden instruction in half their attempts...",
-      "linkedTerms": [
-        "prompt-injection"
-      ]
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "How to trace multi-stage AI agent workflows with OpenTelemetry",
-      "url": "https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-11T12:00:00.000Z",
-      "points": 0,
-      "summary": "A coding workflow can finish successfully after doing the same work twice. The first implementation reaches review, the reviewer asks for changes, and the agent edits the code and runs the tests again. The final result...",
-      "linkedTerms": [
-        "opentelemetry"
-      ]
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "More than fake nodes: Who uses KWOK and how",
-      "url": "https://www.cncf.io/blog/2026/12/10/more-than-fake-nodes-who-uses-kwok-and-how/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T14:00:00.000Z",
-      "points": 0,
-      "summary": "It started with a poster At KubeCon + CloudNativeCon North America 2026 in Salt Lake City, Dibyo Mukherjee, Lead Software Engineer at Adobe, presented a poster on November 11: Snapshot, Replay, Verify: A KWOK CI Pattern...",
-      "linkedTerms": []
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation",
-      "url": "https://www.cncf.io/blog/2026/12/10/federated-anchors-simplifying-linkerd-multicluster-trust-and-certificate-rotation/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "points": 0,
-      "summary": "Trust is the beating heart of Linkerd. OK, fine, we can be a little less dramatic about that. But one of the most important things that Linkerd does is set things up to allow microservices to...",
-      "linkedTerms": [
-        "service-mesh"
-      ]
-    },
-    {
-      "id": "cncf:aHR0cHM6Ly93d3cu",
-      "title": "Zero-Trust Telemetry: Stopping AI-powered poisoning attacks on observability pipelines",
-      "url": "https://www.cncf.io/blog/2026/12/09/zero-trust-telemetry-stopping-ai-powered-poisoning-attacks-on-observability-pipelines/",
-      "source": "CNCF Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T00:30:00.000Z",
-      "points": 0,
-      "summary": "At KubeCon + CloudNativeCon North America 2026 in Salt Lake City, we explored an often-overlooked aspect of cloud native security: the integrity of our observability pipelines. Photo 1: Chad M. Crowell and Diana Todea presenting at...",
-      "linkedTerms": [
-        "opentelemetry"
-      ]
     },
     {
       "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
@@ -53246,185 +54326,758 @@
       ]
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
-      "source": "The Hacker News",
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "source": "Trail of Bits",
       "category": "security",
-      "publishedAt": "2026-12-18T11:13:35.000Z",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
       "points": 0,
-      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests pas",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T08:56:08.000Z",
-      "points": 0,
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, ci",
+      "summary": "Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bi",
       "linkedTerms": []
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-      "source": "The Hacker News",
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "A patching playbook built from 500+ merged fixes",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "source": "Trail of Bits",
       "category": "security",
-      "publishedAt": "2026-12-18T06:04:58.000Z",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
       "points": 0,
-      "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published ",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T06:00:54.000Z",
-      "points": 0,
-      "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an ",
+      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window",
       "linkedTerms": []
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-      "source": "The Hacker News",
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Answering your questions about Anthropic's lattice cryptography results",
+      "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
+      "source": "Trail of Bits",
       "category": "security",
-      "publishedAt": "2026-12-18T05:21:43.000Z",
+      "publishedAt": "2026-12-01T18:30:00.000Z",
       "points": 0,
-      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:21:26.000Z",
-      "points": 0,
-      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
-      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:18:19.000Z",
-      "points": 0,
-      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code ",
+      "summary": "Anthropic’s recently posted quantum algorithms for module lattices do not break lattice-based cryptography. Cryptographers will need to study them further, as they raise important questions about the theoretical security of lattice-based sy",
       "linkedTerms": []
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
-      "source": "The Hacker News",
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "After Binance, check what your signing systems can approve",
+      "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
+      "source": "Trail of Bits",
       "category": "security",
-      "publishedAt": "2026-12-17T19:48:21.000Z",
+      "publishedAt": "2026-11-06T12:00:00.000Z",
       "points": 0,
-      "summary": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went",
+      "summary": "Binance’s October 2026 security incident raises an operational question for every organization holding user funds: Can your security controls recognize when a valid signature grants an attacker wallet authority? If an organization only moni",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "The cryptography behind electronic voting (and why paper ballots are still essential)",
+      "url": "https://blog.trailofbits.com/2026/11/03/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-11-03T12:00:00.000Z",
+      "points": 0,
+      "summary": "As millions of Americans vote in today’s U.S. midterms, most will use paper ballots, which are protected by strict chain-of-custody protocols and, in some cases, statistical audits. You may wonder why we still use paper for our elections an",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Backporting security fixes at scale with Codex",
+      "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-11-02T12:00:00.000Z",
+      "points": 0,
+      "summary": "Stable Linux releases lack existing security fixes because backporting them is time-consuming and often thankless work. We’re using Codex to reduce the backporting process time from days to hours per fix, empowering human patch reviewers to",
       "linkedTerms": [
-        "jvm-v8-runtime"
+        "linux-kernel",
+        "ai-coding-assistants"
       ]
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
-      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
-      "source": "The Hacker News",
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Your AI agent fixed the bug, but what else did it change?",
+      "url": "https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/",
+      "source": "Trail of Bits",
       "category": "security",
-      "publishedAt": "2026-12-17T18:55:47.000Z",
+      "publishedAt": "2026-10-21T15:00:00.000Z",
       "points": 0,
-      "summary": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the te",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
-      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T14:55:00.000Z",
-      "points": 0,
-      "summary": "The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories publishe",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
-      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T14:49:19.000Z",
-      "points": 0,
-      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without ",
+      "summary": "Today we’re publishing patching-bugs and regression-hunt , two plugins that let engineers delegate patch development and regression checks to agents. Our patching-bugs plugin reproduces reported bugs, develops fixes, and tests them. The reg",
       "linkedTerms": [
-        "package-supply-chain",
+        "verifiable-credentials-did"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Package managers have an integrity problem",
+      "url": "https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-10-14T11:00:00.000Z",
+      "points": 0,
+      "summary": "I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or sign",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "SequenceHash: multihashing for the rest of us",
+      "url": "https://blog.trailofbits.com/2026/10/02/sequencehash-multihashing-for-the-rest-of-us/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-10-02T11:00:00.000Z",
+      "points": 0,
+      "summary": "Multihashing is one of those cryptographic tasks that’s easy not to think about too much. This is unfortunate, because multihashing is a common stumbling point when cryptographers try to use hashes. As part of our goal to “fix software, not",
+      "linkedTerms": [
+        "rest-openapi"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Don't let TEEs break your MPC",
+      "url": "https://blog.trailofbits.com/2026/09/25/dont-let-tees-break-your-mpc/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-25T11:00:00.000Z",
+      "points": 0,
+      "summary": "Threshold signature schemes, a form of multi-party computation (MPC) that lets a set of parties sign together without any one of them holding the key, are increasingly deployed inside trusted execution environments (TEEs). The combination i",
+      "linkedTerms": [
+        "threshold-signatures-mpc"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "SAML: A fractal of bad design",
+      "url": "https://blog.trailofbits.com/2026/09/21/saml-a-fractal-of-bad-design/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-21T11:00:00.000Z",
+      "points": 0,
+      "summary": "Born out of academia and raised in corporate IT departments, the Security Assertion Markup Language (SAML) authentication protocol continues to be a staple in these organizations. However, it&rsquo;s time for it to retire. With the rise of ",
+      "linkedTerms": [
+        "saml"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Auditing in the age of (good enough) AI",
+      "url": "https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-18T11:00:00.000Z",
+      "points": 0,
+      "summary": "Security firms have published numerous blog posts describing how they pointed their agent harness at a codebase and found dozens of bugs ( we’re one of them ). However, these posts tend to focus on agentic code review, which is just one asp",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "1Password's AI patching benchmark is misleading",
+      "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-15T11:00:00.000Z",
+      "points": 0,
+      "summary": "1Password’s FLAWED report , published on August 6, 2026, gives defenders a misleading picture of AI patching. Its headline says models produced clean fixes only 26% of the time. That figure includes experiments that deliberately instructed ",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "A “proof” of Fermat’s Last Theorem that fits the margin",
+      "url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-09T11:00:00.000Z",
+      "points": 0,
+      "summary": "Fermat famously claimed to have a “truly marvelous proof” of his Last Theorem , but he never wrote it down, insisting the margin of his page was too narrow to contain it. A few centuries later, Anthropic announced a complete formalization o",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "VMs won't contain cyber-capable agents",
+      "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-08-26T11:00:00.000Z",
+      "points": 0,
+      "summary": "As part of Patch the Planet , we received preview access to GPT 5.6-Cyber with a simple task: evaluate its cyber capabilities. Recent events inspired me to give it a challenge to work through: escape the VM I’d normally use for sandboxing. ",
+      "linkedTerms": []
+    },
+    {
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "Istio PQC Update",
+      "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-18T12:30:00.000Z",
+      "points": 0,
+      "summary": "Discussion regarding the recent NSA advisory on post-quantum cryptography and its implications for Istio. The Istio Product Security Working Group (PSWG), Steering Committee and Technical Oversight Committee would like to acknowledge and di",
+      "linkedTerms": [
+        "service-mesh",
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer",
+      "url": "https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-17T12:30:00.000Z",
+      "points": 0,
+      "summary": "Key takeaways Spring Boot's spring-boot-starter-opentelemetry and the OpenTelemetry community's opentelemetry-spring-boot-starter configure different instrumentation paths, so choose one before copying dependencies or properties. Use Microm",
+      "linkedTerms": [
+        "opentelemetry"
+      ]
+    },
+    {
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "The neuroinclusive social contract: One year of neurodiversity in the cloud native ecosystem",
+      "url": "https://www.cncf.io/blog/2026/12/16/the-neuroinclusive-social-contract-one-year-of-neurodiversity-in-the-cloud-native-ecosystem/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T12:30:00.000Z",
+      "points": 0,
+      "summary": "KubeCon + CloudNativeCon North America 2026 in Salt Lake City marked an important milestone for the CNCF Neurodiversity community: one year of building connections, raising awareness, sharing experiences, and working towards a more inclusiv",
+      "linkedTerms": []
+    },
+    {
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "What’s on the agenda in Barcelona? The KubeCon + CloudNativeCon Europe 2027 schedule is live",
+      "url": "https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-15T16:27:28.000Z",
+      "points": 0,
+      "summary": "What happens when AI agents become another workload that platform teams need to manage? How do we balance the growing demand for compute with the realities of infrastructure costs? And how do we maintain trust and...",
+      "linkedTerms": [
         "agentic-workflows"
       ]
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
-      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T14:24:20.000Z",
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "The platform must account for what its agents do",
+      "url": "https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-15T12:30:00.000Z",
       "points": 0,
-      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it",
+      "summary": "Implementing the Safe Operating Model with cloud native technologies In our previous article, The boundary problem in agentic AI is a platform problem, we established that bounded autonomy is a property of the platform an agent...",
       "linkedTerms": []
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests",
-      "url": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T13:51:19.000Z",
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "What carries over from NGINX to Gateway API, and what comes next",
+      "url": "https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-14T21:54:37.000Z",
       "points": 0,
-      "summary": "A friend request that the recipient never accepted was enough to allow an attacker to run code inside WeChat for Android once the target later opened or switched back to the app. Researchers at the University of Toronto's Citizen Lab recons",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Hackers Abuse jsDelivr and Lowe's CDNs to Deploy WebRTC Payment Card Skimmers",
-      "url": "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:57:41.000Z",
-      "points": 0,
-      "summary": "Cybersecurity researchers have disclosed details of a WebRTC-based skimmer malware on eight sites by abusing the jsDelivr content delivery network (CDN). \"It serves malicious JavaScript from the genuine jsDelivr CDN, disguised as Vue, jQuer",
+      "summary": "For many Kubernetes teams, NGINX has been the front door for years. Usually, it got there through an Ingress controller. Now Kubernetes teams are exploring transitioning from the Ingress API to Gateway API, per CNCF’s recommendation,...",
       "linkedTerms": [
-        "cdn-ddos",
-        "webrtc-realtime-security"
+        "reverse-proxy-load-balancer",
+        "kubernetes-gateway-api",
+        "kubernetes"
       ]
     },
     {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027",
-      "url": "https://thehackernews.com/2026/12/when-attackers-move-at-machine-speed-7.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:40:00.000Z",
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "Prompt injection evals: Six models, one boundary, nothing left the company",
+      "url": "https://www.cncf.io/blog/2026/12/14/prompt-injection-evals-six-models-one-boundary-nothing-left-the-company/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-14T12:30:00.000Z",
       "points": 0,
-      "summary": "AI systems are getting better at finding and exploiting software flaws, changing the cybersecurity world in ways I haven’t seen in thirty years in the industry. While this is a big area of concern, it is also tremendously exciting and prese",
+      "summary": "Six of twelve. Zero of twelve. Zero. Six small open-weights models from four makers read the same quarterly reports with the same instructions planted inside them. Two acted on the hidden instruction in half their attempts...",
+      "linkedTerms": [
+        "prompt-injection"
+      ]
+    },
+    {
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "How to trace multi-stage AI agent workflows with OpenTelemetry",
+      "url": "https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-11T12:00:00.000Z",
+      "points": 0,
+      "summary": "A coding workflow can finish successfully after doing the same work twice. The first implementation reaches review, the reviewer asks for changes, and the agent edits the code and runs the tests again. The final result...",
+      "linkedTerms": [
+        "opentelemetry"
+      ]
+    },
+    {
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "More than fake nodes: Who uses KWOK and how",
+      "url": "https://www.cncf.io/blog/2026/12/10/more-than-fake-nodes-who-uses-kwok-and-how/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "points": 0,
+      "summary": "It started with a poster At KubeCon + CloudNativeCon North America 2026 in Salt Lake City, Dibyo Mukherjee, Lead Software Engineer at Adobe, presented a poster on November 11: Snapshot, Replay, Verify: A KWOK CI Pattern...",
       "linkedTerms": []
+    },
+    {
+      "id": "cncf:aHR0cHM6Ly93d3cu",
+      "title": "Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation",
+      "url": "https://www.cncf.io/blog/2026/12/10/federated-anchors-simplifying-linkerd-multicluster-trust-and-certificate-rotation/",
+      "source": "CNCF Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "points": 0,
+      "summary": "Trust is the beating heart of Linkerd. OK, fine, we can be a little less dramatic about that. But one of the most important things that Linkerd does is set things up to allow microservices to...",
+      "linkedTerms": [
+        "service-mesh"
+      ]
+    },
+    {
+      "id": "hn:50611496",
+      "title": "How Neo4j built a graph database in 20 years and 10 weeks",
+      "url": "https://gdb-engines.com/blog/how-neo4j-built-a-graph-database/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50611496",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-23T13:51:37Z",
+      "points": 133,
+      "comments": 40,
+      "summary": "133 points · 40 comments on HN",
+      "linkedTerms": [
+        "graph-database"
+      ]
+    },
+    {
+      "id": "hn:50557537",
+      "title": "Distributed, high-performance blob storage on SQLite",
+      "url": "https://zerodha.tech/blog/high-performance-distributed-blob-storage/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50557537",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-19T08:39:45Z",
+      "points": 286,
+      "comments": 72,
+      "summary": "286 points · 72 comments on HN",
+      "linkedTerms": [
+        "sqlite-local-first"
+      ]
+    },
+    {
+      "id": "hn:50787024",
+      "title": "The Last Human Release of SQLite",
+      "url": "https://hackernoon.com/the-last-human-release-of-sqlite",
+      "hnUrl": "https://news.ycombinator.com/item?id=50787024",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-06T19:50:02Z",
+      "points": 114,
+      "comments": 11,
+      "summary": "114 points · 11 comments on HN",
+      "linkedTerms": [
+        "sqlite-local-first"
+      ]
+    },
+    {
+      "id": "hn:50818487",
+      "title": "SQLite 3.55.0",
+      "url": "https://www.sqlite.org/changes.html",
+      "hnUrl": "https://news.ycombinator.com/item?id=50818487",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-09T04:42:14Z",
+      "points": 89,
+      "comments": 6,
+      "summary": "89 points · 6 comments on HN",
+      "linkedTerms": [
+        "sqlite-local-first"
+      ]
+    },
+    {
+      "id": "hn:50825662",
+      "title": "Teaching distributed SQLite to agree on what time it is",
+      "url": "https://philipotoole.com/teaching-distributed-sqlite-to-agree-on-what-time-it-is/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50825662",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-09T17:32:46Z",
+      "points": 86,
+      "comments": 20,
+      "summary": "86 points · 20 comments on HN",
+      "linkedTerms": [
+        "sqlite-local-first"
+      ]
+    },
+    {
+      "id": "hn:50853562",
+      "title": "Loading the Dice in SQLite",
+      "url": "https://philipotoole.com/loading-the-dice-in-sqlite/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50853562",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-11T14:27:57Z",
+      "points": 67,
+      "comments": 9,
+      "summary": "67 points · 9 comments on HN",
+      "linkedTerms": [
+        "sqlite-local-first"
+      ]
+    },
+    {
+      "id": "hn:50924795",
+      "title": "ClickHouse: Add the `KDB` table engine and the `kdb` table function",
+      "url": "https://github.com/ClickHouse/ClickHouse/pull/140426",
+      "hnUrl": "https://news.ycombinator.com/item?id=50924795",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-16T19:34:37Z",
+      "points": 55,
+      "comments": 26,
+      "summary": "55 points · 26 comments on HN",
+      "linkedTerms": [
+        "clickhouse-security-lakes"
+      ]
+    },
+    {
+      "id": "hn:50672521",
+      "title": "Tabernetes: A Kubernetes cluster whose nodes are browser tabs",
+      "url": "https://tabernet.es/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50672521",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-27T23:00:30Z",
+      "points": 228,
+      "comments": 75,
+      "summary": "228 points · 75 comments on HN",
+      "linkedTerms": [
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "hn:50855832",
+      "title": "I asked my agent for a Kubernetes cluster. It built me Buubernetes",
+      "url": "https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to",
+      "hnUrl": "https://news.ycombinator.com/item?id=50855832",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-11T17:03:34Z",
+      "points": 62,
+      "comments": 52,
+      "summary": "62 points · 52 comments on HN",
+      "linkedTerms": [
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "hn:50889233",
+      "title": "HashiCorp HCP Terraform is still down after the weekend",
+      "url": "https://status.hashicorp.com",
+      "hnUrl": "https://news.ycombinator.com/item?id=50889233",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-14T12:58:59Z",
+      "points": 723,
+      "comments": 443,
+      "summary": "723 points · 443 comments on HN",
+      "linkedTerms": [
+        "iac-terraform"
+      ]
+    },
+    {
+      "id": "hn:50825254",
+      "title": "HashiCorp has identified unauthorized access to HCP Terraform",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+      "hnUrl": "https://news.ycombinator.com/item?id=50825254",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-09T17:01:47Z",
+      "points": 509,
+      "comments": 198,
+      "summary": "509 points · 198 comments on HN",
+      "linkedTerms": [
+        "iac-terraform"
+      ]
+    },
+    {
+      "id": "hn:50793412",
+      "title": "Stolen HashiCorp release keys put Terraform and Vault users at risk",
+      "url": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
+      "hnUrl": "https://news.ycombinator.com/item?id=50793412",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-07T10:15:31Z",
+      "points": 94,
+      "comments": 6,
+      "summary": "94 points · 6 comments on HN",
+      "linkedTerms": [
+        "iac-terraform"
+      ]
+    },
+    {
+      "id": "hn:50599309",
+      "title": "Testing Terraform with AWS Emulator",
+      "url": "https://notes.hatedabamboo.me/terraform-tests-with-aws-emulator/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50599309",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-22T13:00:36Z",
+      "points": 81,
+      "comments": 15,
+      "summary": "81 points · 15 comments on HN",
+      "linkedTerms": [
+        "iac-terraform"
+      ]
+    },
+    {
+      "id": "hn:50824594",
+      "title": "HashiCorp has identified unauthorized access within the Terraform Cloud",
+      "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",
+      "hnUrl": "https://news.ycombinator.com/item?id=50824594",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-09T16:22:52Z",
+      "points": 46,
+      "comments": 4,
+      "summary": "46 points · 4 comments on HN",
+      "linkedTerms": [
+        "iac-terraform"
+      ]
+    },
+    {
+      "id": "hn:50799396",
+      "title": "Disruption with GitHub Actions",
+      "url": "https://www.githubstatus.com/incidents/53t083fsgv4t",
+      "hnUrl": "https://news.ycombinator.com/item?id=50799396",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-07T19:30:37Z",
+      "points": 110,
+      "comments": 90,
+      "summary": "110 points · 90 comments on HN",
+      "linkedTerms": [
+        "cicd-pipelines"
+      ]
+    },
+    {
+      "id": "hn:50560120",
+      "title": "De-fanging dangerous triggers in GitHub Actions across an organization",
+      "url": "https://alpha-omega.dev/blog/de-fanging-dangerous-triggers-in-github-actions-across-an-organization/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50560120",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-19T13:52:42Z",
+      "points": 35,
+      "comments": 8,
+      "summary": "35 points · 8 comments on HN",
+      "linkedTerms": [
+        "cicd-pipelines"
+      ]
+    },
+    {
+      "id": "hn:50751083",
+      "title": "NixOS 26.11",
+      "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50751083",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-03T19:24:34Z",
+      "points": 503,
+      "comments": 247,
+      "summary": "503 points · 247 comments on HN",
+      "linkedTerms": [
+        "nix-nixos-reproducible"
+      ]
+    },
+    {
+      "id": "hn:50746009",
+      "title": "Show HN: Nixorium – NixOS fleet management, in daily use in my school's labs",
+      "url": "https://github.com/giovantenne/nixorium",
+      "hnUrl": "https://news.ycombinator.com/item?id=50746009",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-03T14:15:12Z",
+      "points": 154,
+      "comments": 53,
+      "summary": "154 points · 53 comments on HN",
+      "linkedTerms": [
+        "nix-nixos-reproducible"
+      ]
+    },
+    {
+      "id": "hn:50572348",
+      "title": "Restricting AI agents in mobile operating systems platforms from capturing data",
+      "url": "https://signal.org/blog/protecting-your-privacy/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50572348",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-20T09:42:16Z",
+      "points": 585,
+      "comments": 350,
+      "summary": "585 points · 350 comments on HN",
+      "linkedTerms": [
+        "agentic-workflows"
+      ]
+    },
+    {
+      "id": "hn:50547777",
+      "title": "AI agents ask better questions than KPMG accountants in audit trial",
+      "url": "https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50547777",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-18T15:49:34Z",
+      "points": 503,
+      "comments": 265,
+      "summary": "503 points · 265 comments on HN",
+      "linkedTerms": [
+        "agentic-workflows"
+      ]
+    },
+    {
+      "id": "hn:50653477",
+      "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
+      "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50653477",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-26T09:44:23Z",
+      "points": 431,
+      "comments": 341,
+      "summary": "431 points · 341 comments on HN",
+      "linkedTerms": [
+        "agentic-workflows"
+      ]
+    },
+    {
+      "id": "hn:50593481",
+      "title": "Pandex – Official European Law for AI Agents, over MCP",
+      "url": "https://www.pandex.io",
+      "hnUrl": "https://news.ycombinator.com/item?id=50593481",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-21T20:47:41Z",
+      "points": 141,
+      "comments": 38,
+      "summary": "141 points · 38 comments on HN",
+      "linkedTerms": [
+        "agentic-workflows"
+      ]
+    },
+    {
+      "id": "hn:50899739",
+      "title": "Brazil's Nubank will provide an MCP server for AI agents",
+      "url": "https://nu-mcp.nubank.com.br/?lang=en",
+      "hnUrl": "https://news.ycombinator.com/item?id=50899739",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-15T01:24:02Z",
+      "points": 133,
+      "comments": 66,
+      "summary": "133 points · 66 comments on HN",
+      "linkedTerms": [
+        "agentic-workflows"
+      ]
+    },
+    {
+      "id": "hn:50715415",
+      "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
+      "url": "https://gomodel.enterpilot.io/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50715415",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-01T14:24:52Z",
+      "points": 69,
+      "comments": 40,
+      "summary": "69 points · 40 comments on HN",
+      "linkedTerms": [
+        "ai-gateway-guardrails"
+      ]
+    },
+    {
+      "id": "hn:50843712",
+      "title": "GitLab pushes a prompt injection to every instance",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50843712",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-10T20:13:06Z",
+      "points": 784,
+      "comments": 417,
+      "summary": "784 points · 417 comments on HN",
+      "linkedTerms": [
+        "prompt-injection"
+      ]
+    },
+    {
+      "id": "hn:50731233",
+      "title": "SubQSavant: 4M Context Window LLM",
+      "url": "https://subq.ai/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50731233",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-02T16:21:27Z",
+      "points": 66,
+      "comments": 15,
+      "summary": "66 points · 15 comments on HN",
+      "linkedTerms": [
+        "context-engineering"
+      ]
+    },
+    {
+      "id": "hn:50657265",
+      "title": "AMD-specific fork of llama.cpp",
+      "url": "https://devnull.land/amd-specific-llama-cpp",
+      "hnUrl": "https://news.ycombinator.com/item?id=50657265",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-26T17:11:29Z",
+      "points": 452,
+      "comments": 112,
+      "summary": "452 points · 112 comments on HN",
+      "linkedTerms": [
+        "local-slm-edge-inference"
+      ]
+    },
+    {
+      "id": "hn:50774037",
+      "title": "Qe – Qwen3.8-Flash-Next wrote its own inference engine, 2x llama.cpp",
+      "url": "https://github.com/haschka/qe",
+      "hnUrl": "https://news.ycombinator.com/item?id=50774037",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-05T14:41:55Z",
+      "points": 41,
+      "comments": 16,
+      "summary": "41 points · 16 comments on HN",
+      "linkedTerms": [
+        "local-slm-edge-inference"
+      ]
+    },
+    {
+      "id": "hn:50670443",
+      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
+      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50670443",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-27T18:59:55Z",
+      "points": 64,
+      "comments": 15,
+      "summary": "64 points · 15 comments on HN",
+      "linkedTerms": [
+        "vllm-kv-cache-security",
+        "gpu-inference-runtime"
+      ]
+    },
+    {
+      "id": "hn:50621466",
+      "title": "The Power of GraphQL, Without GraphQL",
+      "url": "https://cobalt27.dev/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50621466",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-24T00:03:59Z",
+      "points": 64,
+      "comments": 46,
+      "summary": "64 points · 46 comments on HN",
+      "linkedTerms": [
+        "graphql"
+      ]
     },
     {
       "id": "hn:50607194",
@@ -53620,21 +55273,6 @@
       "summary": "65 points · 0 comments on HN",
       "linkedTerms": [
         "ebpf"
-      ]
-    },
-    {
-      "id": "hn:50670443",
-      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
-      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50670443",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-27T18:59:55Z",
-      "points": 64,
-      "comments": 15,
-      "summary": "64 points · 15 comments on HN",
-      "linkedTerms": [
-        "gpu-inference-runtime"
       ]
     },
     {
@@ -54055,411 +55693,6 @@
       "summary": "58 points · 27 comments on HN",
       "linkedTerms": [
         "in-memory-cache-redis"
-      ]
-    },
-    {
-      "id": "hn:50611496",
-      "title": "How Neo4j built a graph database in 20 years and 10 weeks",
-      "url": "https://gdb-engines.com/blog/how-neo4j-built-a-graph-database/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50611496",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-23T13:51:37Z",
-      "points": 133,
-      "comments": 40,
-      "summary": "133 points · 40 comments on HN",
-      "linkedTerms": [
-        "graph-database"
-      ]
-    },
-    {
-      "id": "hn:50557537",
-      "title": "Distributed, high-performance blob storage on SQLite",
-      "url": "https://zerodha.tech/blog/high-performance-distributed-blob-storage/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50557537",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-19T08:39:45Z",
-      "points": 286,
-      "comments": 72,
-      "summary": "286 points · 72 comments on HN",
-      "linkedTerms": [
-        "sqlite-local-first"
-      ]
-    },
-    {
-      "id": "hn:50787024",
-      "title": "The Last Human Release of SQLite",
-      "url": "https://hackernoon.com/the-last-human-release-of-sqlite",
-      "hnUrl": "https://news.ycombinator.com/item?id=50787024",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-06T19:50:02Z",
-      "points": 114,
-      "comments": 11,
-      "summary": "114 points · 11 comments on HN",
-      "linkedTerms": [
-        "sqlite-local-first"
-      ]
-    },
-    {
-      "id": "hn:50818487",
-      "title": "SQLite 3.55.0",
-      "url": "https://www.sqlite.org/changes.html",
-      "hnUrl": "https://news.ycombinator.com/item?id=50818487",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-09T04:42:14Z",
-      "points": 89,
-      "comments": 6,
-      "summary": "89 points · 6 comments on HN",
-      "linkedTerms": [
-        "sqlite-local-first"
-      ]
-    },
-    {
-      "id": "hn:50825662",
-      "title": "Teaching distributed SQLite to agree on what time it is",
-      "url": "https://philipotoole.com/teaching-distributed-sqlite-to-agree-on-what-time-it-is/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50825662",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-09T17:32:46Z",
-      "points": 86,
-      "comments": 20,
-      "summary": "86 points · 20 comments on HN",
-      "linkedTerms": [
-        "sqlite-local-first"
-      ]
-    },
-    {
-      "id": "hn:50853562",
-      "title": "Loading the Dice in SQLite",
-      "url": "https://philipotoole.com/loading-the-dice-in-sqlite/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50853562",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-11T14:27:57Z",
-      "points": 67,
-      "comments": 9,
-      "summary": "67 points · 9 comments on HN",
-      "linkedTerms": [
-        "sqlite-local-first"
-      ]
-    },
-    {
-      "id": "hn:50924795",
-      "title": "ClickHouse: Add the `KDB` table engine and the `kdb` table function",
-      "url": "https://github.com/ClickHouse/ClickHouse/pull/140426",
-      "hnUrl": "https://news.ycombinator.com/item?id=50924795",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-16T19:34:37Z",
-      "points": 55,
-      "comments": 26,
-      "summary": "55 points · 26 comments on HN",
-      "linkedTerms": [
-        "clickhouse-security-lakes"
-      ]
-    },
-    {
-      "id": "hn:50672521",
-      "title": "Tabernetes: A Kubernetes cluster whose nodes are browser tabs",
-      "url": "https://tabernet.es/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50672521",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-27T23:00:30Z",
-      "points": 228,
-      "comments": 75,
-      "summary": "228 points · 75 comments on HN",
-      "linkedTerms": [
-        "kubernetes"
-      ]
-    },
-    {
-      "id": "hn:50855832",
-      "title": "I asked my agent for a Kubernetes cluster. It built me Buubernetes",
-      "url": "https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to",
-      "hnUrl": "https://news.ycombinator.com/item?id=50855832",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-11T17:03:34Z",
-      "points": 62,
-      "comments": 52,
-      "summary": "62 points · 52 comments on HN",
-      "linkedTerms": [
-        "kubernetes"
-      ]
-    },
-    {
-      "id": "hn:50889233",
-      "title": "HashiCorp HCP Terraform is still down after the weekend",
-      "url": "https://status.hashicorp.com",
-      "hnUrl": "https://news.ycombinator.com/item?id=50889233",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-14T12:58:59Z",
-      "points": 722,
-      "comments": 443,
-      "summary": "722 points · 443 comments on HN",
-      "linkedTerms": [
-        "iac-terraform"
-      ]
-    },
-    {
-      "id": "hn:50825254",
-      "title": "HashiCorp has identified unauthorized access to HCP Terraform",
-      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
-      "hnUrl": "https://news.ycombinator.com/item?id=50825254",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-09T17:01:47Z",
-      "points": 509,
-      "comments": 198,
-      "summary": "509 points · 198 comments on HN",
-      "linkedTerms": [
-        "iac-terraform"
-      ]
-    },
-    {
-      "id": "hn:50793412",
-      "title": "Stolen HashiCorp release keys put Terraform and Vault users at risk",
-      "url": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
-      "hnUrl": "https://news.ycombinator.com/item?id=50793412",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-07T10:15:31Z",
-      "points": 94,
-      "comments": 6,
-      "summary": "94 points · 6 comments on HN",
-      "linkedTerms": [
-        "iac-terraform"
-      ]
-    },
-    {
-      "id": "hn:50599309",
-      "title": "Testing Terraform with AWS Emulator",
-      "url": "https://notes.hatedabamboo.me/terraform-tests-with-aws-emulator/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50599309",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-22T13:00:36Z",
-      "points": 81,
-      "comments": 15,
-      "summary": "81 points · 15 comments on HN",
-      "linkedTerms": [
-        "iac-terraform"
-      ]
-    },
-    {
-      "id": "hn:50824594",
-      "title": "HashiCorp has identified unauthorized access within the Terraform Cloud",
-      "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",
-      "hnUrl": "https://news.ycombinator.com/item?id=50824594",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-09T16:22:52Z",
-      "points": 46,
-      "comments": 4,
-      "summary": "46 points · 4 comments on HN",
-      "linkedTerms": [
-        "iac-terraform"
-      ]
-    },
-    {
-      "id": "hn:50799396",
-      "title": "Disruption with GitHub Actions",
-      "url": "https://www.githubstatus.com/incidents/53t083fsgv4t",
-      "hnUrl": "https://news.ycombinator.com/item?id=50799396",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-07T19:30:37Z",
-      "points": 110,
-      "comments": 90,
-      "summary": "110 points · 90 comments on HN",
-      "linkedTerms": [
-        "cicd-pipelines"
-      ]
-    },
-    {
-      "id": "hn:50560120",
-      "title": "De-fanging dangerous triggers in GitHub Actions across an organization",
-      "url": "https://alpha-omega.dev/blog/de-fanging-dangerous-triggers-in-github-actions-across-an-organization/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50560120",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-19T13:52:42Z",
-      "points": 35,
-      "comments": 8,
-      "summary": "35 points · 8 comments on HN",
-      "linkedTerms": [
-        "cicd-pipelines"
-      ]
-    },
-    {
-      "id": "hn:50572348",
-      "title": "Restricting AI agents in mobile operating systems platforms from capturing data",
-      "url": "https://signal.org/blog/protecting-your-privacy/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50572348",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-20T09:42:16Z",
-      "points": 585,
-      "comments": 350,
-      "summary": "585 points · 350 comments on HN",
-      "linkedTerms": [
-        "agentic-workflows"
-      ]
-    },
-    {
-      "id": "hn:50547777",
-      "title": "AI agents ask better questions than KPMG accountants in audit trial",
-      "url": "https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50547777",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-18T15:49:34Z",
-      "points": 503,
-      "comments": 265,
-      "summary": "503 points · 265 comments on HN",
-      "linkedTerms": [
-        "agentic-workflows"
-      ]
-    },
-    {
-      "id": "hn:50653477",
-      "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
-      "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50653477",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-26T09:44:23Z",
-      "points": 431,
-      "comments": 341,
-      "summary": "431 points · 341 comments on HN",
-      "linkedTerms": [
-        "agentic-workflows"
-      ]
-    },
-    {
-      "id": "hn:50593481",
-      "title": "Pandex – Official European Law for AI Agents, over MCP",
-      "url": "https://www.pandex.io",
-      "hnUrl": "https://news.ycombinator.com/item?id=50593481",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-21T20:47:41Z",
-      "points": 141,
-      "comments": 38,
-      "summary": "141 points · 38 comments on HN",
-      "linkedTerms": [
-        "agentic-workflows"
-      ]
-    },
-    {
-      "id": "hn:50899739",
-      "title": "Brazil's Nubank will provide an MCP server for AI agents",
-      "url": "https://nu-mcp.nubank.com.br/?lang=en",
-      "hnUrl": "https://news.ycombinator.com/item?id=50899739",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-15T01:24:02Z",
-      "points": 133,
-      "comments": 65,
-      "summary": "133 points · 65 comments on HN",
-      "linkedTerms": [
-        "agentic-workflows"
-      ]
-    },
-    {
-      "id": "hn:50715415",
-      "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
-      "url": "https://gomodel.enterpilot.io/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50715415",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-01T14:24:52Z",
-      "points": 69,
-      "comments": 40,
-      "summary": "69 points · 40 comments on HN",
-      "linkedTerms": [
-        "ai-gateway-guardrails"
-      ]
-    },
-    {
-      "id": "hn:50843712",
-      "title": "GitLab pushes a prompt injection to every instance",
-      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50843712",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-10T20:13:06Z",
-      "points": 784,
-      "comments": 417,
-      "summary": "784 points · 417 comments on HN",
-      "linkedTerms": [
-        "prompt-injection"
-      ]
-    },
-    {
-      "id": "hn:50731233",
-      "title": "SubQSavant: 4M Context Window LLM",
-      "url": "https://subq.ai/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50731233",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-02T16:21:27Z",
-      "points": 66,
-      "comments": 15,
-      "summary": "66 points · 15 comments on HN",
-      "linkedTerms": [
-        "context-engineering"
-      ]
-    },
-    {
-      "id": "hn:50657265",
-      "title": "AMD-specific fork of llama.cpp",
-      "url": "https://devnull.land/amd-specific-llama-cpp",
-      "hnUrl": "https://news.ycombinator.com/item?id=50657265",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-26T17:11:29Z",
-      "points": 452,
-      "comments": 112,
-      "summary": "452 points · 112 comments on HN",
-      "linkedTerms": [
-        "local-slm-edge-inference"
-      ]
-    },
-    {
-      "id": "hn:50774037",
-      "title": "Qe – Qwen3.8-Flash-Next wrote its own inference engine, 2x llama.cpp",
-      "url": "https://github.com/haschka/qe",
-      "hnUrl": "https://news.ycombinator.com/item?id=50774037",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-05T14:41:55Z",
-      "points": 41,
-      "comments": 16,
-      "summary": "41 points · 16 comments on HN",
-      "linkedTerms": [
-        "local-slm-edge-inference"
-      ]
-    },
-    {
-      "id": "hn:50621466",
-      "title": "The Power of GraphQL, Without GraphQL",
-      "url": "https://cobalt27.dev/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50621466",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-24T00:03:59Z",
-      "points": 64,
-      "comments": 46,
-      "summary": "64 points · 46 comments on HN",
-      "linkedTerms": [
-        "graphql"
       ]
     }
   ]
