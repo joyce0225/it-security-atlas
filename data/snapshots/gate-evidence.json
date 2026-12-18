@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-18T07:44:24.296Z",
+  "evaluatedAt": "2026-12-18T08:30:03.525Z",
   "passed": true,
   "summary": {
     "terms": 140,
@@ -15,35 +15,35 @@
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 91.8,
+        "composite": 92,
         "tier": "BREAKOUT"
       },
       {
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 86.4,
+        "composite": 86.2,
         "tier": "BREAKOUT"
       },
       {
         "rank": 3,
         "id": "reverse-proxy-load-balancer",
         "name": "Reverse Proxies & L7 Load Balancers (Envoy / Nginx)",
-        "composite": 81.9,
+        "composite": 81.7,
         "tier": "BREAKOUT"
       },
       {
         "rank": 4,
-        "id": "iac-terraform",
-        "name": "Infrastructure as Code (Terraform / OpenTofu)",
-        "composite": 80.3,
+        "id": "kubernetes",
+        "name": "Kubernetes Control Plane & Cluster Architecture",
+        "composite": 80.1,
         "tier": "SURGING"
       },
       {
         "rank": 5,
-        "id": "kubernetes",
-        "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 80.2,
+        "id": "iac-terraform",
+        "name": "Infrastructure as Code (Terraform / OpenTofu)",
+        "composite": 79.9,
         "tier": "SURGING"
       }
     ]
