@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-18T21:57:50.536Z",
+  "evaluatedAt": "2026-12-19T05:09:01.979Z",
   "passed": true,
   "summary": {
     "terms": 215,
@@ -8,7 +8,7 @@
     "edges": 1101,
     "confusedPairs": 129,
     "googleTrendsLive": 215,
-    "newsItems": 181,
+    "newsItems": 182,
     "plugins": 11,
     "topRanked": [
       {
@@ -36,13 +36,13 @@
         "rank": 4,
         "id": "relational-sql",
         "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 83.1,
+        "composite": 83.2,
         "tier": "BREAKOUT"
       },
       {
         "rank": 5,
-        "id": "reverse-proxy-load-balancer",
-        "name": "Reverse Proxies & L7 Load Balancers (Envoy / Nginx)",
+        "id": "tailscale-headscale-overlay",
+        "name": "Tailscale & Headscale (WireGuard + DERP Mesh Overlays)",
         "composite": 82.7,
         "tier": "BREAKOUT"
       }
@@ -87,7 +87,7 @@
     {
       "name": "live_news_signals",
       "passed": true,
-      "detail": "181 live ranked tech & security news items"
+      "detail": "182 live ranked tech & security news items"
     },
     {
       "name": "plugin_manifests",

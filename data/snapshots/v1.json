@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T21:57:50.264Z",
-  "durationMs": 350,
+  "generatedAt": "2026-12-19T05:09:01.696Z",
+  "durationMs": 3312,
   "scalability": {
     "mode": "rolling-window",
     "totalTerms": 215,
@@ -11,8 +11,8 @@
     "trendsStaleRemaining": 0,
     "reposLiveQueried": 0,
     "reposCacheReused": 336,
-    "hnLiveQueried": 0,
-    "hnCacheReused": 215
+    "hnLiveQueried": 100,
+    "hnCacheReused": 115
   },
   "sources": {
     "googleTrends": {
@@ -39,20 +39,14 @@
         "count": 15
       },
       {
-        "id": "cisa",
-        "name": "CISA Advisories",
-        "ok": true,
-        "count": 15
-      },
-      {
         "id": "krebs",
         "name": "Krebs on Security",
         "ok": true,
         "count": 10
       },
       {
-        "id": "thn",
-        "name": "The Hacker News",
+        "id": "cisa",
+        "name": "CISA Advisories",
         "ok": true,
         "count": 15
       },
@@ -63,14 +57,20 @@
         "count": 15
       },
       {
+        "id": "aws-sec",
+        "name": "AWS Security Blog",
+        "ok": true,
+        "count": 15
+      },
+      {
         "id": "trailofbits",
         "name": "Trail of Bits",
         "ok": true,
         "count": 15
       },
       {
-        "id": "aws-sec",
-        "name": "AWS Security Blog",
+        "id": "thn",
+        "name": "The Hacker News",
         "ok": true,
         "count": 15
       },
@@ -82,7 +82,7 @@
       }
     ],
     "hn": {
-      "stories": 71
+      "stories": 72
     },
     "github": {
       "verified": 336,
@@ -49116,420 +49116,420 @@
     "linux-kernel": {
       "hnHits30d": 32,
       "hnPoints30d": 2582,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 6,
       "topRepoStars": 257143
     },
     "ebpf": {
       "hnHits30d": 18,
       "hnPoints30d": 394,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 9713
     },
     "containers-oci": {
       "hnHits30d": 96,
       "hnPoints30d": 221,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 23367
     },
     "microvm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 38592
     },
     "hypervisor": {
-      "hnHits30d": 8,
+      "hnHits30d": 7,
       "hnPoints30d": 14,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 14237
     },
     "webassembly": {
-      "hnHits30d": 52,
+      "hnHits30d": 51,
       "hnPoints30d": 1364,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 5,
       "topRepoStars": 19011
     },
     "serverless-faas": {
       "hnHits30d": 3,
-      "hnPoints30d": 132,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnPoints30d": 133,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 6738
     },
     "gpu-inference-runtime": {
-      "hnHits30d": 31,
+      "hnHits30d": 29,
       "hnPoints30d": 100,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 190568
     },
     "memory-safety-rust": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 121679
     },
     "seccomp-apparmor": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 1700
     },
     "confidential-computing": {
       "hnHits30d": 2,
       "hnPoints30d": 6,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 426
     },
     "edge-compute": {
-      "hnHits30d": 15,
-      "hnPoints30d": 7,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 16,
+      "hnPoints30d": 8,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 109147
     },
     "systemd-init": {
-      "hnHits30d": 8,
-      "hnPoints30d": 30,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 9,
+      "hnPoints30d": 38,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 7,
       "topRepoStars": 17133
     },
     "firmware-uefi-tpm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 4268
     },
     "jvm-v8-runtime": {
       "hnHits30d": 29,
-      "hnPoints30d": 58,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnPoints30d": 70,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 122579
     },
     "linux-sandboxing-bwrap": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 9932
     },
     "arm-mte-hardware-mitigations": {
       "hnHits30d": 2,
       "hnPoints30d": 4,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 2421
     },
     "ray-distributed-compute": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 44559
     },
     "unikernels-minimal-os": {
       "hnHits30d": 4,
       "hnPoints30d": 7,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 3970
     },
     "gpu-confidential-mig": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 3016
     },
     "gvisor-kata-sandbox": {
       "hnHits30d": 9,
-      "hnPoints30d": 88,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnPoints30d": 89,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 20344
     },
     "tetragon-falco-runtime": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 9713
     },
     "talos-bottlerocket-os": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 11715
     },
     "io-uring-async-syscalls": {
       "hnHits30d": 2,
       "hnPoints30d": 10,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 3846
     },
     "cgroups-v2-resource-isolation": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 33542
     },
     "v8-isolates-workers": {
-      "hnHits30d": 15,
-      "hnPoints30d": 7,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 16,
+      "hnPoints30d": 8,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 109147
     },
     "intel-tdx-amd-sev-snp": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 426
     },
     "linux-lsm-landlock": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 380
     },
     "ebpf-xdp-packet-filtering": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 5410
     },
     "kubernetes-kubelet-cri": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 21614
     },
     "dns-dnssec": {
       "hnHits30d": 2,
       "hnPoints30d": 4,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 39370
     },
     "bgp-anycast": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 1045
     },
     "tls-13": {
       "hnHits30d": 6,
       "hnPoints30d": 34,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 7946
     },
     "quic-http3": {
-      "hnHits30d": 4,
-      "hnPoints30d": 51,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 5,
+      "hnPoints30d": 52,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 12931
     },
     "reverse-proxy-load-balancer": {
-      "hnHits30d": 19,
-      "hnPoints30d": 1651,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 13,
+      "hnPoints30d": 39,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 3,
       "topRepoStars": 80212
     },
     "api-gateway": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 44506
     },
     "waf": {
       "hnHits30d": 4,
       "hnPoints30d": 4,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 4121
     },
     "service-mesh": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 38602
     },
     "ztna": {
       "hnHits30d": 14,
       "hnPoints30d": 14,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 21210
     },
     "sase": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 17036
     },
     "wireguard-mesh-vpn": {
-      "hnHits30d": 19,
-      "hnPoints30d": 1085,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 18,
+      "hnPoints30d": 1022,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 41063
     },
     "cdn-ddos": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 4033
     },
     "ssrf-egress-control": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 1,
+      "hnPoints30d": 1,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 4704
     },
     "websockets-sse": {
       "hnHits30d": 6,
       "hnPoints30d": 11,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 22857
     },
     "cni-cilium": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 26029
     },
     "kubernetes-gateway-api": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 3221
     },
     "webrtc-realtime-security": {
-      "hnHits30d": 29,
-      "hnPoints30d": 766,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 30,
+      "hnPoints30d": 745,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 22737
     },
     "enterprise-browser-isolation": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 25601
     },
     "http-request-smuggling": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 7067
     },
     "external-attack-surface-easm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 15013
     },
     "istio-ambient-mesh": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 38602
     },
     "tailscale-headscale-overlay": {
-      "hnHits30d": 29,
-      "hnPoints30d": 816,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 30,
+      "hnPoints30d": 817,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 47013
     },
     "dns-over-https-tls": {
       "hnHits30d": 2,
       "hnPoints30d": 22,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 14527
     },
     "bgp-rpki-roa-routing": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 592
     },
     "acme-cert-manager-automation": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 14215
     },
     "dmarc-dkim-spf-email": {
       "hnHits30d": 16,
       "hnPoints30d": 30,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 16992
     },
     "rate-limiting-token-bucket": {
       "hnHits30d": 2,
       "hnPoints30d": 10,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 78043
     },
     "nat-traversal-stun-turn": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 14638
     },
     "network-segmentation-microseg": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 26029
     },
     "packet-capture-zeek-suricata": {
       "hnHits30d": 1,
       "hnPoints30d": 5,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 8376
     },
@@ -49550,210 +49550,210 @@
     "oauth2": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 38434
     },
     "oidc": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 11320
     },
     "saml": {
       "hnHits30d": 2,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 1119
     },
     "jwt": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 7926
     },
     "passkeys-webauthn": {
-      "hnHits30d": 10,
+      "hnHits30d": 9,
       "hnPoints30d": 21,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 2420
     },
     "mtls": {
       "hnHits30d": 4,
       "hnPoints30d": 8,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 14215
     },
     "spiffe-spire": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 1,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
+      "newsMentions": 0,
       "topRepoStars": 2673
     },
     "iam-rbac-abac": {
       "hnHits30d": 2,
       "hnPoints30d": 3,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 2,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
+      "newsMentions": 1,
       "topRepoStars": 6291
     },
     "pam-jit": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 21210
     },
     "pki-x509": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 5809
     },
     "kms-secrets-vault": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 30173
     },
     "post-quantum-crypto": {
-      "hnHits30d": 78,
+      "hnHits30d": 79,
       "hnPoints30d": 3995,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 10,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
+      "newsMentions": 9,
       "topRepoStars": 3260
     },
     "zero-knowledge-proofs": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 2229
     },
     "entra-id-active-directory": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 3682
     },
     "non-human-identity": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 31922
     },
     "oauth-dpop-sender-constrained": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 38434
     },
     "oauth-device-code-phishing": {
       "hnHits30d": 1,
       "hnPoints30d": 3,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 2867
     },
     "ntlm-deprecation-kerberos": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 16392
     },
     "zero-downtime-key-rotation": {
       "hnHits30d": 2,
       "hnPoints30d": 3,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 7926
     },
     "hardware-security-keys-piv": {
       "hnHits30d": 5,
       "hnPoints30d": 25,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 4249
     },
     "openfga-zanzibar-rebac": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 7285
     },
     "openbao-external-secrets": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 9716
     },
     "oauth-pkce-par-hardening": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 17731
     },
     "scim-identity-provisioning": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 255
     },
     "adcs-certificate-abuse": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 3768
     },
     "hsm-fips-key-custody": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 1141
     },
     "keycloak-dex-idp-federation": {
       "hnHits30d": 3,
-      "hnPoints30d": 400,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnPoints30d": 484,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 38434
     },
     "ssh-certificates-short-lived": {
       "hnHits30d": 1,
       "hnPoints30d": 5,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 21210
     },
     "verifiable-credentials-did": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 496
     },
     "threshold-signatures-mpc": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 1060
     },
@@ -49765,72 +49765,72 @@
       "topRepoStars": 34260
     },
     "relational-sql": {
-      "hnHits30d": 60,
+      "hnHits30d": 64,
       "hnPoints30d": 1157,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 6,
       "topRepoStars": 39274
     },
     "nosql-document-kv": {
-      "hnHits30d": 7,
-      "hnPoints30d": 81,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 5,
+      "hnPoints30d": 77,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 1,
       "topRepoStars": 44591
     },
     "vector-database": {
       "hnHits30d": 7,
       "hnPoints30d": 19,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 36080
     },
     "object-storage-s3": {
       "hnHits30d": 5,
       "hnPoints30d": 358,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 2,
       "topRepoStars": 61215
     },
     "event-streaming-kafka": {
-      "hnHits30d": 0,
-      "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnHits30d": 1,
+      "hnPoints30d": 1,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 34504
     },
     "in-memory-cache-redis": {
-      "hnHits30d": 23,
-      "hnPoints30d": 502,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
-      "newsMentions": 3,
+      "hnHits30d": 24,
+      "hnPoints30d": 722,
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
+      "newsMentions": 4,
       "topRepoStars": 78043
     },
     "data-lakehouse": {
       "hnHits30d": 1,
       "hnPoints30d": 5,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 44089
     },
     "dspm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 16101
     },
     "encryption-envelope": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 13524
     },
     "dlp-tokenization": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-18T11:23:04.408Z",
+      "hnUpdatedAt": "2026-12-19T05:09:01.694Z",
       "newsMentions": 0,
       "topRepoStars": 18342
     },
@@ -53312,6 +53312,17 @@
   "news": [
     {
       "id": "bleeping:aHR0cHM6Ly93d3cu",
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "source": "BleepingComputer",
+      "category": "security",
+      "publishedAt": "2026-12-18T22:41:27.000Z",
+      "points": 0,
+      "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]",
+      "linkedTerms": []
+    },
+    {
+      "id": "bleeping:aHR0cHM6Ly93d3cu",
       "title": "FreshBooks takes accounting platform offline after security threat",
       "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
       "source": "BleepingComputer",
@@ -53469,14 +53480,117 @@
       "linkedTerms": []
     },
     {
-      "id": "bleeping:aHR0cHM6Ly93d3cu",
-      "title": "Hackers now exploit max-severity SAP NetWeaver flaw in attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/",
-      "source": "BleepingComputer",
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "source": "Krebs on Security",
       "category": "security",
-      "publishedAt": "2026-12-17T14:27:54.000Z",
+      "publishedAt": "2026-12-16T03:00:29.000Z",
       "points": 0,
-      "summary": "Attackers are now exploiting a maximum-severity SAP NetWeaver vulnerability that lets them bypass authentication and impersonate other users. [...]",
+      "summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms ",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-11T13:07:34.000Z",
+      "points": 0,
+      "summary": "Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since t",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-09T00:42:14.000Z",
+      "points": 0,
+      "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpa",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-12-02T15:17:48.000Z",
+      "points": 0,
+      "summary": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers lic",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "CTO of &#8216;RansomwareHelp' Indicted for Wire Fraud",
+      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-21T00:36:39.000Z",
+      "points": 0,
+      "summary": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire fraud after an FBI sting ",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
+      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-18T02:52:04.000Z",
+      "points": 0,
+      "summary": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Who Runs the Ransomware Group Qilin?",
+      "url": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-11T18:06:01.000Z",
+      "points": 0,
+      "summary": "The cybercrime group Qilin has emerged as the world's most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and ",
+      "linkedTerms": []
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Microsoft Fixes Nearly 1,100 Security Vulnerabilities",
+      "url": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-10T21:55:03.000Z",
+      "points": 0,
+      "summary": "Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software. This month's Patch Tuesday addresses 63 critical flaws -- including a",
+      "linkedTerms": [
+        "verifiable-credentials-did"
+      ]
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Want to Rent an Internet Address at the White House?",
+      "url": "https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-05T04:36:17.000Z",
+      "points": 0,
+      "summary": "Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today. One of the proxy services is ",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "krebs:aHR0cHM6Ly9rcmVi",
+      "title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies",
+      "url": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/",
+      "source": "Krebs on Security",
+      "category": "security",
+      "publishedAt": "2026-11-03T02:24:31.000Z",
+      "points": 0,
+      "summary": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and co",
       "linkedTerms": []
     },
     {
@@ -53655,117 +53769,548 @@
       "linkedTerms": []
     },
     {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
-      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-16T03:00:29.000Z",
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Observing BGP during an RPKI outage",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-18T16:45:08.000Z",
       "points": 0,
-      "summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms ",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
-      "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-11T13:07:34.000Z",
-      "points": 0,
-      "summary": "Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since t",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
-      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-09T00:42:14.000Z",
-      "points": 0,
-      "summary": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpa",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Lawmakers Probe Data Security at ID Verification Firms",
-      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-12-02T15:17:48.000Z",
-      "points": 0,
-      "summary": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers lic",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "CTO of &#8216;RansomwareHelp' Indicted for Wire Fraud",
-      "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-21T00:36:39.000Z",
-      "points": 0,
-      "summary": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire fraud after an FBI sting ",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Attackers Used Optimizely to A/B Test Malware on Top Websites",
-      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-18T02:52:04.000Z",
-      "points": 0,
-      "summary": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Who Runs the Ransomware Group Qilin?",
-      "url": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-11T18:06:01.000Z",
-      "points": 0,
-      "summary": "The cybercrime group Qilin has emerged as the world's most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and ",
-      "linkedTerms": []
-    },
-    {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Microsoft Fixes Nearly 1,100 Security Vulnerabilities",
-      "url": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-10T21:55:03.000Z",
-      "points": 0,
-      "summary": "Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software. This month's Patch Tuesday addresses 63 critical flaws -- including a",
+      "summary": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the future.",
       "linkedTerms": [
-        "verifiable-credentials-did"
+        "bgp-anycast",
+        "bgp-rpki-roa-routing"
       ]
     },
     {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Want to Rent an Internet Address at the White House?",
-      "url": "https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/",
-      "source": "Krebs on Security",
-      "category": "security",
-      "publishedAt": "2026-11-05T04:36:17.000Z",
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "A year in milliseconds: 2026 Radar Year in Review",
+      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T14:01:07.000Z",
       "points": 0,
-      "summary": "Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today. One of the proxy services is ",
+      "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "points": 0,
+      "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+      "linkedTerms": [
+        "oidc",
+        "llm-transformer"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "points": 0,
+      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-14T17:16:25.000Z",
+      "points": 0,
+      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
+      "linkedTerms": [
+        "websockets-sse"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Programmable Flow Protection is now generally available",
+      "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-14T14:00:00.000Z",
+      "points": 0,
+      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally, replay PCAPs, and roll out rules safely for gaming, media, QUIC, and VPNs.",
+      "linkedTerms": [
+        "quic-http3"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-11T15:59:41.000Z",
+      "points": 0,
+      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-11T14:00:00.000Z",
+      "points": 0,
+      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re open-sourcing it as a reference implementation and sharing what we learned.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T14:02:57.000Z",
+      "points": 0,
+      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "points": 0,
+      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls before they take effect.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T10:00:00.000Z",
+      "points": 0,
+      "summary": "On January 9, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the",
+      "linkedTerms": [
+        "dns-dnssec"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-09T20:27:24.000Z",
+      "points": 0,
+      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "points": 0,
+      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "points": 0,
+      "summary": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House’s Freedom on the Net report.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Making sites using Cloudflare easier to find",
+      "url": "https://blog.cloudflare.com/ai-discovery/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-08T19:06:08.000Z",
+      "points": 0,
+      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
+      "linkedTerms": []
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "How to detect and defend against ARTEX AI agent activity in your AWS environment",
+      "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-19T00:58:28.000Z",
+      "points": 0,
+      "summary": "Threat actors, including state-linked and financially motivated groups, need far less hands-on skill at the keyboard. They pass the intrusion to an orchestrator; a control layer that plans, routes and governs tasks across a team of AI agent",
+      "linkedTerms": []
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Managing vulnerabilities across the software lifecycle on AWS",
+      "url": "https://aws.amazon.com/blogs/security/managing-vulnerabilities-across-the-software-lifecycle-on-aws/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-19T00:55:40.000Z",
+      "points": 0,
+      "summary": "On December 11, 2026, the White House issued National Security Presidential Memorandum 19 (NSPM-19), which directs federal civilian agencies to inventory their internet-facing systems, remove exposure they do not need, and use advanced AI a",
+      "linkedTerms": []
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Build a data-residency-compliant AI assistant with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-17T20:05:31.000Z",
+      "points": 0,
+      "summary": "This post shows you how to build a natural language assistant that answers questions from a database while the services that process prompts, model output, and query results run in one AWS Region. Consider a national rooftop-solar subsidy p",
       "linkedTerms": [
         "systemd-init"
       ]
     },
     {
-      "id": "krebs:aHR0cHM6Ly9rcmVi",
-      "title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies",
-      "url": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/",
-      "source": "Krebs on Security",
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Manage time-bound access to customer accounts with AWS IAM Cross Organization Delegation and Access",
+      "url": "https://aws.amazon.com/blogs/security/manage-time-bound-access-to-customer-accounts-with-aws-iam-cross-organization-delegation-and-access/",
+      "source": "AWS Security Blog",
       "category": "security",
-      "publishedAt": "2026-11-03T02:24:31.000Z",
+      "publishedAt": "2026-12-17T19:29:22.000Z",
       "points": 0,
-      "summary": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and co",
+      "summary": "Today, we’re announcing AWS IAM Cross Organization Delegation and Access (CODA), a new capability in AWS Identity and Access Management (IAM). CODA lets service providers manage time-bound access to AWS accounts outside their organization, ",
+      "linkedTerms": [
+        "iam-rbac-abac",
+        "a2a-multi-agent"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "How AWS and OpenAI created a more secure training environment for frontier models",
+      "url": "https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-17T17:00:02.000Z",
+      "points": 0,
+      "summary": "As AI models grow more capable, they get better at finding gaps in the environments built to contain them. OpenAI has described how a model can exploit a software flaw or misconfiguration to bypass security controls, and in one case gained ",
+      "linkedTerms": []
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "What to do when you suspect a security event in your AWS account",
+      "url": "https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-17T02:31:25.000Z",
+      "points": 0,
+      "summary": "If you think your Amazon Web Services (AWS) account has been involved in a security event, open an AWS Support Case with AWS now and preserve evidence until you decide, with your business and legal stakeholders, which resources to change or",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Accelerating PQC migration on AWS",
+      "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-17T01:58:49.000Z",
+      "points": 0,
+      "summary": "In early December, Amazon, along with other technology providers including Anthropic and OpenAI, joined in support of the U.S. government’s guidance to accelerate the adoption of post-quantum cryptography (PQC). Advances in AI-assisted cryp",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA Compliance Workbook",
+      "url": "https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-15T18:21:22.000Z",
+      "points": 0,
+      "summary": "November 20, 2025:&nbsp;Original publication date of this post. This post has been updated to reference the most recent version of the LZA Compliance Workbook (v1.4.0) published to AWS Artifact and to introduce the Controls Acceptance Testi",
+      "linkedTerms": [
+        "multi-cloud-landing-zone"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Extend AWS sign-in duration up to 90 days for AWS CLI, SDK, and MCP",
+      "url": "https://aws.amazon.com/blogs/security/extend-aws-sign-in-duration-up-to-90-days-for-aws-cli-sdk-and-mcp/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-14T20:05:50.000Z",
+      "points": 0,
+      "summary": "You can now stay signed in to the AWS Command Line Interface (AWS CLI) with aws login, or to OAuth-enabled applications such as the AWS Model Context Protocol (MCP) server, for up to 90 days before re-authenticating. Alongside this new capa",
+      "linkedTerms": [
+        "oauth2",
+        "mcp"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Introducing Security Architect Agent for AWS: An MCP server for AWS SRA alignment",
+      "url": "https://aws.amazon.com/blogs/security/introducing-security-architect-agent-for-aws-an-mcp-server-for-aws-sra-alignment/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-10T18:30:33.000Z",
+      "points": 0,
+      "summary": "Amazon Web Services (AWS) is architected to be a secure global cloud infrastructure on which to build, migrate, and manage applications and workloads. Built to the exacting standards of the most security conscious customers around the world",
+      "linkedTerms": [
+        "systemd-init",
+        "mcp"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "AWS Organizations adds one-time passcode verification for accepting organization invitations",
+      "url": "https://aws.amazon.com/blogs/security/aws-organizations-adds-one-time-verification-code-to-organization-invitations/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-08T21:36:32.000Z",
+      "points": 0,
+      "summary": "Amazon Web Services (AWS) now supports one-time passcode (OTP) verification for accepting invitations in AWS Organizations. This helps protect your accounts from unauthorized transfers between organizations. When an invitation requires an O",
+      "linkedTerms": [
+        "systemd-init",
+        "multi-cloud-landing-zone"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "2026 ISO and CSA STAR certificates now available with two additional services",
+      "url": "https://aws.amazon.com/blogs/security/2026-iso-and-csa-star-certificates-now-available-with-two-additional-services/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-08T17:14:13.000Z",
+      "points": 0,
+      "summary": "Amazon Web Services (AWS) successfully completed an onboarding audit with no findings for ISO 9001:2015, 27001:2022, 27017:2015, 27018:2019, 27701:2019, 20000-1:2018, and 22301:2019, and Cloud Security Alliance (CSA) STAR Cloud Controls Mat",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Using ML-KEM keys in AWS KMS to replace RSA encryption",
+      "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-07T20:04:04.000Z",
+      "points": 0,
+      "summary": "Many applications encrypt data keys and other secrets with an RSA key in AWS Key Management Service (AWS KMS). This post shows you how to help protect those secrets with a quantum-resistant alternative. AWS KMS is a managed service for crea",
+      "linkedTerms": [
+        "kms-secrets-vault",
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Introducing Splunk SecOps on AWS: Agentic SecOps, built for AWS",
+      "url": "https://aws.amazon.com/blogs/security/introducing-splunk-secops-on-aws-agentic-secops-built-for-aws/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-07T17:08:17.000Z",
+      "points": 0,
+      "summary": "AWS customers already have strong security tooling. Amazon GuardDuty watches for threats, AWS Security Hub centralizes findings and posture, AWS CloudTrail records API activity across your accounts, and Amazon CloudWatch tracks operational ",
+      "linkedTerms": []
+    },
+    {
+      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
+      "title": "Introducing AWS Credential Daemon",
+      "url": "https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/",
+      "source": "AWS Security Blog",
+      "category": "security",
+      "publishedAt": "2026-12-04T21:57:05.000Z",
+      "points": 0,
+      "summary": "Developer workstations have quietly become one of the hardest and most overlooked places in the enterprise to secure. Unlike tightly secured production environments, a developer’s laptop is built for speed and broad reach. To get work done,",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "points": 0,
+      "summary": "Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bi",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "A patching playbook built from 500+ merged fixes",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "points": 0,
+      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Answering your questions about Anthropic's lattice cryptography results",
+      "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-12-01T18:30:00.000Z",
+      "points": 0,
+      "summary": "Anthropic’s recently posted quantum algorithms for module lattices do not break lattice-based cryptography. Cryptographers will need to study them further, as they raise important questions about the theoretical security of lattice-based sy",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "After Binance, check what your signing systems can approve",
+      "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-11-06T12:00:00.000Z",
+      "points": 0,
+      "summary": "Binance’s October 2026 security incident raises an operational question for every organization holding user funds: Can your security controls recognize when a valid signature grants an attacker wallet authority? If an organization only moni",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "The cryptography behind electronic voting (and why paper ballots are still essential)",
+      "url": "https://blog.trailofbits.com/2026/11/03/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-11-03T12:00:00.000Z",
+      "points": 0,
+      "summary": "As millions of Americans vote in today’s U.S. midterms, most will use paper ballots, which are protected by strict chain-of-custody protocols and, in some cases, statistical audits. You may wonder why we still use paper for our elections an",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Backporting security fixes at scale with Codex",
+      "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-11-02T12:00:00.000Z",
+      "points": 0,
+      "summary": "Stable Linux releases lack existing security fixes because backporting them is time-consuming and often thankless work. We’re using Codex to reduce the backporting process time from days to hours per fix, empowering human patch reviewers to",
+      "linkedTerms": [
+        "linux-kernel",
+        "ai-coding-assistants"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Your AI agent fixed the bug, but what else did it change?",
+      "url": "https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-10-21T15:00:00.000Z",
+      "points": 0,
+      "summary": "Today we’re publishing patching-bugs and regression-hunt , two plugins that let engineers delegate patch development and regression checks to agents. Our patching-bugs plugin reproduces reported bugs, develops fixes, and tests them. The reg",
+      "linkedTerms": [
+        "verifiable-credentials-did"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Package managers have an integrity problem",
+      "url": "https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-10-14T11:00:00.000Z",
+      "points": 0,
+      "summary": "I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or sign",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "SequenceHash: multihashing for the rest of us",
+      "url": "https://blog.trailofbits.com/2026/10/02/sequencehash-multihashing-for-the-rest-of-us/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-10-02T11:00:00.000Z",
+      "points": 0,
+      "summary": "Multihashing is one of those cryptographic tasks that’s easy not to think about too much. This is unfortunate, because multihashing is a common stumbling point when cryptographers try to use hashes. As part of our goal to “fix software, not",
+      "linkedTerms": [
+        "rest-openapi"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Don't let TEEs break your MPC",
+      "url": "https://blog.trailofbits.com/2026/09/25/dont-let-tees-break-your-mpc/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-25T11:00:00.000Z",
+      "points": 0,
+      "summary": "Threshold signature schemes, a form of multi-party computation (MPC) that lets a set of parties sign together without any one of them holding the key, are increasingly deployed inside trusted execution environments (TEEs). The combination i",
+      "linkedTerms": [
+        "threshold-signatures-mpc"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "SAML: A fractal of bad design",
+      "url": "https://blog.trailofbits.com/2026/09/21/saml-a-fractal-of-bad-design/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-21T11:00:00.000Z",
+      "points": 0,
+      "summary": "Born out of academia and raised in corporate IT departments, the Security Assertion Markup Language (SAML) authentication protocol continues to be a staple in these organizations. However, it&rsquo;s time for it to retire. With the rise of ",
+      "linkedTerms": [
+        "saml"
+      ]
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "Auditing in the age of (good enough) AI",
+      "url": "https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-18T11:00:00.000Z",
+      "points": 0,
+      "summary": "Security firms have published numerous blog posts describing how they pointed their agent harness at a codebase and found dozens of bugs ( we’re one of them ). However, these posts tend to focus on agentic code review, which is just one asp",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "1Password's AI patching benchmark is misleading",
+      "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-15T11:00:00.000Z",
+      "points": 0,
+      "summary": "1Password’s FLAWED report , published on August 6, 2026, gives defenders a misleading picture of AI patching. Its headline says models produced clean fixes only 26% of the time. That figure includes experiments that deliberately instructed ",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "A “proof” of Fermat’s Last Theorem that fits the margin",
+      "url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-09-09T11:00:00.000Z",
+      "points": 0,
+      "summary": "Fermat famously claimed to have a “truly marvelous proof” of his Last Theorem , but he never wrote it down, insisting the margin of his page was too narrow to contain it. A few centuries later, Anthropic announced a complete formalization o",
+      "linkedTerms": []
+    },
+    {
+      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
+      "title": "VMs won't contain cyber-capable agents",
+      "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/",
+      "source": "Trail of Bits",
+      "category": "security",
+      "publishedAt": "2026-08-26T11:00:00.000Z",
+      "points": 0,
+      "summary": "As part of Patch the Planet , we received preview access to GPT 5.6-Cyber with a simple task: evaluate its cyber capabilities. Recent events inspired me to give it a challenge to work through: escape the VM I’d normally use for sandboxing. ",
       "linkedTerms": []
     },
     {
@@ -53951,556 +54496,6 @@
       "linkedTerms": []
     },
     {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Observing BGP during an RPKI outage",
-      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-18T16:45:08.000Z",
-      "points": 0,
-      "summary": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the future.",
-      "linkedTerms": [
-        "bgp-anycast",
-        "bgp-rpki-roa-routing"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "A year in milliseconds: 2026 Radar Year in Review",
-      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T14:01:07.000Z",
-      "points": 0,
-      "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
-      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T14:00:00.000Z",
-      "points": 0,
-      "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
-      "linkedTerms": [
-        "oidc",
-        "llm-transformer"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
-      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T14:00:00.000Z",
-      "points": 0,
-      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
-      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-14T17:16:25.000Z",
-      "points": 0,
-      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
-      "linkedTerms": [
-        "websockets-sse"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Programmable Flow Protection is now generally available",
-      "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-14T14:00:00.000Z",
-      "points": 0,
-      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally, replay PCAPs, and roll out rules safely for gaming, media, QUIC, and VPNs.",
-      "linkedTerms": [
-        "quic-http3"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
-      "url": "https://blog.cloudflare.com/pq-your-domain/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-11T15:59:41.000Z",
-      "points": 0,
-      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
-      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-11T14:00:00.000Z",
-      "points": 0,
-      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re open-sourcing it as a reference implementation and sharing what we learned.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "What we learned from scaling Git to 40 million repos in 3 months",
-      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T14:02:57.000Z",
-      "points": 0,
-      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
-      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T14:00:00.000Z",
-      "points": 0,
-      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls before they take effect.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
-      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T10:00:00.000Z",
-      "points": 0,
-      "summary": "On January 9, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the",
-      "linkedTerms": [
-        "dns-dnssec"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
-      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-09T20:27:24.000Z",
-      "points": 0,
-      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
-      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-09T14:00:00.000Z",
-      "points": 0,
-      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
-      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-09T14:00:00.000Z",
-      "points": 0,
-      "summary": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House’s Freedom on the Net report.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Making sites using Cloudflare easier to find",
-      "url": "https://blog.cloudflare.com/ai-discovery/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-08T19:06:08.000Z",
-      "points": 0,
-      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "points": 0,
-      "summary": "Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bi",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "A patching playbook built from 500+ merged fixes",
-      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-12-08T12:00:00.000Z",
-      "points": 0,
-      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Answering your questions about Anthropic's lattice cryptography results",
-      "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-12-01T18:30:00.000Z",
-      "points": 0,
-      "summary": "Anthropic’s recently posted quantum algorithms for module lattices do not break lattice-based cryptography. Cryptographers will need to study them further, as they raise important questions about the theoretical security of lattice-based sy",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "After Binance, check what your signing systems can approve",
-      "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-11-06T12:00:00.000Z",
-      "points": 0,
-      "summary": "Binance’s October 2026 security incident raises an operational question for every organization holding user funds: Can your security controls recognize when a valid signature grants an attacker wallet authority? If an organization only moni",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "The cryptography behind electronic voting (and why paper ballots are still essential)",
-      "url": "https://blog.trailofbits.com/2026/11/03/the-cryptography-behind-electronic-voting-and-why-paper-ballots-are-still-essential/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-11-03T12:00:00.000Z",
-      "points": 0,
-      "summary": "As millions of Americans vote in today’s U.S. midterms, most will use paper ballots, which are protected by strict chain-of-custody protocols and, in some cases, statistical audits. You may wonder why we still use paper for our elections an",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Backporting security fixes at scale with Codex",
-      "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-11-02T12:00:00.000Z",
-      "points": 0,
-      "summary": "Stable Linux releases lack existing security fixes because backporting them is time-consuming and often thankless work. We’re using Codex to reduce the backporting process time from days to hours per fix, empowering human patch reviewers to",
-      "linkedTerms": [
-        "linux-kernel",
-        "ai-coding-assistants"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Your AI agent fixed the bug, but what else did it change?",
-      "url": "https://blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-10-21T15:00:00.000Z",
-      "points": 0,
-      "summary": "Today we’re publishing patching-bugs and regression-hunt , two plugins that let engineers delegate patch development and regression checks to agents. Our patching-bugs plugin reproduces reported bugs, develops fixes, and tests them. The reg",
-      "linkedTerms": [
-        "verifiable-credentials-did"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Package managers have an integrity problem",
-      "url": "https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-10-14T11:00:00.000Z",
-      "points": 0,
-      "summary": "I tested 25 of the most popular package managers to check whether they detect a compromised package repository injecting malicious code into legitimate packages. This code integrity problem could be solved using cryptographic hashes or sign",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "SequenceHash: multihashing for the rest of us",
-      "url": "https://blog.trailofbits.com/2026/10/02/sequencehash-multihashing-for-the-rest-of-us/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-10-02T11:00:00.000Z",
-      "points": 0,
-      "summary": "Multihashing is one of those cryptographic tasks that’s easy not to think about too much. This is unfortunate, because multihashing is a common stumbling point when cryptographers try to use hashes. As part of our goal to “fix software, not",
-      "linkedTerms": [
-        "rest-openapi"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Don't let TEEs break your MPC",
-      "url": "https://blog.trailofbits.com/2026/09/25/dont-let-tees-break-your-mpc/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-25T11:00:00.000Z",
-      "points": 0,
-      "summary": "Threshold signature schemes, a form of multi-party computation (MPC) that lets a set of parties sign together without any one of them holding the key, are increasingly deployed inside trusted execution environments (TEEs). The combination i",
-      "linkedTerms": [
-        "threshold-signatures-mpc"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "SAML: A fractal of bad design",
-      "url": "https://blog.trailofbits.com/2026/09/21/saml-a-fractal-of-bad-design/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-21T11:00:00.000Z",
-      "points": 0,
-      "summary": "Born out of academia and raised in corporate IT departments, the Security Assertion Markup Language (SAML) authentication protocol continues to be a staple in these organizations. However, it&rsquo;s time for it to retire. With the rise of ",
-      "linkedTerms": [
-        "saml"
-      ]
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "Auditing in the age of (good enough) AI",
-      "url": "https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-18T11:00:00.000Z",
-      "points": 0,
-      "summary": "Security firms have published numerous blog posts describing how they pointed their agent harness at a codebase and found dozens of bugs ( we’re one of them ). However, these posts tend to focus on agentic code review, which is just one asp",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "1Password's AI patching benchmark is misleading",
-      "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-15T11:00:00.000Z",
-      "points": 0,
-      "summary": "1Password’s FLAWED report , published on August 6, 2026, gives defenders a misleading picture of AI patching. Its headline says models produced clean fixes only 26% of the time. That figure includes experiments that deliberately instructed ",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "A “proof” of Fermat’s Last Theorem that fits the margin",
-      "url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-09-09T11:00:00.000Z",
-      "points": 0,
-      "summary": "Fermat famously claimed to have a “truly marvelous proof” of his Last Theorem , but he never wrote it down, insisting the margin of his page was too narrow to contain it. A few centuries later, Anthropic announced a complete formalization o",
-      "linkedTerms": []
-    },
-    {
-      "id": "trailofbits:aHR0cHM6Ly9ibG9n",
-      "title": "VMs won't contain cyber-capable agents",
-      "url": "https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/",
-      "source": "Trail of Bits",
-      "category": "security",
-      "publishedAt": "2026-08-26T11:00:00.000Z",
-      "points": 0,
-      "summary": "As part of Patch the Planet , we received preview access to GPT 5.6-Cyber with a simple task: evaluate its cyber capabilities. Recent events inspired me to give it a challenge to work through: escape the VM I’d normally use for sandboxing. ",
-      "linkedTerms": []
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Build a data-residency-compliant AI assistant with Amazon Bedrock AgentCore",
-      "url": "https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-17T20:05:31.000Z",
-      "points": 0,
-      "summary": "This post shows you how to build a natural language assistant that answers questions from a database while the services that process prompts, model output, and query results run in one AWS Region. Consider a national rooftop-solar subsidy p",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Manage time-bound access to customer accounts with AWS IAM Cross Organization Delegation and Access",
-      "url": "https://aws.amazon.com/blogs/security/manage-time-bound-access-to-customer-accounts-with-aws-iam-cross-organization-delegation-and-access/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-17T19:29:22.000Z",
-      "points": 0,
-      "summary": "Today, we’re announcing AWS IAM Cross Organization Delegation and Access (CODA), a new capability in AWS Identity and Access Management (IAM). CODA lets service providers manage time-bound access to AWS accounts outside their organization, ",
-      "linkedTerms": [
-        "iam-rbac-abac",
-        "a2a-multi-agent"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "How AWS and OpenAI created a more secure training environment for frontier models",
-      "url": "https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-17T17:00:02.000Z",
-      "points": 0,
-      "summary": "As AI models grow more capable, they get better at finding gaps in the environments built to contain them. OpenAI has described how a model can exploit a software flaw or misconfiguration to bypass security controls, and in one case gained ",
-      "linkedTerms": []
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "What to do when you suspect a security event in your AWS account",
-      "url": "https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-17T02:31:25.000Z",
-      "points": 0,
-      "summary": "If you think your Amazon Web Services (AWS) account has been involved in a security event, open an AWS Support Case with AWS now and preserve evidence until you decide, with your business and legal stakeholders, which resources to change or",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Accelerating PQC migration on AWS",
-      "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-17T01:58:49.000Z",
-      "points": 0,
-      "summary": "In early December, Amazon, along with other technology providers including Anthropic and OpenAI, joined in support of the U.S. government’s guidance to accelerate the adoption of post-quantum cryptography (PQC). Advances in AI-assisted cryp",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA Compliance Workbook",
-      "url": "https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-15T18:21:22.000Z",
-      "points": 0,
-      "summary": "November 20, 2025:&nbsp;Original publication date of this post. This post has been updated to reference the most recent version of the LZA Compliance Workbook (v1.4.0) published to AWS Artifact and to introduce the Controls Acceptance Testi",
-      "linkedTerms": [
-        "multi-cloud-landing-zone"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Extend AWS sign-in duration up to 90 days for AWS CLI, SDK, and MCP",
-      "url": "https://aws.amazon.com/blogs/security/extend-aws-sign-in-duration-up-to-90-days-for-aws-cli-sdk-and-mcp/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-14T20:05:50.000Z",
-      "points": 0,
-      "summary": "You can now stay signed in to the AWS Command Line Interface (AWS CLI) with aws login, or to OAuth-enabled applications such as the AWS Model Context Protocol (MCP) server, for up to 90 days before re-authenticating. Alongside this new capa",
-      "linkedTerms": [
-        "oauth2",
-        "mcp"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Introducing Security Architect Agent for AWS: An MCP server for AWS SRA alignment",
-      "url": "https://aws.amazon.com/blogs/security/introducing-security-architect-agent-for-aws-an-mcp-server-for-aws-sra-alignment/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-10T18:30:33.000Z",
-      "points": 0,
-      "summary": "Amazon Web Services (AWS) is architected to be a secure global cloud infrastructure on which to build, migrate, and manage applications and workloads. Built to the exacting standards of the most security conscious customers around the world",
-      "linkedTerms": [
-        "systemd-init",
-        "mcp"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "AWS Organizations adds one-time passcode verification for accepting organization invitations",
-      "url": "https://aws.amazon.com/blogs/security/aws-organizations-adds-one-time-verification-code-to-organization-invitations/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-08T21:36:32.000Z",
-      "points": 0,
-      "summary": "Amazon Web Services (AWS) now supports one-time passcode (OTP) verification for accepting invitations in AWS Organizations. This helps protect your accounts from unauthorized transfers between organizations. When an invitation requires an O",
-      "linkedTerms": [
-        "systemd-init",
-        "multi-cloud-landing-zone"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "2026 ISO and CSA STAR certificates now available with two additional services",
-      "url": "https://aws.amazon.com/blogs/security/2026-iso-and-csa-star-certificates-now-available-with-two-additional-services/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-08T17:14:13.000Z",
-      "points": 0,
-      "summary": "Amazon Web Services (AWS) successfully completed an onboarding audit with no findings for ISO 9001:2015, 27001:2022, 27017:2015, 27018:2019, 27701:2019, 20000-1:2018, and 22301:2019, and Cloud Security Alliance (CSA) STAR Cloud Controls Mat",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Using ML-KEM keys in AWS KMS to replace RSA encryption",
-      "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-07T20:04:04.000Z",
-      "points": 0,
-      "summary": "Many applications encrypt data keys and other secrets with an RSA key in AWS Key Management Service (AWS KMS). This post shows you how to help protect those secrets with a quantum-resistant alternative. AWS KMS is a managed service for crea",
-      "linkedTerms": [
-        "kms-secrets-vault",
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Introducing Splunk SecOps on AWS: Agentic SecOps, built for AWS",
-      "url": "https://aws.amazon.com/blogs/security/introducing-splunk-secops-on-aws-agentic-secops-built-for-aws/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-07T17:08:17.000Z",
-      "points": 0,
-      "summary": "AWS customers already have strong security tooling. Amazon GuardDuty watches for threats, AWS Security Hub centralizes findings and posture, AWS CloudTrail records API activity across your accounts, and Amazon CloudWatch tracks operational ",
-      "linkedTerms": []
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Introducing AWS Credential Daemon",
-      "url": "https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-04T21:57:05.000Z",
-      "points": 0,
-      "summary": "Developer workstations have quietly become one of the hardest and most overlooked places in the enterprise to secure. Unlike tightly secured production environments, a developer’s laptop is built for speed and broad reach. To get work done,",
-      "linkedTerms": []
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "AWS IAM now gives each AI agent and workload its own identity (preview)",
-      "url": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-04T18:03:27.000Z",
-      "points": 0,
-      "summary": "This week we introduced a capability to provide each workload, including each AI agent, a unique identity in AWS Identity and Access Management (IAM) with IAM agent and workload identity. You manage these identities centrally across your or",
-      "linkedTerms": [
-        "spiffe-spire",
-        "iam-rbac-abac"
-      ]
-    },
-    {
-      "id": "aws-sec:aHR0cHM6Ly9hd3Mu",
-      "title": "Accelerating the adoption of post-quantum cryptography",
-      "url": "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/",
-      "source": "AWS Security Blog",
-      "category": "security",
-      "publishedAt": "2026-12-03T03:45:45.000Z",
-      "points": 0,
-      "summary": "December 17, 2026: Just published Accelerating PQC migration on AWS includes specific updates regarding AWS progress moving to PQC so far and what customers can do today, and shares timelines about migrating some use-cases in 2027. Amazon j",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
       "id": "cncf:aHR0cHM6Ly93d3cu",
       "title": "Istio PQC Update",
       "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/",
@@ -54625,6 +54620,608 @@
       "summary": "Trust is the beating heart of Linkerd. OK, fine, we can be a little less dramatic about that. But one of the most important things that Linkerd does is set things up to allow microservices to...",
       "linkedTerms": [
         "service-mesh"
+      ]
+    },
+    {
+      "id": "hn:50698903",
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "hnUrl": "https://news.ycombinator.com/item?id=50698903",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-30T12:24:47Z",
+      "points": 957,
+      "comments": 477,
+      "summary": "957 points · 477 comments on HN",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "hn:50674218",
+      "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
+      "url": "https://unkernel.dev",
+      "hnUrl": "https://news.ycombinator.com/item?id=50674218",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-28T03:19:20Z",
+      "points": 630,
+      "comments": 172,
+      "summary": "630 points · 172 comments on HN",
+      "linkedTerms": [
+        "linux-kernel",
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50699391",
+      "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
+      "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
+      "hnUrl": "https://news.ycombinator.com/item?id=50699391",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-30T13:15:32Z",
+      "points": 415,
+      "comments": 49,
+      "summary": "415 points · 49 comments on HN",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "hn:50800830",
+      "title": "21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets",
+      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50800830",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-07T21:20:41Z",
+      "points": 364,
+      "comments": 136,
+      "summary": "364 points · 136 comments on HN",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "hn:50647161",
+      "title": "Nfs2root: A 12-year-old pre-auth remote root in the Linux kernel's NFS server",
+      "url": "https://opensec.in/blog/nfs2root-cve-2026-99362",
+      "hnUrl": "https://news.ycombinator.com/item?id=50647161",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-25T20:35:50Z",
+      "points": 216,
+      "comments": 96,
+      "summary": "216 points · 96 comments on HN",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "hn:50740535",
+      "title": "Agent harnesses need their eBPF",
+      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50740535",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-03T03:55:54Z",
+      "points": 302,
+      "comments": 99,
+      "summary": "302 points · 99 comments on HN",
+      "linkedTerms": [
+        "ebpf"
+      ]
+    },
+    {
+      "id": "hn:50874099",
+      "title": "Tracing PostgreSQL Production Builds with eBPF and Dwarf",
+      "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html",
+      "hnUrl": "https://news.ycombinator.com/item?id=50874099",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-13T08:54:24Z",
+      "points": 65,
+      "comments": 0,
+      "summary": "65 points · 0 comments on HN",
+      "linkedTerms": [
+        "ebpf"
+      ]
+    },
+    {
+      "id": "hn:50607194",
+      "title": "The New Docker: Built to Run on Trust",
+      "url": "https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50607194",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-23T03:34:29Z",
+      "points": 126,
+      "comments": 206,
+      "summary": "126 points · 206 comments on HN",
+      "linkedTerms": [
+        "containers-oci"
+      ]
+    },
+    {
+      "id": "hn:50740889",
+      "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
+      "url": "https://github.com/dellarb/registreasy",
+      "hnUrl": "https://news.ycombinator.com/item?id=50740889",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-03T04:53:34Z",
+      "points": 53,
+      "comments": 33,
+      "summary": "53 points · 33 comments on HN",
+      "linkedTerms": [
+        "containers-oci"
+      ]
+    },
+    {
+      "id": "hn:50792971",
+      "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
+      "url": "https://wasmdroid.dev/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50792971",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-07T09:06:27Z",
+      "points": 352,
+      "comments": 74,
+      "summary": "352 points · 74 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50761885",
+      "title": "Wax: A User-Friendly Syntax for WebAssembly",
+      "url": "https://tarides.com/blog/2026-11-26-wax/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50761885",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-04T15:12:21Z",
+      "points": 214,
+      "comments": 57,
+      "summary": "214 points · 57 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50891531",
+      "title": "Recalculating How We Use WebAssembly",
+      "url": "https://sarah.dev/blog/recalculating-how-we-use-webassembly/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50891531",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-14T15:39:14Z",
+      "points": 127,
+      "comments": 63,
+      "summary": "127 points · 63 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50673018",
+      "title": "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab",
+      "url": "https://tesseracted.com/experiments-llm-os/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50673018",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-28T00:16:59Z",
+      "points": 41,
+      "comments": 13,
+      "summary": "41 points · 13 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50670443",
+      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
+      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50670443",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-27T18:59:55Z",
+      "points": 64,
+      "comments": 15,
+      "summary": "64 points · 15 comments on HN",
+      "linkedTerms": [
+        "gpu-inference-runtime",
+        "vllm-kv-cache-security"
+      ]
+    },
+    {
+      "id": "hn:50905886",
+      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+      "url": "https://news.ycombinator.com/item?id=50905886",
+      "hnUrl": "https://news.ycombinator.com/item?id=50905886",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-15T15:10:39Z",
+      "points": 130,
+      "comments": 62,
+      "summary": "130 points · 62 comments on HN",
+      "linkedTerms": [
+        "serverless-faas"
+      ]
+    },
+    {
+      "id": "hn:50940790",
+      "title": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "hnUrl": "https://news.ycombinator.com/item?id=50940790",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-17T19:02:47Z",
+      "points": 57,
+      "comments": 6,
+      "summary": "57 points · 6 comments on HN",
+      "linkedTerms": [
+        "jvm-v8-runtime"
+      ]
+    },
+    {
+      "id": "hn:50774390",
+      "title": "Show HN:GVX - Unprivileged Linux Containers via gVisor (macOS, Windows, Android)",
+      "url": "https://github.com/gfire-sigs/gvx",
+      "hnUrl": "https://news.ycombinator.com/item?id=50774390",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-05T15:20:15Z",
+      "points": 79,
+      "comments": 21,
+      "summary": "79 points · 21 comments on HN",
+      "linkedTerms": [
+        "gvisor-kata-sandbox"
+      ]
+    },
+    {
+      "id": "hn:50591024",
+      "title": "Show HN: PQCrypta Proxy: Rust proxy with HTTP/3, QUIC, hybrid post-quantum TLS",
+      "url": "https://github.com/PQCrypta/pqcrypta-proxy",
+      "hnUrl": "https://news.ycombinator.com/item?id=50591024",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-21T16:46:43Z",
+      "points": 47,
+      "comments": 25,
+      "summary": "47 points · 25 comments on HN",
+      "linkedTerms": [
+        "quic-http3"
+      ]
+    },
+    {
+      "id": "hn:50736464",
+      "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "hnUrl": "https://news.ycombinator.com/item?id=50736464",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-02T21:26:00Z",
+      "points": 1009,
+      "comments": 237,
+      "summary": "1009 points · 237 comments on HN",
+      "linkedTerms": [
+        "wireguard-mesh-vpn"
+      ]
+    },
+    {
+      "id": "hn:50668145",
+      "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
+      "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
+      "hnUrl": "https://news.ycombinator.com/item?id=50668145",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-27T15:40:31Z",
+      "points": 629,
+      "comments": 394,
+      "summary": "629 points · 394 comments on HN",
+      "linkedTerms": [
+        "webrtc-realtime-security"
+      ]
+    },
+    {
+      "id": "hn:50560461",
+      "title": "OpenAI still has a WebRTC Problem",
+      "url": "https://moq.dev/blog/webrtc-is-still-the-problem/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50560461",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-19T14:20:08Z",
+      "points": 101,
+      "comments": 32,
+      "summary": "101 points · 32 comments on HN",
+      "linkedTerms": [
+        "webrtc-realtime-security"
+      ]
+    },
+    {
+      "id": "hn:50750276",
+      "title": "Post-quantum key exchange in Tailscale v1.106",
+      "url": "https://tailscale.com/blog/pqc-key-exchange",
+      "hnUrl": "https://news.ycombinator.com/item?id=50750276",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-03T18:29:02Z",
+      "points": 517,
+      "comments": 100,
+      "summary": "517 points · 100 comments on HN",
+      "linkedTerms": [
+        "tailscale-headscale-overlay"
+      ]
+    },
+    {
+      "id": "hn:50772179",
+      "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
+      "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50772179",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-05T10:43:18Z",
+      "points": 266,
+      "comments": 119,
+      "summary": "266 points · 119 comments on HN",
+      "linkedTerms": [
+        "tailscale-headscale-overlay"
+      ]
+    },
+    {
+      "id": "hn:50730738",
+      "title": "NSA advises immediate transition to post-quantum cryptography",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50730738",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-02T15:52:27Z",
+      "points": 2785,
+      "comments": 1302,
+      "summary": "2785 points · 1302 comments on HN",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "hn:50740554",
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50740554",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-03T03:58:00Z",
+      "points": 477,
+      "comments": 440,
+      "summary": "477 points · 440 comments on HN",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "hn:50734745",
+      "title": "OpenSSH Post-Quantum Cryptography",
+      "url": "https://www.openssh.org/pq.html",
+      "hnUrl": "https://news.ycombinator.com/item?id=50734745",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-02T19:42:32Z",
+      "points": 287,
+      "comments": 35,
+      "summary": "287 points · 35 comments on HN",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "hn:50709585",
+      "title": "Post-quantum cryptography is still safe",
+      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50709585",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-01T01:34:31Z",
+      "points": 244,
+      "comments": 45,
+      "summary": "244 points · 45 comments on HN",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "hn:50770896",
+      "title": "NSA, NIST, and post-quantum cryptography (2022)",
+      "url": "https://blog.cr.yp.to/20220805-nsa.html",
+      "hnUrl": "https://news.ycombinator.com/item?id=50770896",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-05T06:29:36Z",
+      "points": 202,
+      "comments": 23,
+      "summary": "202 points · 23 comments on HN",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "hn:50942394",
+      "title": "Keycloak authentication bypass/account takeover vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+      "hnUrl": "https://news.ycombinator.com/item?id=50942394",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-17T20:44:55Z",
+      "points": 471,
+      "comments": 148,
+      "summary": "471 points · 148 comments on HN",
+      "linkedTerms": [
+        "keycloak-dex-idp-federation"
+      ]
+    },
+    {
+      "id": "hn:50569890",
+      "title": "PostgreSQL 19",
+      "url": "https://www.postgresql.org/docs/release/19.0/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50569890",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-20T03:45:45Z",
+      "points": 400,
+      "comments": 32,
+      "summary": "400 points · 32 comments on HN",
+      "linkedTerms": [
+        "relational-sql"
+      ]
+    },
+    {
+      "id": "hn:50650892",
+      "title": "Minipg: PostgreSQL as a Single Executable",
+      "url": "https://progrium.github.io/minipg/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50650892",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-26T03:00:48Z",
+      "points": 303,
+      "comments": 47,
+      "summary": "303 points · 47 comments on HN",
+      "linkedTerms": [
+        "relational-sql"
+      ]
+    },
+    {
+      "id": "hn:50591260",
+      "title": "PostgreSQL Extensions in Go",
+      "url": "https://jespino.github.io/gopgext/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50591260",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-21T17:08:04Z",
+      "points": 173,
+      "comments": 41,
+      "summary": "173 points · 41 comments on HN",
+      "linkedTerms": [
+        "relational-sql"
+      ]
+    },
+    {
+      "id": "hn:50560357",
+      "title": "PostgreSQL 19 Released",
+      "url": "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50560357",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-19T14:11:37Z",
+      "points": 144,
+      "comments": 10,
+      "summary": "144 points · 10 comments on HN",
+      "linkedTerms": [
+        "relational-sql"
+      ]
+    },
+    {
+      "id": "hn:50658063",
+      "title": "What Changes When You Upgrade from PostgreSQL 18 to 19",
+      "url": "https://rishigoomar.com/postgresql-19-what-changes-when-you-upgrade-from-18",
+      "hnUrl": "https://news.ycombinator.com/item?id=50658063",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-26T18:25:21Z",
+      "points": 137,
+      "comments": 79,
+      "summary": "137 points · 79 comments on HN",
+      "linkedTerms": [
+        "relational-sql"
+      ]
+    },
+    {
+      "id": "hn:50840629",
+      "title": "Tell HN: I Did Sales at Cursor, MongoDB, Rubrik – AMA",
+      "url": "https://news.ycombinator.com/item?id=50840629",
+      "hnUrl": "https://news.ycombinator.com/item?id=50840629",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-10T16:47:58Z",
+      "points": 66,
+      "comments": 27,
+      "summary": "66 points · 27 comments on HN",
+      "linkedTerms": [
+        "nosql-document-kv"
+      ]
+    },
+    {
+      "id": "hn:50695740",
+      "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50695740",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-30T04:25:25Z",
+      "points": 270,
+      "comments": 71,
+      "summary": "270 points · 71 comments on HN",
+      "linkedTerms": [
+        "object-storage-s3"
+      ]
+    },
+    {
+      "id": "hn:50864368",
+      "title": "LakeFS Outperformed Mountpoint for Amazon S3 on MLPerf Storage",
+      "url": "https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50864368",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-12T10:20:18Z",
+      "points": 69,
+      "comments": 16,
+      "summary": "69 points · 16 comments on HN",
+      "linkedTerms": [
+        "object-storage-s3"
+      ]
+    },
+    {
+      "id": "hn:50923985",
+      "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50923985",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-16T18:45:47Z",
+      "points": 432,
+      "comments": 106,
+      "summary": "432 points · 106 comments on HN",
+      "linkedTerms": [
+        "in-memory-cache-redis"
+      ]
+    },
+    {
+      "id": "hn:50957204",
+      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+      "hnUrl": "https://news.ycombinator.com/item?id=50957204",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-18T20:56:56Z",
+      "points": 218,
+      "comments": 85,
+      "summary": "218 points · 85 comments on HN",
+      "linkedTerms": [
+        "in-memory-cache-redis"
+      ]
+    },
+    {
+      "id": "hn:50869337",
+      "title": "How Redis Stays Fast with a Single-Threaded Event Loop",
+      "url": "https://sushantdhiman.dev/blog/redis-decode-2/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50869337",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-12T20:38:14Z",
+      "points": 58,
+      "comments": 27,
+      "summary": "58 points · 27 comments on HN",
+      "linkedTerms": [
+        "in-memory-cache-redis"
       ]
     },
     {
@@ -55048,22 +55645,6 @@
       ]
     },
     {
-      "id": "hn:50670443",
-      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
-      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50670443",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-27T18:59:55Z",
-      "points": 64,
-      "comments": 15,
-      "summary": "64 points · 15 comments on HN",
-      "linkedTerms": [
-        "vllm-kv-cache-security",
-        "gpu-inference-runtime"
-      ]
-    },
-    {
       "id": "hn:50621466",
       "title": "The Power of GraphQL, Without GraphQL",
       "url": "https://cobalt27.dev/",
@@ -55076,247 +55657,6 @@
       "summary": "64 points · 46 comments on HN",
       "linkedTerms": [
         "graphql"
-      ]
-    },
-    {
-      "id": "hn:50607194",
-      "title": "The New Docker: Built to Run on Trust",
-      "url": "https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50607194",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-23T03:34:29Z",
-      "points": 126,
-      "comments": 206,
-      "summary": "126 points · 206 comments on HN",
-      "linkedTerms": [
-        "containers-oci"
-      ]
-    },
-    {
-      "id": "hn:50740889",
-      "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
-      "url": "https://github.com/dellarb/registreasy",
-      "hnUrl": "https://news.ycombinator.com/item?id=50740889",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-03T04:53:34Z",
-      "points": 53,
-      "comments": 33,
-      "summary": "53 points · 33 comments on HN",
-      "linkedTerms": [
-        "containers-oci"
-      ]
-    },
-    {
-      "id": "hn:50698903",
-      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-      "url": "https://github.com/QuixiAI/nvdriver",
-      "hnUrl": "https://news.ycombinator.com/item?id=50698903",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-30T12:24:47Z",
-      "points": 957,
-      "comments": 477,
-      "summary": "957 points · 477 comments on HN",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50674218",
-      "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
-      "url": "https://unkernel.dev",
-      "hnUrl": "https://news.ycombinator.com/item?id=50674218",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-28T03:19:20Z",
-      "points": 630,
-      "comments": 172,
-      "summary": "630 points · 172 comments on HN",
-      "linkedTerms": [
-        "linux-kernel",
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50699391",
-      "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
-      "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
-      "hnUrl": "https://news.ycombinator.com/item?id=50699391",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-30T13:15:32Z",
-      "points": 415,
-      "comments": 49,
-      "summary": "415 points · 49 comments on HN",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50800830",
-      "title": "21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets",
-      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50800830",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-07T21:20:41Z",
-      "points": 364,
-      "comments": 136,
-      "summary": "364 points · 136 comments on HN",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50647161",
-      "title": "Nfs2root: A 12-year-old pre-auth remote root in the Linux kernel's NFS server",
-      "url": "https://opensec.in/blog/nfs2root-cve-2026-99362",
-      "hnUrl": "https://news.ycombinator.com/item?id=50647161",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-25T20:35:50Z",
-      "points": 216,
-      "comments": 96,
-      "summary": "216 points · 96 comments on HN",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50792971",
-      "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
-      "url": "https://wasmdroid.dev/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50792971",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-07T09:06:27Z",
-      "points": 352,
-      "comments": 74,
-      "summary": "352 points · 74 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50761885",
-      "title": "Wax: A User-Friendly Syntax for WebAssembly",
-      "url": "https://tarides.com/blog/2026-11-26-wax/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50761885",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-04T15:12:21Z",
-      "points": 214,
-      "comments": 57,
-      "summary": "214 points · 57 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50891531",
-      "title": "Recalculating How We Use WebAssembly",
-      "url": "https://sarah.dev/blog/recalculating-how-we-use-webassembly/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50891531",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-14T15:39:14Z",
-      "points": 127,
-      "comments": 63,
-      "summary": "127 points · 63 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50673018",
-      "title": "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab",
-      "url": "https://tesseracted.com/experiments-llm-os/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50673018",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-28T00:16:59Z",
-      "points": 41,
-      "comments": 13,
-      "summary": "41 points · 13 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50740535",
-      "title": "Agent harnesses need their eBPF",
-      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50740535",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-03T03:55:54Z",
-      "points": 302,
-      "comments": 99,
-      "summary": "302 points · 99 comments on HN",
-      "linkedTerms": [
-        "ebpf"
-      ]
-    },
-    {
-      "id": "hn:50874099",
-      "title": "Tracing PostgreSQL Production Builds with eBPF and Dwarf",
-      "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html",
-      "hnUrl": "https://news.ycombinator.com/item?id=50874099",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-13T08:54:24Z",
-      "points": 65,
-      "comments": 0,
-      "summary": "65 points · 0 comments on HN",
-      "linkedTerms": [
-        "ebpf"
-      ]
-    },
-    {
-      "id": "hn:50905886",
-      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
-      "url": "https://news.ycombinator.com/item?id=50905886",
-      "hnUrl": "https://news.ycombinator.com/item?id=50905886",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-15T15:10:39Z",
-      "points": 129,
-      "comments": 62,
-      "summary": "129 points · 62 comments on HN",
-      "linkedTerms": [
-        "serverless-faas"
-      ]
-    },
-    {
-      "id": "hn:50940790",
-      "title": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
-      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
-      "hnUrl": "https://news.ycombinator.com/item?id=50940790",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-17T19:02:47Z",
-      "points": 48,
-      "comments": 6,
-      "summary": "48 points · 6 comments on HN",
-      "linkedTerms": [
-        "jvm-v8-runtime"
-      ]
-    },
-    {
-      "id": "hn:50774390",
-      "title": "Show HN:GVX - Unprivileged Linux Containers via gVisor (macOS, Windows, Android)",
-      "url": "https://github.com/gfire-sigs/gvx",
-      "hnUrl": "https://news.ycombinator.com/item?id=50774390",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-05T15:20:15Z",
-      "points": 79,
-      "comments": 21,
-      "summary": "79 points · 21 comments on HN",
-      "linkedTerms": [
-        "gvisor-kata-sandbox"
       ]
     },
     {
@@ -55350,36 +55690,6 @@
       ]
     },
     {
-      "id": "hn:50591024",
-      "title": "Show HN: PQCrypta Proxy: Rust proxy with HTTP/3, QUIC, hybrid post-quantum TLS",
-      "url": "https://github.com/PQCrypta/pqcrypta-proxy",
-      "hnUrl": "https://news.ycombinator.com/item?id=50591024",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-21T16:46:43Z",
-      "points": 47,
-      "comments": 25,
-      "summary": "47 points · 25 comments on HN",
-      "linkedTerms": [
-        "quic-http3"
-      ]
-    },
-    {
-      "id": "hn:50736464",
-      "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
-      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-      "hnUrl": "https://news.ycombinator.com/item?id=50736464",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-02T21:26:00Z",
-      "points": 1009,
-      "comments": 237,
-      "summary": "1009 points · 237 comments on HN",
-      "linkedTerms": [
-        "wireguard-mesh-vpn"
-      ]
-    },
-    {
       "id": "hn:50554076",
       "title": "Pushing WireGuard on macOS to 5 Gbit/s",
       "url": "https://www.firezone.dev/blog/apple-client-performance",
@@ -55392,306 +55702,6 @@
       "summary": "66 points · 7 comments on HN",
       "linkedTerms": [
         "wireguard-mesh-vpn"
-      ]
-    },
-    {
-      "id": "hn:50668145",
-      "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
-      "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
-      "hnUrl": "https://news.ycombinator.com/item?id=50668145",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-27T15:40:31Z",
-      "points": 629,
-      "comments": 394,
-      "summary": "629 points · 394 comments on HN",
-      "linkedTerms": [
-        "webrtc-realtime-security"
-      ]
-    },
-    {
-      "id": "hn:50560461",
-      "title": "OpenAI still has a WebRTC Problem",
-      "url": "https://moq.dev/blog/webrtc-is-still-the-problem/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50560461",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-19T14:20:08Z",
-      "points": 101,
-      "comments": 32,
-      "summary": "101 points · 32 comments on HN",
-      "linkedTerms": [
-        "webrtc-realtime-security"
-      ]
-    },
-    {
-      "id": "hn:50750276",
-      "title": "Post-quantum key exchange in Tailscale v1.106",
-      "url": "https://tailscale.com/blog/pqc-key-exchange",
-      "hnUrl": "https://news.ycombinator.com/item?id=50750276",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-03T18:29:02Z",
-      "points": 517,
-      "comments": 100,
-      "summary": "517 points · 100 comments on HN",
-      "linkedTerms": [
-        "tailscale-headscale-overlay"
-      ]
-    },
-    {
-      "id": "hn:50772179",
-      "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
-      "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50772179",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-05T10:43:18Z",
-      "points": 265,
-      "comments": 119,
-      "summary": "265 points · 119 comments on HN",
-      "linkedTerms": [
-        "tailscale-headscale-overlay"
-      ]
-    },
-    {
-      "id": "hn:50730738",
-      "title": "NSA advises immediate transition to post-quantum cryptography",
-      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50730738",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-02T15:52:27Z",
-      "points": 2785,
-      "comments": 1302,
-      "summary": "2785 points · 1302 comments on HN",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "hn:50740554",
-      "title": "Joint statement on transition to post-quantum cryptography",
-      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50740554",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-03T03:58:00Z",
-      "points": 477,
-      "comments": 440,
-      "summary": "477 points · 440 comments on HN",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "hn:50734745",
-      "title": "OpenSSH Post-Quantum Cryptography",
-      "url": "https://www.openssh.org/pq.html",
-      "hnUrl": "https://news.ycombinator.com/item?id=50734745",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-02T19:42:32Z",
-      "points": 287,
-      "comments": 35,
-      "summary": "287 points · 35 comments on HN",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "hn:50709585",
-      "title": "Post-quantum cryptography is still safe",
-      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50709585",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-01T01:34:31Z",
-      "points": 244,
-      "comments": 45,
-      "summary": "244 points · 45 comments on HN",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "hn:50770896",
-      "title": "NSA, NIST, and post-quantum cryptography (2022)",
-      "url": "https://blog.cr.yp.to/20220805-nsa.html",
-      "hnUrl": "https://news.ycombinator.com/item?id=50770896",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-05T06:29:36Z",
-      "points": 202,
-      "comments": 23,
-      "summary": "202 points · 23 comments on HN",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "hn:50942394",
-      "title": "Keycloak authentication bypass/account takeover vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
-      "hnUrl": "https://news.ycombinator.com/item?id=50942394",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-17T20:44:55Z",
-      "points": 387,
-      "comments": 115,
-      "summary": "387 points · 115 comments on HN",
-      "linkedTerms": [
-        "keycloak-dex-idp-federation"
-      ]
-    },
-    {
-      "id": "hn:50840629",
-      "title": "Tell HN: I Did Sales at Cursor, MongoDB, Rubrik – AMA",
-      "url": "https://news.ycombinator.com/item?id=50840629",
-      "hnUrl": "https://news.ycombinator.com/item?id=50840629",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-10T16:47:58Z",
-      "points": 65,
-      "comments": 27,
-      "summary": "65 points · 27 comments on HN",
-      "linkedTerms": [
-        "nosql-document-kv"
-      ]
-    },
-    {
-      "id": "hn:50695740",
-      "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50695740",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-30T04:25:25Z",
-      "points": 270,
-      "comments": 71,
-      "summary": "270 points · 71 comments on HN",
-      "linkedTerms": [
-        "object-storage-s3"
-      ]
-    },
-    {
-      "id": "hn:50864368",
-      "title": "LakeFS Outperformed Mountpoint for Amazon S3 on MLPerf Storage",
-      "url": "https://lakefs.io/blog/s3-fuse-mount-performance-lakefs-mount/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50864368",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-12T10:20:18Z",
-      "points": 69,
-      "comments": 16,
-      "summary": "69 points · 16 comments on HN",
-      "linkedTerms": [
-        "object-storage-s3"
-      ]
-    },
-    {
-      "id": "hn:50569890",
-      "title": "PostgreSQL 19",
-      "url": "https://www.postgresql.org/docs/release/19.0/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50569890",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-20T03:45:45Z",
-      "points": 400,
-      "comments": 32,
-      "summary": "400 points · 32 comments on HN",
-      "linkedTerms": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "hn:50650892",
-      "title": "Minipg: PostgreSQL as a Single Executable",
-      "url": "https://progrium.github.io/minipg/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50650892",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-26T03:00:48Z",
-      "points": 303,
-      "comments": 47,
-      "summary": "303 points · 47 comments on HN",
-      "linkedTerms": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "hn:50591260",
-      "title": "PostgreSQL Extensions in Go",
-      "url": "https://jespino.github.io/gopgext/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50591260",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-21T17:08:04Z",
-      "points": 173,
-      "comments": 41,
-      "summary": "173 points · 41 comments on HN",
-      "linkedTerms": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "hn:50560357",
-      "title": "PostgreSQL 19 Released",
-      "url": "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50560357",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-19T14:11:37Z",
-      "points": 144,
-      "comments": 10,
-      "summary": "144 points · 10 comments on HN",
-      "linkedTerms": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "hn:50658063",
-      "title": "What Changes When You Upgrade from PostgreSQL 18 to 19",
-      "url": "https://rishigoomar.com/postgresql-19-what-changes-when-you-upgrade-from-18",
-      "hnUrl": "https://news.ycombinator.com/item?id=50658063",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-26T18:25:21Z",
-      "points": 137,
-      "comments": 79,
-      "summary": "137 points · 79 comments on HN",
-      "linkedTerms": [
-        "relational-sql"
-      ]
-    },
-    {
-      "id": "hn:50923985",
-      "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
-      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50923985",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-16T18:45:47Z",
-      "points": 425,
-      "comments": 104,
-      "summary": "425 points · 104 comments on HN",
-      "linkedTerms": [
-        "in-memory-cache-redis"
-      ]
-    },
-    {
-      "id": "hn:50869337",
-      "title": "How Redis Stays Fast with a Single-Threaded Event Loop",
-      "url": "https://sushantdhiman.dev/blog/redis-decode-2/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50869337",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-12T20:38:14Z",
-      "points": 58,
-      "comments": 27,
-      "summary": "58 points · 27 comments on HN",
-      "linkedTerms": [
-        "in-memory-cache-redis"
       ]
     }
   ]
