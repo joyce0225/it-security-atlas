@@ -215,7 +215,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
 
   // 2. Click EVERY plugin tab at desktop 1280px and verify non-empty render + zero horizontal overflow
   const tabLabels = await page.locator('.atlas-tab').allTextContents();
-  assertCheck('plugins_tabs_loaded', tabLabels.length >= 11, `${tabLabels.length} tabs: ${tabLabels.join(', ')}`);
+  assertCheck('plugins_tabs_loaded', tabLabels.length >= 12, `${tabLabels.length} tabs: ${tabLabels.join(', ')}`);
 
   for (const label of tabLabels) {
     await page.locator('.atlas-tab', { hasText: label }).click();
@@ -335,7 +335,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.locator('button[data-mode="glossary"]').click();
   await page.waitForTimeout(150);
   const glossRows = await page.locator('.dic-glossary-table tbody tr').count();
-  assertCheck('brief_glossary_mode', glossRows >= 215, `glossary rows=${glossRows}`);
+  assertCheck('brief_glossary_mode', glossRows >= 227, `glossary rows=${glossRows}`);
   await page.locator('.dic-glossary-table tbody tr').first().click();
   await page.waitForTimeout(150);
 
@@ -387,7 +387,9 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   const hdrOk = hdrText.includes('CORS') && hdrText.includes('Grade: F');
   await page.locator('button[data-lab="prompt"]').click();
   await page.waitForTimeout(100);
-  const promptText = await page.locator('.sl-card').innerText();
+  await page.locator('button[data-preset="prompt:mcpPoison"]').click();
+  await page.waitForTimeout(120);
+  const promptText = await page.locator('.atlas-plugin-stage').innerText();
   const promptOk = promptText.includes('CRITICAL_INJECTION') && promptText.includes('MCP Tool-Poisoning');
   assertCheck('sec_lab_all_4_tools', jwtOk && ssrfOk && hdrOk && promptOk, `jwt=${jwtOk}, ssrf=${ssrfOk}, hdr=${hdrOk}, prompt=${promptOk}`);
 
@@ -410,7 +412,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   );
 
   // Test Health & Audit watchdog plugin (coverage telemetry + candidate radar + filter pills)
-  const healthTab = page.locator('.atlas-tab', { hasText: 'Health & Audit' });
+  const healthTab = page.locator('.atlas-tab', { hasText: 'System Health' });
   await healthTab.click();
   await page.waitForTimeout(180);
   const kpiCards = await page.locator('.cw-kpi').count();
@@ -418,7 +420,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.locator('button[data-cw-filter="static"]').click();
   await page.waitForTimeout(80);
   await page.locator('button[data-cw-filter="all"]').click();
-  assertCheck('coverage_watchdog_panel', kpiCards === 4 && candCards >= 1, `kpi cards=${kpiCards}, candidate radar cards=${candCards}`);
+  assertCheck('coverage_watchdog_panel', kpiCards >= 4 && candCards >= 1, `kpi cards=${kpiCards}, candidate radar cards=${candCards}`);
 
   // Test Daily Quest plugin (Duolingo 5-Q loop, Streak Flame update, SRS flashcards & Team SaaS Digest)
   await page.locator('.atlas-streak-btn').click();
@@ -489,7 +491,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.waitForTimeout(120);
   const pluginModalRows = await page.locator('.atlas-plugin-row').count();
   await page.keyboard.press('Escape');
-  assertCheck('plugin_inspector_modal', pluginModalRows >= 11, `plugin rows=${pluginModalRows}`);
+  assertCheck('plugin_inspector_modal', pluginModalRows >= 12, `plugin rows=${pluginModalRows}`);
 
   // Toggle theme dark -> light -> dark
   await page.locator('button[title="Toggle Dark/Light Theme"]').click();

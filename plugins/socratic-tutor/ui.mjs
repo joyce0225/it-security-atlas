@@ -19,6 +19,7 @@ import {
 } from './backend.mjs';
 
 const STORAGE_SOCRATIC = 'it-security-atlas:socratic:v1';
+const STORAGE_PROGRESS = 'it-security-atlas:progress:v1';
 
 function esc(str) {
   return String(str ?? '')
@@ -26,6 +27,29 @@ function esc(str) {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+}
+
+function localDateKey(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function readLatestProgress(ctxProgress) {
+  let local = null;
+  try {
+    const raw = localStorage.getItem(STORAGE_PROGRESS);
+    if (raw) local = JSON.parse(raw);
+  } catch {
+    // ignore storage errors
+  }
+  if (ctxProgress && local) {
+    const ctxTs = Date.parse(ctxProgress.updatedAt || '') || 0;
+    const locTs = Date.parse(local.updatedAt || '') || 0;
+    return locTs > ctxTs ? local : ctxProgress;
+  }
+  return ctxProgress || local || { xp: 0, streak: 0 };
 }
 
 function loadSavedSession(ds) {
@@ -50,8 +74,9 @@ export function activate(ctx) {
   return {
     mount(container, initialContext) {
       let ds = initialContext.dataset;
+      let currentProgress = initialContext.progress || null;
       let session = loadSavedSession(ds) || createSocraticSession(ds, { trackId: 'cross-layer-sprint', targetLevel: 4 });
-      let showAsciiMap = true;
+      let showAsciiMap = (typeof window !== 'undefined' && window.innerWidth < 640) ? false : true;
       let statusToast = '';
       let resumeDraft = '';
 
@@ -183,7 +208,9 @@ export function activate(ctx) {
                 <div class="soc-cmd-row">
                   ${session.phase === 'loop' ? `<button type="button" class="soc-btn soc-btn-warn" data-cmd="just-tell-me">🏳️ "Just Tell Me" (Override — Forfeits Cold Recall)</button>` : '<span class="soc-muted">Placement &amp; Capstone run strictly closed-book (no overrides).</span>'}
                 </div>
-                <button type="button" class="soc-link-btn" data-open-term="${esc(prompt.termId)}">Open ${esc(prompt.termName)} in Dictionary →</button>
+                ${session.phase === 'diagnostic' || session.phase === 'capstone'
+                  ? '<span class="soc-muted soc-closed-book">Closed-book phase — Dictionary locked until Socratic Loop</span>'
+                  : `<button type="button" class="soc-link-btn" data-open-term="${esc(prompt.termId)}">Open ${esc(prompt.termName)} in Dictionary →</button>`}
               </div>
             </section>
           ` : ''}
@@ -263,10 +290,26 @@ export function activate(ctx) {
         root.querySelectorAll('[data-answer]').forEach(btn => {
           btn.addEventListener('click', async () => {
             const prevPhase = session.phase;
+            const prevXp = Number(session.xpEarned) || 0;
             const res = submitSocraticAnswer(ds, session, btn.dataset.answer);
             session = res.session;
+            const xpDelta = Math.max(0, (Number(session.xpEarned) || 0) - prevXp);
             statusToast = '';
             persistSession(session);
+
+            if (xpDelta > 0) {
+              const baseProg = readLatestProgress(currentProgress);
+              const today = localDateKey();
+              const nextProg = {
+                ...baseProg,
+                xp: (Number(baseProg.xp) || 0) + xpDelta,
+                todayDate: today,
+                todayXp: (baseProg.todayDate === today ? (Number(baseProg.todayXp) || 0) : 0) + xpDelta,
+                socraticXp: (Number(baseProg.socraticXp) || 0) + xpDelta,
+              };
+              const saved = await ctx.host?.call?.('saveProgress', nextProg);
+              currentProgress = saved || nextProg;
+            }
 
             // When user graduates Capstone, promote every track mechanism to Mastered in Atlas!
             if (prevPhase !== 'completed' && session.phase === 'completed') {
@@ -332,6 +375,7 @@ export function activate(ctx) {
       return {
         update(next) {
           ds = next.dataset || ds;
+          if (next.progress) currentProgress = next.progress;
         },
         dispose() {
           root.remove();

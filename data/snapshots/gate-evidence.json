@@ -1,49 +1,49 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-19T05:09:01.979Z",
+  "evaluatedAt": "2026-12-19T11:49:00.288Z",
   "passed": true,
   "summary": {
-    "terms": 215,
+    "terms": 227,
     "layers": 7,
-    "edges": 1101,
-    "confusedPairs": 129,
-    "googleTrendsLive": 215,
-    "newsItems": 182,
-    "plugins": 11,
+    "edges": 1185,
+    "confusedPairs": 141,
+    "googleTrendsLive": 227,
+    "newsItems": 181,
+    "plugins": 12,
     "topRanked": [
       {
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 93.2,
+        "composite": 93.3,
         "tier": "BREAKOUT"
       },
       {
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 87.8,
+        "composite": 88,
         "tier": "BREAKOUT"
       },
       {
         "rank": 3,
         "id": "kubernetes",
         "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 83.6,
+        "composite": 83.8,
         "tier": "BREAKOUT"
       },
       {
         "rank": 4,
         "id": "relational-sql",
         "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 83.2,
+        "composite": 83.4,
         "tier": "BREAKOUT"
       },
       {
         "rank": 5,
-        "id": "tailscale-headscale-overlay",
-        "name": "Tailscale & Headscale (WireGuard + DERP Mesh Overlays)",
-        "composite": 82.7,
+        "id": "reverse-proxy-load-balancer",
+        "name": "Reverse Proxies & L7 Load Balancers (Envoy / Nginx)",
+        "composite": 83,
         "tier": "BREAKOUT"
       }
     ]
@@ -57,17 +57,17 @@
     {
       "name": "term_count_minimum",
       "passed": true,
-      "detail": "215 terms (minimum 215)"
+      "detail": "227 terms (minimum 227)"
     },
     {
       "name": "term_schema_and_dual_lens",
       "passed": true,
-      "detail": "All 215 terms passed strict dual-lens schema"
+      "detail": "All 227 terms passed strict dual-lens schema"
     },
     {
       "name": "graph_referential_integrity",
       "passed": true,
-      "detail": "1101 edges, 0 broken refs"
+      "detail": "1185 edges, 0 broken refs"
     },
     {
       "name": "graph_acyclic_prerequisites",
@@ -77,22 +77,22 @@
     {
       "name": "google_trends_coverage",
       "passed": true,
-      "detail": "215/215 valid (100%, 215 live Google Trends)"
+      "detail": "227/227 valid (100%, 227 live Google Trends)"
     },
     {
       "name": "github_repos_verified",
       "passed": true,
-      "detail": "336/336 verified, 0 broken"
+      "detail": "363/363 verified, 0 broken"
     },
     {
       "name": "live_news_signals",
       "passed": true,
-      "detail": "182 live ranked tech & security news items"
+      "detail": "181 live ranked tech & security news items"
     },
     {
       "name": "plugin_manifests",
       "passed": true,
-      "detail": "11 valid plugins, 0 invalid"
+      "detail": "12 valid plugins, 0 invalid"
     }
   ]
 }

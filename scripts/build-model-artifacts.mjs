@@ -119,7 +119,7 @@ function renderPosterSvg(ds, theme) {
 `;
 }
 
-function renderArchitectureSvg(termCount = 215) {
+function renderArchitectureSvg(termCount = 227) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="572" viewBox="0 0 1200 572" role="img" aria-label="IT &amp; Security Atlas Mono-Plugin Architecture">
   <defs>
     <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
@@ -133,8 +133,8 @@ function renderArchitectureSvg(termCount = 215) {
   <rect width="1200" height="572" rx="18" fill="#07080b"/>
   <rect x="1" y="1" width="1198" height="570" rx="17" fill="none" stroke="rgba(255,255,255,0.12)"/>
 
-  <text x="40" y="46" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700" fill="#22d3ee">MONO-PLUGIN HARNESS ARCHITECTURE (atlasApi: 1 · v3.1)</text>
-  <text x="40" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="24" font-weight="800" fill="#f4f8ff">Single-Source Model + Zero-Dep Kernel + 11 Swappable Plugins + Socratic Mind</text>
+  <text x="40" y="46" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700" fill="#22d3ee">MONO-PLUGIN HARNESS ARCHITECTURE (atlasApi: 1 · v3.2)</text>
+  <text x="40" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="24" font-weight="800" fill="#f4f8ff">Single-Source Model + Zero-Dep Kernel + 12 Swappable Plugins + Socratic Mind</text>
 
   <!-- Column 1: Single Source & Live Sources -->
   <rect x="40" y="110" width="245" height="192" rx="12" fill="#12161f" stroke="#a78bfa" stroke-opacity="0.55"/>
@@ -182,7 +182,7 @@ function renderArchitectureSvg(termCount = 215) {
 
   <!-- Column 3: 11 Swappable Plugins -->
   <rect x="655" y="110" width="245" height="416" rx="12" fill="#12161f" stroke="#34d399" stroke-opacity="0.55"/>
-  <text x="673" y="136" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#34d399">4. MONO-PLUGINS (11 + SDK)</text>
+  <text x="673" y="136" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#34d399">4. MONO-PLUGINS (12 + SDK)</text>
   <text x="673" y="156" font-family="system-ui, sans-serif" font-size="11" fill="#9aa7b8">manifest.json + backend + ui + css</text>
   <g font-family="ui-monospace, monospace" font-size="11" fill="#f4f8ff">
     <rect x="673" y="166" width="209" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>

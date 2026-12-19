@@ -531,7 +531,13 @@
       ],
       "frameworks": [
         "OCSF (Open Cybersecurity Schema Framework)",
-        "Sigma HQ Generic Detection Rules"
+        "Sigma HQ Generic Detection Rules",
+        "HKMA C-RAF 2.0 (2h Incident Notice)",
+        "MAS TRM (1h Incident Notice)",
+        "EU DORA (Art. 17–19)",
+        "HKIA GL20",
+        "PCI-DSS v4.0.1 (Req 10)",
+        "NIST CSF 2.0"
       ],
       "questionsForEngineers": [
         "When launching a new service or cloud account, are its audit logs automatically wired to our SIEM via our Landing Zone / OTel pipeline?",
@@ -1221,7 +1227,12 @@
       ],
       "frameworks": [
         "NIST SP 800-61 Rev 3 (Incident Response)",
-        "AWS Security Incident Response Guide"
+        "AWS Security Incident Response Guide",
+        "HKMA C-RAF 2.0 (2h Notice)",
+        "MAS Notice 127 (1h Notice)",
+        "EU DORA (4h/72h Reporting)",
+        "HKIA GL20 (24h/72h Notice)",
+        "APRA CPS 234 (72h Notice)"
       ],
       "questionsForEngineers": [
         "Do we have a 1-command playbook to quarantine a compromised pod/EC2 (deny egress, detach LB, snapshot disk/logs) WITHOUT deleting evidence?",
@@ -1319,7 +1330,11 @@
       ],
       "frameworks": [
         "Principles of Chaos Engineering",
-        "Security Chaos Engineering (O'Reilly)"
+        "Security Chaos Engineering (O'Reilly)",
+        "UK PRA SS1/21 (Impact Tolerances)",
+        "EU DORA (Art. 24–25)",
+        "APRA CPS 230",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "If our OIDC IdP, Redis rate limiter, or AI Guardrail times out for 30 seconds, do our services fail-closed safely or accidentally fail-open?",
@@ -2001,8 +2016,11 @@
         "EPSS & CISA KEV structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+        "FIRST EPSS (Exploit Prediction Scoring System)",
+        "HKMA C-RAF 2.0 (Vulnerability Remediation SLAs)",
+        "MAS TRM (Patch Management)",
+        "PCI-DSS v4.0.1 (Req 6.3)"
       ],
       "questionsForEngineers": [
         "Does our vulnerability pipeline automatically auto-escalate any CVE appearing in CISA KEV or EPSS > 20%?",
@@ -2090,8 +2108,12 @@
         "NIST OSCAL structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST OSCAL v1.1 (Control & Assessment Models)",
+        "NIST CSF 2.0 & SP 800-53 Rev. 5",
+        "SOX ITGC (Automated Evidence Attestation)",
+        "EU DORA (ICT Risk Governance)",
+        "ISO 27001",
+        "APRA CPS 234"
       ],
       "questionsForEngineers": [
         "Can our CI deterministic gate emit machine-readable evidence mapped directly to SOC 2 / NIST controls?",
@@ -2178,8 +2200,11 @@
         "Sigma & YARA structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "MITRE ATT&CK (Detection Mapping)",
+        "Sigma HQ & YARA-X Standards",
+        "HKMA C-RAF 2.0 (SOC Threat Detection)",
+        "EU DORA (Art. 10 Detection)",
+        "NIST CSF 2.0 (DE.CM)"
       ],
       "questionsForEngineers": [
         "Do our application audit logs emit clean JSON fields that map cleanly to Sigma/ECS/OCSF schemas?",
@@ -2268,8 +2293,11 @@
         "osquery & Wazuh structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "PCI-DSS v4.0.1 (Req 10 & Req 11.5 FIM)",
+        "NIST SP 800-53 (AU-2, SI-7 Integrity Monitoring)",
+        "CIS Benchmarks",
+        "SWIFT CSCF (Control 6.1–6.4)",
+        "HKMA C-RAF 2.0"
       ],
       "questionsForEngineers": [
         "Can SOC query live fleet state via osquery across all developer laptops and prod Linux nodes?",
@@ -2357,8 +2385,11 @@
         "BOLA / IDOR structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP API Security Top 10 (API1:2023 BOLA)",
+        "OWASP ASVS v4.0 (V4 Access Control)",
+        "HKIA GL20 (Policyholder Data Protection)",
+        "PCI-DSS v4.0.1 (Req 6.2)",
+        "FAPI 2.0"
       ],
       "questionsForEngineers": [
         "Is tenant/owner scoping enforced in a shared repository/RLS layer so individual handlers cannot forget it?",
@@ -2446,8 +2477,10 @@
         "DOM XSS, Trusted Types & Strict Nonce-Based CSP structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "W3C Content Security Policy Level 3 & Trusted Types",
+        "OWASP ASVS v4.0 (V5 & V14)",
+        "PCI-DSS v4.0.1 (Req 6.4.3 & 11.6.1 Payment Page Scripts)",
+        "MAS TRM (Web Application Hardening)"
       ],
       "questionsForEngineers": [
         "Does our CSP avoid `unsafe-inline` and `unsafe-eval` using per-request nonces or hashes?",
@@ -2535,8 +2568,10 @@
         "CSRF, SameSite Cookies & Sec-Fetch-Site Metadata structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "W3C Fetch Metadata Request Headers (Sec-Fetch-Site)",
+        "RFC 6265bis (SameSite Cookies)",
+        "OWASP ASVS v4.0 (V4.2 CSRF Defense)",
+        "MAS TRM (Internet Banking Session Protection)"
       ],
       "questionsForEngineers": [
         "Do all session cookies set `HttpOnly; Secure; SameSite=Lax` (or `Strict`)?",
@@ -2623,8 +2658,10 @@
         "Unsafe Deserialization & Prototype Pollution structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP ASVS v4.0 (V5.5 Deserialization Prevention)",
+        "CWE-502 & CWE-1321",
+        "PCI-DSS v4.0.1 (Req 6.2.4)",
+        "NIST SSDF (SP 800-218)"
       ],
       "questionsForEngineers": [
         "Are `pickle`, `yaml.load`, and `ObjectInputStream` banned on untrusted inputs by SAST?",
@@ -2712,8 +2749,11 @@
         "BloodHound & Identity Attack Path Management structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "MITRE ATT&CK (Privilege Escalation & Lateral Movement)",
+        "SWIFT CSCF (Secure Zone Tier-0 Isolation)",
+        "HKMA C-RAF 2.0 & iCAST (Adversary Path Analysis)",
+        "APRA CPS 234",
+        "NIST CSF 2.0 (ID.RA)"
       ],
       "questionsForEngineers": [
         "Do we run BloodHound CE or cloud attack-path analysis quarterly to cut identity choke points to Tier-0?",
@@ -2801,8 +2841,11 @@
         "Detection-as-Code structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "MITRE ATT&CK (Coverage Validation)",
+        "NIST CSF 2.0 (DE.AE & DE.CM)",
+        "EU DORA (Art. 10 & Art. 25 Resilience Testing)",
+        "HKMA C-RAF 2.0",
+        "ISO 27001"
       ],
       "questionsForEngineers": [
         "Does every production detection rule have Git history, positive/negative test fixtures, and schema-contract alerts when engineers change log formats?",
@@ -2852,5 +2895,122 @@
       "oscal-compliance-as-code"
     ],
     "confusedWith": []
+  },
+  {
+    "id": "insurance-pas-claims-api",
+    "name": "Insurance Policy Admin (PAS), ACORD/SOAP-to-REST & Claims STP Fraud/BOLA",
+    "aliases": [
+      "Insurance PAS",
+      "Claims STP",
+      "ACORD XML",
+      "Policyholder BOLA",
+      "Broker Portal API"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "intermediate",
+    "trendKeyword": "Insurance API",
+    "trendTier": "mid",
+    "bridgeUrgency": 90,
+    "tags": [
+      "insurance",
+      "pas",
+      "claims-stp",
+      "acord",
+      "bola",
+      "api-security"
+    ],
+    "glossary": "Securing Insurance Policy Administration Systems (PAS), legacy ACORD XML/SOAP-to-REST translation gateways, and automated Straight-Through Processing (STP) claims APIs against multi-party agency BOLA, payout-bank-account takeover, and automated claim-fraud abuse.",
+    "firstPrinciples": {
+      "whyItExists": "Modern insurers wrap decades-old Policy Admin Systems (Duck Creek, Guidewire, AS/400) behind REST/mobile portals and AI-driven Straight-Through Processing (STP) claims engines; mismatches between legacy ACORD XML schemas and modern JSON APIs create severe BOLA, mass-assignment, and instant-payout fraud gaps.",
+      "howItWorks": "Every API call traverses a policy decision point (ABAC/ReBAC) verifying the caller exact legal relationship to the specific policy (`policyholder`, `assigned_broker_of_record`, `beneficiary`, `claims_adjuster`) before the SOAP/ACORD adapter translates allowlisted JSON DTOs into strictly schema-validated XML (XXE disabled). Claims STP payouts enforce out-of-band step-up MFA on beneficiary/IBAN changes, document-tampering/CDR checks on uploaded receipts, and deterministic human-in-the-loop ceiling limits.",
+      "mentalModel": "[Broker / Insured / TPA] --(Strict DTO + Multi-Party ReBAC/ABAC)--> [REST-to-ACORD XML Adapter (No XXE)] --(STP Fraud & Payout Ceiling Gate)--> [Core Policy Admin System (PAS)]",
+      "trustBoundary": "The API facade must enforce object-level relationship authorization and strict field allowlists BEFORE invoking legacy PAS SOAP backends, which historically trusted coarse service-account credentials."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Cross-policy BOLA/IDOR via sequential policy or claim numbers, legacy broker/agent portal accounts retaining access after agency termination, XXE/XML injection in ACORD SOAP translation layers, BOPLA/mass assignment of `claimStatus=APPROVED` or `payoutIban`, and PDF/OCR prompt injection against automated claims-triage AI.",
+      "abuseModes": [
+        "Enumerating sequential policy numbers (`/api/v2/policies/POL-2026-004192`) from an independent broker token to scrape competing brokers policyholder PII, premiums, and beneficiaries",
+        "Exploiting mass assignment (BOPLA) or missing step-up MFA on `/claims/{id}/payout` to redirect an approved STP claim settlement to an attacker-controlled bank account",
+        "Submitting synthetic AI-forged medical receipts or hidden prompt-injection instructions inside claims PDFs to force an automated STP claims bot to approve payouts just below the manual-review ceiling"
+      ],
+      "telemetry": [
+        "Policy/Claim authorization denials correlated by broker agency code, sequential policy-ID enumeration patterns, and terminated-agent login attempts",
+        "STP payout-bank-account mutation events (especially within 24h of claim submission), sub-threshold split-claim velocity alerts, and ACORD XML schema-rejection logs"
+      ],
+      "frameworks": [
+        "HKIA GL20 (Guideline on Cybersecurity)",
+        "OWASP API Security Top 10 (API1:2023 BOLA & API3:2023 BOPLA)",
+        "OWASP ASVS v4.0 (V4 Access Control)",
+        "ACORD Data Standards",
+        "APRA CPS 234",
+        "EU DORA"
+      ],
+      "questionsForEngineers": [
+        "Do our PAS and Claims APIs verify broker-of-record / policyholder ownership on every object ID using an explicit policy engine rather than relying on legacy SOAP backend service accounts?",
+        "Does modifying a claim payout bank account or beneficiary require out-of-band MFA plus a cooling-off / manual-review hold before STP disbursement?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Translating untrusted JSON straight into ACORD SOAP XML using a shared admin PAS service account, trusting client-supplied `policyId`/`approvedAmount` fields, and skipping manual review on freshly changed bank accounts.",
+      "securePattern": "Use opaque UUIDs + explicit Cerbos/OpenFGA multi-party policy checks (`broker_of_record`, `policyholder`), strict DTO schema allowlists with XXE-disabled ACORD serialization, and deterministic STP payout caps with step-up verification on bank-account changes.",
+      "hardeningRules": [
+        "Enforce relationship-based authorization (policyholder vs active broker-of-record vs adjuster) on every PAS/claims endpoint and revoke agency access immediately via SCIM/producer-feed sync",
+        "Use explicit request/response DTO allowlists to block BOPLA/mass assignment (`status`, `approvedAmount`, `underwritingTier`) and disable DTD/XXE on all ACORD XML parsers",
+        "Gate STP claims disbursements with hard server-side payout ceilings, duplicate-receipt perceptual hashing, CDR sanitization, and mandatory hold + step-up MFA after beneficiary/IBAN edits"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Cerbos ABAC policy preventing cross-agency Broker BOLA on Insurance PAS API\napiVersion: api.cerbos.dev/v1\nresourcePolicy:\n  resource: \"insurance_policy\"\n  version: \"default\"\n  rules:\n    - actions: [\"read\", \"submit_claim\"]\n      effect: EFFECT_ALLOW\n      roles: [\"broker\"]\n      condition:\n        match:\n          expr: P.attr.agency_status == \"ACTIVE\" && P.attr.broker_id == R.attr.broker_of_record_id"
+    },
+    "repos": [
+      {
+        "name": "OWASP/API-Security",
+        "url": "https://github.com/OWASP/API-Security",
+        "why": "Official OWASP API Security Top 10 specification covering BOLA, BOPLA, and business-flow abuse prevalent in claims and broker APIs"
+      },
+      {
+        "name": "cerbos/cerbos",
+        "url": "https://github.com/cerbos/cerbos",
+        "why": "Stateless ABAC policy decision point enforcing multi-party broker/policyholder/adjuster rules to eliminate cross-policy BOLA"
+      },
+      {
+        "name": "OasisLMF/OasisPlatform",
+        "url": "https://github.com/OasisLMF/OasisPlatform",
+        "why": "Open-source catastrophe modeling and insurance exposure API platform demonstrating OED/ACORD-aligned insurance data workflows"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OWASP API Security Top 10: API1:2023 Broken Object Level Authorization (BOLA)",
+        "url": "https://github.com/OWASP/API-Security/blob/master/editions/2023/en/0xa1-broken-object-level-authorization.md",
+        "source": "OWASP"
+      },
+      {
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+        "source": "OWASP"
+      },
+      {
+        "title": "OWASP Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "source": "OWASP"
+      }
+    ],
+    "prerequisites": [
+      "rest-openapi",
+      "bola-idor-object-authorization",
+      "api-gateway"
+    ],
+    "related": [
+      "health-insurance-fhir-pdpo",
+      "reinsurance-mft-bordereaux",
+      "prompt-injection",
+      "openfga-zanzibar-rebac"
+    ],
+    "confusedWith": [
+      {
+        "termId": "bola-idor-object-authorization",
+        "distinction": "Generic BOLA is a single-tenant object-ID authorization flaw; Insurance PAS & Claims STP security layers multi-party agency hierarchies (broker vs policyholder vs beneficiary vs adjuster), legacy ACORD SOAP-to-REST translation traps (XXE/mass assignment), and automated claims-payout anti-fraud gates."
+      }
+    ]
   }
 ]

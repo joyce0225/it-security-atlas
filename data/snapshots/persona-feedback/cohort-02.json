@@ -1,0 +1,324 @@
+{
+  "cohortId": "cohort-02-appsec",
+  "cohortName": "AppSec, Open Banking & Core Dev",
+  "personas": [
+    {
+      "id": "P011",
+      "name": "Marcus Tan",
+      "title": "Principal Open Banking & FAPI 2.0 API Architect",
+      "institutionType": "Tier-1 Regional Retail & Commercial Bank",
+      "jurisdiction": "Singapore (MAS)",
+      "yearsExperience": 12,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "security-playground",
+      "comment": "Rare to find a reference dashboard that actually covers DPoP (`oauth-dpop-sender-constrained`), PAR (`oauth-pkce-par-hardening`), and mTLS alongside a 100% client-side JWT workbench I can legally open inside our bank network without DLP blocking jwt.io. That said, the Sec Lab JWT analyzer breaks immediately on real FAPI 2.0 traffic: it rejects 5-part JWE tokens (`expected 3 dot-separated segments, found 5`) used in JARM and encrypted ID tokens, awards Grade A+ (100/100) to an RS256 token with an embedded `jwk` header and a 22-hour TTL (because `backend.mjs` only penalizes `exp - iat > 86400` even though its own fix text says `<= 900s`), and never inspects `cnf.x5t#S256`, `cnf.jkt`, `jti`, `typ: at+jwt`, or `PS256`.",
+      "loved": [
+        "100% client-side, zero-telemetry Sec Lab (`security-playground`) safe to use under bank DLP controls for quick token inspection",
+        "First-principles coverage of `oauth-dpop-sender-constrained`, `oauth-pkce-par-hardening`, and `mtls` with direct RFC 9449 / RFC 8705 framing on key cards",
+        "Dual / Sec / Eng lens switch in the topbar (`main.jsx`) keeps API architects and SOC analysts aligned on the same trust boundary",
+        "Deep-linkable Dictionary URL hashes (`#view=dictionary&term=oauth-dpop-sender-constrained&lens=engineer`) for pasting into API design review docs"
+      ],
+      "frictions": [
+        "Sec Lab `analyzeJwtToken` rejects 5-part JWE (`header.encrypted_key.iv.ciphertext.tag`) instead of decoding the JWE protected header and checking `alg`/`enc`",
+        "Sec Lab JWT grader misses embedded `jwk`/`x5c` header injection, `cnf` sender-constraint validation (`x5t#S256`/`jkt`), `jti` replay protection, and flags TTL only above 24h (`86400s`) despite recommending 15m (`900s`)",
+        "No WebCrypto (`crypto.subtle`) local JWKS/PEM signature verification option inside the JWT analyzer—currently static header/claim linting only",
+        "`oauth-pkce-par-hardening` lists generic boilerplate `frameworks: [\"MITRE ATT&CK\", \"OWASP Top 10\"]` instead of RFC 9126 (PAR), RFC 7636 (PKCE), and FAPI 2.0"
+      ],
+      "requestedFix": "Upgrade Sec Lab's `analyzeJwtToken` to support FAPI 2.0 profile checks (`PS256`/`ES256`, `cnf.x5t#S256`/`cnf.jkt`, `jti`, `typ`, `jwk`/`x5c` header injection, >15m TTL penalty, PII-in-JWS check, and 5-part JWE header parsing) plus optional local JWKS verification via WebCrypto.",
+      "missingTerms": [
+        "FAPI 2.0 Security Profile & JARM (JWT-Secured Authorization Response Mode)",
+        "RFC 9101 JAR (JWT-Secured Authorization Request)",
+        "Open Banking Consent Lifecycle & Granular Revocation",
+        "OAuth 2.0 Dynamic Client Registration (RFC 7591 / Software Statements)"
+      ],
+      "regulatoryAnchor": "MAS TRM Guidelines §11 & §14 / OIDF FAPI 2.0 Security Profile / SGFinDex"
+    },
+    {
+      "id": "P012",
+      "name": "Anja Lindqvist",
+      "title": "Staff Core Banking Modernization Lead (Java 21 / Spring Boot)",
+      "institutionType": "European Universal Bank (Core Ledger & SEPA Payments)",
+      "jurisdiction": "European Union / Germany (BaFin & EBA)",
+      "yearsExperience": 14,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "The conceptual structure in `dictionary-core`—Why It Exists, Mental Model, Core Trust Boundary, and DON'T vs DO diff boxes—is genuinely sharp when mentoring mid-level backend engineers. Why I wouldn't keep it open daily: across all 61 terms in `identity-crypto.json` and `app-observability-secops.json`, there are literally zero Java or Spring Security code snippets; nearly every `Copyable Hardening Pattern` is Node.js (`jose`, `req.auth.tenantId`, `helmet`) or YAML. Even `deserialization-prototype-pollution` only gives a JavaScript `__proto__` snippet with nothing on Java `ObjectInputFilter` or Jackson polymorphic typing. Add in a `Cmd+K` modal with no arrow-key/Enter navigation and Google Trends 52-week hype charts sitting atop every term card, and it feels built for Node startups rather than regulated core banking teams.",
+      "loved": [
+        "Concise `First-Principles Mechanism` cards (`Mental Model` + `Core Trust Boundary`) explain root causes cleanly without vendor fluff",
+        "Engineering-only `🔧 Eng` lens toggle filters out SOC alert noise when reviewing code patterns with backend teams",
+        "IME-safe Dictionary search (`dictionary-core/ui.mjs`) filters across `abuseModes` and `hardeningRules`, not just term titles",
+        "`Copy Snippet` button and `DON'T vs DO` side-by-side anti-pattern comparisons speed up PR review comments"
+      ],
+      "frictions": [
+        "Zero Java/Spring Security (or C#/.NET) snippets across all 61 Identity and AppSec terms—overwhelmingly Node.js/JS-centric",
+        "`Cmd+K` palette (`site/src/main.jsx`) lacks `ArrowUp`/`ArrowDown`/`Enter` keyboard selection and fails to search `frameworks`, `tags`, or RFC numbers",
+        "Every Dictionary detail page burns prime above-the-fold height on a 52-week Google Trends curve (`dic-trend-strip`) that is irrelevant to DORA/core-banking risk prioritization",
+        "`deserialization-prototype-pollution` skips Java gadget chains, `ObjectInputFilter` (JEP 290), and Spring/Jackson safe typing rules"
+      ],
+      "requestedFix": "Add a language selector (Node/TS, Java/Spring Security, Go, Python) on `forEngineers.snippet` cards starting with core Auth/API/SQL/Deserialization terms, add full keyboard navigation + RFC/CWE/framework indexing to `Cmd+K`, and allow collapsing Google Trends heat strips in Engineer/Enterprise mode.",
+      "missingTerms": [
+        "Java Deserialization & ObjectInputFilter (JEP 290) Hardening",
+        "Spring Security OAuth2 Resource Server & Method-Level Authorization",
+        "Transactional Idempotency Keys & Double-Spend Prevention",
+        "ISO 20022 XML Schema Validation & XXE Defense"
+      ],
+      "regulatoryAnchor": "EU DORA (Regulation 2022/2554 Art. 9–10) & EBA ICT Security Guidelines"
+    },
+    {
+      "id": "P013",
+      "name": "Kelvin Cheung",
+      "title": "Senior Mobile Banking AppSec Engineer (iOS / Android)",
+      "institutionType": "Hong Kong Virtual Bank",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 8,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "security-playground",
+      "comment": "I like the Atlas's Dual/Sec/Eng framing and the fact that `mobile-security-framework-mobsf-cloud`, `passkeys-webauthn`, and `oauth-dpop-sender-constrained` made the 215-term roster—they're useful when explaining auth flows to our Flutter/iOS/Android squads. However, mobile banking AppSec is severely underrepresented: MobSF is basically the lone mobile-specific entry out of 215 terms, with zero deep dives on iOS App Attest / Android Play Integrity, TLS certificate pinning rotation, RASP/Frida tamper resistance, or WebView bridge attacks required under HKMA e-banking circulars. Also caught two real bugs in Sec Lab's MCP/Prompt Scanner: `security-playground/ui.mjs` wipes and rebuilds `root.innerHTML` on every `input` event—completely breaking Chinese IME composition—and `analyzePromptInjection` returns `LOW_RISK` on Traditional/Simplified Chinese prompt-injection payloads exfiltrating policy/card data.",
+      "loved": [
+        "Inclusion of `mobile-security-framework-mobsf-cloud`, `passkeys-webauthn`, and `oauth-dpop-sender-constrained` inside one cross-layer graph",
+        "Sec Lab runs 100% locally in-browser so mobile engineers can test staging JWTs and headers without leaking tokens externally",
+        "Dictionary `Commonly Confused With` jump pills help junior mobile devs distinguish OAuth vs OIDC and TLS vs mTLS quickly",
+        "Clean Dark/Light theme toggle and responsive split-pane Dictionary explorer"
+      ],
+      "frictions": [
+        "Only 1 mobile-focused term (`MobSF`) across all 215 entries—zero coverage of OWASP MASVS runtime controls (App Attest, Play Integrity, RASP, TLS pinning, Keychain/Keystore, WebView JS bridges)",
+        "Sec Lab (`plugins/security-playground/ui.mjs`) destroys and recreates `root.innerHTML` on every keystroke, breaking CJK IME composition, Undo (`Ctrl+Z`), and textarea scroll position (unlike `dictionary-core` which was fixed in v2)",
+        "Sec Lab's `analyzePromptInjection` is English-regex-only—Traditional/Simplified Chinese banking chatbot injection payloads score `LOW_RISK`",
+        "Zero Swift or Kotlin hardening snippets anywhere in the Identity or AppSec catalogs"
+      ],
+      "requestedFix": "Make Sec Lab's input controls persistent (IME-safe like `dictionary-core/ui.mjs`), add multilingual/CJK + financial PII exfil rules to `analyzePromptInjection`, and add a 6-term OWASP MASVS mobile banking cluster (App Attestation, Certificate Pinning, Keystore/Secure Enclave, RASP/Frida, WebView Bridges, Deep-Link Hijacking).",
+      "missingTerms": [
+        "Mobile App Attestation (Apple App Attest & Google Play Integrity)",
+        "TLS Certificate Pinning & Zero-Downtime Pin Rotation",
+        "Mobile RASP, Root/Jailbreak & Frida Instrumentation Defense",
+        "WebView JavaScript Bridge Security & Deep-Link / Custom URI Hijacking"
+      ],
+      "regulatoryAnchor": "HKMA Supervisory Policy Manual TM-E-1 (E-Banking) & HKMA Mobile Banking Security Circulars"
+    },
+    {
+      "id": "P014",
+      "name": "Priya Subramanian",
+      "title": "Lead Claims Portal Full-Stack Developer (React / TypeScript / BFF)",
+      "institutionType": "Pan-Asian Life & Health Insurer",
+      "jurisdiction": "Singapore / Hong Kong (MAS & IA)",
+      "yearsExperience": 6,
+      "wouldEnjoy": true,
+      "enjoymentScore": 9,
+      "favoritePlugin": "dictionary-core",
+      "comment": "Honestly one of the most immediately useful security references I have ever shared with a frontend/BFF team. The `Dual` view on `browser-security-model`, `xss-trusted-types-csp`, `csrf-samesite-fetch-metadata`, and `rest-openapi` translates exactly why AppSec asks for `__Host-` cookies, strict nonces, and tenant-scoped SQL, and the Mastery pills (`Unread / Learning / Mastered`) with instant XP toast feedback (`+25 XP`) plus inline `Personal Study & Team Notes` make onboarding new portal devs genuinely fun. Only two gaps held me back from a 10: Sec Lab's CSP & Header Grader gave an `A+ (100/100)` to a mock claims-API response containing an insecure `Set-Cookie: JSESSIONID=12345`, wildcard `Access-Control-Allow-Origin: *`, and no `Cache-Control: no-store` or `base-uri 'none'`; and I can't export my team's Dictionary notes or share a deep-link straight to a specific Sec Lab analyzer tab.",
+      "loved": [
+        "Side-by-side `Dual` lens with copyable React/Node/HTTP hardening snippets (`DOMPurify`, Trusted Types, `__Host-` cookies, scoped SQL)",
+        "Mastery pills (`○ Unread / 📖 Learning / ✓ Mastered`) with live toast counts (`X/215 mastered`) and mastery filter dropdown in `dictionary-core`",
+        "Inline `Personal Study & Team Notes` box per term for linking internal insurer Confluence runbooks and portal repos",
+        "Direct `Deep-Dive First-Principles Mechanisms` pills in Sec Lab jumping straight from a failing header finding into `xss-trusted-types-csp` or `csrf-samesite-fetch-metadata`"
+      ],
+      "frictions": [
+        "Sec Lab `analyzeSecurityHeaders` ignores `Set-Cookie` security flags (`HttpOnly`, `Secure`, `SameSite`, `__Host-`), ignores `Cache-Control: no-store` (mandatory on medical claims & PII endpoints), ignores `base-uri 'none'` and `form-action 'self'`, and doesn't warn on standalone `ACAO: *`",
+        "Sec Lab's `Copy Hardened A+ Response Header Baseline` (`<details class=\"sl-blueprint\">`) has no actual `Copy` button despite the summary saying Copy",
+        "URL hash sync (`main.jsx`) only deep-links `?term=` on `dictionary`—you cannot share `#view=security-lab&lab=headers` directly in a PR review",
+        "Personal notes saved in `dictionary-core` cannot be exported or shared via `Export & SDK` (`export-studio`)"
+      ],
+      "requestedFix": "Harden `analyzeSecurityHeaders` to grade `Set-Cookie` attributes, `Cache-Control: no-store`, `base-uri 'none'`, `form-action 'self'`, standalone `ACAO: *` + `Vary: Origin`, and `Permissions-Policy`; add a real Copy button on the hardened header blueprint; and include personal notes/bookmarks export plus `#view=security-lab&lab=<tab>` hash deep-linking.",
+      "missingTerms": [
+        "BFF (Backend-for-Frontend) Cookie Session Architecture for SPAs",
+        "Secure Document Upload Pipeline (AV Scan, CDR & Magic-Byte Checks for Claims)",
+        "HTTP Cache-Control & Shared-Device / Proxy PII Caching Defense",
+        "Clickjacking & Frame-Ancestors Governance for Embedded Quote Widgets"
+      ],
+      "regulatoryAnchor": "Hong Kong IA GL20 (Guideline on Cybersecurity) & Singapore MAS Notice 127 / PDPA"
+    },
+    {
+      "id": "P015",
+      "name": "David O'Connor",
+      "title": "Principal Card Payment Gateway & Tokenization Engineer",
+      "institutionType": "Global Acquiring & Card Processing Institution",
+      "jurisdiction": "United Kingdom / EU (FCA & PCI SSC)",
+      "yearsExperience": 15,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "I appreciate the engineering discipline behind a zero-dependency static HTML build that can run inside an isolated PCI jumpbox, and `Sec ↔ IT Bridge`'s Confused Pairs comparator plus `searchable-fpe-encryption` and `hsm-fips-key-custody` are solid starting points. Beyond that, the 215-term atlas has massive blind spots for payment systems engineers: it devotes 30+ entries each to AI/MCP hype and Kubernetes while offering zero coverage of PCI DSS v4.0.1 Req. 6.4.3 & 11.6.1 payment-page script integrity, EMV 3-D Secure (3DS2) / PSD2 dynamic linking, ISO 8583 MACing, or HSM TR-31/DUKPT key blocks—and `hsm-fips-key-custody` only cites generic `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` instead of PCI PTS HSM or FIPS 140-3. Visually, stuffing 11 tabs alongside a `🔥 0d · ⚡ 0 XP` gamification badge into one topbar feels cluttered and unserious on a 14-inch corporate laptop.",
+      "loved": [
+        "Zero-telemetry static bundle works cleanly offline without external SaaS calls—essential in segmented PCI CDE engineering environments",
+        "`Sec ↔ IT Bridge` Confused Pairs comparator cleanly separates overlapping concepts (mTLS vs TLS, WAF vs API Gateway, SAST vs Threat Modeling)",
+        "Presence of `searchable-fpe-encryption`, `dlp-tokenization`, and `hsm-fips-key-custody` acknowledges cryptographic data-protection fundamentals"
+      ],
+      "frictions": [
+        "Severe domain skew: 60+ AI/MCP/K8s terms vs zero dedicated terms for PCI DSS v4.0.1 payment-script integrity (6.4.3/11.6.1), EMV 3DS2, ISO 8583, PAN vaulting, or HSM key blocks (TR-31/DUKPT)",
+        "72 of 215 terms (including `hsm-fips-key-custody`) carry lazy copy-pasted `frameworks: [\"MITRE ATT&CK\", \"OWASP Top 10\"]` instead of exact PCI/FIPS/RFC/NIST citations",
+        "11 tabs crammed into `.atlas-tabs` (`chrome.css`) with `scrollbar-width: none` and `::-webkit-scrollbar { display: none }` silently clip rightmost tabs (`Sec Lab`, `Socratic Dojo`, `Health & Audit`) with no scroll indicator",
+        "Duolingo-style `🔥 0d · ⚡ 0 XP` streak pill permanently occupies topbar space with no compact/professional mode toggle"
+      ],
+      "requestedFix": "Replace the 72 generic `MITRE/OWASP` framework placeholders with authoritative RFC/PCI/FIPS/NIST references, group the 11 tabs into 4–5 clear primary workspaces (or add a clean dropdown/overflow indicator) with an option to hide XP/streak chrome, and add a Payments & Regulated Cryptography pack (PCI v4.0.1 6.4.3/11.6.1, 3DS2, ISO 8583, TR-31/DUKPT).",
+      "missingTerms": [
+        "PCI DSS v4.0.1 Client-Side Payment Script Integrity (Req 6.4.3 & 11.6.1)",
+        "EMV 3-D Secure (3DS2) & PSD2 Dynamic Transaction Linking",
+        "Payment HSM Key Management (DUKPT, ZMK/ZPK & ANSI X9.143 TR-31 Key Blocks)",
+        "ISO 8583 Message Format Security, MACing & Replay Protection"
+      ],
+      "regulatoryAnchor": "PCI DSS v4.0.1 (Req. 3, 6.4.3, 11.6.1) & UK/EU PSD2 Strong Customer Authentication"
+    },
+    {
+      "id": "P016",
+      "name": "Rachelle Lim",
+      "title": "Technical Lead, Policyholder Customer Portal & CIAM",
+      "institutionType": "Regional General & Motor Insurer",
+      "jurisdiction": "Australia (APRA)",
+      "yearsExperience": 9,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "incident-simulator",
+      "comment": "Our portal squad ran two Friday brown-bag sessions on `Incident Drill` (`incident-simulator`) and loved it—especially `Multi-Tenant SaaS Data Leak Under High Concurrency (PgBouncer + RLS)` and `MFA Brute-Force Bypassing Rate Limits via GraphQL Alias Batching`, because jumping straight from the diagnosis feedback into the underlying `Dictionary` card cements the fix immediately. The `Dual / Sec / Eng` toggle also stops our security reviews from feeling adversarial. Where it falls short for an insurer tech lead: all 12 drills are cloud/AI/SaaS scenarios with zero FI/Insurance business-logic abuse cases (like broker-tenant policy IDOR, quote-API scraping, or claims-payout race conditions), `Incident Drill` stores progress in a separate `atlas-incident-drill-v1` localStorage key that never awards XP or syncs to the Local Hub SQLite API, and 11 topbar tabs overwhelm new joiners until I tell them which plugins to disable.",
+      "loved": [
+        "12 realistic SOC + PR Review scenarios in `Incident Drill` (`incident-simulator`) with structured Root Mechanism, Detection Signal, and Structural Fix feedback",
+        "Seamless deep-link jump from Incident Drill explanations straight into the matching Dictionary mechanism",
+        "Role-based 10-step tracks in `Sec ↔ IT Bridge` (`Engineer → Security Fixes`) tied to live mastery progress bars",
+        "Plugins manager modal (`Plugins 11/11`) allows hiding irrelevant tabs per developer"
+      ],
+      "frictions": [
+        "Zero FI/Insurance domain scenarios in the 12 Incident Drills (no broker-tenant BOLA, no quote-engine credential stuffing/scraping, no financial TOCTOU race condition)",
+        "`Incident Drill` writes answers to isolated `localStorage` (`atlas-incident-drill-v1`) disconnected from the main `🔥 streak · ⚡ XP` counter and Local Hub `/api/progress` endpoint",
+        "11 tabs enabled by default creates cognitive overload for product developers who only need Dictionary, Sec Lab, Bridge, and Incident Drill",
+        "No preset role profiles (e.g., 'App Developer', 'AppSec Reviewer', 'SOC Analyst') to auto-configure default tab visibility and lens"
+      ],
+      "requestedFix": "Add 6 FI & Insurance AppSec/PR Review drills (broker-tenant BOLA, claims payout TOCTOU race condition, CIAM credential stuffing/MFA bypass, quote-API scraping, Open Banking consent confusion, XML/upload parser abuse), wire `incident-simulator` completions into unified `callHost('saveProgress')` / SQLite sync, and add one-click Role Presets in the Plugins modal.",
+      "missingTerms": [
+        "CIAM Account Takeover Defense (Credential Stuffing, SIM Swap & Device Binding)",
+        "Anti-Automation & Quote-Engine Scraping Bot Defense",
+        "Multi-Tenant Broker & Agent Delegated Authorization (Insurance ReBAC)",
+        "Race Conditions & TOCTOU in Financial Payout / Balance State Transitions"
+      ],
+      "regulatoryAnchor": "APRA CPS 234 (Information Security) & Australian Notifiable Data Breaches (NDB) Scheme"
+    },
+    {
+      "id": "P017",
+      "name": "Kenji Watanabe",
+      "title": "Senior Application Security Reviewer, Wealth Management APIs",
+      "institutionType": "Japanese Megabank — Private Banking & Wealth Platform",
+      "jurisdiction": "Japan (JFSA)",
+      "yearsExperience": 11,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "security-playground",
+      "comment": "The `Sharp Questions to Ask Engineers` section under the `🛡️ Sec` lens in `dictionary-core` is genuinely gold—I copy those questions straight into our Wealth API architecture review templates, and entries like `api-shadow-drift-discovery`, `graphql`, and `bola-idor-object-authorization` hit real pain points. As an AppSec reviewer, I immediately fuzz-tested Sec Lab's `SSRF IP Normalizer` (`plugins/security-playground/backend.mjs`) and found three concrete parser bugs: AWS IPv6 IMDS (`http://[fd00:ec2::254]/latest/meta-data/`) and FQDN trailing-dot localhost (`http://localhost./admin`) both slip through as `VERIFY_AT_EGRESS`, while a totally legitimate wealth REST URL with an email query param (`https://api.bank.example/v1/customers?email=alice@corp.com`) falsely triggers `BLOCK: Authority Confusion` because line 311 runs `input.includes('@')` across the whole URL! Plus, typing Japanese into Sec Lab breaks IME composition because every `input` event nukes `root.innerHTML`.",
+      "loved": [
+        "`Sharp Questions to Ask Engineers` under the `🛡️ Sec` lens gives AppSec reviewers concrete, non-dogmatic design-review prompts",
+        "SSRF analyzer covers decimal IPs (`2130706433`), IPv6-mapped IPv4 (`[::ffff:169.254.169.254]`), and `gopher://` smuggling presets cleanly for developer demos",
+        "Strong coverage of modern API attack classes (`api-shadow-drift-discovery`, `graphql`, `grpc-protobuf`, `http-request-smuggling`)",
+        "Cross-linked `Prerequisites` and `Connected Concepts` buttons make tracing multi-layer blast radius intuitive during threat modeling"
+      ],
+      "frictions": [
+        "SSRF analyzer false negative: IPv6 ULA (`fc00::/7`), AWS IPv6 IMDS (`fd00:ec2::254`), IPv6 link-local (`fe80::/10`), and trailing-dot `http://localhost./admin` all return `VERIFY_AT_EGRESS` instead of `CRITICAL_BLOCK`",
+        "SSRF analyzer false positive: `input.includes('@')` flags valid REST URLs containing `@` in query strings or paths (e.g., `?email=alice@corp.com`) as Authority Confusion",
+        "Full `root.innerHTML` re-render on `input` in `security-playground/ui.mjs` breaks Japanese IME composition and cursor editing",
+        "Sec Lab only has 4 analyzers (JWT, SSRF, CSP/Headers, Prompt)—missing an OpenAPI/BOLA schema linter and a GraphQL query-depth/alias cost analyzer"
+      ],
+      "requestedFix": "Fix `analyzeSsrfUrl` to classify IPv6 ULA/link-local/IMDS (`fd00:ec2::254`, `fc00::/7`, `fe80::/10`), strip trailing DNS root dots before hostname matching, restrict `@` userinfo checks strictly to the authority substring, make Sec Lab inputs IME-safe, and add a 5th Sec Lab tab for GraphQL Depth/Alias & OpenAPI BOLA/Mass-Assignment linting.",
+      "missingTerms": [
+        "Webhook Signature Verification (HMAC-SHA256, Timestamp Window & Replay Cache)",
+        "OWASP ASVS v4/v5 Verification Levels Mapped to Financial APIs",
+        "HTTP Message Signatures (RFC 9421) for Non-Repudiation on Wealth Orders",
+        "GraphQL Persisted Queries & Field-Level Entitlement Enforcement"
+      ],
+      "regulatoryAnchor": "JFSA Cybersecurity Guidelines for the Financial Sector & FISC Security Guidelines (12th Ed.)"
+    },
+    {
+      "id": "P018",
+      "name": "Hannah Kowalski",
+      "title": "Product Security Champion & Staff Backend Engineer (Go / Node.js)",
+      "institutionType": "UK Digital Challenger Bank (Neobank)",
+      "jurisdiction": "United Kingdom (FCA / PRA)",
+      "yearsExperience": 7,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "socratic-tutor",
+      "comment": "As someone running a 40-engineer Security Champions guild at a UK neobank, `Socratic Dojo` (`socratic-tutor`) plus `Sec ↔ IT Bridge` tracks and offline `Export & SDK` (`llms.txt` / `Anki TSV`) are a massive win—our Go and Node squads actually use the `grpc-protobuf`, `jwt`, and `rest-openapi` snippets directly. Two polish issues keep tripping up our guild: first, `Cmd+K` (`site/src/main.jsx`) doesn't support `ArrowUp`/`ArrowDown`/`Enter` keyboard navigation and doesn't index `frameworks` or `tags` (typing `OWASP API1`, `RFC 9449`, or `CWE` yields zero results); second, the catalog has noticeable overlapping split-terms (`rest-openapi` vs `bola-idor-object-authorization`, `browser-security-model` vs `xss-trusted-types-csp` + `csrf-samesite-fetch-metadata`, `oauth2` vs `oauth-pkce-par-hardening`) where the newer split entries dropped to generic `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` framework tags (72 out of 215 terms!).",
+      "loved": [
+        "Jane Street-style `Socratic Dojo` diagnostic + capstone loop (`socratic-tutor`) is far more engaging for Security Champions than passive compliance videos",
+        "Go (`grpc-protobuf`) and Node (`jose`, `crypto.createHash`) hardening snippets match modern digital bank microservices",
+        "Offline `Export & SDK` (`llms.txt`, `Anki TSV`, `Obsidian Vault`) lets us feed curated Atlas context into our internal coding-assistant guardrails",
+        "Mastery pills + `Learning Queue` filter in Dictionary give engineers a lightweight personal study backlog"
+      ],
+      "frictions": [
+        "`Cmd+K` modal requires mouse clicks (no `ArrowUp`/`ArrowDown`/`Enter` keyboard selection) and misses `tags`, `frameworks`, RFCs, and plugin/tab commands",
+        "Redundant split terms (`rest-openapi` vs `bola-idor-object-authorization`, `oauth2` vs `oauth-pkce-par-hardening`) have uneven metadata quality—72/215 terms use generic `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` placeholders",
+        "`Export & SDK` exports the static catalog only; there is no export/import for a team member's mastery progress, bookmarks, or study notes (making Security Champion progress tracking manual)",
+        "`Daily Quest` and `Socratic Dojo` progress don't roll up into a shareable team readiness JSON/CSV export"
+      ],
+      "requestedFix": "Upgrade `Cmd+K` with full keyboard navigation (`ArrowUp`/`ArrowDown`/`Enter`), framework/RFC/tag indexing, and quick-jump tab commands; enrich all 72 generic-framework terms with exact OWASP ASVS/API/RFC IDs and cross-link split concepts cleanly; and add JSON/CSV export+import of personal mastery & study notes in `Export & SDK`.",
+      "missingTerms": [
+        "Idempotency & Distributed Locking in Payment Microservices",
+        "Transactional Outbox Pattern & Tamper-Evident Financial Audit Logs",
+        "Principal-Scoped Velocity Rate Limiting (Anti-BOLA Enumeration Controls)",
+        "Pre-Commit Secret Scanning & Custom Semgrep Guardrails for Fintech Monorepos"
+      ],
+      "regulatoryAnchor": "FCA Operational Resilience (PS21/3), PRA SS1/21 & UK Open Banking Security Standards"
+    },
+    {
+      "id": "P019",
+      "name": "Carlos Mendoza",
+      "title": "Senior Insurance Broker & Partner API Integration Developer",
+      "institutionType": "Commercial Specialty Insurer & Reinsurer",
+      "jurisdiction": "United States (NYDFS 23 NYCRR 500 & NAIC)",
+      "yearsExperience": 10,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "My world is integrating 150+ insurance brokers and MGAs over a mix of REST APIs, SAML portals, legacy ACORD SOAP/XML feeds, and PGP/SFTP bordereaux pipelines. The `Sec ↔ IT Bridge` Confused Pairs comparator, `mtls`, `saml`, `api-gateway`, and `api-shadow-drift-discovery` give me a fast shared vocabulary when negotiating partner security requirements with our CISO team. However, the catalog leans way too greenfield—zero dedicated terms for SOAP/WS-Security or ACORD XML XXE/XSD hardening, B2B partner API key scoping/mTLS cert onboarding & CRL/OCSP revocation, or managed file transfer (SFTP/AS2/PGP). Also hit a funny bug in Sec Lab: `JWT_PRESETS.hardened` computes `exp = now + 600` once at page load (`ui.mjs` line 32), so after leaving the tab open past a 15-minute standup, clicking `✅ Hardened ES256` graded the hardened preset as `Token Already Expired`!",
+      "loved": [
+        "`Commonly Confused Pairs Comparator` in `Sec ↔ IT Bridge` clarifies SAML vs OIDC, WAF vs API Gateway, and REST vs GraphQL during partner architecture calls",
+        "Watchdog badge (`STATIC SNAPSHOT · 215 terms · GATE PASS`) gives transparent provenance on snapshot freshness and quality gate status",
+        "`api-shadow-drift-discovery` with RFC 8594 `Sunset` / `Deprecation` header patterns is directly applicable to retiring legacy broker API versions",
+        "`saml` term accurately highlights XML Signature Wrapping (XSW), XXE, and IdP-initiated CSRF pitfalls we still hit with broker federations"
+      ],
+      "frictions": [
+        "Zero coverage of B2B insurance integration realities: SOAP/WS-Security & ACORD XML schema/XXE hardening, SFTP/AS2/PGP bordereaux security, and partner mTLS certificate onboarding/revocation (OCSP/CRL)",
+        "Sec Lab's `✅ Hardened ES256` preset (`plugins/security-playground/ui.mjs`) freezes `exp` at module load (`+600s`), causing it to fail as expired if the browser tab stays open >10 minutes",
+        "Sec Lab has no `Copy` button on the hardened response-header blueprint and no XML/SAML or Webhook HMAC signature validator",
+        "No partner/third-party API security checklist track inside `Sec ↔ IT Bridge` (current 4 tracks are generic Infra, Engineer, AI/MCP, Zero Trust)"
+      ],
+      "requestedFix": "Generate `JWT_PRESETS.hardened` timestamps dynamically on click (instead of module load), add Copy buttons across Sec Lab blueprints, and add a 'B2B & Regulated Partner APIs' track + terms covering SOAP/XML/XXE (ACORD), partner mTLS lifecycle/revocation, signed webhooks, and SFTP/PGP managed file transfer.",
+      "missingTerms": [
+        "XML Security, XXE Prevention & WS-Security / SOAP Hardening (ACORD)",
+        "B2B Partner API Key Scoping, Rotation & mTLS Revocation (OCSP/CRL)",
+        "Managed File Transfer Security (SFTP, AS2 & PGP for Insurance Bordereaux)",
+        "Signed Webhook Egress Allowlisting & Partner Callback Verification"
+      ],
+      "regulatoryAnchor": "NYDFS 23 NYCRR Part 500 (§500.08 Application Security & §500.11 Third-Party Service Providers) / NAIC Model 668"
+    },
+    {
+      "id": "P020",
+      "name": "Bernard Leung",
+      "title": "Lead Legacy Mainframe-to-API Gateway Modernization Engineer",
+      "institutionType": "Tier-1 Hong Kong Retail & Corporate Bank",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 17,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "knowledge-graph",
+      "comment": "I spend my days straddling IBM z/OS CICS/COBOL core banking and IBM MQ behind Kong and Envoy API gateways. The `7-Layer Map` (`knowledge-graph`) and the `http-request-smuggling`, `reverse-proxy-load-balancer`, `api-gateway`, and `mtls` writeups get the trust-boundary mental model right—especially parser differentials between proxies and origins. Still a no-enjoy (5/10) for my team because the entire mainframe-to-gateway modernization boundary is missing: nothing on RFC 8693 OAuth Token Exchange / zero-trust internal identity propagation (replacing spoofable `X-User-Id` headers between gateway and core), nothing on CICS/IBM MQ channel TLS/auth or EBCDIC/fixed-width truncation differentials, and nothing on dual-control maker-checker authorization for high-value wire APIs. On top of that, the app opens on `Heat & Trends` (Google Trends buzz) with a permanently pinned hero banner + 11 crowded tabs that eat a quarter of a 1080p bank VDI screen, and `localStorage` mastery/notes wipe out on Citrix VDI logoff because banking policy prohibits running a local Node SQLite server.",
+      "loved": [
+        "`7-Layer Map` (`knowledge-graph`) cleanly visualizes how network, transport, identity, and app boundaries stack together",
+        "Strong parser-differential and proxy trust-boundary coverage in `http-request-smuggling`, `reverse-proxy-load-balancer`, and `api-gateway`",
+        "No external login, cloud SaaS dependency, or telemetry required to load the static Atlas bundle"
+      ],
+      "frictions": [
+        "Zero terms on legacy FI modernization boundaries: API Gateway-to-Mainframe/CICS/IBM MQ bridges, RFC 8693 Token Exchange / trusted internal identity propagation, UTF-8/EBCDIC encoding truncation bugs, or maker-checker dual-control authorization",
+        "Default landing view (`site/src/main.jsx`) opens on `trends-radar` (Google Trends heat) instead of `dictionary` or `stack-map`, and the non-collapsible `atlas-hero-strip` + 11-tab header waste vertical space on 1080p corporate VDIs",
+        "`localStorage` bookmarks/notes vanish on non-persistent Citrix VDIs, while Local Hub SQLite (`window.__ATLAS_HUB__`) cannot be executed on locked-down banking workstations—and there is no one-click JSON backup/restore for state",
+        "No architecture-decision or threat-model export (e.g., Markdown threat-model table for an API gateway design doc) inside `Export & SDK`"
+      ],
+      "requestedFix": "Make the hero strip collapsible, let users configure default landing tab (defaulting engineers to Dictionary or 7-Layer Map rather than Google Trends), add one-click JSON export/import of bookmarks+notes+progress for non-persistent corporate VDIs, and add a 'Core Modernization & Gateway Trust Boundaries' term cluster (RFC 8693 Token Exchange, Mainframe/MQ Bridges, Encoding/Parser Differentials, Maker-Checker AuthZ).",
+      "missingTerms": [
+        "API Gateway to Legacy Mainframe / CICS / IBM MQ Trust Boundaries",
+        "OAuth 2.0 Token Exchange (RFC 8693) & Zero-Trust Internal Identity Propagation",
+        "Character Encoding & Fixed-Width Truncation Differentials (UTF-8 vs EBCDIC)",
+        "Maker-Checker (Four-Eyes / Dual Control) Authorization for High-Value APIs"
+      ],
+      "regulatoryAnchor": "HKMA C-RAF 2.0 (Cyber Resilience Assessment Framework) & HKMA SPM TM-G-1"
+    }
+  ]
+}

@@ -1,7 +1,10 @@
 /**
  * Browser UI for `security-it-bridge` plugin (`atlasApi: 1`).
- * Upgraded v2: IME-safe persistent search input for Confused Pairs comparator.
+ * Upgraded v3: 6 tracks (incl. Payments/Open Banking + Insurance PAS/Claims/GRC),
+ * zero silent truncation on Confused Pairs with live search + Show All (N) toggle.
  */
+
+const DEFAULT_PAIR_LIMIT = 30;
 
 const TRACKS = [
   {
@@ -31,6 +34,20 @@ const TRACKS = [
     title: 'Phishing-Resistant Auth, eBPF & Verifiable Supply Chains',
     desc: 'Eliminate static secrets and flat networks with Passkeys, SPIFFE mTLS, Cilium eBPF microsegmentation, SBOMs, SLSA, and Sigstore.',
     termIds: ['passkeys-webauthn', 'ztna', 'mtls', 'spiffe-spire', 'non-human-identity', 'ebpf', 'cni-cilium', 'sbom', 'slsa', 'sigstore'],
+  },
+  {
+    id: 'fi-payments-open-banking',
+    badge: '🏦 FI Track: Core Banking & APIs',
+    title: '🏦 Payments, Open Banking & Core Rails',
+    desc: 'Master FAPI 2.0 sender-constrained OAuth (PAR, PKCE, DPoP, mTLS), FIPS HSM key custody, PCI tokenization, zero-downtime key rotation, and RPO=0 PostgreSQL ledger recovery.',
+    termIds: ['oauth-pkce-par-hardening', 'oauth-dpop-sender-constrained', 'mtls', 'hsm-fips-key-custody', 'dlp-tokenization', 'postgresql-wal-pitr', 'zero-downtime-key-rotation', 'threshold-signatures-mpc', 'api-gateway', 'event-streaming-kafka'],
+  },
+  {
+    id: 'insurance-pas-claims-grc',
+    badge: '🛡️ Insurance & GRC Track',
+    title: '🛡️ Insurance PAS, Claims & GRC Compliance',
+    desc: 'Secure Policy Administration Systems (PAS), straight-through claims AI pipelines, BOLA/IDOR object authorization, PII discovery, OSCAL compliance-as-code, and air-gapped ransomware recovery.',
+    termIds: ['bola-idor-object-authorization', 'saml', 'oidc', 'data-classification-pii-discovery', 'oscal-compliance-as-code', 'backup-airgap-ransomware-recovery', 'prompt-injection', 'siem-soar', 'ai-gateway-guardrails', 'dspm'],
   },
 ];
 
@@ -66,6 +83,7 @@ export function activate(ctx) {
         dataset: initialContext.dataset,
         bookmarks: initialContext.bookmarks || {},
         pairQuery: '',
+        showAllPairs: false,
       };
 
       const root = document.createElement('div');
@@ -76,11 +94,16 @@ export function activate(ctx) {
           <div class="sib-head">
             <div>
               <h3 class="sib-pairs-title">Commonly Confused Pairs Comparator</h3>
-              <p class="sib-muted">Instant disambiguation for the terms engineers and analysts mix up most often (OAuth vs OIDC, WAF vs API Gateway, MCP vs A2A, SBOM vs SLSA...)</p>
+              <p class="sib-muted sib-pairs-sub">Instant disambiguation for the terms engineers and analysts mix up most often (OAuth vs OIDC, WAF vs API Gateway, MCP vs A2A, SBOM vs SLSA...)</p>
             </div>
-            <input type="search" class="sib-search" placeholder="Search e.g. OAuth, WAF, MCP, Docker..." aria-label="Search confused pairs" />
+            <div class="sib-pairs-controls">
+              <input type="search" class="sib-search" placeholder="Filter all pairs e.g. OAuth, HSM, WAF, MCP..." aria-label="Search confused pairs" />
+              <button type="button" class="sib-toggle-btn" data-toggle-all-pairs="1">Show All</button>
+            </div>
           </div>
+          <div class="sib-pairs-status"></div>
           <div class="sib-pairs-grid"></div>
+          <div class="sib-pairs-footer"></div>
         </section>
       `;
       container.append(root);
@@ -88,10 +111,18 @@ export function activate(ctx) {
       const topEl = root.querySelector('.sib-top-sections');
       const titleEl = root.querySelector('.sib-pairs-title');
       const searchEl = root.querySelector('.sib-search');
+      const headerToggleBtn = root.querySelector('[data-toggle-all-pairs]');
+      const statusEl = root.querySelector('.sib-pairs-status');
       const pairsGridEl = root.querySelector('.sib-pairs-grid');
+      const footerEl = root.querySelector('.sib-pairs-footer');
 
       searchEl.addEventListener('input', e => {
         state.pairQuery = e.target.value;
+        renderPairs();
+      });
+
+      headerToggleBtn.addEventListener('click', () => {
+        state.showAllPairs = !state.showAllPairs;
         renderPairs();
       });
 
@@ -104,8 +135,8 @@ export function activate(ctx) {
           <section class="sib-section">
             <div class="sib-head">
               <div>
-                <h3>Role-Based Fast-Track Bridges</h3>
-                <p class="sib-muted">Curated 10-step tracks translating between Security Analysts and Software/Infra Engineers. Progress tracks against your saved mastery bookmarks.</p>
+                <h3>Role &amp; Sector Fast-Track Bridges (${TRACKS.length} Curated Tracks)</h3>
+                <p class="sib-muted">Curated 10-step tracks translating between Security Analysts, Engineers, Payments/Open Banking, and Insurance PAS/GRC teams. Progress tracks against your saved mastery bookmarks.</p>
               </div>
             </div>
             <div class="sib-tracks-grid">
@@ -166,26 +197,64 @@ export function activate(ctx) {
         const allPairs = collectConfusedPairs(ds.terms);
         titleEl.textContent = `Commonly Confused Pairs Comparator (${allPairs.length} Curated Contrasts)`;
         const pq = state.pairQuery.toLowerCase().trim();
-        const pairs = pq
-          ? allPairs.filter(p => `${p.left.name} ${p.right.name} ${p.distinction}`.toLowerCase().includes(pq))
+        const matched = pq
+          ? allPairs.filter(p => `${p.left.name} ${p.right.name} ${p.left.id} ${p.right.id} ${p.distinction}`.toLowerCase().includes(pq))
           : allPairs;
 
-        pairsGridEl.innerHTML = pairs.slice(0, 48).map(p => `
-          <div class="sib-pair">
-            <div class="sib-pair-head">
-              <button class="sib-pair-link" data-open-term="${esc(p.left.id)}">${esc(p.left.name.split('(')[0].trim())}</button>
-              <span class="sib-vs">vs</span>
-              <button class="sib-pair-link" data-open-term="${esc(p.right.id)}">${esc(p.right.name.split('(')[0].trim())}</button>
-            </div>
-            <p>${esc(p.distinction)}</p>
-          </div>
-        `).join('');
+        const isSearching = Boolean(pq);
+        const visiblePairs = (isSearching || state.showAllPairs)
+          ? matched
+          : matched.slice(0, DEFAULT_PAIR_LIMIT);
 
-        pairsGridEl.querySelectorAll('[data-open-term]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            ctx.navigate?.('dictionary', { termId: btn.dataset.openTerm });
+        const hiddenCount = Math.max(0, matched.length - visiblePairs.length);
+
+        headerToggleBtn.style.display = (!isSearching && allPairs.length > DEFAULT_PAIR_LIMIT) ? '' : 'none';
+        headerToggleBtn.textContent = state.showAllPairs
+          ? `Collapse to ${DEFAULT_PAIR_LIMIT}`
+          : `Show All (${allPairs.length})`;
+        headerToggleBtn.setAttribute('aria-pressed', String(state.showAllPairs));
+
+        statusEl.textContent = isSearching
+          ? `Showing all ${visiblePairs.length} match${visiblePairs.length === 1 ? '' : 'es'} across ${allPairs.length} total confused pairs for "${state.pairQuery.trim()}".`
+          : `Showing ${visiblePairs.length} of ${allPairs.length} confused pairs${hiddenCount > 0 ? ` (${hiddenCount} more available — search or click Show All)` : ' (complete list)'}.`;
+
+        if (visiblePairs.length === 0) {
+          pairsGridEl.innerHTML = `<div class="sib-empty-pairs">No confused pairs match "<strong>${esc(state.pairQuery.trim())}</strong>". <button type="button" class="sib-inline-clear" data-clear-pair-query="1">Clear filter</button></div>`;
+          pairsGridEl.querySelector('[data-clear-pair-query]')?.addEventListener('click', () => {
+            state.pairQuery = '';
+            searchEl.value = '';
+            renderPairs();
           });
-        });
+        } else {
+          pairsGridEl.innerHTML = visiblePairs.map(p => `
+            <div class="sib-pair">
+              <div class="sib-pair-head">
+                <button class="sib-pair-link" data-open-term="${esc(p.left.id)}">${esc(p.left.name.split('(')[0].trim())}</button>
+                <span class="sib-vs">vs</span>
+                <button class="sib-pair-link" data-open-term="${esc(p.right.id)}">${esc(p.right.name.split('(')[0].trim())}</button>
+              </div>
+              <p>${esc(p.distinction)}</p>
+            </div>
+          `).join('');
+
+          pairsGridEl.querySelectorAll('[data-open-term]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              ctx.navigate?.('dictionary', { termId: btn.dataset.openTerm });
+            });
+          });
+        }
+
+        if (!isSearching && allPairs.length > DEFAULT_PAIR_LIMIT) {
+          footerEl.innerHTML = state.showAllPairs
+            ? `<button type="button" class="sib-toggle-btn sib-footer-toggle" data-footer-toggle="1">Collapse back to Top ${DEFAULT_PAIR_LIMIT} (${allPairs.length} total)</button>`
+            : `<button type="button" class="sib-toggle-btn sib-footer-toggle" data-footer-toggle="1">Show All (${allPairs.length}) Confused Pairs (+${hiddenCount} more)</button>`;
+          footerEl.querySelector('[data-footer-toggle]')?.addEventListener('click', () => {
+            state.showAllPairs = !state.showAllPairs;
+            renderPairs();
+          });
+        } else {
+          footerEl.innerHTML = '';
+        }
       }
 
       renderTop();

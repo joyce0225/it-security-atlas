@@ -393,6 +393,60 @@
   font-size: 13px;
 }
 
+.cw-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-cyan);
+  margin-bottom: 5px;
+}
+
+.cw-section-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cw-section-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-cyan);
+}
+
+.cw-section-banner > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cw-section-banner h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.cw-section-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(34, 211, 238, 0.16);
+  color: var(--accent-cyan);
+}
+
+.cw-section-num.sec2 {
+  background: rgba(167, 139, 250, 0.18);
+  color: #c4b5fd;
+}
+
 @media (max-width: 960px) {
   .cw-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

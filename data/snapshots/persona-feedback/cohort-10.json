@@ -1,0 +1,323 @@
+{
+  "cohortId": "cohort-10-career",
+  "cohortName": "Graduates, Cross-Trainers & Red Team",
+  "personas": [
+    {
+      "id": "P091",
+      "name": "Marcus Lam",
+      "title": "Technology Graduate Rotation Analyst (Core Banking → Cyber Rotation)",
+      "institutionType": "Tier-1 Global Retail & Commercial Bank",
+      "jurisdiction": "Hong Kong",
+      "yearsExperience": 1,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "daily-quest",
+      "comment": "Once I actually discovered Daily Quest and the Dual-Lens Dictionary, this became my favourite 10-minute MTR commute study app—the 'Why It Exists' + 'Sharp Questions to Ask Engineers' combo saved me in two rotation standups already. But the first 5 seconds were intimidating: landing on Google Trends curves for 'agentic-workflows' and 'mcp' with 'Mono-Plugin v3' and 'STATIC SNAPSHOT · GATE PASS' in the header felt like I walked into an internal devops monitor, and Daily Quest (#9) plus Socratic Dojo (#11) were scrolled completely off the right side of my laptop and iPhone tab bar.",
+      "loved": [
+        "Daily Quest 5-question micro-sprint with streaks, streak freezes, and the Wordle-style emoji score card I share in our grad cohort chat",
+        "Dictionary 'Brief Glossary' + 'Mental Model' arrow diagrams make OAuth2, mTLS, and BOLA click far faster than internal Confluence wikis",
+        "Spaced-Repetition flashcards automatically re-surfacing mechanisms I missed in the Daily Quest",
+        "Prerequisite ('Learn First') and 'Commonly Confused With' jump buttons inside Dictionary cards"
+      ],
+      "frictions": [
+        "First-5-second landing view (`trends-radar`) gives zero 'Start Here' orientation for a new grad; the 11-tab bar clips Daily Quest, Sec Lab, and Socratic Dojo off-screen with no scroll arrow cue",
+        "Daily Quest resets at UTC midnight (08:00 AM HKT!), which splits my morning MTR commute right in half and makes streak timing confusing in APAC",
+        "On mobile Safari, Dictionary puts the 260px scrollable list above the detail pane and tapping a term (`scrollTop: false`) doesn't scroll down to the card, so it looks unresponsive",
+        "Daily Quest mixes advanced kernel/hardware terms (like ARM MTE or io_uring) into Day-1 questions with no Foundational-only difficulty filter"
+      ],
+      "requestedFix": "Add a first-visit role/level onboarding picker ('New Grad / Foundational Mode'), switch Daily Quest rollover to local browser timezone, auto-scroll to the detail card when tapping a Dictionary term on mobile, and surface Daily Quest & Socratic Dojo near the front of the navigation bar.",
+      "missingTerms": [
+        "FPS (Hong Kong Faster Payment System) API Security",
+        "Core Banking Batch vs Real-Time Ledger Architecture",
+        "ServiceNow / Jira Security Ticket Triage Workflow",
+        "SSH Bastion & CyberArk PAM Jump-Host Onboarding"
+      ],
+      "regulatoryAnchor": "HKMA SPM TM-G-1 & C-RAF 2.0"
+    },
+    {
+      "id": "P092",
+      "name": "Suresh Subramaniam",
+      "title": "Senior Mainframe COBOL/CICS Developer Upskilling to Cloud Security",
+      "institutionType": "Regional Universal Bank",
+      "jurisdiction": "Singapore",
+      "yearsExperience": 15,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I have written mission-critical COBOL/CICS/DB2 settlement code for 15 years and am transitioning to our cloud-migration security squad. The Dictionary's 'DON'T (Anti-Pattern) vs DO (Secure Pattern)' diff boxes and 'Commonly Confused Pairs' in Sec↔IT Bridge are genuinely respectful of experienced engineers who just don't know cloud jargon yet. However, Socratic Dojo threw me cold into a diagnostic on MCP and eBPF with 'ZERO LECTURING · ZERO FLATTERY'—then when I accidentally tapped 'Target: 5/5' to see what it did, it wiped my 12-turn Cloud track progress with zero confirmation dialog!",
+      "loved": [
+        "Dictionary 'DON'T vs DO' hardening diff boxes and copyable code snippets explain cloud controls in concrete engineering terms rather than hand-waving",
+        "Sec↔IT Bridge 'Commonly Confused Pairs' quickly cleared up OAuth vs OIDC, WAF vs API Gateway, and SBOM vs SLSA",
+        "Personal Study Notes box inside each Dictionary card lets me map cloud terms to our internal mainframe equivalents",
+        "Portable `SOCRATIC-STATE-V1` save/resume idea is great for moving between work VDI and personal laptop"
+      ],
+      "frictions": [
+        "Switching tracks or toggling `Target: 4/5` vs `5/5` in Socratic Dojo immediately destroys the active session with no confirmation modal and only saves one session at a time",
+        "Socratic Dojo has no 'Foundational' track—every layer track pulls the top 6 terms by Google Trends heat rather than prerequisite order, dumping switchers straight into advanced topics",
+        "Zero legacy-to-cloud translation bridges (nothing mapping RACF → IAM/RBAC, IBM MQ → Kafka/mTLS, CICS/IMS → API Gateway/Kubernetes, or Strangler Fig migrations)",
+        "The global top-bar lens switcher (`Dual / Sec / Eng`) only affects Dictionary cards and silently does nothing inside Daily Quest or Socratic Dojo"
+      ],
+      "requestedFix": "Add a confirmation prompt and multi-track persistence in Socratic Dojo, introduce a prerequisite-ordered 'Legacy-to-Cloud Cross-Trainer' track mapping mainframe concepts to modern cloud mechanisms, and wire the global lens/difficulty selector into Daily Quest and Socratic Dojo.",
+      "missingTerms": [
+        "Mainframe RACF / Top Secret to Cloud IAM Federation",
+        "IBM MQ / Enterprise Messaging Bridge Security",
+        "Strangler Fig Legacy-to-Cloud Migration Trust Boundaries",
+        "ISO 20022 & SWIFT Alliance Gateway Hardening"
+      ],
+      "regulatoryAnchor": "MAS TRM Guidelines (Cloud & Legacy Modernization)"
+    },
+    {
+      "id": "P093",
+      "name": "Winnie Cheung",
+      "title": "Insurance Claims Compliance & TPA Operations Analyst Learning APIs",
+      "institutionType": "Pan-Asian Life & Health Insurer",
+      "jurisdiction": "Hong Kong",
+      "yearsExperience": 6,
+      "wouldEnjoy": false,
+      "enjoymentScore": 6,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "My director sent me this link so I could hold my own in Third-Party Administrator (TPA) medical-claims API integration reviews. The 'Brief Glossary' banner and 'Sharp Questions to Ask Engineers' inside BOLA/IDOR, OAuth2, and DLP/Tokenization are worth their weight in gold—I copied four questions straight into our broker onboarding checklist. Still, I wouldn't open this happily every day: the landing screen feels 100% engineered for Silicon Valley devs, the `Dual / Sec / Eng` toggle has no Plain-English/Compliance mode, and Daily Quest keeps quizzing me on Linux eBPF and GPU MIG isolation when I just need API, identity, and PII fundamentals.",
+      "loved": [
+        "'Sharp Questions to Ask Engineers' on cards like BOLA/IDOR, OAuth 2.0, and Data Classification give non-engineers immediate leverage in vendor security calls",
+        "Brief A–Z Glossary table view makes it easy to scan unfamiliar acronyms from IT architecture decks without drowning in code",
+        "Real-world BOLA explanation (`/api/invoices/1042` to `1043`) translates cleanly to how I think about claims record privacy leaks under PDPO"
+      ],
+      "frictions": [
+        "First-5-second clarity is poor for compliance/ops staff: 'Mono-Plugin v3', '3-tier anchored Google Trends', and 'GATE PASS' immediately signal 'this tool is not for you'",
+        "No 'Plain-English / Compliance & Governance' lens—the global lens only offers `Dual`, `Sec`, or `Eng`, leaving YAML/Bash hardening snippets taking up half the screen",
+        "Daily Quest pulls randomly across all 215 terms with zero topic or difficulty filter, causing constant frustration when kernel/crypto trivia shows up",
+        "Almost zero insurance-specific API/data-exchange context (broker portal federation, medical claims ePHI masking, bordereaux SFTP vs API, or HKIA GL20 mapping)"
+      ],
+      "requestedFix": "Add a 'Plain-English / Risk & Compliance' lens that replaces code blocks with business impact + audit evidence checklists, and let users scope Daily Quest to selected layers (e.g., Identity + APIs + Data Storage, Foundational only).",
+      "missingTerms": [
+        "Third-Party Administrator (TPA) & Broker API Onboarding Controls",
+        "Sensitive Health / Medical Claims PII Masking & Consent",
+        "SFTP vs REST API File-Exchange Trust Boundaries (Bordereaux)",
+        "Third-Party Vendor Security Assessment (SIG / SOC 2 Type II)"
+      ],
+      "regulatoryAnchor": "HKIA GL20 (Guideline on Cybersecurity) & Hong Kong PDPO"
+    },
+    {
+      "id": "P094",
+      "name": "Oliver Grant",
+      "title": "Financial Services Cyber Advisory Senior Consultant",
+      "institutionType": "Big-4 Consulting Practice (Banking & Insurance)",
+      "jurisdiction": "United Kingdom",
+      "yearsExperience": 5,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "dictionary-core",
+      "comment": "This is a dream prep companion before walking into client CTO/CISO discovery workshops—I can pull up SPIFFE, MCP OAuth, or DPoP in 10 seconds and get the exact trust boundary, abuse mode, telemetry, and engineering anti-pattern on one screen. Export Studio's Markdown/Anki packs and the Weekly Team Briefing concept are clever too. My main gripes are polish and enterprise readiness: `⌘K` search doesn't let me use arrow keys and Enter to jump during live screen-shares, and the Weekly Team Digest outputs raw Slack markdown pointing at a public GitHub Pages URL when 95% of my banking clients run Microsoft Teams and strict Outlook templates.",
+      "loved": [
+        "215 well-structured mechanism cards unify architecture, threat modeling, telemetry, and remediation in one scannable layout",
+        "Deep-link URL hashes (`#view=dictionary&term=...&lens=security`) let me drop exact mechanism links into client engagement workpapers",
+        "Sec↔IT Bridge Confused Pairs comparator is brilliant for aligning client risk teams and platform squads who argue past each other",
+        "100% static client-side architecture (`STATIC SNAPSHOT`) means zero client data leaves the browser, making it safe to use on locked-down consulting laptops"
+      ],
+      "frictions": [
+        "`⌘K` Command Palette lacks keyboard ArrowUp/ArrowDown/Enter selection (`site/src/main.jsx`), forcing mouse clicks during live executive workshops",
+        "Weekly Team Digest in Daily Quest only generates Slack-formatted markdown with a hardcoded `github.io` link—no Teams Adaptive Card, Outlook HTML, or printable 1-page client PDF brief",
+        "No regulatory framework cross-mapping (e.g., filtering mechanisms by DORA ICT Risk articles, PRA SS1/21, or NIST CSF 2.0 controls)",
+        "Some secondary abuse modes on newer cards read slightly templated ('Control-plane misconfiguration or unmonitored fallback path bypassing...') compared to the sharp primary entries"
+      ],
+      "requestedFix": "Add full keyboard navigation (↑/↓/Enter) to the `⌘K` palette, offer Microsoft Teams / Outlook / 1-page printable briefing formats in Weekly Digest & Export Studio, and tag mechanisms with DORA / PRA / NIST control anchors.",
+      "missingTerms": [
+        "ICT Third-Party Concentration & Exit Strategy (DORA)",
+        "Threat-Led Penetration Testing (TLPT / TIBER-EU) Governance",
+        "Cloud Shared Responsibility Matrix for Regulated FIs",
+        "Cyber Resilience Materiality & Regulatory Incident Reporting"
+      ],
+      "regulatoryAnchor": "EU DORA & UK PRA SS1/21 / FCA Operational Resilience"
+    },
+    {
+      "id": "P095",
+      "name": "Damien Kwok",
+      "title": "Principal Offensive Security Lead (iCAST / CBEST Red Team)",
+      "institutionType": "Boutique Financial Threat-Led Red Team Consultancy",
+      "jurisdiction": "Hong Kong / United Kingdom",
+      "yearsExperience": 11,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "security-playground",
+      "comment": "I'll give credit where it's due: Sec Lab (`security-playground`) has legit client-side presets—decimal loopback SSRF (`2130706433`), IPv6-mapped AWS IMDSv1, JWT `kid` path traversal with `jku`, and invisible Unicode zero-width chars in MCP tool poisoning—that I'd gladly use in purple-team debriefs with bank devs. And I genuinely respect the Jane Street Socratic Dojo philosophy (ambush demotions + Devil's Advocate). But for an actual red-team veteran, Socratic Dojo falls apart fast: it's pure 4-option MCQ where the correct answer often leaks the term's own acronym or keywords, `clip(..., 165)` truncates sentences mid-clause, and hilariously the 'strictly closed-book' Placement/Capstone screen literally renders an `Open in Dictionary →` button right beside the warning!",
+      "loved": [
+        "Sec Lab's client-side SSRF obfuscation normalizer, JWT `alg:none`/`kid`+`jku` auditor, and MCP prompt-injection scanner are snappy, realistic, and safe to demo in bank conference rooms",
+        "Zero-flattery Socratic Dojo design with unannounced ambush demotions and a Weakest Blind-Spots Dossier is the right mindset for real adversarial rigor",
+        "Strong modern coverage of ADCS certificate abuse, OAuth Device Code phishing, BloodHound attack paths, and HTTP request smuggling in the 215-term catalog"
+      ],
+      "frictions": [
+        "Socratic Dojo's MCQ generator (`buildSocraticPrompt`) is trivial to game: on `normal`, distractors come from unrelated layers and the right answer frequently contains the term's own name/jargon, while `clip(..., 165)` cuts off nuance mid-sentence",
+        "Closed-book integrity leak in `socratic-tutor/ui.mjs:184-186`: Diagnostic Placement and Final Capstone claim 'strictly closed-book' while placing an `Open <Term> in Dictionary →` link right at the bottom of the card",
+        "No multi-step attack-chain reasoning or red-team tradecraft depth (e.g., chaining SSRF → IMDSv2 hop-limit → IAM AssumeRole → S3 exfil, Kerberoasting/DCSync, or C2 evasion)—everything is isolated single-mechanism trivia",
+        "Sec Lab only covers 4 web/AI widgets (JWT, SSRF, CSP/CORS, MCP) and lacks BOLA/GraphQL authorization labs, OAuth redirect/PKCE flow tampering, or IAM policy escalation sandboxes"
+      ],
+      "requestedFix": "Hide `Open in Dictionary →` during closed-book Diagnostic/Capstone phases, sanitize term names out of Socratic options with same-layer adversarial distractors (plus an optional free-text/CLI proof mode), and add multi-step Kill-Chain & IAM/BOLA Labs for offensive practitioners.",
+      "missingTerms": [
+        "HKMA iCAST & Bank of England CBEST Threat-Led Red Teaming",
+        "Active Directory Kerberoasting, DCSync & Golden/Silver Ticket",
+        "Cloud IAM Privilege Escalation Chains (PassRole / AssumeRole)",
+        "C2 Beacon Malleable Profiles, Living-off-the-Land & EDR Unhooking"
+      ],
+      "regulatoryAnchor": "HKMA iCAST & Bank of England CBEST (TLPT / TIBER-EU)"
+    },
+    {
+      "id": "P096",
+      "name": "Claire Moreau-Dubois",
+      "title": "Global Security Awareness & Engineering Dojo Lead",
+      "institutionType": "Global Multi-Line Insurer & Reinsurer",
+      "jurisdiction": "Switzerland (EU/EEA)",
+      "yearsExperience": 9,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "socratic-tutor",
+      "comment": "I run our Security Champions Dojo across 3,000 engineers in Zurich, Munich, and Singapore, and the pedagogy here is miles ahead of boring SCORM compliance click-throughs: pairing Duolingo-style Daily Quests with Jane Street's Socratic Dojo + Weakest Blind-Spots Dossier is exactly the spaced-retrieval loop we want. What stops me rolling this out enterprise-wide tomorrow are trust and sync gaps: any engineer can click `✓ Mastered` on 10 Dictionary cards in 5 seconds to farm +250 XP and unlock badges without passing a single check, Socratic Dojo XP never flows into the header XP/streak counter, and Daily Quest's JSON Restore silently drops `completedDates` (it writes `completedDays` instead!), breaking cross-device habit calendars.",
+      "loved": [
+        "Weakest Blind-Spots Markdown Dossier at the end of Socratic Capstone gives coaches actionable remediation data instead of a vanity pass/fail score",
+        "7-Layer SVG Mastery Rings and Weekly Team Briefing create a strong team cadence for Monday engineering standups",
+        "Graduating a Socratic Capstone automatically promotes the track's mechanisms to Mastered in Atlas—proving mastery before granting credit",
+        "Local-first zero-backend design makes InfoSec/Works-Council privacy review dramatically simpler than SaaS training vendors"
+      ],
+      "frictions": [
+        "Self-declared `✓ Mastered` clicks in Dictionary grant identical +25 XP, Mastery Ring progress, and Badges as hard-earned Socratic Capstone graduations—making Readiness Score trivially gameable for compliance attestation",
+        "Real code bug in `daily-quest/ui.mjs` Restore handler: it restores `completedDays` instead of `completedDates` and drops `dailyHistory`, `perfectQuests`, and `srsReviews`, wiping the 7-day calendar and badges on device transfer",
+        "Socratic Dojo XP (`session.xpEarned`) is siloed in `it-security-atlas:socratic:v1` and never syncs to global XP or Daily Quest streaks, and there is no way to create/deep-link a custom cohort track (e.g., `#view=socratic-dojo&track=...`) or export verifiable team completion certificates",
+        "The top 3 engagement tools (`Daily Quest`, `Sec Lab`, `Socratic Dojo`) are buried at tabs #9, #10, and #11, hurting organic discovery during awareness campaigns"
+      ],
+      "requestedFix": "Separate 'Self-Studied' from 'Dojo-Verified Mastered' on Mastery Rings & Badges, fix the `completedDates` restore bug and unify Socratic↔Daily Quest XP/streaks, and add custom shareable Cohort Track URLs plus signed JSON/CSV completion receipts for LMS/DORA audits.",
+      "missingTerms": [
+        "Security Champions Program & Threat-Model Gatekeeping",
+        "Secure Coding Dojo & CWE Top 25 Remediation Metrics",
+        "DORA Art. 13(6) Role-Based ICT Security Awareness Evidence",
+        "Phishing Simulation & MFA Fatigue Resistance Training"
+      ],
+      "regulatoryAnchor": "EU DORA Art. 13(6) Security Awareness & FINMA Circular 2023/1"
+    },
+    {
+      "id": "P097",
+      "name": "Ryan Tan",
+      "title": "Junior SOC Analyst (Tier 1) Upskilling to Cloud & Kubernetes Security",
+      "institutionType": "Licensed Digital Bank",
+      "jurisdiction": "Singapore",
+      "yearsExperience": 2,
+      "wouldEnjoy": true,
+      "enjoymentScore": 9,
+      "favoritePlugin": "socratic-tutor",
+      "comment": "Honestly, this feels like it was built directly for me on 2 AM SOC night shifts. Studying Kubernetes, Cilium eBPF, SPIFFE, and OIDC via the Dictionary's 'Telemetry & Logs to Pull' section and then getting grilled by Socratic Dojo's Ambush Reviews actually forces the concepts to stick—I caught an OAuth Device Code phishing alert last week and immediately knew which Entra ID logs to pull. The only rough edges are loop plumbing and mobile ergonomics: misses inside Socratic Dojo (and Daily Quest Bonus Rounds) don't feed into my SM-2 Spaced Repetition deck, Daily Quest hearts hitting zero doesn't actually do anything, and on my Android phone Socratic Dojo's wide 68-character ASCII skill map + 6 skill chips force me to scroll two screens just to read the question.",
+      "loved": [
+        "Socratic Dojo's unannounced Ambush Reviews and Devil's Advocate pressure tests exposed where I only recognized buzzwords vs truly knowing the trust boundary",
+        "Dictionary 'Telemetry & Logs to Pull' + 'Top Real-World Abuse Modes' translate cloud/K8s architecture directly into SIEM hunting ideas",
+        "Incident Drill's L1/L2/L3 SOC Alerts paired with direct jumps back to the underlying Dictionary mechanism",
+        "Dark mode contrast and zero-login instant load work smoothly on restricted SOC jump stations and personal mobile"
+      ],
+      "frictions": [
+        "Socratic Dojo misses and Daily Quest Endless Bonus Round misses are NOT added to the SM-2 Spaced-Repetition queue (`daily-quest/ui.mjs:434-443`), splitting my weak terms across two disconnected plugins",
+        "Daily Quest displays 3 hearts (`❤️❤️❤️`) that turn black on wrong answers, yet hitting 0 hearts has zero gameplay effect—feels like a half-finished mechanic",
+        "On mobile screens (< 640px), Socratic Dojo renders the 68-char ASCII map (causing internal horizontal scroll) AND duplicate `.soc-skill-chips` cards expanded by default above the prompt card, pushing the question below the fold",
+        "UTC midnight daily quest reset lands at 08:00 AM SGT right at shift handover, breaking my night-shift streak cadence"
+      ],
+      "requestedFix": "Feed Socratic Dojo misses and Bonus Round misses automatically into the Daily Quest SM-2 Spaced Repetition queue, collapse the ASCII Skill Map by default on mobile (< 640px) so the active question sits above the fold, and either give Hearts a real mechanic (e.g., practice-card recovery) or replace them with an Accuracy meter.",
+      "missingTerms": [
+        "Kubernetes Audit Log Forensics & Pod Exec Detection",
+        "AWS CloudTrail / GCP Cloud Audit IAM Anomaly Hunting",
+        "SOC Alert Fatigue Reduction & False-Positive Tuning Playbooks",
+        "Container Escape Detection (HostPath / Privileged DaemonSet)"
+      ],
+      "regulatoryAnchor": "MAS TRM & MAS Notice 655 (Cyber Hygiene)"
+    },
+    {
+      "id": "P098",
+      "name": "Hannah McAllister",
+      "title": "Digital Retail Banking Product Manager (Payments & Open Banking Backlog)",
+      "institutionType": "Major Tier-1 Retail Bank",
+      "jurisdiction": "Australia",
+      "yearsExperience": 8,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I manage our Open Banking and mobile payments squad and sit through AppSec backlog grooming every fortnight trying to decide whether an 'SSRF egress finding' or 'OAuth PAR hardening' should bump a customer feature. The 'Why It Exists' paragraph in Dictionary is genuinely helpful when I search a specific acronym from Jira. Beyond that, the product completely loses non-technical PMs in the first 5 seconds: the landing screen shouts about Google Trends velocity, `Mono-Plugin v3`, and `GATE PASS`, there are 11 dense tabs, and Socratic Dojo's 'ZERO FLATTERY · DEMOTED' drill-sergeant framing feels actively hostile when all I want is to understand customer blast radius, APRA CPS 234 priority, and sensible acceptance criteria for my engineers.",
+      "loved": [
+        "Dictionary 'Brief Glossary' and 'Why It Exists' plain-English summaries help me decode cryptic Jira security tickets in under 60 seconds",
+        "Command Palette (`⌘K`) lets me look up an acronym a staff engineer drops in Slack without asking embarrassing basic questions",
+        "Heat & Trends 'Bridge Urgency' score gives a rough intuitive sense of which topics are genuinely urgent vs hype"
+      ],
+      "frictions": [
+        "First-5-second overwhelm: developer chrome (`Mono-Plugin v3`, `STATIC SNAPSHOT`, `GATE PASS`, `Plugins (11/11)`) and a chart-heavy Trends landing page give zero hint how a PM should use the site",
+        "No 'Product / Business Risk' lens explaining customer impact, fraud/outage blast radius, or how to write security acceptance criteria in user stories",
+        "Socratic Dojo's harsh, test-first, zero-lecturing pedagogy with immediate demotions is demotivating for non-technical cross-learners who need gentle scaffolding first",
+        "Almost no product/SDLC bridge vocabulary (CVSS vs EPSS prioritization for sprint trade-offs, security acceptance criteria, CDR/Open Banking consent UX, or risk exception sign-off)"
+      ],
+      "requestedFix": "Add a guided 'Choose Your Role' onboarding strip on first load and a third 'Business / PM Lens' translating each mechanism into customer blast radius, compliance urgency, and copy-pasteable Agile Security Acceptance Criteria, plus a supportive 'Guided Tutor' tone toggle in Socratic Dojo.",
+      "missingTerms": [
+        "Agile Security Acceptance Criteria & Definition of Done",
+        "Risk Exception & Compensating Control Governance",
+        "Open Banking / CDR Consent & FAPI 2.0 Customer UX",
+        "CVSS vs EPSS / KEV Sprint Backlog Prioritization"
+      ],
+      "regulatoryAnchor": "APRA CPS 234 & Australian Consumer Data Right (CDR)"
+    },
+    {
+      "id": "P099",
+      "name": "Devon Brooks",
+      "title": "Staff Engineering Hiring Manager & Technical Interview Architect",
+      "institutionType": "Cross-Border Payments & Treasury FinTech",
+      "jurisdiction": "Canada",
+      "yearsExperience": 10,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "incident-simulator",
+      "comment": "I design security-literacy system-design loops for Senior and Staff backend hires, and this repo is a goldmine of interview signal. The 'Commonly Confused Pairs' comparator, Incident Drill's engineering PR reviews, and Socratic Dojo's Devil's Advocate framing ('a teammate argues X and Y solve the same problem—refute them') mirror exactly how we separate real first-principles engineers from LLM-coached buzzword memorizers. Where it stops short of a 10 is customization and open-ended depth: Socratic Dojo forces multiple choice instead of letting candidates type a 2-sentence explanation against a rubric, I can't assemble and share a custom 5-term interview packet for my hiring panel, and `⌘K` lacks keyboard navigation during debriefs.",
+      "loved": [
+        "Socratic Dojo's Devil's Advocate framing and 'Commonly Confused Pairs' directly inspire high-signal system-design follow-up probes",
+        "Incident Drill's PR-review scenarios test realistic engineering judgement (e.g., spotting broken authz or unsafe defaults) rather than trivia",
+        "Dictionary 'Sharp Questions to Ask Engineers' + 'DON'T vs DO' diffs double as quick interviewer calibration notes",
+        "Export Studio's Markdown and Anki exports make it easy to build an internal interviewer question bank"
+      ],
+      "frictions": [
+        "Socratic Dojo is strictly multiple-choice (A/B/C/D) with deterministic clipped strings—candidates can eliminate distractors by pattern-matching instead of articulating trust boundaries in their own words",
+        "No 'Interview Packet Builder' to select 5–6 role-specific mechanisms (e.g., OAuth2 + BOLA + Idempotency/PCI + KMS) and export a structured Junior / Senior / Staff grading rubric",
+        "`⌘K` Command Palette requires mouse clicking (no Up/Down/Enter key support), slowing down fast lookups during panel calibration",
+        "Daily Quest's Readiness Score mixes streak/XP grind with mastery count, making it unsuitable as a hiring-bar or onboarding competency benchmark"
+      ],
+      "requestedFix": "Add an optional 'Feynman / Free-Text Rubric Mode' in Socratic Dojo (with self-graded or LLM-assisted key-point checklists covering Junior vs Senior vs Staff expectations) and a shareable Custom Track / Interview Rubric Packet exporter.",
+      "missingTerms": [
+        "Payment Idempotency Keys & Double-Spend Replay Prevention",
+        "PCI-DSS v4.0 Cardholder Data Environment (CDE) Scope Reduction",
+        "Webhook HMAC Signature Verification & Replay Window Defense",
+        "Multi-Party Approval / Four-Eyes Control for Treasury Payouts"
+      ],
+      "regulatoryAnchor": "OSFI Guideline B-13 & PCI-DSS v4.0"
+    },
+    {
+      "id": "P100",
+      "name": "Yuki Takahashi",
+      "title": "Cyber-Finance Summer Intern (Final-Year CS & Quantitative Finance)",
+      "institutionType": "International Investment Bank & Securities Firm",
+      "jurisdiction": "Japan",
+      "yearsExperience": 0,
+      "wouldEnjoy": true,
+      "enjoymentScore": 9,
+      "favoritePlugin": "daily-quest",
+      "comment": "I'm prepping for return-offer technical interviews on my phone during my 45-minute train ride into Marunouchi, and honestly this beats almost every paid cybersecurity platform I've tried! Daily Quest's 3-minute loop + SM-2 flashcards keep me actually showing up every morning, and Sec Lab lets me play with broken JWTs, SSRF decimal IPs, and MCP prompt injections directly in mobile Safari without spinning up Docker. A few mobile and beginner tweaks would make it a clean 10/10: tapping a term in the mobile Dictionary list doesn't scroll down to the explanation, the default Socratic Sprint immediately hits me with `eBPF` before I've learned `linux-kernel`, UTC midnight drops at 09:00 AM JST right as I badge into the office, and restoring my Sync JSON on mobile broke my 7-day habit calendar.",
+      "loved": [
+        "Duolingo-style Daily Quest + streak counter in the header + emoji share card make studying security architecture genuinely addictive",
+        "Sec Lab's zero-setup interactive JWT, SSRF, CSP/CORS, and MCP Prompt Injection sandboxes let interns test real exploit payloads safely on a phone or locked-down corporate browser",
+        "Dictionary's 'Learn First (Prerequisites)' chips let me recursively walk backward from hard buzzwords to fundamentals",
+        "Completely free, fast static load with dark/light theme toggle and zero paywall or login friction"
+      ],
+      "frictions": [
+        "Mobile Dictionary UX: `.dic-list` stacks above `.dic-detail-pane` and clicking a term keeps scroll position fixed (`scrollTop: false`), hiding the selected card below the list on small screens",
+        "Default Socratic Dojo track (`cross-layer-sprint`) throws beginners into `eBPF` and `MCP` immediately instead of offering a 'Foundational Starter Sprint' respecting prerequisite graphs",
+        "Daily Quest UTC midnight rollover hits at 09:00 AM JST (middle of morning commute/desk login), and the Sync JSON Restore bug (`completedDays` vs `completedDates`) wiped my 7-day streak dots when I synced laptop → phone",
+        "11 horizontal tabs with hidden scrollbars (`scrollbar-width: none`) hide Daily Quest, Sec Lab, and Socratic Dojo off the right edge on iPhone—I didn't even notice Socratic Dojo existed until Day 3!"
+      ],
+      "requestedFix": "Make mobile Dictionary open terms in a clean drawer or auto-scroll into view, add a 'Foundational 101 Starter Track' in Socratic Dojo plus visible scroll/grouped nav on mobile so Daily Quest, Sec Lab, and Socratic Dojo are discoverable in the first 5 seconds, and fix local-timezone rollover + Sync JSON restore.",
+      "missingTerms": [
+        "FIX Protocol & Low-Latency Trading Gateway Security",
+        "Market Data Feed Integrity & Spoofing / Tampering Controls",
+        "Zero-Trust Corporate Laptop & VDI / Bastion Access Basics",
+        "Secure Git Workflow (Signed Commits, Pre-Commit Secret Scanning)"
+      ],
+      "regulatoryAnchor": "JFSA Guidelines for Cybersecurity Management in the Financial Sector & FISC"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "cohortId": "cohort-09-sre-res",
+  "cohortName": "SRE, Operational Resilience & BCP/DR",
+  "personas": [
+    {
+      "id": "P081",
+      "name": "Raymond Kwok",
+      "title": "Principal Active-Active DR & Multi-Region Resilience Architect",
+      "institutionType": "Tier-1 Global Retail & Commercial Bank",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 15,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "knowledge-graph",
+      "comment": "For architectural prep and pre-CAB security alignment with cloud engineers, the Atlas is genuinely sharp—entries like `backup-immutability`, `bgp-anycast`, and `zero-downtime-key-rotation` explain trust boundaries cleanly without vendor fluff, and the static offline snapshot mode in `site/src/main.jsx` actually works inside our restricted bank VDI. During a real Sev1 regional failover, though, I would never open this tab. Searching the 215-term corpus for `active-active`, `bcp`, or `dora` returns zero hits; `rto` only shows up meaningfully inside `backup-immutability`. Everything is framed around 'security analyst vs software engineer' (`Dual / Sec / Eng` lens switcher), completely ignoring the operational resilience third leg—quorum fencing, DNS/GSLB failover latency, asymmetric replication lag, and HKMA OR-2 impact tolerances.",
+      "loved": [
+        "Zero-dependency static snapshot fallback (`./data/atlas.json`) lets teams browse architecture references inside air-gapped or restricted bank networks",
+        "Clear trust-boundary framing on `backup-immutability` (separate IdP plane + WORM Compliance Mode) and `bgp-anycast`",
+        "7-layer prerequisite graph (`knowledge-graph`) helps junior infrastructure architects trace cross-layer blast radius before CAB review"
+      ],
+      "frictions": [
+        "Zero coverage of active-active vs active-passive failover topologies, split-brain prevention (STONITH/fencing), GSLB/DNS TTL caching, or RTO/RPO impact tolerance budgeting",
+        "Hardcoded 2-persona lens (`Dual / Sec / Eng` in `site/src/main.jsx`) treats availability and disaster recovery as footnotes inside security articles",
+        "No live outage/failover value—URL hash state (`#view=...`) cannot even deep-link to a specific drill or architecture failure pattern during incident reviews"
+      ],
+      "requestedFix": "Add a third `SRE / Resilience` lens alongside Sec and Eng that surfaces RTO/RPO tradeoffs, single-points-of-failure, and failover blast radius on every term, plus dedicated multi-region DR and split-brain mechanisms.",
+      "missingTerms": [
+        "Active-Active Multi-Region Failover & Split-Brain Fencing (STONITH)",
+        "Global Server Load Balancing (GSLB) & DNS TTL Failover",
+        "RTO / RPO & Impact Tolerance Modeling (Important Business Services)",
+        "Business Continuity Planning (BCP) & Site-Switchover Orchestration"
+      ],
+      "regulatoryAnchor": "HKMA SPM OR-2 (Operational Resilience) & TM-G-2 (Business Continuity Planning)"
+    },
+    {
+      "id": "P082",
+      "name": "Priya Subramanian",
+      "title": "VP, Operational Resilience & Chaos Engineering Lead",
+      "institutionType": "Regional Universal Bank (MAS D-SIB)",
+      "jurisdiction": "Singapore (MAS)",
+      "yearsExperience": 11,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "incident-simulator",
+      "comment": "I was honestly surprised—in a good way—to find `chaos-resilience` in the dictionary framing fail-open vs fail-closed policy timeouts, and `incident-simulator` has two genuinely clever resilience-adjacent drills (`pgbouncer-rls-bleed` and `s3-cross-account-ransomware`). I would actually use this for 15-minute pre-GameDay warmups with mixed SRE + SecOps squads. What stops it from being a 9 or 10 is that `incident-simulator` (`plugins/incident-simulator/ui.mjs`) is still a static 4-option multiple-choice quiz with only `SOC` and `PR` modes—no `Outage / Chaos` mode, no multi-step cascading failure timeline, no RTO countdown pressure, and clicking an option lets you infinitely overwrite your answer in `localStorage` without logging first-attempt MTTD or exporting signed drill evidence for MAS BCM audits. Worse, the post-answer panel shows Security Detection and Engineer Fix cards, but zero SRE Containment/Rollback card.",
+      "loved": [
+        "`chaos-resilience` directly nails the fail-open vs fail-closed trust boundary during auth/policy engine timeouts",
+        "`incident-simulator` bridges directly from a concrete artifact (`PgBouncer` transaction pooling, `CloudTrail` SSE-C ransom) into underlying dictionary mechanisms",
+        "Clean 3-card post-diagnosis debrief layout makes cross-functional tabletop discussions fast"
+      ],
+      "frictions": [
+        "All 12 `incident-simulator` drills are single-turn multiple-choice (`soc` and `pr` only)—zero multi-stage cascading outage or GameDay chaos injection scenarios",
+        "Clicking another option in `incident-simulator/ui.mjs` silently overwrites `answers[active.id]` with no first-attempt lock, timer, or exportable regulator-ready GameDay evidence log",
+        "Post-drill feedback omits an `SRE Immediate Containment & Rollback` card, and drill completions (`atlas-incident-drill-v1`) do not even sync into the main XP/progress state"
+      ],
+      "requestedFix": "Add an `Outage / DR Drill` mode to `incident-simulator` with branching 3-step failure cascades, an RTO/RPO clock, an `SRE Containment & Rollback` feedback card, and a signed JSON/Markdown GameDay report export.",
+      "missingTerms": [
+        "Multi-Step Chaos GameDay & Fault Injection (AWS FIS / LitmusChaos)",
+        "Circuit Breakers, Bulkheads & Adaptive Load Shedding",
+        "Blast-Radius Stop Conditions & Automated Abort Triggers",
+        "Fail-Open vs Fail-Closed Degradation Patterns"
+      ],
+      "regulatoryAnchor": "MAS Guidelines on Business Continuity Management (BCM) & MAS TRM"
+    },
+    {
+      "id": "P083",
+      "name": "Tomasz Zielinski",
+      "title": "Staff Database Reliability Engineer (Core Oracle & PostgreSQL)",
+      "institutionType": "Pan-European Retail & Corporate Bank",
+      "jurisdiction": "EU / Germany (BaFin / DORA)",
+      "yearsExperience": 13,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "dictionary-core",
+      "comment": "Credit where it's due: whoever wrote `postgresql-wal-pitr` included a real `pgBackRest` encrypted S3 repository config, and the `pgbouncer-rls-bleed` drill in `incident-simulator` accurately explains how PgBouncer transaction pooling leaks session-scoped `SET app.current_tenant` state under load spikes—95% of security dashboards get connection pooling totally wrong. That said, the database coverage is strictly greenfield Postgres/S3 AppSec. Look at `model/terms/data-storage.json`: `postgresql-wal-pitr` literally stamps `\"OWASP Top 10\"` under `frameworks`—clearly boilerplate metadata—while `relational-sql` talks endlessly about SQL injection and never once mentions synchronous vs asynchronous replication RPO loss, WAL disk-full crashes, vacuum transaction-ID wraparound, or connection-pool exhaustion during failover. And for core banking, Oracle RAC/Data Guard and Patroni/etcd leader-election fencing simply do not exist here.",
+      "loved": [
+        "`pgbouncer-rls-bleed` incident drill nails real-world PgBouncer transaction pooling hazards under concurrency spikes",
+        "`postgresql-wal-pitr` includes a practical `pgBackRest` snippet and highlights append-only `s3:PutObject` WAL archive isolation",
+        "Distinguishing `relational-sql`, `nosql-document-kv`, `cdc-data-pipelines`, and `clickhouse-security-lakes` with explicit `confusedWith` comparisons"
+      ],
+      "frictions": [
+        "Copy-pasted boilerplate frameworks (`MITRE ATT&CK`, `OWASP Top 10`) on `postgresql-wal-pitr` and `backup-airgap-ransomware-recovery` erode senior DBRE credibility",
+        "Zero mention of Oracle Data Guard / RAC / GoldenGate, Patroni/etcd quorum failover, read-replica lag, WAL bloat, or connection storm recovery",
+        "Zero operational failure modes in `relational-sql` or `in-memory-cache-redis`—only injection/exposure attacks, making it unusable as a DB outage reference"
+      ],
+      "requestedFix": "Audit and replace generic OWASP/MITRE framework placeholders on storage/DB terms with DORA Art. 12 / CIS / recovery standards, and add an `Operational Failure Modes & Failover` subsection covering replication lag, quorum fencing, and PITR restore duration.",
+      "missingTerms": [
+        "Oracle Data Guard, RAC & GoldenGate High Availability",
+        "Patroni & etcd Automated PostgreSQL Failover / Quorum Fencing",
+        "Database Replication Lag, WAL Bloat & Vacuum Wraparound",
+        "Connection Pool Exhaustion & Thundering Herd Mitigation"
+      ],
+      "regulatoryAnchor": "EU DORA (ICT Operational Resilience & Backup/Recovery Testing, Art. 12)"
+    },
+    {
+      "id": "P084",
+      "name": "Michelle Tan",
+      "title": "Lead Financial Observability & Telemetry Platform Engineer (Splunk / OTel)",
+      "institutionType": "Global Life & Health Insurer",
+      "jurisdiction": "Hong Kong / APAC (HKIA)",
+      "yearsExperience": 9,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "coverage-watchdog",
+      "comment": "I opened the `Health & Audit` tab (`plugins/coverage-watchdog/ui.mjs`) expecting runtime SLOs, ingestion lag, p99 latency, and error budgets—instead I found Node `c8` line coverage (91.23%), Playwright E2E checks (110/110), and CSS byte utilization (44.9%). That's a CI build dashboard wearing an SRE health badge! Even inside its own telemetry, I immediately spotted cross-snapshot drift: `gate-evidence.json` reports `215/215` live Google Trends (13:30Z) while `benchmark-scorecard.json` in the exact same view reports `210/215` (13:24Z) and `autoloop-report.json` is from 05:02Z—with zero staleness alerting or historical time-series graphs. On the positive side, the `opentelemetry` term correctly emphasizes central Collector PII redaction and W3C `traceparent` correlation, and `tech-news-pulse` is a decent morning scan—though 63 of 181 stories have empty `linkedTerms` and the hero falsely calls a 6-hour static snapshot 'Real-time'.",
+      "loved": [
+        "`opentelemetry` term covers OTel Collector centralized PII scrubbing processors and authenticating OTLP `:4317/:4318` endpoints",
+        "Deterministic `gate-evidence.json` + dual-mode Playwright verification in `coverage-watchdog` is a strong pattern for pipeline self-attestation",
+        "Clean pairing of `clickhouse-security-lakes` and `siem-soar` with `opentelemetry` for unified SRE + SecOps telemetry"
+      ],
+      "frictions": [
+        "`Health & Audit` (`coverage-watchdog`) conflates build-time test coverage with runtime operational health—zero SLOs, p95/p99 latencies, feed timeout histograms, or snapshot-age SLA warnings",
+        "Visible cross-snapshot timestamp & count drift (`215/215` vs `210/215` live Trends) across `gate-evidence`, `benchmark-scorecard`, and `autoloop-report` with no reconciliation check",
+        "Hero copy claims 'Real-time Security & Hacker News buzz' despite a 6-hour batch snapshot, and 35% of news stories (`63/181`) fail term auto-linking"
+      ],
+      "requestedFix": "Split `coverage-watchdog` into explicit `Build Quality` vs `Runtime & Data Freshness SLOs` panels (with staleness breach badges, feed latency sparklines, and snapshot timestamp parity checks), and add SLO/error-budget + telemetry-pipeline backpressure terms.",
+      "missingTerms": [
+        "SLO Error Budgets & Multi-Window Multi-Burn-Rate Alerting",
+        "OpenTelemetry Collector Backpressure, Tail Sampling & Queue Spillover",
+        "High-Cardinality Metric Explosion & Log Ingestion Cost Guardrails",
+        "Synthetic Canary Probing & Real-User Monitoring (RUM)"
+      ],
+      "regulatoryAnchor": "HKIA GL20 (Guideline on Cybersecurity) & ISO/IEC 27001 Logging/Monitoring"
+    },
+    {
+      "id": "P085",
+      "name": "David O'Connor",
+      "title": "Head of Cyber Recovery Vaults & Clean-Room Restoration",
+      "institutionType": "Tier-1 Investment & Clearing Bank",
+      "jurisdiction": "United Kingdom (PRA / FCA)",
+      "yearsExperience": 14,
+      "wouldEnjoy": true,
+      "enjoymentScore": 9,
+      "favoritePlugin": "incident-simulator",
+      "comment": "Honestly, this is the best pre-incident architectural alignment tool I've seen for explaining ransomware survivability to cloud engineers who think S3 Versioning equals an immutable backup. Having `backup-immutability` (3-2-1-1-0, S3 Object Lock Compliance Mode, separate IdP trust boundary), `backup-airgap-ransomware-recovery` (clean-room scanning before network reconnect), AND the `s3-cross-account-ransomware` drill in `incident-simulator`—which specifically calls out `SSECustomerAlgorithm` (SSE-C) in-place encryption and `DeleteObjectVersion`—saves me hours in design reviews. I only hold back 1 point because two practical details need polish: (1) `tech-news-pulse` ingested real backup/ransomware articles like 'Hackers Exploit Two More Acronis Backup Flaws' and 'NemesIIS... to ransomware' with `linkedTerms: []`, plus raw HTML entity `&#8216;` in a Krebs ransomware title; and (2) for UK PRA SS1/21 and Sheltered Harbor compliance, we urgently need Active Directory bare-metal forest recovery sequencing, minimum viable company (MVC) rebuild order, and cryptographic data-vault attestation.",
+      "loved": [
+        "`s3-cross-account-ransomware` drill explicitly teaches why S3 Versioning alone fails against `DeleteObjectVersion` and SSE-C ransom attacks",
+        "`backup-immutability` and `backup-airgap-ransomware-recovery` nail the #1 real-world failure mode: shared Entra ID / AWS SSO admin planes between prod and vault",
+        "Direct click-through from incident diagnosis pills into related mechanisms (`cloud-cross-account-kms`, `secrets-sprawl-ci-artifacts`)"
+      ],
+      "frictions": [
+        "`backup-immutability` and `backup-airgap-ransomware-recovery` overlap heavily while `backup-airgap-ransomware-recovery` still carries generic `MITRE ATT&CK` / `OWASP Top 10` tags instead of Sheltered Harbor, NIST SP 800-34, or PRA SS1/21",
+        "`tech-news-pulse` missed auto-linking Acronis backup exploits and ransomware stories to backup terms, and leaks raw HTML entity `&#8216;` in Krebs titles",
+        "No Active Directory Tier-0 bare-metal forest recovery order, KMS key-escrow recovery, or Minimum Viable Company (MVC) clean-room rebuild checklist"
+      ],
+      "requestedFix": "Fix RSS HTML-entity decoding and expand keyword auto-linking for backup/ransomware news in `tech-news-pulse`, merge/differentiate the two backup vault terms with Sheltered Harbor / NIST SP 800-34 anchors, and add a Clean-Room Tier-0 Recovery Sequencing drill.",
+      "missingTerms": [
+        "Sheltered Harbor Data Vaulting & Cryptographic Integrity Attestation",
+        "Active Directory Bare-Metal Forest Recovery & Tier-0 Rebuild Order",
+        "Minimum Viable Company (MVC) Recovery Dependency Mapping",
+        "Backup Catalog / Metadata Corruption & KMS Key-Escrow Recovery"
+      ],
+      "regulatoryAnchor": "UK PRA SS1/21 & FCA PS21/3 (Operational Resilience) + Sheltered Harbor"
+    },
+    {
+      "id": "P086",
+      "name": "Kenji Takahashi",
+      "title": "Senior End-of-Day Batch & Payment Settlement Operations Engineer",
+      "institutionType": "Mega-Bank Core Clearing & Custody Operations",
+      "jurisdiction": "Japan (JFSA)",
+      "yearsExperience": 16,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "dictionary-core",
+      "comment": "Let me be blunt: at 02:30 JST when the core deposit EOD batch is running 45 minutes late and threatening our BOJ-NET / SWIFT settlement cut-off window, this dashboard is completely irrelevant. It is a cloud-native security glossary built for Silicon Valley developers—not banking operations. Out of 215 terms across `data-storage.json` and `compute-execution.json`, there is nothing on enterprise job schedulers (Control-M, Autosys, JP1), idempotent batch restart/checkpointing, dead-letter queue replay, managed file transfer (MFT/SFTP/MQ) cut-off recovery, or database lock-contention triage during overnight settlement. Even the top navigation (`site/src/main.jsx`) crowds 11 tabs plus XP streak gamification (`🔥 0d · ⚡ 0 XP`), which feels trivial when you carry regulatory accountability for national clearing availability.",
+      "loved": [
+        "`event-streaming-kafka` and `cdc-data-pipelines` clearly explain asynchronous log decoupling for engineers transitioning off overnight file drops",
+        "Fast `⌘K` global search makes looking up unfamiliar cloud acronyms during vendor meetings painless"
+      ],
+      "frictions": [
+        "Zero coverage of EOD batch orchestration, job-dependency DAG recovery, checkpoint/restart idempotency, MFT/MQ settlement gateways, or financial cut-off SLA escalation",
+        "Zero value during real production incidents—static educational snapshots and multiple-choice drills cannot assist live batch triage or operational runbook lookup",
+        "Gamified XP/streak UI and strict `Security / Engineer` lens binary alienate traditional core-banking production operations teams"
+      ],
+      "requestedFix": "Add an `Enterprise Core Ops & Settlement Resilience` domain pack covering batch scheduling, idempotent replay, MQ/MFT reliability, and settlement cut-off runbooks, plus a distraction-free 'Ops Reference Mode' that hides XP/streak chrome.",
+      "missingTerms": [
+        "Enterprise Batch Orchestration (Control-M / Autosys / JP1) & Critical Path SLAs",
+        "Idempotent Batch Checkpointing, Restart & Poison-Record Quarantine",
+        "Managed File Transfer (MFT) & ISO 20022 / SWIFT Cut-Off Resilience",
+        "Dead-Letter Queue (DLQ) Replay & Exactly-Once Financial Settlement Semantics"
+      ],
+      "regulatoryAnchor": "JFSA Comprehensive Guidelines for Supervision (System Risk Management & Contingency Planning)"
+    },
+    {
+      "id": "P087",
+      "name": "Chloe Henderson",
+      "title": "Senior Site Reliability Engineer — Claims & Policyholder Contact Center",
+      "institutionType": "General & Catastrophe (CAT) Insurer",
+      "jurisdiction": "Australia (APRA)",
+      "yearsExperience": 8,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "tech-news-pulse",
+      "comment": "During an Australian bushfire or cyclone CAT event, claims call volume spikes 10x in ten minutes. My operational resilience world is SIP trunk diversity, SBC active-active failover, Genesys Cloud / Amazon Connect multi-region call routing, IVR graceful degradation, and CRM/PAS API circuit breakers. I checked `tech-news-pulse` hoping for cloud/carrier reliability intelligence—instead it only aggregates 8 security/HN/blog RSS feeds (`BleepingComputer`, `Krebs`, `Trail of Bits`, `CNCF`, etc.) capped at 60 stories sorted by an opaque `trendScore`, with zero AWS/Azure/Cloudflare/Twilio/Genesys outage or postmortem feeds and no severity/recency filter. `webrtc-realtime-security`, `rate-limiting-token-bucket`, and `cdn-ddos` are tidy primers for new hires, so it has niche onboarding utility, but it completely misses third-party material service provider disruption and APRA CPS 230 critical operations.",
+      "loved": [
+        "`webrtc-realtime-security`, `rate-limiting-token-bucket`, and `cdn-ddos` give new SREs clear first-principles explanations of media transport and traffic shaping",
+        "IME-safe persistent search input and term filter chips in `tech-news-pulse/ui.mjs` feel snappy and responsive",
+        "Dark/light theme toggle and keyboard shortcut cheat-sheet (`?`) are thoughtful daily UX touches"
+      ],
+      "frictions": [
+        "`tech-news-pulse` lacks any real-time cloud, CDN, carrier, or SaaS/CCaaS outage/status feeds and sorts by opaque `trendScore` instead of recency/severity—useless during a vendor disruption",
+        "Zero insurance-critical telephony/contact-center resilience concepts (SIP/SBC failover, multi-region CCaaS, graceful IVR callback degradation) or APRA CPS 230 material vendor exit plans",
+        "`incident-simulator` has zero overload, cascade-timeout, or third-party SaaS outage drills"
+      ],
+      "requestedFix": "Add an `Outages & Postmortems` category to `tech-news-pulse` (ingesting AWS/Azure/GCP/Cloudflare status + SRE postmortem feeds sorted by recency) and add third-party vendor disruption & graceful-degradation drills aligned to APRA CPS 230.",
+      "missingTerms": [
+        "High-Availability SIP Trunking, SBC Failover & Multi-Region CCaaS",
+        "Graceful Degradation, Queue-Based Load Leveling & Callback Deflection",
+        "Material Service Provider (MSP) Disruption & Cloud Exit Playbooks",
+        "Catastrophe (CAT) Surge Capacity & Auto-Scaling Warm Pools"
+      ],
+      "regulatoryAnchor": "APRA CPS 230 (Operational Risk Management — Critical Operations & Tolerance Levels)"
+    },
+    {
+      "id": "P088",
+      "name": "Victor Chen",
+      "title": "Low-Latency Trading & Market-Open Capacity Reliability Engineer",
+      "institutionType": "Electronic Brokerage & Derivatives Clearing House",
+      "jurisdiction": "Hong Kong / US Cross-Listed (SFC / SEC Reg SCI)",
+      "yearsExperience": 10,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "I actually enjoyed digging through `model/terms/compute-execution.json`—seeing `linux-kernel`, `cgroups-v2-resource-isolation`, `io-uring-async-syscalls`, `ebpf-xdp-packet-filtering`, `jvm-v8-runtime`, and `apache-arrow-flight` explained from first principles is rare in a security-centric atlas. I can hand the `ebpf` and `jvm-v8-runtime` pages to InfoSec teams to explain why injecting heavyweight userspace agents or synchronous WAF inspections into our order-routing path destroys p99.9 latency at 09:30 HKT market open. Where it falls short by 3 points is that every single compute term stops at exploit/breakout mechanics and completely ignores performance-induced outages: JVM stop-the-world GC pauses, Linux CFS cgroup CPU throttling (`nr_throttled`), TCP listen-queue drops, kernel softirq starvation, and SEC Reg SCI peak-capacity headroom testing.",
+      "loved": [
+        "Unusually strong kernel-level depth in `compute-execution.json` (`io_uring`, `eBPF XDP`, `cgroups v2`, `linux-kernel`, `jvm-v8-runtime`)",
+        "Dual-lens `questionsForEngineers` helps bridge InfoSec hardening mandates with latency-sensitive runtime constraints",
+        "Verified upstream GitHub references (336/336 checked by `coverage-watchdog`) give engineers direct pointers to real kernel/runtime repos"
+      ],
+      "frictions": [
+        "`compute-execution.json` ignores tail-latency and resource-exhaustion failure modes (cgroup CFS CPU throttling, JVM GC pauses, OOMKiller cascades, kernel socket queue drops)",
+        "No capacity planning, stress/soak testing, or market-open burst-headroom modeling required under SEC Reg SCI / HK SFC electronic trading rules",
+        "Topbar in `site/src/main.jsx` packs 11 plugin tabs plus 6 action controls—visually noisy when you just want fast technical lookup"
+      ],
+      "requestedFix": "Add a `Latency & Resource Failure Modes` block to compute/network terms (covering CPU throttling, GC pauses, queue saturation, and inline security overhead budgets) plus a market-open capacity saturation drill.",
+      "missingTerms": [
+        "Linux cgroups CFS CPU Throttling & OOMKiller Cascade Diagnostics",
+        "JVM / Go Garbage Collection Pause Tuning & Allocation Stall Resilience",
+        "Tail-Latency (p99.9) Budgeting, Hedged Requests & Load Shedding",
+        "Market-Open Burst Capacity Modeling & Synthetic Stress Testing"
+      ],
+      "regulatoryAnchor": "SEC Regulation SCI & HK SFC Electronic Trading Guidelines (Capacity & Resilience)"
+    },
+    {
+      "id": "P089",
+      "name": "Patricia Alvarez",
+      "title": "Core Systems Modernization Lead (IBM i / AS/400 to Cloud Strangler-Fig)",
+      "institutionType": "Mid-Tier Mutual Life & Annuities Insurer",
+      "jurisdiction": "United States (NYDFS / NAIC)",
+      "yearsExperience": 18,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "knowledge-graph",
+      "comment": "Brutal truth from someone keeping a 28-year-old IBM i (AS/400) policy administration core running while carving out cloud microservices via Strangler-Fig: this Atlas assumes every financial institution was born in 2022 on Kubernetes and PostgreSQL. There are zero occurrences of `mainframe`, `as400`, `IBM i`, `z/OS`, `CICS`, `IBM MQ`, or `Strangler-Fig` anywhere in the 215 terms. Even `cdc-data-pipelines` only models modern cloud Debezium streaming, skipping DB2/400 remote journaling, dual-write shadow verification, anti-corruption layers, and bidirectional rollback when a weekend policy-migration cutover has to abort at 04:00 EST Sunday. I appreciate that the app runs cleanly as a local static bundle without calling home, and the 7-layer stack map helps my legacy RPG/COBOL developers visualize modern cloud layers—but until it speaks hybrid legacy-to-cloud transition reality, I can't recommend it to core modernization squads.",
+      "loved": [
+        "7-layer visual taxonomy (`knowledge-graph`) gives legacy RPG/COBOL developers a structured map of unfamiliar cloud-native primitives",
+        "Local-first architecture (`STATIC SNAPSHOT` and `LOCAL HUB`) respects strict corporate firewall boundaries without forcing SaaS login"
+      ],
+      "frictions": [
+        "100% greenfield cloud-native bias—zero coverage of IBM i (AS/400), z/OS mainframes, CICS, IBM MQ, DB2 journaling, or Strangler-Fig migration rollback",
+        "No hybrid coexistence patterns (anti-corruption layers, shadow traffic comparison, dual-write reconciliation, phased cutover fallback)",
+        "Consumer-style gamification (`🔥 0d · ⚡ 0 XP`, mastery toast popups) feels mismatched for senior enterprise modernization architects"
+      ],
+      "requestedFix": "Create a `Hybrid & Legacy Core Modernization` track covering mainframe/IBM i integration boundaries, Strangler-Fig cutover/rollback patterns, and shadow-traffic reconciliation so traditional insurers and banks aren't left out.",
+      "missingTerms": [
+        "IBM i (AS/400) & z/OS Mainframe Core Integration Trust Boundaries",
+        "Strangler-Fig Pattern, Anti-Corruption Layer & Cutover Rollback",
+        "Dual-Write Reconciliation & Shadow-Traffic Dark Launching",
+        "Enterprise Message Queuing (IBM MQ) & Mainframe CDC Journaling"
+      ],
+      "regulatoryAnchor": "NYDFS 23 NYCRR 500 (BCDR & Asset Lifecycle) & NAIC Insurance Data Security Model Law"
+    },
+    {
+      "id": "P090",
+      "name": "Hannah Lindqvist",
+      "title": "Lead Release Reliability Engineer & Automated CAB Governance Chair",
+      "institutionType": "Nordic Bancassurance Group",
+      "jurisdiction": "EU / Sweden (EBA / DORA)",
+      "yearsExperience": 12,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "coverage-watchdog",
+      "comment": "As someone fighting to replace 90-minute manual CAB theater with automated deterministic release gates under EU DORA Art. 9, I loved inspecting `plugins/coverage-watchdog/ui.mjs` and the `buildkit-cache-poisoning` drill in `incident-simulator`. Showing hard gate checks (`gate-evidence.json`), dual-mode Playwright verification (`static` vs `hub`), branch coverage, and `autoloop-report.json` in one transparent audit pane is genuinely inspiring engineering hygiene. Two concrete flaws hold me back from a 9+: first, progressive delivery and safe rollback mechanics are completely missing—searching `canary` in the corpus only returns `deception-canary-tokens` (security honeytokens!), with zero canary rollouts, blue-green deployments, feature-flag kill switches, or automated SLO-burn rollback; second, `coverage-watchdog`'s `Auto-Ingestion Candidate Radar` just prints a raw CLI command (`npm run ingest:promote -- <id>`) with no change-ticket linkage, dual-control approval, or exportable SOX/DORA CAB evidence artifact.",
+      "loved": [
+        "Evidence-based deterministic gate architecture (`gate-evidence.json`, `coverage-audit.json`, `autoloop-report.json`) mirrors modern automated CAB controls",
+        "`buildkit-cache-poisoning` drill teaches why mutable CI caches break release hermeticity even when final artifacts are signed",
+        "Self-improvement benchmark scorecard honestly surfaces open gaps instead of hiding behind vanity green badges"
+      ],
+      "frictions": [
+        "Zero progressive delivery or safe-release terms (`canary` only matches security honeytokens—no canary deployments, blue-green cutovers, feature-flag kill switches, or Argo Rollouts)",
+        "`Auto-Ingestion Candidate Radar` promotes production corpus changes via raw CLI snippets with zero change-control ticket/approver workflow or signed CAB export bundle",
+        "`incident-simulator` lacks a bad-config / feature-flag global blast-radius rollout drill (the #1 real cause of FI Sev1 outages)"
+      ],
+      "requestedFix": "Add progressive delivery & automated rollback mechanisms (canary/blue-green, feature-flag kill switches, blast-radius config rings), a Sev1 bad-config rollback drill in `incident-simulator`, and an `Export CAB / DORA Evidence Bundle (JSON/OSCAL)` button in `coverage-watchdog`.",
+      "missingTerms": [
+        "Progressive Delivery (Canary Rollouts, Blue-Green & Argo Rollouts)",
+        "Feature-Flag Kill Switches & Staged Config Deployment Rings",
+        "Automated SLO-Burn Rollback & Change-Freeze Guardrails",
+        "Immutable Change Evidence & Automated CAB Governance (SOX / DORA)"
+      ],
+      "regulatoryAnchor": "EU DORA (ICT Change Management, Art. 9) & SOX ITGC Change Controls"
+    }
+  ]
+}

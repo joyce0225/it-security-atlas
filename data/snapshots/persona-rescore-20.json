@@ -1,0 +1,18 @@
+{
+  "version": "3.2.0",
+  "method": "20 lowest-scoring baseline personas (2 per cohort) re-scored against shipped v3.2 code via static inspection",
+  "avgBaseline": 4.2,
+  "avgNew": 6.25,
+  "enjoyBaseline": 0,
+  "enjoyNew": 10,
+  "total": 20,
+  "remainingGapsTop": [
+    "MQTT/IoT telematics",
+    "FIX protocol / low-latency",
+    "IBM i / z/OS / CICS",
+    "PrivateLink / hybrid segmentation",
+    "Volatility memory forensics",
+    "Payment HSM PKCS#11 CKA_* depth",
+    "Board brief PDF"
+  ]
+}

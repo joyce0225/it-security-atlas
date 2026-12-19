@@ -45,6 +45,28 @@ export const GUIDED_TRACKS = [
       'ebpf', 'cni-cilium', 'sbom', 'slsa', 'sigstore',
     ],
   },
+  {
+    id: 'fi-payments-open-banking',
+    audience: 'For Banking, Payments & Open Banking Teams',
+    title: '🏦 Payments, Open Banking & Core Rails',
+    summary: 'Master FAPI 2.0 sender-constrained APIs (PAR/PKCE/DPoP/mTLS), FIPS HSM key custody, PCI tokenization, zero-downtime key rotation, and RPO=0 PostgreSQL ledger recovery.',
+    termIds: [
+      'oauth-pkce-par-hardening', 'oauth-dpop-sender-constrained', 'mtls', 'hsm-fips-key-custody',
+      'dlp-tokenization', 'postgresql-wal-pitr', 'zero-downtime-key-rotation', 'threshold-signatures-mpc',
+      'api-gateway', 'event-streaming-kafka',
+    ],
+  },
+  {
+    id: 'insurance-pas-claims-grc',
+    audience: 'For Insurance PAS, Claims STP & GRC/Audit Teams',
+    title: '🛡️ Insurance PAS, Claims & GRC Compliance',
+    summary: 'Secure Policy Administration Systems, straight-through claims AI pipelines, BOLA/IDOR authorization boundaries, PII discovery, Compliance-as-Code (OSCAL), and air-gapped ransomware vaults.',
+    termIds: [
+      'bola-idor-object-authorization', 'saml', 'oidc', 'data-classification-pii-discovery',
+      'oscal-compliance-as-code', 'backup-airgap-ransomware-recovery', 'prompt-injection', 'siem-soar',
+      'ai-gateway-guardrails', 'dspm',
+    ],
+  },
 ];
 
 export async function activate({ host }) {

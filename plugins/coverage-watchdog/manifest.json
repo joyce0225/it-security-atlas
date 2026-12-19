@@ -1,9 +1,9 @@
 {
   "atlasApi": 1,
   "id": "coverage-watchdog",
-  "name": "System Health & Coverage Audit",
+  "name": "System Health & Signal Watchdog",
   "version": "1.0.0",
-  "description": "Live Playwright dual-mode E2E audit, Node c8 & Browser V8 coverage telemetry, deterministic CI gate evidence, and live Google Trends/RSS source health.",
+  "description": "Platform engineering telemetry: Live Data Freshness & Signal SLOs (Google Trends, RSS, GitHub links) plus Build & Test Coverage (Node c8, Playwright E2E & Browser V8).",
   "kind": "surface",
   "author": "joyce0225",
   "icon": "health",
@@ -26,7 +26,7 @@
   "views": [
     {
       "id": "system-health",
-      "title": "Health & Audit",
+      "title": "System Health",
       "surfaces": ["page"],
       "defaultSurfaces": ["page"]
     }

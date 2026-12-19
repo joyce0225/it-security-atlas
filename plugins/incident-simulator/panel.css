@@ -378,6 +378,94 @@
   cursor: pointer;
 }
 
+.sim-toolbar-tracks {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sim-pill-track {
+  font-weight: 700;
+}
+
+.sim-xp-toast {
+  padding: 9px 13px;
+  border-radius: var(--radius-sm);
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: var(--tier-rising);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.sim-domain-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.sim-domain-tag.fi {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fbbf24;
+}
+
+.sim-domain-tag.sre {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--tier-rising);
+}
+
+.sim-tag-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.sim-feedback-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sim-lock-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+}
+
+.sim-lock-pill.ok {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--tier-rising);
+}
+
+.sim-lock-pill.locked {
+  border-color: rgba(249, 115, 22, 0.45);
+  color: var(--tier-breakout);
+}
+
+.sim-empty-list {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+
 @media (max-width: 900px) {
   .sim-layout {
     grid-template-columns: minmax(0, 1fr);

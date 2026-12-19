@@ -1,0 +1,316 @@
+{
+  "cohortId": "cohort-04-grc",
+  "cohortName": "GRC, Regulatory & IT Audit",
+  "personas": [
+    {
+      "id": "P031",
+      "name": "Carmen Kwok",
+      "title": "Senior Manager, HKMA C-RAF 2.0 & iCAST Cyber Resilience Assessment",
+      "institutionType": "Hong Kong Tier-1 Retail & Commercial Bank",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 11,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I opened the Atlas hoping for a bridge between our HKMA C-RAF 2.0 maturity walkthroughs and our cloud/infra teams, and I'll give credit where it's due: the 'Sharp Questions to Ask Engineers' inside Dictionary & Glossary are genuinely sharp. Asking our AD/cloud leads whether a compromised primary Entra tenant can reach our air-gapped recovery vault (`backup-airgap-ransomware-recovery`) or whether SCIM `active=false` actually kills active refresh tokens (`scim-identity-provisioning`) immediately cuts through hand-waving. That said, the dashboard completely forgets financial regulators exist. Zero of the 215 terms mention HKMA, C-RAF 2.0, SPM TM-G-1, or iCAST. Worse, I clicked the 'Health & Audit' tab (`coverage-watchdog`) expecting a control-assurance dashboard and got Node.js `c8` line coverage (91.23%), Playwright Chromium CSS byte percentages, and `npm run ingest:promote` CLI commands—that tab title is an instant trust-breaker for an assessor. And Export Studio gives me Anki flashcards and Obsidian wikilinks when my HKMA examiners expect a structured CSV/Excel control evidence request list.",
+      "loved": [
+        "'Sharp Questions to Ask Engineers' and 'Core Trust Boundary' in dictionary-core are gold for technical C-RAF maturity walkthroughs",
+        "Strong coverage of modern cyber resilience controls like backup-airgap-ransomware-recovery, pam-jit, non-human-identity, and hsm-fips-key-custody",
+        "Static offline snapshot mode runs cleanly inside locked-down bank browsers without sending internal notes to external SaaS"
+      ],
+      "frictions": [
+        "0 of 215 terms reference HKMA C-RAF 2.0, SPM TM-G-1, or iCAST intelligence-led cyber attack simulation",
+        "The 'Health & Audit' tab (`coverage-watchdog`) is misleadingly named—it displays software QA coverage (Node c8 / Playwright V8 bytes), not security control or compliance audit readiness",
+        "Export Studio (`export-studio`) has no CSV/Excel evidence checklist or Word/PDF examiner briefing, and strips out `questionsForEngineers`, `telemetry`, and `frameworks` from human-readable exports",
+        "Default landing screen (`trends-radar`) prioritizes Google Trends hype and Hacker News buzz over regulatory risk criticality"
+      ],
+      "requestedFix": "Add a third 'GRC & Audit' lens in the top-bar switcher (alongside Sec and Eng) with HKMA C-RAF 2.0 / MAS TRM / DORA control mappings, audit evidence checklists, and a one-click CSV/Excel walkthrough workbook export in export-studio.",
+      "missingTerms": [
+        "HKMA C-RAF 2.0 Maturity Assessment",
+        "Threat Intelligence-Based Attack Simulation (iCAST / TIBER)",
+        "Regulatory Cyber Incident Reporting (2-Hour / 24-Hour Clocks)",
+        "Cyber Resilience Self-Assessment Evidence Pack"
+      ],
+      "regulatoryAnchor": "HKMA SPM TM-G-1, C-RAF 2.0 & iCAST (Cyber Resilience Assessment Framework)"
+    },
+    {
+      "id": "P032",
+      "name": "Arjun Subramanian",
+      "title": "VP, MAS TRM Compliance & Technology Risk Governance",
+      "institutionType": "Singapore Regional Corporate & Wealth Bank",
+      "jurisdiction": "Singapore (MAS)",
+      "yearsExperience": 13,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "As a second-line technology risk lead sitting across from engineering VPs every week in Technology Risk Committee, the 129 'Commonly Confused Pairs' in `Sec ↔ IT Bridge` (`security-it-bridge`) alone earned a bookmark. Engineering teams routinely conflate WAF vs API Gateway, OAuth vs OIDC, or Encryption at Rest vs Envelope Encryption when requesting MAS TRM policy dispensations, and having a crisp first-principles distinction stops those debates cold. Still, the Atlas feels 90% built for Silicon Valley DevSecOps engineers rather than regulated FIs. There are zero references to MAS TRM Guidelines or MAS Notice 655 (mandatory cyber hygiene controls like admin account hardening, timely security patching, and MFA). Even for the frameworks that DO exist in term JSON (NIST, CIS, GDPR), `dictionary-core` search and `Cmd+K` don't even index the `forSecurityAnalysts.frameworks` array—and there is no framework filter dropdown! And staring at a Duolingo-style `🔥 0d · ⚡ 0 XP` streak pill in the top header makes it harder to screen-share this in a formal risk governance meeting.",
+      "loved": [
+        "129 Commonly Confused Pairs Comparator in security-it-bridge is unbeatable for challenging technical jargon during risk dispensation reviews",
+        "Clear 'DON'T (Anti-Pattern)' vs 'DO (Secure Pattern)' blocks help verify whether an engineering remediation plan actually fixes root cause",
+        "Clean URL hash deep links (`#view=dictionary&term=...`) let me drop exact technical context into risk-committee minutes"
+      ],
+      "frictions": [
+        "Neither dictionary-core search nor Cmd+K indexes `forSecurityAnalysts.frameworks`, and there is no dropdown to filter terms by regulatory standard",
+        "Zero mapping to MAS TRM Guidelines (2021) sections or MAS Notice 655 Cyber Hygiene mandatory controls",
+        "None of the 4 Fast-Track Bridges in security-it-bridge serve GRC, Compliance, or Second-Line Technology Risk teams",
+        "Persistent gamification (`🔥 0d · ⚡ 0 XP`) in the global navbar undermines executive credibility when screen-sharing with risk committees"
+      ],
+      "requestedFix": "Index `frameworks` in both dictionary-core and Cmd+K search, add a multi-select Regulatory Framework filter (MAS TRM, HKMA C-RAF, DORA, ISO 27001, NIST CSF), and add a '2nd-Line Tech Risk & Compliance' Fast-Track in security-it-bridge.",
+      "missingTerms": [
+        "MAS Cyber Hygiene Mandatory Controls (Notice 655)",
+        "Technology Risk Governance & Risk Acceptance Sign-Off",
+        "Patch Management SLA & Compensating Controls",
+        "Privileged Session Recording & Maker-Checker Approval"
+      ],
+      "regulatoryAnchor": "MAS Technology Risk Management (TRM) Guidelines (2021) & MAS Notice 644 / 655"
+    },
+    {
+      "id": "P033",
+      "name": "Dr. Katrin Lindemann",
+      "title": "Head of EU DORA ICT Risk Management & TLPT Compliance",
+      "institutionType": "Pan-European Universal Bank & Bancassurance Group",
+      "jurisdiction": "European Union (Germany / BaFin & ESAs)",
+      "yearsExperience": 15,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "knowledge-graph",
+      "comment": "Brutally honest assessment: if I put this in front of my DORA implementation team or BaFin supervisors, they would ask why we are browsing a developer hobby wiki. Across all 215 terms, EU DORA, TLPT (TIBER-EU), and ICT third-party concentration risk appear literally ZERO times—not even once! Even more alarming for anyone checking data integrity: 72 of the 215 terms (a full third of the corpus!) carry lazy, copy-pasted boilerplate `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` framework tags. Look at `oscal-compliance-as-code`: a term literally about NIST OSCAL compliance-as-code is tagged `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` and asks engineers whether 'NIST OSCAL fails closed or fails open during partial control-plane outages'—nonsense, OSCAL is a document schema, not a runtime control plane! Meanwhile, `export-studio` offers Anki flashcards and `llms.txt` instead of an OSCAL catalog, Register of Information schema, or Excel control matrix. The only bright spot is `7-Layer Map` (`knowledge-graph`), whose prerequisite chain visually hints at how ICT architectural dependencies stack up—though it maps generic tech concepts rather than critical or important business functions.",
+      "loved": [
+        "7-Layer Map (`knowledge-graph`) prerequisite pathfinder clearly visualizes bottom-up technical dependency chains across infrastructure and AI layers",
+        "Inclusion of `eu-ai-act` references on `data-lineage-governance` and `ai-watermarking-attribution` shows awareness of emerging EU tech law",
+        "Explicit `Core Trust Boundary` framing helps non-coding ICT risk specialists pinpoint where technical failure modes originate"
+      ],
+      "frictions": [
+        "Zero coverage of EU DORA (Articles 5–30), TLPT / TIBER-EU testing, Register of Information, or ICT third-party concentration risk",
+        "72/215 terms (33.5%) contain boilerplate `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` tags—including `oscal-compliance-as-code`, which even contains a nonsensical 'fail closed/fail open' engineer question",
+        "Export Studio (`export-studio`) does not export OSCAL JSON/YAML, CSV control mappings, or structured audit artifacts, and wastes half its screen on `npm run create-plugin` CLI instructions",
+        "Incident Drill (`incident-simulator`) only drills SOC packet/PR triage with zero major-ICT-incident classification thresholds or DORA 4h/24h/72h reporting clock drills"
+      ],
+      "requestedFix": "Audit and replace all 72 boilerplate framework tags with accurate regulatory/control IDs (DORA Articles, ISO 27001:2022 Annex A, NIST SP 800-53), fix the broken `oscal-compliance-as-code` content, and add an OSCAL + CSV Control Matrix exporter in export-studio.",
+      "missingTerms": [
+        "EU DORA ICT Risk Management Framework",
+        "Threat-Led Penetration Testing (TLPT / TIBER-EU)",
+        "DORA Register of Information (ICT Third-Party)",
+        "Major ICT Incident Classification & Reporting Thresholds"
+      ],
+      "regulatoryAnchor": "EU DORA (Regulation (EU) 2022/2554) Articles 5–30 & TIBER-EU TLPT RTS"
+    },
+    {
+      "id": "P034",
+      "name": "Phoebe Tang",
+      "title": "Cyber Risk & GL20 Compliance Officer",
+      "institutionType": "Hong Kong Life & General Insurance Group",
+      "jurisdiction": "Hong Kong (HKIA)",
+      "yearsExperience": 8,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I genuinely want to like this tool because my biggest daily headache is translating engineering terms like 'shadow AI', 'RAG poisoning', or 'WORM immutable backups' into plain English for our Board Risk Committee and HK Insurance Authority GL20 submissions. The `Brief Glossary` and `Mental Model` boxes are actually really readable—much better than vendor whitepapers. Where it completely loses me is everything below the glossary banner: the Lens switcher in `site/src/main.jsx` only lets me pick `Dual`, `🛡️ Sec`, or `🔧 Eng`. There is no plain-English `Risk / Board / Compliance` lens! Every term dumps dense YAML/Terraform/Rust hardening snippets and low-level Linux syscall telemetry on my screen, while telling me nothing about business impact, policyholder harm, regulatory reporting obligations, or what evidence I should collect for an HKIA GL20 independent assessment. Also, `News & Buzz` pulls Hacker News threads instead of regulatory circulars (HKIA, HKMA, PCPD), so it doesn't help my horizon-scanning workflow.",
+      "loved": [
+        "Brief Glossary and one-line Mental Model boxes make emerging AI and cloud concepts immediately understandable for non-engineers",
+        "Brief A–Z Glossary table mode inside dictionary-core is handy for quickly looking up unfamiliar acronyms during IT steering committees",
+        "Coverage of `shadow-ai`, `dlp-tokenization`, and `data-classification-pii-discovery` directly addresses hot questions from our insurance board"
+      ],
+      "frictions": [
+        "Top-bar Lens toggle (`Dual / Sec / Eng`) completely excludes GRC, Compliance, and Executive Risk readers—forcing non-coders to wade through code snippets and kernel jargon",
+        "Zero mentions of HKIA GL20 (Cybersecurity), HKIA GL14 (Outsourcing), or insurance-specific policyholder/claims risk contexts",
+        "No plain-English 'Board / Risk Translation' or 'Business Impact Summary' block on any of the 215 term cards",
+        "Export Studio (`export-studio`) lacks a clean PDF or Word executive briefing export I can drop straight into Board Risk Committee appendices"
+      ],
+      "requestedFix": "Add a plain-English 'Risk & Governance' lens mode that hides raw code snippets and surfaces Business Risk Impact, Regulatory Drivers (incl. HKIA GL20/GL14), Board Talking Points, and a clean PDF/DOCX briefing export.",
+      "missingTerms": [
+        "Board-Level Cyber Risk Appetite & KRIs",
+        "Insurance Regulatory Outsourcing Governance (HKIA GL14)",
+        "Cybersecurity Independent Assessment & Attestation",
+        "Policyholder Data Breach Notification Workflow"
+      ],
+      "regulatoryAnchor": "HK Insurance Authority (HKIA) Guideline on Cybersecurity (GL20) & GL14 (Outsourcing)"
+    },
+    {
+      "id": "P035",
+      "name": "Marcus Vance",
+      "title": "Principal Internal QSA & Payment Security Compliance Manager",
+      "institutionType": "Global Card Issuing & Merchant Acquiring Bank",
+      "jurisdiction": "United States / Global (PCI SSC)",
+      "yearsExperience": 14,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "security-playground",
+      "comment": "I'm technical enough as an Internal QSA to enjoy poking around `Sec Lab` (`security-playground`)—the client-side CSP/CORS header grader actually mirrors conversations I have every week with e-commerce teams scrambling to comply with PCI-DSS v4.0.1 Requirements 6.4.3 and 11.6.1 for payment-page script integrity. Terms like `dlp-tokenization`, `searchable-fpe-encryption`, `hsm-fips-key-custody`, `zero-downtime-key-rotation`, and `network-segmentation-microseg` are technically solid and accurate on mechanics. That said, calling this useful for PCI compliance right now would be a stretch: only TWO terms out of 215 even mention PCI-DSS (`dlp-tokenization` and `waf` Req 6.4)! `hsm-fips-key-custody` is lazily tagged `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` instead of PCI-DSS Req 3.6 / PCI PIN / FIPS 140-3, and there's zero coverage of Cardholder Data Environment (CDE) scope reduction, penetration-tested segmentation verification (Req 11.4.5), or Targeted Risk Analysis (TRA) templates required all over v4.0.1. Also, `export-studio` needs a structured CSV/Excel control-to-evidence export if any QSA is going to use it for ROC prep.",
+      "loved": [
+        "Sec Lab (`security-playground`) CSP/CORS grader and JWT analyzer are practical, 100% client-side tools I can safely run on sanitized payment headers",
+        "Strong cryptographic and data-protection technical depth across `dlp-tokenization`, `hsm-fips-key-custody`, `searchable-fpe-encryption`, and `zero-downtime-key-rotation`",
+        "Telemetry & Logs to Pull lists concrete log sources that translate nicely into PCI-DSS Req 10 audit-log verification checks"
+      ],
+      "frictions": [
+        "Only 2 of 215 terms mention PCI-DSS (`dlp-tokenization` and `waf`), leaving huge v4.0.1 mandates (Req 6.4.3/11.6.1 script monitoring, Req 8.4 MFA for all CDE access, Req 1.3 segmentation, Req 3.6 key custody) completely unmapped",
+        "`hsm-fips-key-custody` and `encryption-envelope` lack proper PCI-DSS Req 3.5–3.7 / FIPS 140-3 framework tags (HSM term literally has boilerplate `MITRE ATT&CK` + `OWASP Top 10`)",
+        "No concept of Targeted Risk Analysis (TRA) or Compensating Control Worksheet (CCW) documentation",
+        "Export Studio (`export-studio`) cannot export a CSV/Excel ROC evidence matrix containing `telemetry`, `questionsForEngineers`, and framework requirement IDs"
+      ],
+      "requestedFix": "Map relevant crypto, IAM, network, and web terms directly to PCI-DSS v4.0.1 sub-requirements (incl. Req 1.3, 3.6, 6.4.3, 8.4, 10.2, 11.6.1) and add a 'Control Evidence Checklist (.csv)' export format in export-studio.",
+      "missingTerms": [
+        "Cardholder Data Environment (CDE) Scope & Segmentation Testing",
+        "PCI-DSS v4.0.1 Targeted Risk Analysis (TRA)",
+        "Payment Page Script Integrity (PCI Req 6.4.3 & 11.6.1)",
+        "Cryptographic Key Custodian Split-Knowledge & Dual Control"
+      ],
+      "regulatoryAnchor": "PCI-DSS v4.0.1 (Requirements 1–12, incl. Req 3.6, 6.4.3, 8.4, 11.6.1 & 12.5.2)"
+    },
+    {
+      "id": "P036",
+      "name": "Claire Gallagher",
+      "title": "Senior Manager, APRA CPS 234 Information Security Assurance",
+      "institutionType": "Australian General & Health Insurer",
+      "jurisdiction": "Australia (APRA)",
+      "yearsExperience": 10,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "My job under APRA CPS 234 (and now CPS 230 operational risk) is proving to our Board Audit Committee and APRA supervisors that our controls aren't just pretty architecture diagrams—they are designed properly, operating effectively over the review period, and scoped to our most critical information assets. I really liked the `Personal Study & Team Notes` box in `dictionary-core` at first—I thought I could annotate each mechanism with our internal control IDs and assurance observations—until I went to `export-studio` and discovered that Export Studio completely ignores my saved bookmarks and notes! Everything is trapped in browser `localStorage` or an unauthenticated local SQLite file with no RBAC, no reviewer sign-off timestamp, and no export into an assurance workpaper. Meanwhile, APRA CPS 234 and CPS 230 have zero mentions anywhere in the 215 terms, and the `Health & Audit` tab (`coverage-watchdog`) has nothing to do with assurance auditing—it's just Node.js code coverage and Playwright test assertions.",
+      "loved": [
+        "Core Trust Boundary explanations help assurance managers distinguish superficial checkboxes from true control design effectiveness",
+        "Per-term Personal Study & Team Notes in dictionary-core is a great seed idea for linking internal control references and runbooks",
+        "Zero broken external links (336/336 verified repos) and deterministic quality gate show disciplined engineering hygiene"
+      ],
+      "frictions": [
+        "Export Studio (`export-studio`) does not export user `bookmarks`, mastery status, or `Personal Study & Team Notes`—trapping assurance annotations inside browser localStorage",
+        "Zero APRA CPS 234 / CPS 230 mapping, no distinction between Control Design Effectiveness vs Operating Effectiveness testing, and no material control weakness notification guidance (10 business days under CPS 234)",
+        "`Health & Audit` (`coverage-watchdog`) hijacks the word 'Audit' for software unit/E2E test coverage (`c8` lines, V8 JS bytes) instead of compliance or assurance audit tracking",
+        "No enterprise governance basics: no SSO, no multi-reviewer attestation trail, and no snapshot SHA-256 provenance stamp inside exported files"
+      ],
+      "requestedFix": "Allow export-studio to export bookmarks + Team Notes merged with term frameworks/questions into a timestamped CSV/Excel Assurance Workpaper with snapshot hash provenance, and rename `Health & Audit` to `System & Test Health` (or add a real Control Coverage Audit view).",
+      "missingTerms": [
+        "Control Design vs Operating Effectiveness Testing",
+        "Material Information Security Control Weakness Reporting (APRA CPS 234)",
+        "Information Asset Classification & Crown-Jewel Criticality",
+        "Tripartite Prudential Assurance & Remediation Tracking"
+      ],
+      "regulatoryAnchor": "APRA Prudential Standard CPS 234 (Information Security) & CPS 230 (Operational Risk Management)"
+    },
+    {
+      "id": "P037",
+      "name": "Raymond Cheung",
+      "title": "VP, Internal IT Audit (SOX 404 ITGC & Core Banking)",
+      "institutionType": "Dual-Listed US/HK Investment & Commercial Bank",
+      "jurisdiction": "United States / Hong Kong (PCAOB / SEC SOX 404)",
+      "yearsExperience": 17,
+      "wouldEnjoy": false,
+      "enjoymentScore": 3,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "I'll be blunt: this dashboard was built by engineers, for engineers, and an Internal IT Auditor feels like an uninvited guest within ten seconds. The home screen hits me with Google Trends hype charts (`#1 Agentic AI Workflows`), a Duolingo streak flame (`🔥 0d · ⚡ 0 XP`), and a tab called 'Health & Audit' that turns out to be Playwright browser CSS coverage! Look at the 215-term catalog through a SOX 404 / PCAOB AS 2201 ITGC lens: ZERO mentions of SOX, ITGC, Segregation of Duties (SoD), User Access Reviews (UAR), Change Advisory Board / change management controls, or IPE (Information Produced by Entity) completeness and accuracy. Even when an ITGC-adjacent mechanism exists—like `scim-identity-provisioning` (Joiner-Mover-Leaver) or `cicd-pipelines`—it has zero audit testing procedures (population extraction, sample sizing, walkthrough vs test of operating effectiveness) and `scim-identity-provisioning` is literally stamped with generic `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` tags! The ONLY reason this isn't a 2/10 is that `Commonly Confused Pairs` and `Sharp Questions to Ask Engineers` on IAM, PAM, and CI/CD give my junior IT auditors decent technical prep before interviewing stubborn DevOps managers.",
+      "loved": [
+        "Sharp Questions to Ask Engineers on `scim-identity-provisioning`, `pam-jit`, and `cicd-pipelines` help junior IT auditors spot gaps during technical walkthroughs",
+        "Commonly Confused Pairs in security-it-bridge prevents auditees from obscuring control failures behind overlapping security buzzwords"
+      ],
+      "frictions": [
+        "Complete absence of core IT Audit / SOX 404 ITGC domains: zero mentions of SOX, ITGC, Segregation of Duties, User Access Reviews, Change Management approvals, or IPE completeness/accuracy",
+        "72/215 terms (33.5%) carry meaningless boilerplate `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` tags instead of COBIT, NIST SP 800-53, ISO 27001, or SOC 2 Trust Services Criteria",
+        "No audit evidence specification ('What artifact to request, how to validate population completeness, what constitutes a control exception')",
+        "Gamified `🔥 XP` bar, Google Trends default homepage, and developer-only 'Health & Audit' tab actively alienate third-line Internal Audit teams"
+      ],
+      "requestedFix": "Add an IT Audit & SOX ITGC control layer (Access/JML/UAR, SoD, Change Management, Computer Operations, IPE) with concrete 'Audit Evidence & Sampling Checks' per term, and provide a non-gamified Enterprise Audit view with Excel/CSV workpaper exports.",
+      "missingTerms": [
+        "SOX 404 IT General Controls (ITGC)",
+        "Segregation of Duties (SoD) & Toxic Access Combinations",
+        "User Access Review (UAR) & Periodic Recertification",
+        "Change Management Controls & Emergency Change Audit Trail",
+        "Information Produced by Entity (IPE) Completeness & Accuracy"
+      ],
+      "regulatoryAnchor": "Sarbanes-Oxley (SOX) Section 404 ITGCs, PCAOB AS 2201 & COBIT 2019"
+    },
+    {
+      "id": "P038",
+      "name": "Natalie Okafor",
+      "title": "Head of Third-Party & Fourth-Party Vendor Risk Management (TPRM)",
+      "institutionType": "Global Property, Casualty & Reinsurance Group",
+      "jurisdiction": "UK / EU / US (Multi-Jurisdictional Insurance)",
+      "yearsExperience": 12,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I run due diligence on 400+ SaaS claims platforms, underwriting AI vendors, and cloud hosting partners, and my verdict is mixed-to-frustrated. When a shiny InsurTech vendor tells me 'we use multi-tenant Postgres with row-level security and cross-account AWS roles', I can jump into `multi-tenant-saas-isolation`, `cloud-cross-account-kms`, `sbom`, and `openssf-osv-ecosystem` and immediately arm myself with sharp technical challenges. That part is legitimately smart. Beyond that, though, the Atlas treats 'supply chain' purely as npm packages, Docker images, and GitHub Actions (`cloud-supply-chain.json`)—there is ZERO enterprise Third-Party Risk Management! No TPRM tiering, no SOC 2 Type II CUECs (Complementary User Entity Controls) or bridge letters, no SIG/CAIQ questionnaire mapping, no fourth-party concentration risk, no shared responsibility matrix, and no contractual exit/portability strategy. And in `export-studio`, I can't even select 10 relevant mechanisms (say, an AI SaaS vendor's stack) and export a customized CSV vendor due-diligence questionnaire for OneTrust or Archer.",
+      "loved": [
+        "Deep technical clarity on `multi-tenant-saas-isolation`, `cloud-cross-account-kms`, `sbom`, and `rag-acl-document-permissions` for exposing hidden SaaS vendor architecture flaws",
+        "Incident Drill `pgbouncer-rls-bleed` concretely illustrates why multi-tenant SaaS isolation claims must be verified beyond marketing slides"
+      ],
+      "frictions": [
+        "Zero TPRM terms or concepts: nothing on vendor risk tiering, SOC 2 Type II CUECs/bridge letters, SIG/CAIQ questionnaires, fourth-party cloud concentration risk, or vendor exit plans",
+        "Export Studio (`export-studio`) only filters by whole architectural layer (`All 7 Layers` or 1 layer)—you cannot pick a custom bundle of terms to generate a Vendor Security Assessment CSV/Excel checklist",
+        "Zero mapping to EIOPA Cloud Outsourcing Guidelines, DORA Chapter V ICT third-party rules, or NIST SP 800-161 C-SCRM",
+        "Export Studio dedicates half its layout to developer plugin scaffolding (`npm run create-plugin`) instead of GRC platform connectors (Archer, ServiceNow GRC, OneTrust, AuditBoard)"
+      ],
+      "requestedFix": "Add a custom multi-term selection 'Vendor Due-Diligence Questionnaire (.csv/.xlsx)' generator in export-studio pulling `questionsForEngineers` + `trustBoundary` + required evidence, and add core TPRM / SOC 2 CUEC / Fourth-Party Concentration terms.",
+      "missingTerms": [
+        "Third-Party Risk Management (TPRM) & Vendor Tiering",
+        "SOC 2 Type II Reports, CUECs & Bridge Letters",
+        "Fourth-Party Concentration Risk & Cloud Exit Strategy",
+        "Shared Responsibility Matrix (IaaS / PaaS / SaaS)",
+        "Standardized Vendor Questionnaires (SIG / CSA CAIQ)"
+      ],
+      "regulatoryAnchor": "EIOPA Cloud Outsourcing Guidelines, EU DORA Chapter V & NIST SP 800-161 (C-SCRM)"
+    },
+    {
+      "id": "P039",
+      "name": "Alistair Finch",
+      "title": "Director, Operational Resilience Compliance (PRA/FCA)",
+      "institutionType": "UK Ring-Fenced Retail Bank",
+      "jurisdiction": "United Kingdom (UK PRA & FCA)",
+      "yearsExperience": 18,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "incident-simulator",
+      "comment": "I didn't expect to enjoy a heavily engineering-oriented tool, yet `Incident Drill` (`incident-simulator`) and `Socratic Dojo` (`socratic-tutor`) genuinely impressed me as sharp upskilling drills for my second-line operational resilience specialists—they stop my team from blindly accepting optimistic IT recovery narratives during severe-but-plausible tabletop exercises. Terms like `backup-airgap-ransomware-recovery`, `chaos-resilience`, `postgresql-wal-pitr`, and `multi-cloud-landing-zone` are also refreshingly grounded in real failure physics. Where the Atlas falls short for UK PRA SS1/21 and FCA PS21/3 is the complete absence of business-service framing: operational resilience starts with Important Business Services (IBS) and customer-harm Impact Tolerances (MTPD), then maps downward to underlying tech dependencies. Here, `operational resilience` appears 0 times across all 215 terms, RTO/RPO trade-offs are barely touched, and none of the 12 incident drills test executive decision-making under regulatory disruption clocks or clean-room restoration trade-offs. Also, hiding developer SDK instructions (`npm run create-plugin`) in `export-studio` behind a toggle would stop compliance directors from feeling like they wandered into a developer CLI manual.",
+      "loved": [
+        "Incident Drill (`incident-simulator`) and Socratic Dojo (`socratic-tutor`) force rigorous first-principles thinking rather than checkbox memorization",
+        "Strong coverage of ransomware recovery physics (`backup-airgap-ransomware-recovery`, `backup-immutability`, `chaos-resilience`, `postgresql-wal-pitr`)",
+        "7-Layer Map (`knowledge-graph`) gives a useful architectural skeleton for discussing technology single points of failure with CIOs"
+      ],
+      "frictions": [
+        "Zero mentions of UK PRA SS1/21, FCA PS21/3, Important Business Services (IBS), Impact Tolerances, MTPD, or CBEST intelligence-led resilience testing",
+        "No resilience/availability lens connecting technical failure modes (DNS, Entra ID, BGP, database WAL) to customer harm and Impact Tolerance breaches",
+        "Incident Drill (`incident-simulator`) only has SOC alert and Engineering PR modes—missing a 'Resilience / Regulatory Crisis Tabletop' mode",
+        "Export Studio (`export-studio`) lacks an executive tabletop pack / board self-assessment export and devotes half the page to developer plugin CLI docs"
+      ],
+      "requestedFix": "Add an 'Operational Resilience & Crisis Tabletop' mode to incident-simulator (incorporating Impact Tolerances, RTO/RPO, and PRA/FCA/DORA notification clocks) plus PRA SS1/21 & IBS mapping in the dictionary.",
+      "missingTerms": [
+        "Important Business Services (IBS) & Impact Tolerances (PRA SS1/21)",
+        "Severe-but-Plausible Operational Resilience Scenario Testing",
+        "Maximum Tolerable Period of Disruption (MTPD) vs RTO/RPO",
+        "Business Continuity & Crisis Communication Playbooks"
+      ],
+      "regulatoryAnchor": "UK PRA SS1/21 & FCA PS21/3 (Operational Resilience) & CBEST"
+    },
+    {
+      "id": "P040",
+      "name": "Mei-Ling Hsu",
+      "title": "Group Data Protection Officer (DPO) & Cross-Border Transfer Compliance Lead",
+      "institutionType": "APAC Pan-Regional Life Insurance & Wealth Management Group",
+      "jurisdiction": "Hong Kong / Singapore / EU (HK PDPO, SG PDPA, GDPR, China PIPL)",
+      "yearsExperience": 9,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I'm probably the biggest fan you'll find in a GRC cohort, because as a tech-forward Group DPO auditing GenAI underwriting pilots, RAG chatbots, and regional customer data lakehouses across Hong Kong, Singapore, and the EU, finding one reference that explains the ACTUAL mechanics of privacy failure is rare. `data-lineage-governance`, `dlp-tokenization`, `data-classification-pii-discovery`, `dspm`, `differential-privacy-federated`, `rag-acl-document-permissions`, `shadow-ai`, and `secrets-sprawl-ci-artifacts` directly answer the exact questions I raise in DPIAs—like how customer medical records leak into vector embeddings or unredacted OpenTelemetry logs! Even as an enthusiast, though, the compliance gaps are glaring: ZERO terms cover cross-border data transfers (HK PDPO Section 33, GDPR SCCs & Transfer Impact Assessments, SG PDPA, or China PIPL outbound assessments) or cloud data residency. GDPR only appears in `frameworks` on 3 terms, `data-classification-pii-discovery` is stuck with boilerplate `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` tags, and searching 'GDPR' in `Cmd+K` or the dictionary misses terms whose only GDPR tag is in `frameworks`. Give me a Privacy/Regulatory filter and a DPIA technical-controls CSV/PDF export from `export-studio` and my entire regional privacy team will live in this tool.",
+      "loved": [
+        "Exceptional mechanical depth on modern privacy-engineering risks: `data-lineage-governance`, `dlp-tokenization`, `data-classification-pii-discovery`, `dspm`, `differential-privacy-federated`, and `rag-acl-document-permissions`",
+        "Questions like tracing Right-to-Erasure into downstream AI vector stores (`data-lineage-governance`) directly upgrade our DPIA reviews",
+        "References to GDPR Art. 5/30, NIST Privacy Framework, ISO/IEC 42001, and EU AI Act Art. 50 show strong foundational awareness on AI & data governance"
+      ],
+      "frictions": [
+        "Zero coverage of cross-border data transfers (HK PDPO, GDPR Chapter V SCCs/TIAs, SG PDPA, China PIPL), cloud data residency/sovereignty, or automated DSAR/erasure across immutable backups and ML models",
+        "Searching 'GDPR' or 'ISO 42001' in Cmd+K or dictionary-core fails to search `forSecurityAnalysts.frameworks`, and there is no Privacy/Regulatory filter chip",
+        "`data-classification-pii-discovery` carries lazy boilerplate `[\"MITRE ATT&CK\", \"OWASP Top 10\"]` tags instead of GDPR/PDPO/HIPAA/ISO 27701",
+        "Export Studio (`export-studio`) cannot export a DPIA Technical Controls Appendix (CSV/PDF) or ROPA-linked data-security checklist"
+      ],
+      "requestedFix": "Add Cross-Border Data Transfer (TIA/SCCs/PIPL/PDPO), Data Residency, and DPIA Technical Controls terms; index `frameworks` in search with a Privacy/Regulatory filter; and add a DPIA Technical Controls CSV/PDF export in export-studio.",
+      "missingTerms": [
+        "Cross-Border Data Transfer & Transfer Impact Assessment (TIA / SCCs)",
+        "Data Residency & Cloud Sovereign Region Controls",
+        "Data Protection Impact Assessment (DPIA) Technical Controls",
+        "Data Subject Rights Automation (DSAR & Right to Erasure Across Backups/AI)"
+      ],
+      "regulatoryAnchor": "HK PDPO (incl. Section 33), EU GDPR Chapter V (SCCs/TIAs), SG PDPA & China PIPL"
+    }
+  ]
+}

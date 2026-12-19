@@ -65,7 +65,7 @@ test('all 8 official built-in plugin backends execute every RPC method and error
 
     // 4. security-it-bridge
     const tracks = await runtime.callPlugin('security-it-bridge', 'tracks', {});
-    assert.equal(tracks.length, 4);
+    assert.equal(tracks.length, 6);
     const pairsAll = await runtime.callPlugin('security-it-bridge', 'confusedPairs', {});
     assert.ok(pairsAll.length >= 40);
     const pairsOauth = await runtime.callPlugin('security-it-bridge', 'confusedPairs', { query: 'oauth' });

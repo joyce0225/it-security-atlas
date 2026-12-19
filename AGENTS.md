@@ -12,9 +12,9 @@ This repository combines three proven open-source patterns into one cohesive, lo
 - `npm run audit:coverage` — launches Playwright Chromium against BOTH Static GitHub Pages mode and Local SQLite Hub mode across 4 viewports (1440px, 1280px, 768px, 390px) with A11y & Daily Quest overlap guards, and writes `data/snapshots/coverage-audit.json` with Node `c8` + Browser V8 JS/CSS coverage.
 - `npm run audit:self` — evaluates 7 engineering dimensions against real measured artifacts + competitive peers and writes `data/snapshots/benchmark-scorecard.json` (see `docs/BENCHMARK.md`).
 - `npm run build` — regenerates all `model/` derived artifacts (`layers/`, `poster/`, `docs/architecture.svg`, `GLOSSARY.md`) and builds the static web app into `_site/`.
-- `npm run verify:plugins` — discovers, validates, activates, calls, and disposes all 11 built-in plugins in `plugins/` + all 4 starter archetypes in `examples/plugins/`.
+- `npm run verify:plugins` — discovers, validates, activates, calls, and disposes all 12 built-in plugins in `plugins/` + all 4 starter archetypes in `examples/plugins/`.
 - `npm run test:gate` — enforces schema, dual-lens completeness, graph integrity, Google Trends snapshot integrity, and emits `data/snapshots/gate-evidence.json`.
-- `npm run sync:links` — verifies HTTP 200 reachability of every GitHub repo and authoritative article URL across all 215+ terms.
+- `npm run sync:links` — verifies HTTP 200 reachability of every GitHub repo and authoritative article URL across all 227+ terms.
 - `npm run sync:intel` / `npm run sync:missing` — fetches live Google Trends via 6-hour rolling staleness budget (`--budget=80 --stale-hours=24`), 48h GitHub TTL cache, 12h HN TTL cache, and security/tech RSS feeds into `data/snapshots/v1.json`.
 - `npm run autoloop` — bounded continuous-improvement runner with No-Progress Circuit Breaker (`--cycles`, `--missing-only`, `--skip-trends`, `--push`).
 

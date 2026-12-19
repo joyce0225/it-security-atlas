@@ -1,0 +1,329 @@
+{
+  "cohortId": "cohort-08-insurtech",
+  "cohortName": "Insurance & InsurTech IT Practitioners",
+  "personas": [
+    {
+      "id": "P071",
+      "name": "Raymond Leung",
+      "title": "Principal Policy Administration System (PAS) Architect",
+      "institutionType": "Tier-1 Pan-Asian Life & Composite Insurer",
+      "jurisdiction": "Hong Kong",
+      "yearsExperience": 17,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "I opened this hoping for a pragmatic reference I could share between our core life PAS team and InfoSec ahead of our HKIA GL20 assessment, and immediately landed on a Google Trends + Hacker News buzz radar hyping MCP, eBPF, and vLLM. Out of 215 terms, literally zero mention Policy Administration Systems, ACORD XML, SOAP/WS-Security, AS/400 or mainframe strangler-fig gateways, or HKIA GL20. Even the four hardcoded tracks in security-it-bridge assume every enterprise runs greenfield Kubernetes and AI agents. The six LASR first-principles bridge strategies and the PgBouncer RLS tenant-bleed incident drill are genuinely well written, which saves this from a 2, but 90% of the atlas reads like a Silicon Valley SaaS engineering blog that forgot regulated insurers maintain 40-year policy lifecycles on hybrid legacy cores.",
+      "loved": [
+        "The Six First-Principles Bridge Strategies in security-it-bridge (especially tracing trust boundaries and blast radius across Security and IT)",
+        "The Dual-lens layout in dictionary-core pairing 'Sharp Questions to Ask Engineers' next to concrete DON'T/DO hardening diffs",
+        "The multi-tenant-saas-isolation term and pgbouncer-rls-bleed drill, which accurately explain pooled connection state leaks relevant to our digital wrapper databases"
+      ],
+      "frictions": [
+        "Zero coverage of insurance core architecture across all 215 terms (0 mentions of PAS, ACORD, SOAP, COBOL, AS/400, or policy/endorsement state integrity)",
+        "Defaulting to google-trends-radar sorted by Google Trends and Hacker News buzz buries unglamorous regulated-enterprise primitives under AI hype",
+        "security-it-bridge hardcodes only 4 generic cloud-native tracks with no Regulated Financial/Insurance or Legacy Core Modernization track",
+        "Zero mapping to HKIA GL20, Solvency II, or MAS TRM in dictionary-core framework badges—everything stops at generic OWASP/MITRE"
+      ],
+      "requestedFix": "Add a 'Legacy Core & Policy Admin Modernization' bridge track and core insurance terms (ACORD/SOAP-to-REST strangler-fig gateways, batch endorsement integrity, dual-control policy servicing) plus a regulatory filter mapping mechanisms to HKIA GL20 and MAS TRM.",
+      "missingTerms": [
+        "Policy Administration System (PAS) Architecture & Trust Boundaries",
+        "ACORD XML / SOAP WS-Security Hardening",
+        "Mainframe & AS/400 Strangler-Fig API Gateway",
+        "HKIA GL20 Cyber Resilience Control Mapping",
+        "Nightly Batch Policy Endorsement & Ledger Integrity"
+      ],
+      "regulatoryAnchor": "HKIA GL20 (Guideline on Cybersecurity) & HKIA GL10"
+    },
+    {
+      "id": "P072",
+      "name": "Priya Nair",
+      "title": "Guidewire & Duck Creek Cloud Integration Engineer",
+      "institutionType": "Global Property & Casualty (P&C) Insurer",
+      "jurisdiction": "Singapore",
+      "yearsExperience": 9,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "dictionary-core",
+      "comment": "My week is spent wiring Guidewire PolicyCenter, ClaimCenter, and BillingCenter cloud APIs to payment rails, geospatial underwriting feeds, Kafka topics, and external TPA portals. For the cloud-integration half of my job, dictionary-core is genuinely handy: rest-openapi, api-shadow-drift-discovery, event-streaming-kafka, and the k8s-ssrf-imds webhook drill have crisp trust-boundary explanations and copyable snippets I can drop into PR reviews. Where it falls short is the actual SaaS-core insurance integration layer—there is nothing on vendor-hosted core webhooks (HMAC signing, timestamp replay windows), bidirectional mTLS with external insurer SaaS tenants, SOAP-to-REST adapter XXE traps, or idempotency keys that stop duplicate claims payouts during retry storms.",
+      "loved": [
+        "dictionary-core's copyable engineering hardening snippets and clear DON'T vs DO anti-pattern comparisons",
+        "api-shadow-drift-discovery and rest-openapi for tracking unretired partner API versions and BOLA risks",
+        "k8s-ssrf-imds scenario in incident-simulator demonstrating why naive URL prefix checks fail on webhook fetchers",
+        "Personal study notes saved per term so I can attach internal Guidewire Cloud runbook links"
+      ],
+      "frictions": [
+        "Zero insurance SaaS core integration terms (0 mentions of Guidewire, Duck Creek, ClaimCenter/PolicyCenter webhooks, or TPA integration patterns)",
+        "None of the 12 incident-simulator scenarios model third-party webhook spoofing, billing/payout replay attacks, or SOAP/XML gateway parsing flaws",
+        "security-playground lacks a webhook HMAC signature/replay verifier or XML/SOAP XXE payload tester",
+        "No MAS TRM regulatory citations on API, third-party outsourcing, or encryption terms"
+      ],
+      "requestedFix": "Add an Insurance SaaS Core & TPA Integration scenario set to incident-simulator (covering webhook HMAC replay, SOAP/XML XXE, and idempotent payout APIs) and add a Webhook HMAC/Replay verifier tab to security-playground.",
+      "missingTerms": [
+        "SaaS Core Cloud Integration (Guidewire / Duck Creek Cloud)",
+        "Webhook HMAC Signing & Replay Window Defense",
+        "SOAP / XML External Entity (XXE) & Schema Hardening",
+        "Idempotency Keys for Claims Payout & Billing APIs",
+        "Third-Party Administrator (TPA) API Governance"
+      ],
+      "regulatoryAnchor": "MAS TRM (Technology Risk Management Guidelines) & MAS Notice 127"
+    },
+    {
+      "id": "P073",
+      "name": "Marcus Vance",
+      "title": "Staff Straight-Through Claims Automation Engineer",
+      "institutionType": "Digital Motor & Home Insurer",
+      "jurisdiction": "United Kingdom",
+      "yearsExperience": 7,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "incident-simulator",
+      "comment": "This is closer to my world than I expected because modern straight-through processing (STP) claims pipelines live right at the intersection of APIs and multimodal AI. Finding synthetic-media-deepfakes with actual c2patool provenance verification, multimodal-voice-agent-security, constrained-decoding-structured, ai-gateway-guardrails, and bola-idor-object-authorization was a pleasant surprise—fraudsters already submit AI-edited bumper damage photos and hide prompt injections inside white-on-white repair shop PDFs to trick LLM claim triagers. Still, it loses three points because every single example in dictionary-core and incident-simulator is generic SaaS (/invoices/104 or SOC triage User-Agent strings) instead of claims adjudication, payout-threshold circuit breakers, or cross-claimant BOLA across policyholder/repairer/adjuster roles.",
+      "loved": [
+        "synthetic-media-deepfakes (C2PA provenance) and multimodal-voice-agent-security directly address AI-forged claims evidence and PDF/vision injection",
+        "ai-soc-prompt-injection incident drill nails the exact principle we need for claims STP: never let an LLM directly trigger state-mutating approvals or payouts without deterministic policy gates",
+        "constrained-decoding-structured and bola-idor-object-authorization give sharp first-principles mental models my backend devs grasp in two minutes"
+      ],
+      "frictions": [
+        "Every BOLA and AI-triage example uses generic SaaS invoices or SOC alerts—zero insurance claims adjudication, FNOL (First Notice of Loss), or automated payout examples",
+        "security-playground's MCP/RAG prompt scanner only inspects pasted plain text; it doesn't show PDF/OCR metadata or document-upload injection vectors common in claims intake",
+        "Missing business-logic abuse patterns like velocity-based fraud rings, split-claim threshold evasion, and multi-party claim access control (policyholder vs repair garage vs adjuster)",
+        "No FCA Consumer Duty or PRA operational-resilience guidance on explainable AI adjudication overrides"
+      ],
+      "requestedFix": "Add an Insurance Claims STP & Fraud Incident Drill (AI-injected repair-estimate PDF + cross-claimant BOLA on /claims/{claimId}/payout) and expand dictionary-core with claims-payout circuit-breaker and document-OCR injection patterns.",
+      "missingTerms": [
+        "Claims Straight-Through Processing (STP) Guardrails & Payout Circuit Breakers",
+        "Document / PDF OCR Indirect Prompt Injection",
+        "AI Damage-Photo Tampering & EXIF/C2PA Provenance Verification",
+        "Multi-Party Claims BOLA (Claimant vs Adjuster vs Repairer)",
+        "Automated Claims Fraud Velocity & Split-Claim Evasion Controls"
+      ],
+      "regulatoryAnchor": "UK FCA Consumer Duty & PRA SS2/21 (Outsourcing & Third-Party Risk)"
+    },
+    {
+      "id": "P074",
+      "name": "Lukas Brenner",
+      "title": "Auto Telematics & Connected-Vehicle IoT Security Lead",
+      "institutionType": "European Motor Insurer & Usage-Based Insurance (UBI) Provider",
+      "jurisdiction": "Germany (European Union)",
+      "yearsExperience": 11,
+      "wouldEnjoy": false,
+      "enjoymentScore": 3,
+      "favoritePlugin": "knowledge-graph",
+      "comment": "Brutally honest verdict: this dashboard is 98% cloud-web-AI SaaS and practically blind to connected-vehicle and IoT insurance. I secure 1.4 million OBD-II telematics dongles, smartphone driving-score SDKs, OEM connected-car data feeds, MQTT ingestion brokers, and OTA firmware pipelines under UNECE R155 and DORA. I searched all 215 terms and got literal zero matches for telematics, MQTT, CAN bus, connected vehicle, OBD-II, BLE, or OTA firmware signing—the word 'IoT' only appears once inside packet-capture-zeek-suricata! The entire compute-execution and network-transport layers assume hyperscaler Kubernetes pods and web browsers. The 7-Layer Map in knowledge-graph and the pki-x509/mtls/firmware-uefi-tpm cards are clean for explaining backend certificate trust to juniors, which is the only reason it gets a 3.",
+      "loved": [
+        "knowledge-graph's 7-Layer stack view and prerequisite pathfinder make it easy to orient junior analysts on how transport and identity layers connect",
+        "Solid foundational treatment of mTLS, PKI X.509, and firmware-uefi-tpm hardware root-of-trust concepts",
+        "Fast Cmd+K search and instant shareable URL hash deep links when referencing a specific network primitive"
+      ],
+      "frictions": [
+        "Zero IoT, embedded, or automotive telematics terms across 215 entries (0 hits for MQTT, CAN bus, OBD-II, telematics, OTA/Uptane, or BLE)",
+        "Completely omits telemetry integrity and sensor/GPS spoofing threats—our #1 usage-based insurance fraud vector",
+        "No OEM connected-vehicle API federation or driver-consent revocation patterns under GDPR and EU Data Act",
+        "Zero regulatory anchors for UNECE R155, ISO/SAE 21434, or EU DORA ICT incident reporting"
+      ],
+      "requestedFix": "Add an Embedded IoT & Telematics sub-layer or tag covering MQTT/CoAP broker hardening, device-fleet PKI provisioning, OTA signing (TUF/Uptane), CAN-bus/OBD-II trust boundaries, and GPS/telemetry anti-spoofing.",
+      "missingTerms": [
+        "MQTT / CoAP IoT Broker Security & Device Auth",
+        "Connected-Vehicle Telematics & OEM API Trust Boundaries",
+        "OBD-II / CAN-Bus Hardware Isolation & Telemetry Integrity",
+        "OTA Firmware Code Signing (TUF / Uptane)",
+        "GPS & Accelerometer Telemetry Spoofing Defense"
+      ],
+      "regulatoryAnchor": "EU DORA, UNECE R155 (Automotive CSMS) & ISO/SAE 21434"
+    },
+    {
+      "id": "P075",
+      "name": "Dr. Sharon Wu",
+      "title": "Health & Medical Claims Privacy & Security Architect",
+      "institutionType": "Regional Health & Life Insurer",
+      "jurisdiction": "Hong Kong & United States (Cross-Border Group Medical)",
+      "yearsExperience": 14,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "The data-storage layer has a decent starting nucleus—dspm, dlp-tokenization, data-classification-pii-discovery, data-lineage-governance, and searchable-fpe-encryption clearly explain why medical records leak into staging buckets, Splunk logs, and RAG vector stores. But as a health-insurance architect dealing with hospital e-claims, genetic/medical underwriting disclosures, Hong Kong PDPO DPP3/DPP4, and US HIPAA, the domain gap is glaring. Across 215 terms, HIPAA appears exactly once in passing, Hong Kong PDPO zero times, and HL7/FHIR/ePHI de-identification zero times. There is no way to filter terms by privacy regulation, no pattern for cross-border clinical data transfer or break-glass claims auditing, and the Duolingo-style XP/streak pill in the top header feels out of place when reviewing sensitive medical-data governance.",
+      "loved": [
+        "dspm, dlp-tokenization, data-classification-pii-discovery, and searchable-fpe-encryption give clear engineering anti-patterns for stopping PII/PHI leakage into logs and dev environments",
+        "differential-privacy-federated and data-lineage-governance touch medical analytics privacy at a useful conceptual level",
+        "Local-only browser notes and static offline operation mean engineers can read it without exfiltrating internal notes to an external SaaS"
+      ],
+      "frictions": [
+        "Severe regulatory vacuum: HIPAA appears only once across 215 terms, Hong Kong PDPO appears zero times, and GDPR appears only 5 times",
+        "Zero healthcare-claims interoperability security terms (no HL7 FHIR, EDI 837/835, ePHI Safe Harbor de-identification, or BAA/third-party clinic controls)",
+        "dictionary-core filters only by Layer, Difficulty, and Mastery—no Regulatory Framework or Sensitive Data Class (PHI/Underwriting PII) filter",
+        "Gamified streak/XP bar (🔥 0d · ⚡ 0 XP) and Daily Quest copy feel juvenile for senior privacy architects and compliance reviewers"
+      ],
+      "requestedFix": "Add a Regulatory & Privacy Filter to dictionary-core (HIPAA, HK PDPO, GDPR, HKIA GL20) along with health-insurance terms covering HL7 FHIR API authorization, ePHI de-identification, cross-border transfer controls, and medical underwriting consent enforcement.",
+      "missingTerms": [
+        "HL7 FHIR & Healthcare Claims API Authorization (SMART on FHIR)",
+        "ePHI De-Identification (HIPAA Safe Harbor vs Expert Determination)",
+        "Hong Kong PDPO (DPP3/DPP4) & Cross-Border Medical Data Transfer",
+        "Medical Underwriting Consent & Purpose-Limitation Controls",
+        "Break-Glass Medical Claims Access Auditing"
+      ],
+      "regulatoryAnchor": "Hong Kong PDPO (DPP3 & DPP4), US HIPAA Security/Privacy Rule & HKIA GL20"
+    },
+    {
+      "id": "P076",
+      "name": "Alistair MacLeod",
+      "title": "Senior Reinsurance Bordereaux SFTP & B2B Data Exchange Engineer",
+      "institutionType": "London Market Specialty Insurer & Lloyd's Syndicate",
+      "jurisdiction": "United Kingdom & European Union",
+      "yearsExperience": 19,
+      "wouldEnjoy": false,
+      "enjoymentScore": 3,
+      "favoritePlugin": "export-studio",
+      "comment": "Honestly, this feels 100% built for Bay Area SaaS startups and completely ignores how global insurance and reinsurance actually move data. Every month-end we exchange gigabytes of treaty and facultative bordereaux—policy schedules, premiums, loss runs, and claim reserves—with global reinsurers, MGAs, and Lloyd's brokers via Managed File Transfer (MFT), SFTP, AS2, and PGP-encrypted batch drops. After MOVEit and GoAnywhere tore through the insurance market, MFT and partner file-exchange security is a board-level survival issue. Yet across all 215 terms in this Atlas, SFTP, MFT, AS2, PGP batch file encryption, and Excel/CSV formula injection appear literally zero times! The Google Trends landing page treats boring B2B file exchange as dead while glorifying whatever trended on Hacker News this week. I appreciated export-studio's offline Markdown/JSON export and the backup-airgap-ransomware-recovery card, but nothing else speaks my daily reality.",
+      "loved": [
+        "export-studio works cleanly offline in the browser to generate Markdown glossaries and JSON packs usable in locked-down syndicate networks",
+        "backup-airgap-ransomware-recovery and the s3-cross-account-ransomware incident drill clearly expose why S3 versioning without Object Lock Compliance Mode fails",
+        "dmarc-dkim-spf-email addresses broker/cedant email spoofing risks that frequently accompany bordereaux fraud"
+      ],
+      "frictions": [
+        "Complete absence of B2B batch file-exchange mechanisms across 215 terms (0 mentions of SFTP, Managed File Transfer/MFT, AS2, PGP batch encryption, or Content Disarm & Reconstruction)",
+        "Zero coverage of spreadsheet/bordereaux threats such as CSV/Excel formula injection, macro-laden claims attachments, or schema validation before ingestion",
+        "google-trends-radar as the landing tab is actively counterproductive for insurance ops—Google Trends/HN buzz ranks AI agents #1 while zero-day MFT exploits cause real insurer breaches",
+        "Zero DORA ICT Third-Party Risk Management or Solvency II outsourcing/concentration-risk framing"
+      ],
+      "requestedFix": "Add a dedicated 'B2B Partner Exchange & MFT Security' module covering SFTP/MFT hardening (MOVEit/GoAnywhere lessons), AS2/EDI, PGP key lifecycle, and bordereaux CDR/formula-injection sanitization, plus an incident drill simulating a compromised MFT server.",
+      "missingTerms": [
+        "Managed File Transfer (MFT) & SFTP Server Hardening",
+        "AS2 / EDI B2B Reinsurance Data Exchange Security",
+        "PGP / OpenPGP Batch File Encryption & Partner Key Rotation",
+        "Bordereaux CSV / Excel Formula Injection & Content Disarm (CDR)",
+        "DORA ICT Third-Party Risk & Reinsurance Partner Register"
+      ],
+      "regulatoryAnchor": "EU DORA (ICT Third-Party Risk), Solvency II & UK PRA SS2/21"
+    },
+    {
+      "id": "P077",
+      "name": "Carmen Delgado",
+      "title": "Insurance Agency & Broker Portal IAM Lead",
+      "institutionType": "Multinational Commercial & Life Insurer",
+      "jurisdiction": "European Union (Spain / Pan-EU)",
+      "yearsExperience": 12,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "security-playground",
+      "comment": "The identity-crypto layer is genuinely one of the strongest parts of this Atlas. Having saml, keycloak-dex-idp-federation, scim-identity-provisioning, openfga-zanzibar-rebac, oauth-device-code-phishing, and oauth-dpop-sender-constrained side by side—plus the entra-device-code and jwt-alg-confusion drills and the 100% client-side JWT debugger in security-playground—makes this immediately useful for training my IAM engineers. What keeps me at a 6 is that insurance distribution IAM is NOT tidy employee SSO. We federate 45,000 external brokers, tied agents, and bancassurance partners across hundreds of small agencies that do not run Okta or SCIM, share agency inboxes, and constantly churn staff who still retain portal access to policyholder books of business until a manual audit catches them. There is zero mention of CIAM, B2B delegated agency administration, book-of-business hierarchical ReBAC, or SAML XML Signature Wrapping testing.",
+      "loved": [
+        "100% client-side security-playground JWT decoder/auditor so my team can inspect sanitized broker tokens without triggering corporate DLP",
+        "Strong identity-crypto coverage (saml, keycloak-dex-idp-federation, scim-identity-provisioning, openfga-zanzibar-rebac, oauth-dpop-sender-constrained)",
+        "entra-device-code incident drill directly helps explain to agency leadership why FIDO2 alone fails if Device Code flow stays enabled",
+        "Commonly Confused Pairs comparator in security-it-bridge is great for clearing up OAuth vs OIDC and SAML vs OIDC with broker tech partners"
+      ],
+      "frictions": [
+        "Assumes internal workforce IdPs everywhere—zero mentions of CIAM, B2B delegated partner administration, or multi-carrier broker federation",
+        "openfga-zanzibar-rebac uses toy 'alice is editor of doc:42' examples instead of insurance agency -> sub-broker -> policyholder book-of-business delegation and transfer",
+        "security-playground tests JWT, SSRF, CSP, and MCP, but has no SAML XML assertion inspector or XML Signature Wrapping (XSW) lab despite SAML dominating broker federation",
+        "Commonly Confused Pairs comparator silently truncates at 48 pairs (.slice(0, 48)) without telling the user, and zero identity cards reference DORA or EIOPA governance rules"
+      ],
+      "requestedFix": "Add a SAML XML / XSW Assertion Lab to security-playground and add Insurance B2B/CIAM Broker Federation & Book-of-Business ReBAC patterns (including orphaned partner-agent deprovisioning when agency contracts or regulator licenses lapse).",
+      "missingTerms": [
+        "Customer & Partner IAM (CIAM / B2B Delegated Agency Admin)",
+        "SAML XML Signature Wrapping (XSW) & Assertion Hardening",
+        "Broker / Agency Hierarchy & Book-of-Business ReBAC",
+        "Orphaned External Broker & Regulatory License-Status Deprovisioning",
+        "Step-Up MFA for Beneficiary & Payout Bank-Account Changes"
+      ],
+      "regulatoryAnchor": "EU DORA, GDPR & EIOPA Guidelines on ICT Security and Governance"
+    },
+    {
+      "id": "P078",
+      "name": "Kenji Takahashi",
+      "title": "Actuarial HPC & Cloud Grid Compute Administrator",
+      "institutionType": "Major Life & Annuity Insurer",
+      "jurisdiction": "Japan & Hong Kong (APAC Actuarial Hub)",
+      "yearsExperience": 13,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "My team runs 10,000-core burst cloud grids on Azure Batch, AWS ParallelCluster/Slurm, and Windows/Linux Prophet/AXIS farms for quarterly IFRS 17, HKRBC, and Solvency II stochastic Monte Carlo valuation runs over terabytes of policyholder mortality tables. I was glad to see ray-distributed-compute (the sole mention of Slurm in the entire repo), the shadowray-unauth-jobs drill, karpenter-node-autoscaling, kubecost-cloud-attribution, and apache-iceberg-table-format—those help as we modernize Python actuarial pipelines. However, the Atlas treats high-scale compute almost exclusively as LLM GPU inference/training while completely ignoring enterprise HPC batch security: Kerberos/SMB scratch mounts holding unencrypted policyholder extracts, ephemeral spot-node disk wiping, proprietary solver license-server exposure, and deterministic reproducibility of actuarial pricing runs required by regulators and external auditors.",
+      "loved": [
+        "ray-distributed-compute and the shadowray-unauth-jobs incident drill expose the exact unauthenticated-scheduler risk we warn actuarial data scientists about when they spin up ad-hoc clusters",
+        "kubecost-cloud-attribution, finops-cloud-economics, and karpenter-node-autoscaling translate cleanly to quarter-end actuarial cloud burst governance",
+        "apache-iceberg-table-format and data-lineage-governance provide useful vocabulary for immutable quarterly valuation snapshots"
+      ],
+      "frictions": [
+        "Zero dedicated HPC or batch grid terms (0 matches for HPC, Monte Carlo, Azure Batch, AWS Batch, or actuarial compute; Slurm is only a one-word parenthetical inside Ray)",
+        "No coverage of ephemeral compute scratch-disk encryption/sanitization or shared SMB/NFS staging-volume isolation for sensitive mortality & policyholder inputs",
+        "Actuarial model reproducibility and signed valuation-input lineage (IFRS 17 / Solvency II / HKRBC) are absent—reproducible-builds only covers software container binaries",
+        "Top-bar Duolingo streak/XP widget (🔥 0d · ⚡ 0 XP) and Hacker News buzz weighting make it harder to pitch as a serious internal reference to actuarial risk committees"
+      ],
+      "requestedFix": "Add an Enterprise HPC & Quantitative Batch Grid term family (Slurm/Batch scheduler auth, scratch-disk sanitization, deterministic model-run lineage, and solver license-server isolation) and add an 'Enterprise / Audit Mode' toggle that hides gamification chrome.",
+      "missingTerms": [
+        "HPC & Cloud Batch Grid Security (Slurm / AWS Batch / Azure Batch)",
+        "Actuarial Model Reproducibility & Valuation Audit Lineage",
+        "Ephemeral Compute Scratch-Disk Encryption & Sanitization",
+        "Proprietary Actuarial Solver & License-Server Isolation",
+        "IFRS 17 / Solvency II Valuation Data Mart Integrity"
+      ],
+      "regulatoryAnchor": "Solvency II, Japan JFSA Guidelines & HKIA HKRBC Model Governance"
+    },
+    {
+      "id": "P079",
+      "name": "Evelyn Brooks",
+      "title": "Senior Cyber Insurance Underwriting Technical Assessor",
+      "institutionType": "Global Cyber Insurance Carrier & MGA",
+      "jurisdiction": "United States & United Kingdom",
+      "yearsExperience": 10,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "socratic-tutor",
+      "comment": "Surprisingly, this is one of the best technical prep workbenches I have seen for cyber-insurance underwriting calls—even though the authors clearly didn't design it for insurers! My job is pressure-testing applicants' CISOs when they check 'Yes' to MFA, immutable backups, and vulnerability management on a cyber application. dictionary-core's 'Sharp Questions to Ask Engineers' section is pure gold I can lift straight into pre-bind technical calls, and socratic-tutor's zero-flattery Devil's Advocate engine mirrors how we train junior cyber underwriters to spot hand-wavy security answers. Combined with backup-airgap-ransomware-recovery, external-attack-surface-easm, epss-kev-risk-prioritization, oscal-compliance-as-code, and the s3-cross-account-ransomware + entra-device-code drills, I would genuinely use this weekly. To earn a 10 for underwriting, it needs a third 'Risk / Underwriting' lens, edge SSL-VPN zero-day exposure (our #1 real-world ransomware claim trigger—Ivanti, Fortinet, Citrix), and systemic vendor-aggregation risk modeling.",
+      "loved": [
+        "socratic-tutor's zero-flattery Devil's Advocate challenges and ambush reviews are ideal for training junior cyber underwriters to interrogate CISO claims beyond checkbox questionnaires",
+        "dictionary-core's 'Sharp Questions to Ask Engineers' + 'Core Trust Boundary' structure translates directly into underwriting technical-call scripts",
+        "Strong coverage of actual insurability pillars: backup-airgap-ransomware-recovery, external-attack-surface-easm, epss-kev-risk-prioritization, bloodhound-attack-path-mgmt, and s3-cross-account-ransomware",
+        "oscal-compliance-as-code points toward machine-verifiable security attestations replacing static PDF insurance questionnaires"
+      ],
+      "frictions": [
+        "Zero cyber-insurance concepts across 215 terms (0 mentions of cyber insurance, insurability baselines, systemic aggregation risk, or NAIC MDL-668 / NYDFS 23 NYCRR 500)",
+        "Shocking omission of perimeter SSL-VPN and edge appliance vulnerabilities (Fortinet/Ivanti/Citrix/PAN-OS), which drive a massive share of real ransomware claims",
+        "Top-bar lens switch only supports Dual / 🛡️ Sec / 🔧 Eng—no 'Risk / Underwriting' lens connecting technical flaws to ransomware loss frequency, business-interruption RTO, or claim severity",
+        "export-studio exports Anki/Obsidian/Markdown glossaries, but cannot export a CISO Underwriting Questionnaire or NYDFS 500 / NAIC control-verification checklist"
+      ],
+      "requestedFix": "Add a third 'Risk & Underwriting' perspective lens (mapping technical controls to ransomware claim severity, RTO/RPO impact, and NYDFS 500 / NAIC MDL-668) plus missing high-claim-frequency mechanisms like Edge SSL-VPN zero-day exposure and systemic vendor-concentration risk.",
+      "missingTerms": [
+        "Cyber Insurance Minimum Insurability Controls (Ransomware Baseline)",
+        "Edge SSL-VPN & Perimeter Appliance Zero-Day Exposure",
+        "Systemic & Catastrophic Cyber Aggregation Risk (Vendor Concentration)",
+        "MFA Coverage Gaps (Legacy Protocols, Break-Glass & Service Accounts)",
+        "Active Directory Tiering & Ransomed Domain Recovery (RTO/RPO)"
+      ],
+      "regulatoryAnchor": "NAIC Insurance Data Security Model Law (MDL-668) & NYDFS 23 NYCRR 500"
+    },
+    {
+      "id": "P080",
+      "name": "Chloe Tan",
+      "title": "Lead Embedded Travel & Pet InsurTech API Product Engineer",
+      "institutionType": "Venture-Backed Embedded InsurTech (B2B2C)",
+      "jurisdiction": "Singapore & Hong Kong",
+      "yearsExperience": 6,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "security-playground",
+      "comment": "As an embedded InsurTech engineer shipping flight-delay parametric policies and instant pet-claims APIs inside airline checkout flows and e-wallets, I am the one insurance persona where this dashboard's Silicon Valley SaaS DNA actually lands well. I love the Cmd+K quick-jump, shareable hash deep links, security-playground's instant JWT/SSRF/CSP grader, and the engineering depth on bola-idor-object-authorization, multi-tenant-saas-isolation, rate-limiting-token-bucket, and dpop-token-theft-replay. Even so, the moment I step into actual InsurTech product threats, the Atlas goes silent: there is nothing on protecting actuarial rating/quote APIs from competitor scraping and pricing-model reverse engineering, nothing on parametric oracle integrity (spoofing third-party flight/weather feeds that auto-trigger payouts), nothing on B2B2C white-label iframe/SDK partner isolation, and zero help mapping our cloud controls to the MAS TRM / HKIA GL20 checklists our licensed fronting carriers demand before go-live.",
+      "loved": [
+        "security-playground's 100% client-side JWT, SSRF, and CSP/CORS workbench is fast and practical during live API sprint reviews",
+        "Modern developer UX: Cmd+K search, deep-linkable URL hashes, clean dark/light theme, and concise first-principles mental models",
+        "High-signal API security coverage in bola-idor-object-authorization, multi-tenant-saas-isolation, rate-limiting-token-bucket, pgbouncer-rls-bleed, and dpop-token-theft-replay"
+      ],
+      "frictions": [
+        "Zero coverage of embedded InsurTech business-logic threats: quote-API scraping of proprietary rating tables, policy bind/cancel/claim state-machine abuse, or parametric oracle manipulation",
+        "No B2B2C white-label partner widget / cross-origin iframe isolation or per-distribution-partner OAuth client scoping patterns",
+        "Default landing on google-trends-radar feels noisy when I just want to pull up API hardening patterns or prep for a fronting-carrier due-diligence audit",
+        "No MAS TRM, Singapore PDPA, or HKIA GL20 control mapping to help InsurTech startups prove compliance to licensed underwriting carriers"
+      ],
+      "requestedFix": "Add an Embedded InsurTech & B2B2C Partner API track to security-it-bridge (covering quote-API anti-scraping, parametric feed verification, policy state-machine integrity, and fronting-carrier MAS TRM / HKIA GL20 compliance evidence) and allow setting dictionary or security-lab as default view.",
+      "missingTerms": [
+        "Quote-API Anti-Scraping & Actuarial Rate-Table Protection",
+        "Parametric Insurance Oracle & External Data-Feed Integrity",
+        "Embedded B2B2C Partner SDK & Cross-Origin Widget Isolation",
+        "Policy Lifecycle State-Machine Integrity (Bind / Cancel / Claim Abuse)",
+        "Fronting-Carrier Third-Party Technical Due Diligence (MAS TRM / HKIA GL20)"
+      ],
+      "regulatoryAnchor": "MAS TRM, Singapore PDPA & HKIA GL20 / InsurTech Fast Track"
+    }
+  ]
+}

@@ -723,7 +723,11 @@
       ],
       "frameworks": [
         "NIST Privacy Framework",
-        "Cloud Security Alliance DSPM Guidelines"
+        "Cloud Security Alliance DSPM Guidelines",
+        "HK PDPO",
+        "HKIA GL20",
+        "PCI-DSS v4.0.1",
+        "ISO 27001"
       ],
       "questionsForEngineers": [
         "Are staging/dev environments populated strictly with synthetic/anonymized data instead of raw production dumps?",
@@ -822,7 +826,11 @@
       ],
       "frameworks": [
         "NIST SP 800-38D (AES-GCM)",
-        "OWASP Cryptographic Storage Cheat Sheet"
+        "OWASP Cryptographic Storage Cheat Sheet",
+        "FIPS 140-3",
+        "PCI-DSS v4.0.1 (Req 3.5–3.6)",
+        "HK PDPO",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "For high-sensitivity PII/tokens, are we using application-layer AEAD envelope encryption (Tink/AWS Encryption SDK) with AAD binding rather than disk encryption alone?",
@@ -901,40 +909,45 @@
     ],
     "glossary": "Preventing unauthorized exposure of regulated data by either inspecting/blocking sensitive outflows (DLP), replacing raw PII/PANs with meaningless tokens stored in an isolated vault (Tokenization), or scrubbing secrets before logs and LLMs see them.",
     "firstPrinciples": {
-      "whyItExists": "Every microservice, log aggregator, analytics table, and LLM prompt that handles raw SSNs, credit cards, or API keys multiplies compliance scope and breach impact.",
-      "howItWorks": "At the earliest ingress boundary, sensitive values are sent to a hardened tokenization vault (e.g., Stripe/Vault Transform) which returns an irreversible surrogate token (`tok_9f8a...`); downstream services and AI models process ONLY tokens.",
-      "mentalModel": "Raw PII/Card -> Edge Tokenization Vault -> Surrogate Token (`tok_...`) -> App / Logs / Analytics / LLM (Zero Raw PII!)",
-      "trustBoundary": "Bypassing redaction in error stack traces, debug logs, support tickets, or AI prompt payloads—and naive regex-only DLP easily defeated by base64/compression or overwhelmed by false positives."
+      "whyItExists": "Every microservice, log aggregator, analytics table, and LLM prompt that handles raw SSNs, HKIDs, credit card PANs, or API keys multiplies PCI/privacy compliance scope and breach blast radius.",
+      "howItWorks": "At the earliest ingress boundary, sensitive values are sent to an isolated tokenization vault (or PCI Level 1 hosted fields / card-scheme network tokenizer) which returns an irreversible surrogate token (`tok_9f8a...`); downstream services, analytics, and AI models process ONLY tokens. Crucially, operating your own in-house card tokenization vault makes you a vault operator whose vault servers, HSM keys, and detokenization APIs remain strictly INSIDE PCI-DSS v4.0.1 CDE scope.",
+      "mentalModel": "Raw PII/PAN -> Edge Hosted Fields / Isolated PCI CDE Vault -> Surrogate Token (`tok_...`) -> Core Apps / Logs / Analytics / LLM (Zero Raw PII!)",
+      "trustBoundary": "Operating a self-hosted tokenization vault keeps the vault infrastructure, key custodians, and detokenization boundary inside full PCI-DSS CDE scope (requiring QSA segmentation testing and dual control), while bypassing redaction in stack traces, debug logs, or AI prompts re-expands compliance scope instantly."
     },
     "forSecurityAnalysts": {
-      "attackSurface": "Raw PII/JWTs/passwords accidentally logged into Datadog/Splunk/CloudWatch, unredacted customer fields sent to third-party LLM APIs, and shadow CSV exports from SaaS CRMs.",
+      "attackSurface": "Raw PII/PANs/JWTs accidentally logged into SIEM/APM, unredacted customer fields sent to third-party LLM APIs, shadow CSV exports from CRMs, and overly broad detokenization IAM roles on self-hosted tokenization vaults.",
       "abuseModes": [
-        "Harvesting millions of active session tokens or SSNs from a compromised logging/observability platform with weaker ACLs than the primary DB",
-        "Insiders exfiltrating customer databases via personal email, USB, or unmonitored AI chat uploads",
-        "Bypassing simplistic keyword DLP using encrypted archives or encoding"
+        "Harvesting millions of active session tokens, HKIDs, or PANs from a compromised logging/observability platform with weaker ACLs than the primary database",
+        "Compromising a microservice granted unrestricted bulk detokenization API access to an in-house vault, defeating CDE scope reduction and exfiltrating every raw PAN",
+        "Insiders exfiltrating customer records via personal email, USB, or unmonitored AI chat uploads, or bypassing naive regex DLP via encoding"
       ],
       "telemetry": [
-        "Log-pipeline PII scrubber hit counters (catching developers who accidentally log `Authorization` headers or SSNs)",
-        "Endpoint/SASE DLP policy blocks and high-volume SaaS export alerts"
+        "Log-pipeline PII scrubber hit counters catching accidental logging of Authorization headers, PANs, HKIDs, or SSNs",
+        "Tokenization vault detokenize-API volume/velocity anomalies, mTLS caller identity mismatches, and endpoint/SASE DLP export blocks"
       ],
       "frameworks": [
-        "PCI-DSS Tokenization Guidelines",
-        "GDPR Data Minimization (Art. 5)"
+        "PCI-DSS v4.0.1 (CDE Scoping & Tokenization)",
+        "HK PDPO (DPP4 Data Security)",
+        "EU GDPR (Art. 5 & Art. 32)",
+        "HKIA GL20 (Cybersecurity for Insurers)",
+        "MAS TRM",
+        "NIST SP 800-122 (Protecting PII)"
       ],
       "questionsForEngineers": [
-        "Are credit cards and national IDs tokenized at the edge so core microservices and logs never touch raw values?",
-        "Does our OpenTelemetry/logging pipeline automatically redact `Authorization`, cookies, API keys, and PII before shipping?"
+        "Are we using hosted payment fields / PCI Level 1 third-party tokenization to stay out of CDE scope—or if operating an internal vault, is the vault isolated in a QSA-verified CDE with strict per-service detokenization ACLs?",
+        "Does our OpenTelemetry/logging pipeline automatically redact Authorization headers, cookies, PANs, national IDs, and PII before shipping?"
       ]
     },
     "forEngineers": {
       "hardeningRules": [
-        "Tokenize regulated values (PANs via Stripe/Adyen, PII via a dedicated vault) at ingress so 95% of your stack is completely out of scope",
-        "Install structured-logging redaction middleware (Pino `redact`, OTel processor) to strip headers, secrets, and PII automatically",
-        "Run PII redaction (Microsoft Presidio / AI Gateway) before sending user text to external LLM APIs"
+        "Prefer PCI Level 1 hosted fields or card-scheme network tokenization so raw PANs never touch your infrastructure; if operating an in-house vault, isolate it inside a dedicated PCI-DSS CDE segment with HSM-backed keys and rate-limited mTLS detokenization",
+        "Install structured-logging redaction middleware (Pino redact, OTel processor) to strip headers, secrets, PANs, and national IDs automatically",
+        "Run context-aware PII redaction (Microsoft Presidio / AI Gateway) before sending customer or policyholder text to external LLM APIs"
       ],
-      "antiPattern": "Logging `console.log('Request failed:', req.headers, req.body)` straight into centralized logs",
-      "securePattern": "Edge tokenization + structured logger redaction allowlist + AI gateway PII scrubbing",
-      "snippet": "// Structured logger automatic redaction (never log secrets/PII)\nconst REDACT_KEYS = ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.ssn', '*.token'];"
+      "antiPattern": "Building an ad-hoc tokenization database inside the main application VPC with shared DB credentials (pulling the entire VPC into PCI CDE scope) and logging raw request bodies.",
+      "securePattern": "Edge hosted-field / isolated CDE vault tokenization + strict mTLS detokenization allowlists + structured logger redaction + AI gateway PII scrubbing.",
+      "snippet": "// Structured logger automatic redaction (keep logs out of PCI/PII scope)\nconst REDACT_KEYS = ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.pan', '*.hkid', '*.ssn', '*.token'];",
+      "snippetLang": "javascript"
     },
     "prerequisites": [
       "encryption-envelope"
@@ -943,7 +956,8 @@
       "dspm",
       "shadow-ai",
       "ai-gateway-guardrails",
-      "opentelemetry"
+      "opentelemetry",
+      "emv-3ds2-pci-tokenization"
     ],
     "confusedWith": [
       {
@@ -970,9 +984,9 @@
         "source": "OWASP"
       },
       {
-        "title": "NIST SP 800-122 Guide to Protecting PII",
-        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf",
-        "source": "NIST"
+        "title": "NIST SP 800-122: Guide to Protecting the Confidentiality of PII",
+        "url": "https://csrc.nist.gov/pubs/sp/800/122/final",
+        "source": "NIST CSRC"
       }
     ]
   },
@@ -1017,7 +1031,11 @@
       ],
       "frameworks": [
         "CISA #StopRansomware Guide",
-        "NIST SP 800-209 Storage Security"
+        "NIST SP 800-209 Storage Security",
+        "Sheltered Harbor",
+        "EU DORA (Art. 12)",
+        "HKMA TM-G-1",
+        "UK PRA SS1/21"
       ],
       "questionsForEngineers": [
         "If an attacker compromised our primary production AWS/Azure admin right now, could they delete our backups?",
@@ -1986,8 +2004,10 @@
         "DuckDB structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST SP 800-61 Rev. 3 (Forensic Log Analysis)",
+        "HK PDPO (Local Analytics Data Minimization)",
+        "OWASP ASVS v4.0 (Input Validation)",
+        "ISO 27001"
       ],
       "questionsForEngineers": [
         "If DuckDB executes user-supplied queries, is enable_external_access=false and lock_configuration=true enforced?",
@@ -2075,8 +2095,11 @@
         "PostgreSQL WAL & Point-in-Time Recovery structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "HKMA TM-G-1 & C-RAF 2.0 (RPO/RTO Recovery)",
+        "MAS TRM (Database Backup & Recovery)",
+        "EU DORA (Art. 12 Backup & Restoration)",
+        "UK PRA SS1/21 (Impact Tolerances)",
+        "SOX ITGC (Financial Data Integrity)"
       ],
       "questionsForEngineers": [
         "Are WAL archives encrypted and stored in a cross-account WORM-locked bucket?",
@@ -2163,8 +2186,10 @@
         "Apache Iceberg & Open ACID Table Formats structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "SOX ITGC (Immutable Audit Time-Travel & Lineage)",
+        "HK PDPO & EU GDPR (Art. 17 Right to Erasure)",
+        "NIST SP 800-53 (AU-9 Audit Protection)",
+        "MAS TRM (Data Governance)"
       ],
       "questionsForEngineers": [
         "Do users access Iceberg exclusively through catalog credential vending rather than direct S3 bucket IAM?",
@@ -2251,8 +2276,10 @@
         "NATS JetStream structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST SP 800-207 (Zero Trust Messaging)",
+        "TLS 1.3 & NKey Ed25519 Authentication",
+        "EU DORA (Resilient Event Backbone)",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "Are services separated into NATS Accounts with strict per-subject pub/sub allowlists?",
@@ -2313,7 +2340,7 @@
     ],
     "layer": "data-storage",
     "difficulty": "advanced",
-    "glossary": "Techniques that encrypt sensitive columns (SSN, PAN, email) while preserving schema format (FPE) or enabling exact-match SQL lookups via keyed HMAC blind indexes without exposing plaintext.",
+    "glossary": "Application-layer cryptographic patterns enabling exact-match SQL lookups over encrypted PII via keyed blind indexes, or Format-Preserving Encryption (NIST SP 800-38G FF1 only — FF3/FF3-1 withdrawn due to tweak-schedule weaknesses) for legacy fixed-width schemas.",
     "trendKeyword": "Format preserving encryption",
     "trendTier": "niche",
     "bridgeUrgency": 81,
@@ -2324,36 +2351,40 @@
       "dlp"
     ],
     "firstPrinciples": {
-      "whyItExists": "Encrypting PII at the application layer breaks SQL WHERE email = ? queries and legacy fixed-width column schemas.",
-      "howItWorks": "Stores AEAD-encrypted ciphertext alongside a separate truncated keyed-HMAC (or Argon2id) blind index column for equality lookups; FPE (NIST FF1) maps an N-digit input to an N-digit ciphertext.",
-      "mentalModel": "[Plaintext Email] --> [AEAD Ciphertext Column] + [Truncated HMAC(Key2, Email) Blind Index for SQL WHERE]",
-      "trustBoundary": "Application-layer encryption keys vs database admin/SQLi access—compromise of the DB alone yields zero plaintext."
+      "whyItExists": "Encrypting PII at the application layer breaks SQL WHERE email = ? queries and legacy core-banking or mainframe fixed-width column schemas that reject standard binary AEAD ciphertext.",
+      "howItWorks": "Blind indexing stores randomized AEAD-encrypted ciphertext alongside a separate truncated keyed-HMAC (or Argon2id) lookup column using an independent KMS key. Where legacy fixed-width formats are unavoidable, NIST SP 800-38G Rev. 1 (2PD) approves ONLY FF1 with a minimum domain size of 1,000,000 (10^6) and removes FF3 and FF3-1 entirely after Beyne and Durak/Vaudenay demonstrated tweak-schedule cryptanalytic weaknesses.",
+      "mentalModel": "[Plaintext PII] --> [AEAD Ciphertext Column] + [Truncated HMAC(Key2, PII) Blind Index]  |  Legacy Fixed-Width: [NIST FF1 (Domain >= 10^6, NO FF3/FF3-1!)]",
+      "trustBoundary": "Application-layer encryption keys vs database admin/SQLi access—compromise of the DB alone yields zero plaintext, provided blind indexes avoid low-entropy fields and deprecated FF3/FF3-1 modes are prohibited."
     },
     "forSecurityAnalysts": {
-      "attackSurface": "Frequency analysis attacks on un-truncated or unsalted blind indexes for low-entropy fields (like gender or 4-digit PINs).",
+      "attackSurface": "Frequency analysis on un-truncated or low-entropy blind indexes (e.g., 4-digit PINs, dates of birth, status codes), cryptanalytic recovery against deprecated NIST FF3/FF3-1 modes or small-domain FPE (<10^6 values), and shared encryption/index keys.",
       "abuseModes": [
-        "Inferring common values from blind-index collisions when low-entropy columns are indexed without truncation/per-tenant keys",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Format-Preserving Encryption enforcement boundaries"
+        "Inferring high-frequency customer attributes from blind-index collisions when low-entropy columns are indexed without truncation or per-tenant domain separation",
+        "Exploiting legacy payment/core-banking databases still configured with withdrawn NIST FF3 or FF3-1 modes or small FPE domains (< 10^6) to recover plaintext PANs or national IDs"
       ],
       "telemetry": [
-        "KMS decrypt/HMAC key usage spikes and abnormal bulk table scan alerts",
-        "Format-Preserving Encryption structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+        "KMS decrypt/HMAC key usage spikes, abnormal bulk table-scan queries over blind-index columns, and cross-tenant query alerts",
+        "Cryptographic inventory scans flagging any FF3, FF3-1, AES-ECB, or small-domain FPE usage across core databases and tokenization gateways"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST SP 800-38G Rev. 1 (FF1 Only; FF3/FF3-1 Withdrawn)",
+        "PCI-DSS v4.0.1 (Req 3.5 Stored PAN Protection)",
+        "HK PDPO (DPP4 Data Security)",
+        "MAS TRM (Cryptography)",
+        "OWASP Cryptographic Storage Cheat Sheet"
       ],
       "questionsForEngineers": [
-        "Are blind index keys completely separate from AEAD encryption keys?",
-        "Have we avoided blind-indexing low-entropy fields?"
+        "Have we audited all legacy FPE deployments to eliminate deprecated NIST FF3/FF3-1 modes and confirm FF1 domains exceed 1,000,000 possible values?",
+        "Are blind-index HMAC keys cryptographically separate from AEAD ciphertext keys, and have we excluded low-entropy fields from blind indexing?"
       ]
     },
     "forEngineers": {
-      "antiPattern": "Using deterministic AES-ECB or unsalted SHA-256(email) as a searchable encrypted index (trivially reversed via rainbow tables).",
-      "securePattern": "Use AEAD (AES-GCM/XChaCha20) for ciphertext + truncated keyed HMAC/PBKDF2 blind indexes via CipherSweet with distinct KMS-derived keys.",
+      "antiPattern": "Deploying deprecated NIST FF3/FF3-1 on small domains (e.g., 4-digit CVV/PINs), or using deterministic AES-ECB or unsalted SHA-256(email) as a searchable encrypted index.",
+      "securePattern": "Use AEAD (AES-GCM/XChaCha20) for ciphertext + truncated keyed HMAC/PBKDF2 blind indexes via CipherSweet with distinct KMS-derived keys; restrict FPE strictly to NIST FF1 (domain >= 10^6) only where legacy fixed-width schemas cannot migrate to tokenization.",
       "hardeningRules": [
-        "Never use plain SHA-256 or AES-ECB for searchable encryption",
-        "Use separate cryptographic keys for ciphertext and blind index columns"
+        "Prohibit NIST FF3 and FF3-1 (withdrawn in SP 800-38G Rev. 1 2PD due to tweak-schedule weaknesses); use FF1 only with domain size >= 1,000,000 and unique per-record tweaks",
+        "Never use plain SHA-256 or AES-ECB for searchable encryption; prefer AEAD + truncated keyed blind indexes or edge tokenization",
+        "Use cryptographically separate KMS keys for ciphertext encryption and blind-index computation"
       ],
       "snippetLang": "javascript",
       "snippet": "// Blind index lookup pattern\nconst blindIdx = hmacSha256(blindKey, email.toLowerCase().trim()).subarray(0, 8);\n// SELECT ciphertext FROM users WHERE email_bidx = $1"
@@ -2373,11 +2404,13 @@
     "articles": [
       {
         "title": "Paragon Initiative: Designing Searchable Encryption with Blind Indexing",
-        "url": "https://paragonie.com/blog/2017/05/building-searchable-encrypted-databases-with-php-and-sql"
+        "url": "https://paragonie.com/blog/2017/05/building-searchable-encrypted-databases-with-php-and-sql",
+        "source": "Paragon Initiative"
       },
       {
-        "title": "NIST SP 800-38G: Format-Preserving Encryption Modes",
-        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-38G.pdf"
+        "title": "NIST SP 800-38G Rev. 1 (2PD): Format-Preserving Encryption (FF1 Approved, FF3/FF3-1 Removed)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/38/g/r1/2pd",
+        "source": "NIST CSRC"
       }
     ],
     "prerequisites": [
@@ -2388,7 +2421,8 @@
     "related": [
       "kms-secrets-vault",
       "dspm",
-      "multi-tenant-saas-isolation"
+      "multi-tenant-saas-isolation",
+      "emv-3ds2-pci-tokenization"
     ],
     "confusedWith": []
   },
@@ -2429,8 +2463,10 @@
         "Homomorphic Encryption & Encrypted Compute structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "ISO/IEC 18033-6 (Homomorphic Encryption)",
+        "NIST Privacy-Enhancing Cryptography (PEC)",
+        "HK PDPO & EU GDPR (Privacy-Enhancing Technologies)",
+        "HKMA / MAS Cross-Bank AML Data-Sharing Guidance"
       ],
       "questionsForEngineers": [
         "Does our use case genuinely require FHE math or is hardware TEE / differential privacy faster and simpler?",
@@ -2517,8 +2553,10 @@
         "Valkey & Redis ACLs structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "CIS Redis Benchmark",
+        "PCI-DSS v4.0.1 (Req 2.2 & Req 8 Access Control)",
+        "OWASP ASVS v4.0 (Session Store Isolation)",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "Is the default Redis/Valkey user disabled (`user default off`) with per-service ACL key prefixes?",
@@ -2604,8 +2642,10 @@
         "Apache Parquet Modular Encryption & Column Security structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "Apache Parquet Modular Encryption (AES-GCM-V1)",
+        "FIPS 140-3 (Validated Encryption Modules)",
+        "HK PDPO & EU GDPR (Column-Level PII Protection)",
+        "HKIA GL20 (Actuarial Data Lake Protection)"
       ],
       "questionsForEngineers": [
         "Do Parquet files containing PII encrypt both column pages AND footer min/max statistics?",
@@ -2693,8 +2733,12 @@
         "Cyber Recovery Vaults & Clean-Room Restoration structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "Sheltered Harbor & BoE CMORG Cyber Vault Principles",
+        "EU DORA (Art. 12 Backup & Recovery Policies)",
+        "HKMA C-RAF 2.0 & TM-G-1",
+        "MAS TRM (Immutable Backups & Clean-Room Recovery)",
+        "APRA CPS 234 & UK PRA SS1/21",
+        "NIST SP 800-209 (Storage Security)"
       ],
       "questionsForEngineers": [
         "If our primary AWS Org/Entra tenant were totally compromised, could the attacker touch our backup vault?",
@@ -2782,8 +2826,12 @@
         "Automated PII Classification & Schema Governance structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "HK PDPO (Data Protection Principles 1–6)",
+        "HKIA GL20 (Policyholder Data Governance)",
+        "PCI-DSS v4.0.1 (Req 12.5.2 Scope Discovery)",
+        "EU GDPR (Art. 30 Records of Processing)",
+        "ISO 27001 (A.5.12 Classification of Information)",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "Do our OpenAPI/Protobuf schemas annotate PII fields so loggers redact them automatically?",
@@ -2833,5 +2881,238 @@
       "rag"
     ],
     "confusedWith": []
+  },
+  {
+    "id": "double-entry-core-ledger",
+    "name": "Active-Active Double-Entry Core Banking Ledgers & Idempotency Controls",
+    "aliases": [
+      "Double-Entry Ledger",
+      "Core Banking Ledger",
+      "Idempotency Key",
+      "Financial Ledger ACID",
+      "Chart of Accounts"
+    ],
+    "layer": "data-storage",
+    "difficulty": "advanced",
+    "trendKeyword": "Double entry ledger",
+    "trendTier": "niche",
+    "bridgeUrgency": 92,
+    "tags": [
+      "core-banking",
+      "ledger",
+      "double-entry",
+      "idempotency",
+      "acid",
+      "payments"
+    ],
+    "glossary": "Append-only financial accounting engines enforcing the double-entry invariant (sum of debits equals sum of credits), strict serializability, and persistent idempotency keys so network retries, race conditions, or node failovers can never double-spend or silently corrupt account balances.",
+    "firstPrinciples": {
+      "whyItExists": "Mutable `UPDATE accounts SET balance = balance - 100` tables fail catastrophically under concurrent requests, timeout retries, or partial failures—creating money out of thin air, permitting negative balances via race conditions, and destroying SOX financial auditability.",
+      "howItWorks": "Every financial movement is recorded as an immutable, balanced multi-leg journal entry (Debit Account A, Credit Account B) keyed by a client-supplied `Idempotency-Key` committed inside the same ACID/strict-serializable transaction (or deterministic replicated state machine like TigerBeetle). Corrections never execute `UPDATE`/`DELETE`—they append an explicit reversing entry, and two-phase pending transfers reserve funds before final settlement or expiry.",
+      "mentalModel": "[Client Payment + Idempotency-Key] --(Strict Serializable TX)--> [Immutable Debit/Credit Legs (Sum=0) + Idempotency Lock] --> [Auditable Balance & Zero Double-Spend]",
+      "trustBoundary": "The transactional boundary uniting idempotency-key deduplication, balance invariant enforcement, and ledger posting; splitting idempotency into a volatile Redis cache separate from the ledger DB opens a crash-window for duplicate payouts."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "TOCTOU race conditions under concurrent withdrawal bursts (HTTP/2 single-packet attacks), volatile/expiring idempotency caches causing double-payouts on retry, mutable `UPDATE`/`DELETE` ledger privileges for DBAs, and cross-currency rounding/floating-point precision bugs.",
+      "abuseModes": [
+        "Firing 20 parallel withdrawal or claim-payout requests over a single HTTP/2 burst against a `READ COMMITTED` balance check to overdraw an account 20x before locks commit",
+        "Replaying a transfer request after a 24-hour Redis idempotency TTL expires (or reusing an idempotency key with a mutated destination account/amount) to trigger duplicate settlement",
+        "Abusing direct DBA `UPDATE`/`DELETE` access on ledger tables to conceal fraudulent adjustments without leaving balanced reversing entries"
+      ],
+      "telemetry": [
+        "Continuous trial-balance invariant checks (`SUM(debits) - SUM(credits) == 0`) and hash-chained journal integrity verification alerts",
+        "Idempotency-key payload-mismatch rejections (409/422), serialization conflict spikes, and any non-append DML (`UPDATE`/`DELETE`) attempt on ledger tables in SIEM"
+      ],
+      "frameworks": [
+        "SOX ITGC (Financial Reporting Integrity)",
+        "HKMA TM-G-1 & C-RAF 2.0",
+        "MAS TRM (Core System Integrity)",
+        "EU DORA (Operational Resilience)",
+        "UK PRA SS1/21",
+        "ISO 27001"
+      ],
+      "questionsForEngineers": [
+        "Are idempotency keys persisted atomically inside the same database transaction as the double-entry posting—and do we reject reused keys whose request payload hash differs?",
+        "Are ledger journal tables cryptographically or permission-enforced append-only (zero `UPDATE`/`DELETE`), using integer minor units (cents) instead of IEEE-754 floats?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Storing account balances as floating-point columns updated via `READ COMMITTED` read-modify-write queries with a 5-minute Redis idempotency cache.",
+      "securePattern": "Use immutable integer minor-unit double-entry journal postings with strict serializability (or TigerBeetle / `SELECT ... FOR UPDATE` ordered locks), atomic DB-backed idempotency keys with payload-hash verification, and continuous automated trial-balance reconciliation.",
+      "hardeningRules": [
+        "Store all monetary amounts as fixed-precision integers (minor units) and enforce `SUM(debits) = SUM(credits)` plus non-negative balance invariants inside strict-serializable transactions",
+        "Commit `idempotency_key` + SHA-256 request payload hash in the exact same ACID transaction as the journal entry; never trust volatile caches alone",
+        "Revoke `UPDATE` and `DELETE` privileges on ledger journal tables for all application and DBA roles; perform adjustments solely via signed reversing entries"
+      ],
+      "snippetLang": "sql",
+      "snippet": "-- Atomic double-entry posting with durable idempotency + payload-hash guard\nCREATE TABLE ledger_entries (\n  idempotency_key UUID NOT NULL,\n  payload_sha256  BYTEA NOT NULL,\n  account_id      BIGINT NOT NULL,\n  amount_minor    BIGINT NOT NULL CHECK (amount_minor <> 0),\n  created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),\n  PRIMARY KEY (idempotency_key, account_id)\n);\nREVOKE UPDATE, DELETE ON ledger_entries FROM PUBLIC, app_writer;"
+    },
+    "repos": [
+      {
+        "name": "tigerbeetle/tigerbeetle",
+        "url": "https://github.com/tigerbeetle/tigerbeetle",
+        "why": "Purpose-built financial accounting database enforcing strict serializability, immutable double-entry transfers, and deterministic consensus"
+      },
+      {
+        "name": "formancehq/ledger",
+        "url": "https://github.com/formancehq/ledger",
+        "why": "Open-source programmable double-entry financial ledger with Numscript postings and append-only audit trails"
+      },
+      {
+        "name": "apache/fineract",
+        "url": "https://github.com/apache/fineract",
+        "why": "Apache open-source core banking platform implementing double-entry accounting, loan ledgers, and teller controls"
+      }
+    ],
+    "articles": [
+      {
+        "title": "TigerBeetle Docs: Financial Accounting & Double-Entry Data Modeling",
+        "url": "https://docs.tigerbeetle.com/coding/financial-accounting/",
+        "source": "TigerBeetle"
+      },
+      {
+        "title": "AWS Builders' Library: Making Retries Safe with Idempotent APIs",
+        "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+        "source": "AWS Builders Library"
+      },
+      {
+        "title": "Stripe Engineering: Designing Robust and Predictable APIs with Idempotency",
+        "url": "https://stripe.com/blog/idempotency",
+        "source": "Stripe"
+      }
+    ],
+    "prerequisites": [
+      "relational-sql",
+      "postgresql-wal-pitr",
+      "event-streaming-kafka"
+    ],
+    "related": [
+      "swift-iso20022-payment-rails",
+      "active-active-dr-cyber-vault",
+      "sox-itgc-change-sod"
+    ],
+    "confusedWith": [
+      {
+        "termId": "relational-sql",
+        "distinction": "A generic SQL table updating `balance = balance - 100` in place can suffer race conditions, double-spend retries, and silent drift; a double-entry core ledger stores immutable balanced debit/credit journal legs with strict serializability and persistent idempotency keys."
+      }
+    ]
+  },
+  {
+    "id": "health-insurance-fhir-pdpo",
+    "name": "Health & Life Insurance ePHI, HL7 FHIR APIs & PDPO/HIPAA De-Identification",
+    "aliases": [
+      "HL7 FHIR Security",
+      "SMART on FHIR",
+      "ePHI Privacy",
+      "HK PDPO",
+      "HIPAA Safe Harbor"
+    ],
+    "layer": "data-storage",
+    "difficulty": "intermediate",
+    "trendKeyword": "HL7 FHIR",
+    "trendTier": "mid",
+    "bridgeUrgency": 88,
+    "tags": [
+      "insurance",
+      "health-insurance",
+      "fhir",
+      "ephi",
+      "pdpo",
+      "hipaa",
+      "privacy"
+    ],
+    "glossary": "Securing electronic Protected Health Information (ePHI) and sensitive underwriting medical records exchanged across health/life insurers, hospitals, and TPAs via SMART on FHIR OAuth compartments, granular consent enforcement, and formal PDPO/HIPAA de-identification.",
+    "firstPrinciples": {
+      "whyItExists": "Life and health insurers ingest clinical diagnoses, lab results, and medical claims—the highest-sensitivity personal data class under HK PDPO, HIPAA, and GDPR Art. 9—where a single mis-scoped FHIR query or naive \"name-stripped\" actuarial dataset leaks re-identifiable patient records.",
+      "howItWorks": "Clinical interoperability APIs expose HL7 FHIR resources (`Patient`, `Claim`, `ExplanationOfBenefit`, `DiagnosticReport`) governed by SMART on FHIR OAuth 2.0 granular scopes (`patient/Claim.rs`, `launch/patient`) and patient-compartment AccessPolicies so callers only see explicitly consented records. Before medical claims flow to actuarial pricing or AI underwriting lakes, pipelines apply HIPAA Safe Harbor (removing all 18 identifiers + age >89 generalization) or statistical Expert Determination (`k`-anonymity / `l`-diversity) while logging every read in immutable FHIR `AuditEvent` records.",
+      "mentalModel": "[Hospital / TPA / Insured] --(SMART on FHIR Scoped OAuth + Compartment ACL)--> [FHIR Server + Immutable AuditEvent] --(Safe Harbor / k-Anonymity Pipeline)--> [De-Identified Actuarial / AI Lake]",
+      "trustBoundary": "Compartment-level FHIR authorization separates individual insured records, while formal de-identification separates identifiable clinical/claims stores from downstream actuarial analytics and LLM training sets."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Overly broad system-level FHIR scopes (`system/*.read`), FHIR search-parameter BOLA (`_include` / `_revinclude` / `_compartment` traversal leaking unrelated patients), linkage re-identification via quasi-identifiers (DOB + postal code + rare ICD-10 diagnosis), and cross-border PDPO/PIPL transfers without consent.",
+      "abuseModes": [
+        "Abusing FHIR chained search or `_include=Claim:patient` parameters on a claims portal to traverse out of the authenticated policyholder compartment and enumerate other insureds medical histories",
+        "Re-identifying \"anonymized\" actuarial claims CSVs by joining birth date, district code, and rare diagnosis codes against public registries when only names and HKIDs were hashed",
+        "Feeding raw medical underwriting PDFs into an offshore LLM endpoint without HK PDPO purpose limitation or de-identification, triggering regulatory privacy enforcement"
+      ],
+      "telemetry": [
+        "FHIR `AuditEvent` streams logging actor, patient compartment, resource type, query parameters (`_include`), and break-glass access justifications",
+        "Bulk FHIR (`$export`) volume spikes, cross-border egress DLP blocks on ICD-10/HKID/ePHI patterns, and de-identification `k`-anonymity threshold failures"
+      ],
+      "frameworks": [
+        "HK PDPO (Personal Data Privacy Ordinance)",
+        "HIPAA Privacy & Security Rules (45 CFR 164)",
+        "HL7 FHIR R4/R5 Security & SMART App Launch",
+        "HKIA GL20 (Cybersecurity for Insurers)",
+        "EU GDPR (Art. 9 Special Category Data)",
+        "Singapore PDPA"
+      ],
+      "questionsForEngineers": [
+        "Do our FHIR APIs enforce patient-compartment isolation across `_include`, `_revinclude`, and `$everything` queries, not just single-resource `GET /Claim/{id}` endpoints?",
+        "Before health-claims data enters actuarial or AI environments, do we strip all 18 HIPAA Safe Harbor identifiers and verify `k`-anonymity against quasi-identifier linkage attacks?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Issuing wildcard `system/*.read` FHIR tokens to partner broker apps and assuming `SHA256(hkid)` alone anonymizes health-claims datasets for ML training.",
+      "securePattern": "Enforce SMART on FHIR v2 granular scopes + server-side compartment AccessPolicies on all search/include queries, emit immutable `AuditEvent` logs, and run automated Safe Harbor / statistical de-identification before analytics export.",
+      "hardeningRules": [
+        "Enforce SMART on FHIR v2 granular scopes (`patient/Claim.rs?category=...`) and apply server-side compartment filters to `_include`, `_revinclude`, and GraphQL/Bulk `$export` endpoints",
+        "Apply formal HIPAA Safe Harbor (18 identifiers removed, dates generalized to year) or Expert Determination (`k`-anonymity) rather than reversible hashing before sharing medical data with actuarial/AI teams",
+        "Record every ePHI read, search, and break-glass override as an immutable FHIR `AuditEvent` streamed to SIEM with data-residency egress controls for PDPO/GDPR compliance"
+      ],
+      "snippetLang": "json",
+      "snippet": "{\n  \"resourceType\": \"AccessPolicy\",\n  \"name\": \"Policyholder-FHIR-Compartment\",\n  \"compartment\": { \"reference\": \"Patient/%patient\" },\n  \"resource\": [\n    { \"resourceType\": \"ExplanationOfBenefit\", \"readonly\": true, \"criteria\": \"ExplanationOfBenefit?patient=%patient\" },\n    { \"resourceType\": \"Claim\", \"readonly\": true, \"criteria\": \"Claim?patient=%patient\" }\n  ]\n}"
+    },
+    "repos": [
+      {
+        "name": "hapifhir/hapi-fhir",
+        "url": "https://github.com/hapifhir/hapi-fhir",
+        "why": "Leading open-source Java HL7 FHIR R4/R5 server with consent interceptors, authorization rules, and AuditEvent hooks"
+      },
+      {
+        "name": "medplum/medplum",
+        "url": "https://github.com/medplum/medplum",
+        "why": "Open-source HIPAA-aligned FHIR platform with fine-grained AccessPolicy compartments and immutable audit logging"
+      },
+      {
+        "name": "smart-on-fhir/client-js",
+        "url": "https://github.com/smart-on-fhir/client-js",
+        "why": "Reference SMART on FHIR OAuth 2.0 / OIDC client library enforcing scoped clinical and payer data access"
+      }
+    ],
+    "articles": [
+      {
+        "title": "HL7 FHIR Specification: Security, Consent & AuditEvent",
+        "url": "https://hl7.org/fhir/security.html",
+        "source": "HL7 International"
+      },
+      {
+        "title": "HL7 SMART App Launch Implementation Guide (OAuth 2.0 Scopes for ePHI)",
+        "url": "https://hl7.org/fhir/smart-app-launch/",
+        "source": "HL7 International"
+      },
+      {
+        "title": "Hong Kong PCPD: Personal Data (Privacy) Ordinance (PDPO) at a Glance",
+        "url": "https://www.pcpd.org.hk/english/data_privacy_law/ordinance_at_a_Glance/ordinance.html",
+        "source": "HK PCPD"
+      }
+    ],
+    "prerequisites": [
+      "dlp-tokenization",
+      "data-classification-pii-discovery",
+      "oauth2"
+    ],
+    "related": [
+      "insurance-pas-claims-api",
+      "differential-privacy-federated",
+      "searchable-fpe-encryption"
+    ],
+    "confusedWith": [
+      {
+        "termId": "data-classification-pii-discovery",
+        "distinction": "PII classification discovers and tags sensitive columns across enterprise stores; health/life insurance ePHI governance combines FHIR patient-compartment consent scopes, SMART OAuth tokens, and formal PDPO/HIPAA Safe Harbor or Expert Determination de-identification before actuarial or AI use."
+      }
+    ]
   }
 ]

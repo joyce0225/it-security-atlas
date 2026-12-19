@@ -524,7 +524,12 @@
       ],
       "frameworks": [
         "RFC 8705 (OAuth 2.0 mTLS Client Auth)",
-        "NIST SP 800-204A"
+        "NIST SP 800-204A",
+        "FAPI 2.0",
+        "SWIFT CSCF",
+        "PCI-DSS v4.0.1 (Req 4.2)",
+        "HKMA C-RAF 2.0",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "Does the server authorize the client certificate's exact SAN/SPIFFE URI—not just 'signed by our internal CA'?",
@@ -621,7 +626,10 @@
       ],
       "frameworks": [
         "CNCF SPIFFE Specification",
-        "Zero Trust Workload Identity"
+        "Zero Trust Workload Identity",
+        "NIST SP 800-207 (Zero Trust)",
+        "EU DORA",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "How do workloads solve 'secret zero' across hybrid/multi-cloud—static keys or attested SPIFFE/OIDC?",
@@ -719,7 +727,11 @@
       ],
       "frameworks": [
         "MITRE ATT&CK T1098 (Account Manipulation)",
-        "AWS IAM Evaluation Logic"
+        "AWS IAM Evaluation Logic",
+        "SOX ITGC (SoD & Least Privilege)",
+        "ISO 27001",
+        "HKIA GL20",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "Are SCPs and Permission Boundaries blocking developers from escalating beyond their intended blast radius?",
@@ -816,7 +828,11 @@
       ],
       "frameworks": [
         "NIST SP 800-53 AC-6 (Least Privilege)",
-        "LASR Limit-Time Strategy"
+        "LASR Limit-Time Strategy",
+        "SOX ITGC (Privileged Access)",
+        "SWIFT CSCF (Control 5.1)",
+        "HKMA C-RAF 2.0",
+        "PCI-DSS v4.0.1 (Req 7–8)"
       ],
       "questionsForEngineers": [
         "How many humans currently have permanent standing write/admin access to production cloud accounts or Kubernetes clusters?",
@@ -914,7 +930,11 @@
       ],
       "frameworks": [
         "MITRE ATT&CK T1649 (Steal or Forge Authentication Certificates)",
-        "CA/Browser Forum Baseline Requirements"
+        "CA/Browser Forum Baseline Requirements",
+        "FIPS 140-3",
+        "SWIFT CSCF",
+        "PCI-DSS v4.0.1 (Req 4.2)",
+        "ISO 27001"
       ],
       "questionsForEngineers": [
         "Are all public and internal certificates automatically renewed via ACME/cert-manager with short lifetimes?",
@@ -1010,7 +1030,11 @@
       ],
       "frameworks": [
         "OWASP Secrets Management Cheat Sheet",
-        "MITRE ATT&CK T1552 (Unsecured Credentials)"
+        "MITRE ATT&CK T1552 (Unsecured Credentials)",
+        "FIPS 140-3",
+        "PCI-DSS v4.0.1 (Req 3.6–3.7)",
+        "HKMA C-RAF 2.0",
+        "SOX ITGC"
       ],
       "questionsForEngineers": [
         "Can we rotate any database or third-party API key in under 5 minutes without downtime—or are they dynamic?",
@@ -1304,7 +1328,11 @@
       ],
       "frameworks": [
         "MITRE ATT&CK T1558.003 (Kerberoasting)",
-        "MITRE ATT&CK T1528 (PRT / Token Theft)"
+        "MITRE ATT&CK T1528 (PRT / Token Theft)",
+        "SWIFT CSCF (Tier-0 AD Isolation)",
+        "SOX ITGC",
+        "HKMA C-RAF 2.0",
+        "APRA CPS 234"
       ],
       "questionsForEngineers": [
         "Are Cloud Global Admins strictly cloud-only (never synced from on-prem AD) with FIDO2 hardware keys?",
@@ -1501,7 +1529,10 @@
       ],
       "frameworks": [
         "RFC 9449 (OAuth 2.0 Demonstrating Proof-of-Possession)",
-        "FAPI 2.0 Security Profile"
+        "FAPI 2.0 Security Profile",
+        "HKMA Open API Framework",
+        "MAS TRM",
+        "PCI-DSS v4.0.1"
       ],
       "questionsForEngineers": [
         "For high-value APIs (banking, admin, AI agents), are we adopting DPoP or mTLS sender-constrained tokens instead of raw Bearer tokens?",
@@ -1791,7 +1822,11 @@
       ],
       "frameworks": [
         "NIST SP 800-57 Key Management Recommendations",
-        "OWASP Secrets Management"
+        "OWASP Secrets Management",
+        "PCI-DSS v4.0.1 (Req 3.7)",
+        "FIPS 140-3",
+        "HKMA C-RAF 2.0",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "If our JWT signing key, webhook HMAC secret, or DB password leaked right now, how many minutes does zero-downtime rotation take?",
@@ -1984,8 +2019,10 @@
         "Tuple write/delete audit trail"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP API1:2023 (BOLA Prevention)",
+        "OWASP ASVS v4.0 (V4 Access Control)",
+        "HKIA GL20 (Multi-Party Policyholder/Broker Access)",
+        "SOX ITGC (Fine-Grained Entitlement Governance)"
       ],
       "questionsForEngineers": [
         "Does every object-reading and mutating route call a centralized ReBAC Check() middleware?",
@@ -2073,8 +2110,11 @@
         "OpenBao & External Secrets Operator structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP Secrets Management Cheat Sheet",
+        "NIST SP 800-57 (Key & Secret Lifecycle)",
+        "PCI-DSS v4.0.1 (Req 3.6–3.7)",
+        "SOX ITGC (Credential Auditability)",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "Are OpenBao/Vault policies scoped to exact namespace + ServiceAccount pairs?",
@@ -2162,8 +2202,11 @@
         "OAuth 2.1 PKCE & Pushed Authorization Requests structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OAuth 2.1 & RFC 9700 (Security Best Current Practice)",
+        "RFC 7636 (PKCE) & RFC 9126 (PAR)",
+        "FAPI 2.0 Security Profile",
+        "HKMA Open API & MAS TRM",
+        "OWASP ASVS v4.0"
       ],
       "questionsForEngineers": [
         "Does our IdP enforce PKCE S256 strictly for ALL clients (both public SPAs and confidential backends)?",
@@ -2250,8 +2293,11 @@
         "SCIM 2.0 structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "RFC 7643 / RFC 7644 (SCIM 2.0)",
+        "SOX ITGC (Timely Leaver Revocation & UAR)",
+        "HKMA C-RAF 2.0 & MAS TRM (Identity Lifecycle)",
+        "PCI-DSS v4.0.1 (Req 8.2.6 Immediate Revocation)",
+        "ISO 27001 (A.5.18 Access Rights)"
       ],
       "questionsForEngineers": [
         "When our SCIM endpoint receives active=false, does it immediately revoke ALL refresh tokens, sessions, and API keys?",
@@ -2340,8 +2386,11 @@
         "Active Directory Certificate Services structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "MITRE ATT&CK T1649 (Steal or Forge Authentication Certificates)",
+        "SWIFT CSCF (Tier-0 Active Directory & PKI Hardening)",
+        "HKMA C-RAF 2.0 & iCAST (Tier-0 Identity Resilience)",
+        "APRA CPS 234",
+        "NIST SP 800-53 (IA-5 Authenticator Management)"
       ],
       "questionsForEngineers": [
         "Have we audited all ADCS templates with Certipy/Locksmith for ESC1–ESC15?",
@@ -2402,7 +2451,7 @@
     ],
     "layer": "identity-crypto",
     "difficulty": "advanced",
-    "glossary": "Tamper-resistant cryptographic hardware appliances that generate, store, and execute private-key operations inside silicon so raw key material can never be exported.",
+    "glossary": "Tamper-resistant cryptographic hardware appliances (both General-Purpose FIPS 140-3 HSMs for PKI/KMS and PCI-PTS Payment HSMs for card/PIN processing) that generate, store, and execute private-key operations inside silicon so raw key material can never be exported.",
     "trendKeyword": "Hardware Security Module",
     "trendTier": "mid",
     "bridgeUrgency": 80,
@@ -2413,39 +2462,45 @@
       "hardware"
     ],
     "firstPrinciples": {
-      "whyItExists": "Software private keys stored on disk or in RAM can be silently copied by any host compromise or memory dump.",
-      "howItWorks": "Clients invoke cryptographic operations (Sign, Decrypt, Unwrap) via PKCS#11 / KMIP / Cloud KMS APIs; the HSM executes math inside FIPS 140-3 Level 3 physical security boundaries and zeroizes keys on tamper.",
-      "mentalModel": "[App / CA] --(PKCS#11 Sign(Hash))--> [FIPS 140-3 HSM Silicon (Non-Exportable Key)] --> [Signature Only]",
-      "trustBoundary": "Physical and logical boundary keeping root CA, signing, and KMS master keys non-exportable."
+      "whyItExists": "Software private keys stored on disk or in RAM can be silently copied by any host compromise or memory dump, enabling undetectable forgery of root certificates, code signatures, or financial payment cryptograms.",
+      "howItWorks": "General-Purpose HSMs (GP-HSMs) expose PKCS#11 / KMIP / Cloud KMS APIs for CA, TLS, and envelope key wrapping, whereas Payment HSMs enforce PCI-PTS hardware separation and ANSI X9.143 (TR-31) key usage headers for PIN blocks and EMV cryptograms. Inside FIPS 140-3 Level 3 silicon, keys are marked CKA_SENSITIVE=TRUE, CKA_EXTRACTABLE=FALSE, and CKA_WRAP_WITH_TRUSTED=TRUE so untrusted wrapping keys can never extract key material, and physical tamper triggers instant zeroization.",
+      "mentalModel": "[App / CA / Payment Switch] --(PKCS#11 Sign / TR-31 Translate)--> [FIPS 140-3 / PCI-PTS HSM Silicon (CKA_EXTRACTABLE=FALSE, CKA_WRAP_WITH_TRUSTED=TRUE)] --> [Signature / Cryptogram Only]",
+      "trustBoundary": "Physical and logical hardware boundary keeping root CA, KMS master, and payment keys non-exportable; distinct from GP-HSM PKCS#11 API authorization, which still requires strict m-of-n quorum and signing-oracle policy controls."
     },
     "forSecurityAnalysts": {
-      "attackSurface": "Overly permissive signing oracle access (attacker cannot steal the key, but can make the HSM sign malicious artifacts!).",
+      "attackSurface": "Overly permissive signing or wrap/unwrap oracles (PKCS#11 key-wrap extraction attacks when CKA_WRAP_WITH_TRUSTED=FALSE and CKA_EXTRACTABLE=TRUE), misusing a General-Purpose HSM for PCI PIN/card operations without Payment HSM controls, or weak Crypto Officer quorum management.",
       "abuseModes": [
-        "Abusing an authenticated CI/CD signing oracle to make an HSM sign a backdoored release binary without ever extracting the key",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Hardware Security Modules enforcement boundaries"
+        "Abusing an authenticated CI/CD signing oracle to make an HSM sign a backdoored release binary without ever extracting the private key",
+        "Exploiting a PKCS#11 key-wrap oracle attack by importing an attacker-controlled symmetric wrapping key to wrap and export a sensitive key when CKA_WRAP_WITH_TRUSTED is not enforced",
+        "Using a General-Purpose HSM without PCI-PTS key-usage separation for card PIN verification, allowing key-type confusion between PIN Encryption Keys (PEK) and general Data Encryption Keys (DEK)"
       ],
       "telemetry": [
-        "HSM cryptographic operation logs, m-of-n quorum approvals, and signing-rate anomaly alerts",
-        "Hardware Security Modules structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+        "HSM cryptographic operation logs (Sign, WrapKey, UnwrapKey, CreateObject), m-of-n quorum PED approvals, and signing-rate anomaly alerts",
+        "PKCS#11 attribute-mutation alerts (any key created with CKA_EXTRACTABLE=TRUE or CKA_TRUSTED=TRUE) and physical tamper/chassis-open events streamed to SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "FIPS 140-3 (Level 3 Cryptographic Modules)",
+        "PCI-PTS HSM & PCI-DSS v4.0.1 (Req 3.6–3.7)",
+        "NIST SP 800-57 (Key Management)",
+        "HKMA C-RAF 2.0",
+        "MAS TRM",
+        "SWIFT CSCF"
       ],
       "questionsForEngineers": [
-        "Are Root CA and code-signing keys non-exportable inside FIPS 140-3 Level 3 HSMs?",
-        "Does signing require multi-party approval or SLSA provenance?"
+        "Are Root CA and code-signing keys marked CKA_EXTRACTABLE=FALSE, CKA_SENSITIVE=TRUE, and CKA_WRAP_WITH_TRUSTED=TRUE inside FIPS 140-3 Level 3 HSMs?",
+        "Are card/PIN workloads strictly isolated onto PCI-PTS Payment HSMs (with TR-31 key blocks) rather than General-Purpose HSMs?"
       ]
     },
     "forEngineers": {
-      "antiPattern": "Storing root CA or production code-signing private keys as password-protected .pfx files in S3 or CI variables.",
-      "securePattern": "Generate root/signing keys inside CloudHSM/KMS-HSM with non-exportable attributes and gate every Sign() call on verified OIDC/quorum policy.",
+      "antiPattern": "Storing root CA or signing keys as .pfx files in CI variables, or generating PKCS#11 HSM keys with CKA_EXTRACTABLE=TRUE and CKA_WRAP_WITH_TRUSTED=FALSE so any Crypto User can wrap them out under a rogue AES key.",
+      "securePattern": "Generate GP-HSM keys inside FIPS 140-3 Level 3 partitions with CKA_EXTRACTABLE=FALSE + CKA_WRAP_WITH_TRUSTED=TRUE, isolate payment/PIN keys on PCI-PTS Payment HSMs, and gate every Sign() call on OIDC/quorum policy.",
       "hardeningRules": [
-        "Mark all HSM keys CKA_EXTRACTABLE=FALSE and CKA_SENSITIVE=TRUE",
-        "Enforce m-of-n quorum and rate limits on signing oracles"
+        "Enforce CKA_EXTRACTABLE=FALSE, CKA_SENSITIVE=TRUE, and CKA_WRAP_WITH_TRUSTED=TRUE on all production PKCS#11 HSM keys",
+        "Separate General-Purpose HSMs (PKI, KMS, TLS, code signing) from PCI-PTS Payment HSMs (PIN blocks, EMV ARQC/ARPC, TR-31 key blocks)",
+        "Enforce m-of-n Crypto Officer quorum, dual-control ceremonies, and rate limits on signing oracles"
       ],
-      "snippetLang": "yaml",
-      "snippet": "# AWS KMS HSM-backed signing key origin\nOrigin: AWS_CLOUDHSM\nKeyUsage: SIGN_VERIFY\nKeySpec: ECC_NIST_P256"
+      "snippetLang": "c",
+      "snippet": "// Hardened PKCS#11 HSM key template (prevents rogue key-wrap extraction)\nCK_BBOOL bTrue = CK_TRUE, bFalse = CK_FALSE;\nCK_ATTRIBUTE privTemplate[] = {\n  { CKA_TOKEN,             &bTrue,  sizeof(bTrue) },\n  { CKA_SENSITIVE,         &bTrue,  sizeof(bTrue) },\n  { CKA_EXTRACTABLE,       &bFalse, sizeof(bFalse) },\n  { CKA_WRAP_WITH_TRUSTED, &bTrue,  sizeof(bTrue) }\n};"
     },
     "repos": [
       {
@@ -2477,7 +2532,8 @@
     "related": [
       "hardware-security-keys-piv",
       "firmware-uefi-tpm",
-      "sigstore"
+      "sigstore",
+      "payment-hsm-tr31-key-ceremony"
     ],
     "confusedWith": []
   },
@@ -2518,8 +2574,11 @@
         "Keycloak & Dex structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OpenID Connect Core 1.0 & FAPI 2.0",
+        "SAML 2.0 Security Considerations",
+        "NIST SP 800-63B (Digital Identity Guidelines)",
+        "ISO 27001 (A.5.17 Authentication)",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "Is the Keycloak /admin console restricted to internal VPN/ZTNA access?",
@@ -2607,8 +2666,10 @@
         "Short-Lived SSH Certificates structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST SP 800-53 (IA-5 & AC-6 Ephemeral Credentials)",
+        "PCI-DSS v4.0.1 (Req 8.3 MFA & Non-Shared Admin Access)",
+        "SOX ITGC (Audited Privileged Access)",
+        "SWIFT CSCF (Control 4.2–5.1)"
       ],
       "questionsForEngineers": [
         "Are static ~/.ssh/authorized_keys completely disabled via AuthorizedKeysFile none?",
@@ -2697,8 +2758,10 @@
         "Decentralized Identifiers structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "W3C Verifiable Credentials Data Model v2.0 & DID Core",
+        "eIDAS 2.0 (EU Digital Identity Wallet)",
+        "HKMA e-HKD / Digital Identity Standards",
+        "NIST SP 800-63A (Identity Proofing)"
       ],
       "questionsForEngineers": [
         "Does the verifier enforce holder key binding + fresh challenge nonce on every VP presentation?",
@@ -2777,22 +2840,25 @@
       "trustBoundary": "Corrupting fewer than t independent share-holders reveals zero information about the private key."
     },
     "forSecurityAnalysts": {
-      "attackSurface": "Co-locating all t shares in the same cloud account/admin domain (defeating independence!), or unauthenticated DKG/signing policy bypass.",
+      "attackSurface": "Co-locating all t shares in the same cloud account/admin domain (defeating independence), unauthenticated DKG/signing orchestrators, or nonce-reuse/rogue-key bugs in custom threshold ECDSA/Schnorr implementations.",
       "abuseModes": [
-        "Compromising the single CI orchestrator that automatically triggers all t-of-n MPC signers without independent policy validation",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Threshold Cryptography & MPC Key Custody enforcement boundaries"
+        "Compromising the single CI/treasury orchestrator that automatically triggers all t-of-n MPC signers without independent per-node transaction policy validation",
+        "Exploiting nonce-reuse or malformed partial-signature injection in un-audited threshold signing rounds to recover secret shares"
       ],
       "telemetry": [
-        "Per-node independent policy verification logs and quorum signing audit trails",
-        "Threshold Cryptography & MPC Key Custody structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
+        "Per-node independent policy verification logs, quorum signing audit trails, and unexpected DKG/key-refresh ceremony alerts",
+        "Cross-domain signer latency, rejected partial-signature proofs, and out-of-band treasury approval mismatches correlated in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST Multi-Party Threshold Cryptography (NISTIR 8214C)",
+        "RFC 9591 (FROST Threshold Schnorr Signatures)",
+        "HKMA Virtual Asset Custody & C-RAF 2.0",
+        "MAS TRM (Cryptographic Key Custody)",
+        "ISO 27001 (A.8.24 Cryptography)"
       ],
       "questionsForEngineers": [
-        "Are MPC share nodes operated across independent cloud/hardware trust domains?",
-        "Does each signer independently verify transaction/release policy?"
+        "Are MPC share nodes operated across independent cloud/hardware trust domains with distinct IAM root administrators?",
+        "Does each signer independently verify transaction amount, destination allowlist, or release provenance before issuing its partial signature?"
       ]
     },
     "forEngineers": {
@@ -2820,11 +2886,13 @@
     "articles": [
       {
         "title": "RFC 9591: Two-Round Threshold Schnorr Signatures with FROST",
-        "url": "https://datatracker.ietf.org/doc/html/rfc9591"
+        "url": "https://datatracker.ietf.org/doc/html/rfc9591",
+        "source": "IETF RFC"
       },
       {
         "title": "NIST Multi-Party Threshold Cryptography Project",
-        "url": "https://en.wikipedia.org/wiki/Threshold_cryptosystem"
+        "url": "https://csrc.nist.gov/projects/threshold-cryptography",
+        "source": "NIST CSRC"
       }
     ],
     "prerequisites": [
@@ -2927,6 +2995,345 @@
     ],
     "confusedWith": [
       "openbao-external-secrets"
+    ]
+  },
+  {
+    "id": "fapi-open-banking",
+    "name": "FAPI 2.0 Open Banking Security Profile (PAR, JAR, JARM, mTLS & DPoP)",
+    "aliases": [
+      "FAPI 2.0",
+      "Open Banking Security",
+      "PAR JAR JARM",
+      "RFC 8705 mTLS",
+      "Open Finance OAuth"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "trendKeyword": "FAPI 2.0",
+    "trendTier": "niche",
+    "bridgeUrgency": 94,
+    "tags": [
+      "open-banking",
+      "fapi",
+      "oauth2",
+      "mtls",
+      "dpop",
+      "fi-payments"
+    ],
+    "glossary": "The OpenID Foundation Financial-grade API (FAPI 2.0) security profile that hardens OAuth 2.0/OIDC for Open Banking and payment initiation by mandating Pushed Authorization Requests (PAR), PKCE S256, sender-constrained tokens (mTLS or DPoP), and signed request/response envelopes (JAR/JARM).",
+    "firstPrinciples": {
+      "whyItExists": "Baseline OAuth 2.0 leaves financial APIs exposed to authorization-request tampering in browser redirects, authorization-code injection, mix-up attacks across banks, and replay of stolen bearer tokens to drain accounts.",
+      "howItWorks": "Before redirecting the customer, the Third-Party Provider (TPP) pushes parameters server-to-server over mTLS/private_key_jwt to the Authorization Server PAR endpoint (RFC 9126) and receives a short-lived `request_uri`. High-assurance payment-initiation flows also sign the authorization request (JAR, RFC 9101) and response (JARM), enforce PKCE S256, and bind resulting access/refresh tokens to the TPP X.509 certificate (`cnf.x5t#S256` via RFC 8705) or DPoP key (`cnf.jkt` via RFC 9449).",
+      "mentalModel": "[TPP Backend] --(1. Server-to-Server PAR + mTLS)--> [Bank AuthZ Server] --(2. Opaque request_uri + PKCE S256 + JARM)--> [3. Sender-Constrained mTLS/DPoP Payment API]",
+      "trustBoundary": "Protects every hop between the regulated Third-Party Provider, the customer browser, and the bank Authorization/Resource Servers; breaks down immediately if the bank accepts unpushed query-string auth requests, falls back to plain Bearer tokens, or fails to validate certificate thumbprints at the API gateway."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Dual-mode OAuth endpoints allowing downgrade from FAPI 2.0 to plain Bearer or non-PAR query flows, missing `cnf.x5t#S256`/`cnf.jkt` verification on downstream microservices, unvalidated `iss` parameter enabling authorization-server mix-up, and overly long token TTLs (>15 min).",
+      "abuseModes": [
+        "Downgrading a bank authorization endpoint by omitting `request_uri` and tampering with `scope=payments` or `redirect_uri` in browser query strings when legacy OAuth flows remain enabled",
+        "Replaying an exfiltrated Open Banking access token from an attacker server when the API Gateway terminates mTLS but fails to verify the client certificate thumbprint against JWT `cnf.x5t#S256`",
+        "Exploiting missing `iss` validation (RFC 9207) or unsigned redirect responses to execute an IdP mix-up attack against a multi-bank aggregator TPP"
+      ],
+      "telemetry": [
+        "Authorization Server rejections of non-PAR requests, non-S256 PKCE challenges, or weak client auth methods (`client_secret_post`) on Open Banking clients",
+        "API Gateway `cnf.x5t#S256` / `cnf.jkt` thumbprint mismatch events, TPP eIDAS/OBWAC certificate revocation hits, and payment-consent replay alerts in SIEM"
+      ],
+      "frameworks": [
+        "FAPI 2.0 Security Profile (OpenID Foundation)",
+        "RFC 9126 (PAR) & RFC 9101 (JAR)",
+        "RFC 8705 (mTLS) & RFC 9449 (DPoP)",
+        "HKMA Open API Framework",
+        "EU PSD2 / UK Open Banking",
+        "MAS TRM"
+      ],
+      "questionsForEngineers": [
+        "Does our Open Banking authorization server strictly reject browser requests that bypass PAR (`request_uri`) and enforce PKCE S256 plus `iss` response validation?",
+        "Does every resource API verify the live mTLS certificate thumbprint (`cnf.x5t#S256`) or DPoP proof (`cnf.jkt`) and cap financial access token TTLs to <= 15 minutes?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Exposing an Open Banking consent flow with browser query parameters, static `client_secret`, 24-hour Bearer tokens, and an API gateway that terminates mTLS without forwarding or verifying `cnf.x5t#S256`.",
+      "securePattern": "Run the OpenID FAPI 2.0 conformance suite continuously against an authorization server enforcing PAR + PKCE S256 + `private_key_jwt`/mTLS + sender-constrained tokens + JARM for payment initiation.",
+      "hardeningRules": [
+        "Disable non-PAR authorization requests, implicit/ROPC grants, and `client_secret` authentication for all FAPI/Open Banking clients",
+        "Enforce sender-constrained tokens (RFC 8705 mTLS or RFC 9449 DPoP) at both the API gateway and token introspection layer with zero fallback to plain Bearer",
+        "Restrict cryptographic algorithms strictly to PS256/ES256 (forbidding HS256/RS256/none), require `iss` (RFC 9207), and bind payment consents to immutable amount/creditor hashes"
+      ],
+      "snippetLang": "http",
+      "snippet": "# Step 1: Pushed Authorization Request (PAR, RFC 9126) over mTLS\nPOST /as/par HTTP/1.1\nHost: mtls.openbanking.bank.example\nContent-Type: application/x-www-form-urlencoded\n\nclient_id=tpp-hkma-0042&response_type=code&scope=openid%20payments\n&redirect_uri=https%3A%2F%2Ftpp.example%2Fcb\n&code_challenge=<S256_HASH>&code_challenge_method=S256\n&client_assertion_type=urn%3Aietf%3Aparams%3Aoauth%3Aclient-assertion-type%3Ajwt-bearer\n&client_assertion=<PS256_SIGNED_JWT>"
+    },
+    "repos": [
+      {
+        "name": "OpenBankingUK/read-write-api-specs",
+        "url": "https://github.com/OpenBankingUK/read-write-api-specs",
+        "why": "Reference Open Banking Read/Write API specifications built on FAPI security profiles, consent lifecycles, and JWS detached payload signing"
+      },
+      {
+        "name": "panva/node-oidc-provider",
+        "url": "https://github.com/panva/node-oidc-provider",
+        "why": "OpenID Certified OAuth 2.0 / OIDC provider implementing FAPI 2.0, PAR, JAR, JARM, mTLS, and DPoP out of the box"
+      },
+      {
+        "name": "ory/hydra",
+        "url": "https://github.com/ory/hydra",
+        "why": "OpenID Certified OAuth 2.0 and OIDC server supporting PAR, mTLS, and hardened financial API deployments"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OpenID Foundation: FAPI 2.0 Security Profile (Final)",
+        "url": "https://openid.net/specs/fapi-security-profile-2_0-final.html",
+        "source": "OpenID Foundation"
+      },
+      {
+        "title": "RFC 9126: OAuth 2.0 Pushed Authorization Requests (PAR)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9126",
+        "source": "IETF RFC"
+      },
+      {
+        "title": "RFC 9101: OAuth 2.0 JWT-Secured Authorization Request (JAR)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9101",
+        "source": "IETF RFC"
+      }
+    ],
+    "prerequisites": [
+      "oauth-pkce-par-hardening",
+      "oauth-dpop-sender-constrained",
+      "mtls"
+    ],
+    "related": [
+      "oauth2",
+      "oidc",
+      "jwt",
+      "api-gateway"
+    ],
+    "confusedWith": [
+      {
+        "termId": "oauth2",
+        "distinction": "Core OAuth 2.0 permits bearer tokens and unsigned browser-redirect authorization requests; FAPI 2.0 locks down every hop with PAR, PKCE S256, sender-constrained mTLS/DPoP tokens, and signed JAR/JARM envelopes for high-value financial APIs."
+      }
+    ]
+  },
+  {
+    "id": "payment-hsm-tr31-key-ceremony",
+    "name": "Payment HSMs, PCI-PTS, TR-31 Key Blocks & Dual-Control Key Ceremonies",
+    "aliases": [
+      "Payment HSM",
+      "PCI-PTS HSM",
+      "TR-31 Key Block",
+      "ANSI X9.143",
+      "DUKPT",
+      "Key Ceremony"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "advanced",
+    "trendKeyword": "Payment HSM",
+    "trendTier": "niche",
+    "bridgeUrgency": 91,
+    "tags": [
+      "payments",
+      "hsm",
+      "pci-pts",
+      "tr-31",
+      "cryptography",
+      "key-ceremony"
+    ],
+    "glossary": "Specialized PCI-PTS-certified Payment Hardware Security Modules that protect cardholder PIN blocks, EMV ARQC/ARPC cryptograms, and interbank MACs using cryptographically bound ANSI X9.143 (TR-31) key blocks and split-knowledge dual-control key ceremonies.",
+    "firstPrinciples": {
+      "whyItExists": "Legacy payment switches exchanged raw 3DES keys wrapped under Key Encryption Keys (KEKs) with no cryptographically bound usage metadata, allowing attackers with HSM command access to misuse a PIN Encryption Key (PEK) as a general Data Encryption Key (DEK) and decrypt cardholder PINs in plaintext.",
+      "howItWorks": "ANSI X9.143 (TR-31, Versions B/D) wraps each payment key inside an authenticated key block whose plaintext header cryptographically binds Key Usage (`P0` PIN Encryption, `M3` CMAC, `D0` Data), Algorithm (`A` AES), and Mode of Use (`E`/`D`/`V`) via AES-CMAC (Version D) under a Key Block Protection Key (KBPK). Root KBPKs and Local Master Keys (LMKs) are generated and loaded via recorded dual-control, split-knowledge ceremonies where m-of-n smartcard custodians never view another custodian share.",
+      "mentalModel": "[Custodian A + B + C Smartcards (Split Knowledge)] --> [PCI-PTS Payment HSM LMK/KBPK] --> [TR-31 Key Block (Header: Usage=P0 + Encrypted Key + AES-CMAC)] --> [PIN/EMV Cryptogram Only]",
+      "trustBoundary": "Hardware-enforced key-usage separation stops host-compromise PIN harvesting; trust collapses if weak legacy key-variant wrapping (non-TR-31) remains enabled, HSM host-command ACLs allow unrestricted PIN-block-to-clear commands, or one administrator holds multiple smartcard shares."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Permissive Payment HSM host-command sets (enabling PIN-reveal or weak format-0 PIN translation), legacy key-variant wrapping without TR-31 binding, compromised ISO 8583 switch hosts acting as unauthorized PIN/ARQC oracles, and broken dual-control custodian storage.",
+      "abuseModes": [
+        "Exploiting legacy non-TR-31 key variants on a compromised payment switch to re-import a PIN Encryption Key as a Data Encryption Key and decrypt captured ATM/POS PIN blocks",
+        "Abusing an over-privileged payment switch command channel to run high-velocity offline PIN-guessing or forged EMV ARPC response-cryptogram generation (similar to ATM cash-out attacks)",
+        "Violating split-knowledge during an emergency DR recovery by storing all three LMK custodian smartcards and PIN envelopes in the same safe or under one operations manager"
+      ],
+      "telemetry": [
+        "Payment HSM host-command audit logs (unexpected key-import/export, non-TR-31 key-variant usage, PIN-translation spikes, and failed MAC verifications)",
+        "Physical vault access logs, tamper-sensor heartbeats, Key Check Value (KCV) verification records, and annual PCI PIN ceremony attestation evidence"
+      ],
+      "frameworks": [
+        "PCI-PTS HSM v4.x",
+        "PCI PIN Security Requirements (TR-31 Mandate)",
+        "ANSI X9.143 (TR-31 Key Blocks)",
+        "PCI-DSS v4.0.1 (Req 3.6–3.7)",
+        "NIST SP 800-57 Part 1 Rev. 5",
+        "HKMA C-RAF 2.0"
+      ],
+      "questionsForEngineers": [
+        "Have all legacy key-variant (LMK/KEK) keys been migrated to ANSI X9.143 (TR-31 Version D AES) key blocks with strict key-usage separation?",
+        "Are dangerous Payment HSM diagnostic/clear-PIN host commands physically disabled in production firmware, and are LMK custodians strictly segregated across independent teams?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Using a general-purpose cloud KMS or legacy 3DES key-variant blobs for ATM/POS PIN processing, or letting a single senior engineer hold 2-of-3 HSM smartcard components during DR drills.",
+      "securePattern": "Deploy PCI-PTS-validated Payment HSMs (on-prem Thales payShield / Utimaco or AWS Payment Cryptography), enforce TR-31 Version D (AES-CMAC) key blocks with least-privilege host-command whitelists, and run witnessed dual-control ceremonies with independent custodians.",
+      "hardeningRules": [
+        "Enforce TR-31 Version D (AES) key blocks for all interbank, processor, and DUKPT Base Derivation Key (BDK) exchanges and disable legacy key-variant compatibility",
+        "Disable non-essential Payment HSM host commands (especially clear-PIN generation/decryption and weak PIN-block format downgrades) at the HSM console",
+        "Record tamper-evident dual-control key ceremony scripts, KCV checksums, and segregated physical custody of custodian smartcards and PIN mailers"
+      ],
+      "snippetLang": "text",
+      "snippet": "# ANSI X9.143 (TR-31 Version D) Key Block Header Anatomy (16-byte header)\n# D   = Version D (AES Key Derivation Binding Method / CMAC)\n# 0112= Total Key Block Length (112 ASCII chars)\n# P0  = Key Usage: PIN Encryption Key (cannot be used for general data decrypt!)\n# A   = Algorithm: AES | E = Mode of Use: Encrypt Only | 00 = Key Version | N = Non-Exportable\nD0112P0AE00N0000<AES_CBC_ENCRYPTED_KEY_HEX><16B_AES_CMAC>"
+    },
+    "repos": [
+      {
+        "name": "openemv/tr31",
+        "url": "https://github.com/openemv/tr31",
+        "why": "Open-source ANSI X9.143 / TR-31 interoperable payment key block encoder, decoder, and header/MAC verifier"
+      },
+      {
+        "name": "jpos/jPOS",
+        "url": "https://github.com/jpos/jPOS",
+        "why": "Enterprise ISO 8583 financial transaction switch framework integrating Payment HSM security modules and key management"
+      },
+      {
+        "name": "moov-io/iso8583",
+        "url": "https://github.com/moov-io/iso8583",
+        "why": "Go ISO 8583 card payment message parser and builder used alongside PIN-block and MAC verification pipelines"
+      }
+    ],
+    "articles": [
+      {
+        "title": "AWS Payment Cryptography: Understanding TR-31 Key Blocks",
+        "url": "https://docs.aws.amazon.com/payment-cryptography/latest/userguide/key-blocks.html",
+        "source": "AWS Documentation"
+      },
+      {
+        "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+        "source": "NIST CSRC"
+      }
+    ],
+    "prerequisites": [
+      "hsm-fips-key-custody",
+      "pki-x509",
+      "zero-downtime-key-rotation"
+    ],
+    "related": [
+      "emv-3ds2-pci-tokenization",
+      "threshold-signatures-mpc",
+      "kms-secrets-vault"
+    ],
+    "confusedWith": [
+      {
+        "termId": "hsm-fips-key-custody",
+        "distinction": "General-purpose FIPS 140-3 HSMs provide generic PKCS#11 signing/encryption for CAs and KMS, whereas PCI-PTS Payment HSMs enforce payment-specific key usage separation (TR-31 headers), PIN-block translation, EMV ARQC/ARPC cryptograms, and dual-control split-knowledge ceremonies."
+      }
+    ]
+  },
+  {
+    "id": "emv-3ds2-pci-tokenization",
+    "name": "PCI-DSS v4.0.1 CDE Segmentation, EMV 3DS2 & Vaultless Payment Tokenization",
+    "aliases": [
+      "PCI-DSS 4.0.1",
+      "EMV 3DS2",
+      "CDE Segmentation",
+      "Network Tokenization",
+      "Cardholder Data Environment"
+    ],
+    "layer": "identity-crypto",
+    "difficulty": "intermediate",
+    "trendKeyword": "PCI DSS 4.0",
+    "trendTier": "mid",
+    "bridgeUrgency": 93,
+    "tags": [
+      "pci-dss",
+      "payments",
+      "3ds2",
+      "tokenization",
+      "cde-segmentation",
+      "cards"
+    ],
+    "glossary": "Minimizing card-breach liability and PCI-DSS v4.0.1 audit scope by isolating the Cardholder Data Environment (CDE), capturing raw PANs exclusively via hosted fields/network tokenization, enforcing client-side script integrity (Req 6.4.3 / 11.6.1), and authenticating cardholders via EMV 3-D Secure 2 (3DS2).",
+    "firstPrinciples": {
+      "whyItExists": "Every application server, database, CI pipeline, or third-party browser checkout script that touches raw Primary Account Numbers (PANs) or CVVs drags the surrounding network into mandatory PCI-DSS v4.0.1 QSA assessment and exposes cardholders to Magecart e-skimming.",
+      "howItWorks": "Checkout pages mount cross-origin PCI Level 1 hosted iframes so raw PAN/CVV flows directly from the browser to a Token Service Provider (TSP) or card-scheme Network Tokenization vault (Visa VTS / Mastercard MDES), returning a domain-restricted network token + per-transaction cryptogram. Simultaneously, EMV 3DS2 routes rich device/behavioral telemetry through the 3DS Server and Directory Server to the Issuer ACS for frictionless or Strong Customer Authentication (SCA), while PCI-DSS v4.0.1 Req 6.4.3 and 11.6.1 enforce CSP/SRI script allowlists and HTTP header tamper monitoring on payment pages.",
+      "mentalModel": "[Browser Hosted Payment iframe + CSP/SRI (Req 6.4.3)] --(Direct Raw PAN)--> [PCI Level 1 Vault / EMVCo Network Token + 3DS2 ACS] --(Opaque Token + Cryptogram)--> [Out-of-Scope Merchant API]",
+      "trustBoundary": "Cross-origin iframe isolation and strict CDE network segmentation separate untrusted merchant/marketing web stacks from raw cardholder data; a single compromised parent-page JS tag without Req 6.4.3/11.6.1 controls can overlay fake card inputs and skim PANs before they reach the iframe."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Third-party marketing/analytics JavaScript on checkout pages (Magecart/e-skimming), misconfigured CDE firewall segmentation allowing lateral movement from corporate/dev subnets, storage of Sensitive Authentication Data (CVV/PIN) post-authorization, and 3DS2 exemption/downgrade abuse.",
+      "abuseModes": [
+        "Injecting a malicious checkout script via a compromised tag manager to overlay a spoofed card form on top of hosted iframes when PCI-DSS v4.0.1 Req 6.4.3 (script inventory/authorization) and Req 11.6.1 (DOM/header change detection) are missing",
+        "Pivoting from a non-CDE microservice into the CDE via overly broad transit-gateway routes, shared Active Directory trusts, or unsegmented SIEM/monitoring jump boxes",
+        "Forcing 3DS2 fallback or abusing low-value/TRA exemption flags on card-testing bots to drain accounts without triggering issuer SCA challenges"
+      ],
+      "telemetry": [
+        "CSP violation reports, SRI hash mismatches, and automated checkout DOM/HTTP-header tamper alerts satisfying PCI-DSS v4.0.1 Req 11.6.1",
+        "Semi-annual/annual CDE segmentation penetration-test results, 3DS2 challenge-vs-frictionless approval ratios, and WAF/bot card-testing velocity alerts"
+      ],
+      "frameworks": [
+        "PCI-DSS v4.0.1 (Req 1, 3, 6.4.3, 11.6.1)",
+        "EMV 3-D Secure v2.2 / v2.3",
+        "EMVCo Payment Tokenisation Specification",
+        "EU PSD2 Strong Customer Authentication (SCA)",
+        "MAS TRM"
+      ],
+      "questionsForEngineers": [
+        "Do raw PANs or CVVs ever traverse our backend servers, or are they captured exclusively inside cross-origin PCI Level 1 hosted fields / EMV network tokens?",
+        "How do we enforce PCI-DSS v4.0.1 Req 6.4.3 (authorized checkout script inventory + integrity) and Req 11.6.1 (automated tamper detection on payment page headers and scripts)?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Collecting raw card numbers on a merchant-hosted checkout form with 25 third-party analytics scripts and posting PANs through an unsegmented microservices cluster.",
+      "securePattern": "Serve checkout pages with strict nonce/hash CSP + SRI + Req 11.6.1 tamper monitoring, capture PANs only via PCI Level 1 hosted iframes with EMV 3DS2 and network tokens, and isolate any remaining CDE workloads inside dedicated VPC/AD boundaries.",
+      "hardeningRules": [
+        "Implement PCI-DSS v4.0.1 Req 6.4.3 and 11.6.1 on every payment page: maintain an authorized script inventory, enforce strict CSP/SRI, and monitor HTTP headers + DOM scripts for unauthorized changes",
+        "Adopt EMVCo network tokenization + EMV 3DS2 so stored credentials are domain-bound tokens requiring per-transaction cryptograms instead of reusable static PANs",
+        "Validate CDE network segmentation via semi-annual (service providers) or annual (merchants) penetration tests and enforce dedicated MFA/PAM separate from corporate AD"
+      ],
+      "snippetLang": "http",
+      "snippet": "# PCI-DSS v4.0.1 Req 6.4.3 / 11.6.1 hardened checkout response headers\nContent-Security-Policy: default-src 'none'; script-src 'nonce-9f8e7d' 'strict-dynamic'; frame-src https://js.stripe.com https://acs.issuer.example; form-action 'self'; base-uri 'none'; report-to csp-pci-monitor\nCache-Control: no-store\nStrict-Transport-Security: max-age=31536000; includeSubDomains"
+    },
+    "repos": [
+      {
+        "name": "juspay/hyperswitch",
+        "url": "https://github.com/juspay/hyperswitch",
+        "why": "Open-source Rust payment switch implementing PCI-scoped card vaults, network tokenization, and 3DS2 routing"
+      },
+      {
+        "name": "stripe/stripe-node",
+        "url": "https://github.com/stripe/stripe-node",
+        "why": "Official Stripe SDK demonstrating out-of-scope hosted-field tokenization and EMV 3DS2 PaymentIntents workflows"
+      }
+    ],
+    "articles": [
+      {
+        "title": "AWS Security Reference Architecture: PCI DSS v4.0.1 Implementation Guide",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-security-reference-architecture-pci-data-security-standard-dss/introduction.html",
+        "source": "AWS Prescriptive Guidance"
+      },
+      {
+        "title": "EMVCo: EMV 3-D Secure (3DS) Protocol Overview",
+        "url": "https://www.emvco.com/emv-technologies/3d-secure/",
+        "source": "EMVCo"
+      },
+      {
+        "title": "Stripe Guide to PCI Compliance & Scope Reduction",
+        "url": "https://stripe.com/guides/pci-compliance",
+        "source": "Stripe"
+      }
+    ],
+    "prerequisites": [
+      "dlp-tokenization",
+      "searchable-fpe-encryption",
+      "network-segmentation-microseg"
+    ],
+    "related": [
+      "payment-hsm-tr31-key-ceremony",
+      "xss-trusted-types-csp",
+      "fapi-open-banking"
+    ],
+    "confusedWith": [
+      {
+        "termId": "dlp-tokenization",
+        "distinction": "General PII tokenization replaces arbitrary customer fields inside an enterprise vault; PCI/EMV network tokenization issues card-scheme or vaultless PAN tokens paired with per-transaction cryptograms and 3DS2 authentication to eliminate merchant CDE scope."
+      }
     ]
   }
 ]

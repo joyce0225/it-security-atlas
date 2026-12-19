@@ -1,11 +1,14 @@
 /**
  * Browser UI Plugin for `daily-quest` (`atlasApi: 1`).
- * Duolingo-style Daily Micro-Quest, Streaks, Hearts, XP Ladder, Spaced-Repetition Flashcards,
- * 7-Layer SVG Mastery Rings, Badges, and SaaS Team Weekly Digest.
+ * Duolingo-style Daily Micro-Quest, Local-TZ Streaks, Hearts, XP Ladder, Role-Track Focus,
+ * Spaced-Repetition Flashcards, 7-Layer SVG Mastery Rings, Badges, and SaaS Team Weekly Digest.
  */
 
 import {
+  ROLE_TRACKS,
+  normalizeRoleTrack,
   createDefaultProgress,
+  sanitizeRestoredProgress,
   getTodayKey,
   shiftDateKey,
   computeLevelInfo,
@@ -37,10 +40,10 @@ function loadLocalProgress() {
   }
 }
 
-function formatCountdownToUtcMidnight() {
+function formatCountdownToLocalMidnight() {
   const now = new Date();
-  const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0);
-  const diffSec = Math.max(0, Math.floor((next - now.getTime()) / 1000));
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+  const diffSec = Math.max(0, Math.floor((next.getTime() - now.getTime()) / 1000));
   const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
   const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
   const s = String(diffSec % 60).padStart(2, '0');
@@ -67,6 +70,7 @@ export function activate(ctx) {
     mount(container, initialContext) {
       let currentCtx = initialContext;
       let progress = currentCtx?.progress ? { ...createDefaultProgress(), ...currentCtx.progress } : loadLocalProgress();
+      progress.roleTrack = normalizeRoleTrack(progress.roleTrack);
       let subTab = 'quest'; // quest | srs | team
       let dateKey = getTodayKey();
       let bonusSeedIndex = 0;
@@ -98,15 +102,16 @@ export function activate(ctx) {
       }
 
       function getCurrentQuest(ds) {
+        const activeTrack = normalizeRoleTrack(progress.roleTrack);
         const key = bonusSeedIndex === 0 ? dateKey : `${dateKey}-bonus-${bonusSeedIndex}`;
-        return generateDailyQuest(ds, key);
+        return generateDailyQuest(ds, key, activeTrack);
       }
 
       function startCountdown() {
         if (countdownTimer) clearInterval(countdownTimer);
         countdownTimer = setInterval(() => {
           const el = container.querySelector('[data-dq-countdown]');
-          if (el) el.textContent = formatCountdownToUtcMidnight();
+          if (el) el.textContent = formatCountdownToLocalMidnight();
         }, 1000);
       }
 
@@ -115,6 +120,8 @@ export function activate(ctx) {
         if (!ds) return;
         const bookmarks = currentCtx?.bookmarks || {};
         dateKey = getTodayKey();
+        const activeTrack = normalizeRoleTrack(progress.roleTrack);
+        const activeTrackMeta = ROLE_TRACKS.find(t => t.id === activeTrack) || ROLE_TRACKS[0];
 
         const level = computeLevelInfo(progress.xp || 0);
         const todayXp = progress.todayDate === dateKey ? (progress.todayXp || 0) : 0;
@@ -127,10 +134,16 @@ export function activate(ctx) {
         });
 
         const quest = getCurrentQuest(ds);
-        const todayRecord = bonusSeedIndex === 0 ? progress.dailyHistory?.[dateKey] : null;
+        const rawTodayRecord = progress.dailyHistory?.[dateKey] || null;
+        const sameTrackCompleted = Boolean(
+          bonusSeedIndex === 0 &&
+          rawTodayRecord &&
+          (!rawTodayRecord.roleTrack || normalizeRoleTrack(rawTodayRecord.roleTrack) === activeTrack)
+        );
+        const todayRecord = sameTrackCompleted ? rawTodayRecord : null;
         const reviewQueue = getReviewQueue(ds, progress, bookmarks, dateKey, 10);
         const readiness = computeReadinessStats(ds, progress, bookmarks);
-        const digestMd = buildWeeklyTeamDigest(ds, dateKey);
+        const digestMd = buildWeeklyTeamDigest(ds, dateKey, activeTrack);
 
         const activeQuestion = quest.questions[qIndex] || null;
         const quizFinished = Boolean(todayRecord) || (qIndex >= quest.questions.length && quest.questions.length > 0);
@@ -167,7 +180,7 @@ export function activate(ctx) {
                   <div class="dq-xp-track"><div class="dq-xp-fill" style="width:${level.progressPct}%"></div></div>
                   <div class="dq-goal-line">
                     <span>Daily Goal: <strong>${todayXp} / ${progress.dailyGoalXp || 100} XP</strong> (${goalPct}%)</span>
-                    <span>Next Daily Drop: <strong class="dq-mono" data-dq-countdown>${formatCountdownToUtcMidnight()}</strong></span>
+                    <span>Next Local Drop (${esc(dateKey)}): <strong class="dq-mono" data-dq-countdown>${formatCountdownToLocalMidnight()}</strong></span>
                   </div>
                 </div>
               </div>
@@ -178,6 +191,24 @@ export function activate(ctx) {
                     <span class="dq-day-dot">${d.done ? '🔥' : d.isToday ? '●' : ''}</span>
                     <span class="dq-day-label">${d.dayName}</span>
                   </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- Role Track Filter Bar -->
+            <section class="dq-role-bar" aria-label="Daily Quest Role Track">
+              <div class="dq-role-head">
+                <span class="dq-role-label">🎯 Role Track Focus:</span>
+                <span class="dq-muted">${esc(activeTrackMeta.desc)} (${quest.matchedTermCount} matching mechanisms)</span>
+              </div>
+              <div class="dq-role-pills">
+                ${ROLE_TRACKS.map(rt => `
+                  <button
+                    type="button"
+                    class="dq-role-pill ${activeTrack === rt.id ? 'active' : ''}"
+                    data-role-track="${esc(rt.id)}"
+                    aria-pressed="${activeTrack === rt.id ? 'true' : 'false'}"
+                  >${rt.icon} ${esc(rt.label)}</button>
                 `).join('')}
               </div>
             </section>
@@ -200,12 +231,21 @@ export function activate(ctx) {
             <!-- TAB 1: DUOLINGO DAILY MICRO-QUEST -->
             ${subTab === 'quest' ? `
               <section class="dq-card dq-quest-card">
+                <div class="dq-deck-strip" aria-label="Queued quest cards for selected role track">
+                  <span class="dq-deck-label">${activeTrackMeta.icon} ${esc(activeTrackMeta.label)} Deck:</span>
+                  ${quest.questions.map((q, i) => `
+                    <span class="dq-deck-chip ${i === qIndex && !quizFinished ? 'is-current' : i < sessionResults.length ? (sessionResults[i] ? 'is-ok' : 'is-miss') : ''}">
+                      ${i + 1}. ${esc(String(q.termName || q.termId).split('(')[0].trim())}
+                    </span>
+                  `).join('')}
+                </div>
+
                 ${quizFinished ? `
                   <div class="dq-celebrate ${justCompleted ? 'burst' : ''}">
                     ${justCompleted ? '<div class="dq-confetti" aria-hidden="true"><span>🎉</span><span>⚡</span><span>🔥</span><span>🛡️</span><span>✨</span></div>' : ''}
                     <div class="dq-celeb-badge">${finalResults.every(Boolean) ? '💎 FLAWLESS DAILY QUEST' : '🔥 DAILY QUEST COMPLETE'}</div>
                     <h2>${finalResults.filter(Boolean).length} / ${finalResults.length} Correct · +${finalXp} XP</h2>
-                    <p class="dq-muted">Your streak is protected for <strong>${dateKey}</strong>. Come back after UTC midnight for tomorrow’s fresh 5-question drop—or sharpen weak terms in Spaced Review.</p>
+                    <p class="dq-muted">Your streak is protected for <strong>${dateKey}</strong>. Come back after local midnight for tomorrow’s fresh 5-question drop—or switch role tracks / sharpen weak terms in Spaced Review.</p>
                     <div class="dq-result-grid">
                       ${finalResults.map(ok => `<span class="dq-tile ${ok ? 'ok' : 'miss'}">${ok ? '✓' : '✕'}</span>`).join('')}
                     </div>
@@ -235,6 +275,7 @@ export function activate(ctx) {
                   <div class="dq-q-meta">
                     <span class="dq-q-badge">${esc(activeQuestion.badge)}</span>
                     <span class="dq-q-type">${esc(activeQuestion.type)}</span>
+                    <span class="dq-track-tag">${activeTrackMeta.icon} ${esc(activeTrackMeta.label)}</span>
                     ${bonusSeedIndex > 0 ? '<span class="dq-q-bonus">BONUS ROUND</span>' : ''}
                   </div>
 
@@ -276,7 +317,7 @@ export function activate(ctx) {
               ${quest.termOfTheDay ? `
                 <section class="dq-totd">
                   <div>
-                    <span class="dq-q-badge">✨ MECHANISM OF THE DAY · ${esc(dateKey)}</span>
+                    <span class="dq-q-badge">✨ MECHANISM OF THE DAY · ${esc(activeTrackMeta.label)} · ${esc(dateKey)}</span>
                     <h4>${esc(quest.termOfTheDay.name)}</h4>
                     <p>${esc(quest.termOfTheDay.glossary)}</p>
                   </div>
@@ -290,8 +331,8 @@ export function activate(ctx) {
               <section class="dq-card dq-srs-card">
                 <div class="dq-card-head">
                   <div>
-                    <h3>Spaced-Repetition Recall Queue (${reviewQueue.length} Cards Due)</h3>
-                    <p class="dq-muted">Terms you missed in Daily Quest or bookmarked as Learning resurface automatically on an SM-2 schedule (1d → 3d → 7d → 14d).</p>
+                    <h3>Spaced-Repetition Recall Queue (${reviewQueue.length} Cards Due · ${esc(activeTrackMeta.label)})</h3>
+                    <p class="dq-muted">Terms you missed in Daily Quest or bookmarked as Learning resurface automatically on an SM-2 schedule (1d → 3d → 7d → 14d), prioritized for your active role track.</p>
                   </div>
                   <span class="dq-mono dq-muted">Completed reviews: <strong>${progress.srsReviews || 0}</strong></span>
                 </div>
@@ -377,7 +418,7 @@ export function activate(ctx) {
                 <div class="dq-sync-bar">
                   <div>
                     <strong>Portable Progress Backup (Zero Lock-In):</strong>
-                    <span class="dq-muted">Export or restore your Streak, XP &amp; Spaced-Repetition JSON across devices (Local Hub syncs automatically to SQLite).</span>
+                    <span class="dq-muted">Export or restore your Streak, XP, Completed Dates, Badges &amp; Spaced-Repetition JSON across devices (Local Hub syncs automatically to SQLite).</span>
                   </div>
                   <div class="dq-sync-btns" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                     <button class="dq-btn" data-export-progress="1">⬇ Copy Sync Code</button>
@@ -390,7 +431,30 @@ export function activate(ctx) {
           </div>
         `;
 
-        // Wire event listeners
+        // Wire role track selector
+        container.querySelectorAll('[data-role-track]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const nextTrack = normalizeRoleTrack(btn.dataset.roleTrack);
+            if (nextTrack === normalizeRoleTrack(progress.roleTrack)) return;
+            const updated = { ...progress, roleTrack: nextTrack };
+            persistProgress(updated);
+            qIndex = 0;
+            hearts = 3;
+            combo = 0;
+            answeredOption = null;
+            sessionResults = [];
+            missedTermIds = [];
+            justCompleted = false;
+            bonusSeedIndex = 0;
+            srsFlipped = false;
+            srsIndex = 0;
+            const label = ROLE_TRACKS.find(t => t.id === nextTrack)?.label || nextTrack;
+            copiedToast = `🎯 Switched Daily Quest & SRS focus to ${label}.`;
+            render();
+          });
+        });
+
+        // Wire subtab event listeners
         container.querySelectorAll('[data-dq-tab]').forEach(btn => {
           btn.addEventListener('click', () => {
             subTab = btn.dataset.dqTab;
@@ -423,15 +487,16 @@ export function activate(ctx) {
           } else {
             // Complete Daily Quest!
             justCompleted = true;
-            if (bonusSeedIndex === 0) {
+            if (bonusSeedIndex === 0 && !rawTodayRecord) {
               const updated = recordDailyQuestCompletion(progress, {
                 dateKey,
                 results: sessionResults,
                 missedTermIds,
+                roleTrack: activeTrack,
               });
               persistProgress(updated);
             } else {
-              // Bonus round awards +15 XP per correct answer
+              // Bonus round or secondary role track practice awards +15 XP per correct answer
               const bonusXp = sessionResults.filter(Boolean).length * 15;
               const updated = {
                 ...progress,
@@ -480,12 +545,17 @@ export function activate(ctx) {
         });
 
         container.querySelector('[data-export-progress]')?.addEventListener('click', async () => {
+          const unlockedBadgeIds = readiness.badges.filter(b => b.unlocked).map(b => b.id);
+          const exportPayload = {
+            ...progress,
+            badges: [...new Set([...(progress.badges || []), ...unlockedBadgeIds])],
+          };
           try {
-            await navigator.clipboard.writeText(JSON.stringify(progress));
+            await navigator.clipboard.writeText(JSON.stringify(exportPayload));
           } catch {
             // ignore
           }
-          copiedToast = '✓ Portable Streak & XP Sync JSON copied to clipboard!';
+          copiedToast = '✓ Portable Streak, Completed Dates, Badges, XP & SRS JSON copied to clipboard!';
           render();
         });
 
@@ -498,26 +568,9 @@ export function activate(ctx) {
           }
           try {
             const parsed = JSON.parse(raw);
-            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-              throw new Error('Sync payload must be a JSON object');
-            }
-            const base = createDefaultProgress();
-            const restored = {
-              ...base,
-              xp: Math.max(0, Math.min(1000000, Number(parsed.xp) || 0)),
-              streak: Math.max(0, Math.min(3650, Number(parsed.streak) || 0)),
-              bestStreak: Math.max(0, Math.min(3650, Number(parsed.bestStreak) || 0)),
-              streakFreezes: Math.max(0, Math.min(5, Number(parsed.streakFreezes) || 1)),
-              lastCompletedDate: typeof parsed.lastCompletedDate === 'string' ? parsed.lastCompletedDate.slice(0, 10) : null,
-              completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays.filter(d => typeof d === 'string').slice(-365) : [],
-              todayDate: typeof parsed.todayDate === 'string' ? parsed.todayDate.slice(0, 10) : null,
-              todayXp: Math.max(0, Math.min(50000, Number(parsed.todayXp) || 0)),
-              srs: parsed.srs && typeof parsed.srs === 'object' && !Array.isArray(parsed.srs)
-                ? Object.fromEntries(Object.entries(parsed.srs).filter(([k]) => !['__proto__', 'constructor', 'prototype'].includes(k)))
-                : {},
-            };
+            const restored = sanitizeRestoredProgress(parsed);
             persistProgress(restored);
-            copiedToast = `✓ Restored ${restored.streak}-day streak & ${restored.xp} XP!`;
+            copiedToast = `✓ Restored ${restored.streak}-day streak, ${restored.completedDates.length} completed day(s), ${restored.badges.length} badge(s), ${Object.keys(restored.srs).length} SRS card(s) & ${restored.xp} XP!`;
           } catch (err) {
             copiedToast = `✗ Invalid Sync JSON: ${err.message}`;
           }
@@ -560,6 +613,7 @@ export function activate(ctx) {
           currentCtx = nextContext;
           if (nextContext?.progress && nextContext.progress.updatedAt !== progress.updatedAt) {
             progress = { ...createDefaultProgress(), ...nextContext.progress };
+            progress.roleTrack = normalizeRoleTrack(progress.roleTrack);
           }
           render();
         },

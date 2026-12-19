@@ -1,0 +1,304 @@
+{
+  "cohortId": "cohort-05-ai-data",
+  "cohortName": "AI/ML, Actuarial & Model Risk",
+  "personas": [
+    {
+      "id": "P041",
+      "name": "Raymond Leung",
+      "title": "VP, GenAI Copilot Security Architecture",
+      "institutionType": "Tier-1 International Retail & Commercial Bank",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 9,
+      "wouldEnjoy": true,
+      "enjoymentScore": 9,
+      "favoritePlugin": "security-playground",
+      "comment": "This is the first security reference I can hand straight to my bank's LLM platform engineers without eye-rolls: `agentic-workflows` nails Simon Willison's Lethal Trifecta and CaMeL dual-LLM separation, `vllm-kv-cache-security` catches cross-tenant TTFT prefix-cache leaks, and `Sec Lab` runs 100% locally with zero telemetry so I can demo MCP tool poisoning on our locked-down VDI. That said, I spotted two glaring defects immediately: `Sec Lab`'s Prompt Scanner passes nonexistent IDs (`guardrails`, `agentic-sandboxing`) in `linkedTerms` so two deep-dive buttons silently vanish, and `garak-llm-scanner` at the bottom of `ai-agents.json` is an `auto-ingested` Wikipedia cut-off (`\"particularly large la\"`) telling engineers to put mTLS on a CLI scanner.",
+      "loved": [
+        "100% client-side, zero-telemetry `Sec Lab` (`security-playground`) with live `MCP Tool Poisoning + Zero-Width` and `RAG Markdown Exfil Beacon` presets usable inside air-gapped bank VDIs",
+        "High-signal GenAI mechanisms (`mcp-oauth-remote-auth` RFC 8707 audience binding, `vllm-kv-cache-security` prefix-cache isolation, `ai-gateway-guardrails`, `agentic-workflows` Lethal Trifecta)",
+        "Dual / Sec / Eng lens switch paired with concrete `questionsForEngineers` and secure code snippets"
+      ],
+      "frictions": [
+        "Broken `linkedTerms` in `plugins/security-playground/backend.mjs` (`guardrails` and `agentic-sandboxing` do not exist in the 215-term dictionary; real IDs are `ai-gateway-guardrails` and `agentic-workflows`)",
+        "Corrupted `auto-ingested` entry `garak-llm-scanner` in `model/terms/ai-agents.json` with mid-word truncated Wikipedia text (`\"particularly large la\"`, `\"model's inabil\"`) and nonsensical `adminAccess: private-mtls-only` boilerplate",
+        "`MCP / Prompt Scanner` only checks 6 English/developer-laptop regex rules (`~/.ssh`, `~/.aws`) with zero banking PII/HKID exfiltration or Cantonese/Traditional Chinese prompt-injection probes"
+      ],
+      "requestedFix": "Fix broken `linkedTerms` IDs in `security-playground`, rewrite `garak-llm-scanner` (and gate against truncated `auto-ingested` text), and add FI/bilingual EN+ZH prompt-injection and PII-leakage presets to `Sec Lab`.",
+      "missingTerms": [
+        "AI Model Inventory & Tiered GenAI Risk Classification",
+        "Bilingual / Cross-Lingual Prompt Injection & Encoding Evasion",
+        "Zero-Data-Retention (ZDR) Enterprise LLM API Contracts"
+      ],
+      "regulatoryAnchor": "HKMA Circular on Consumer Protection in respect of Use of Generative AI (Aug 2024) & HKMA C-RAF 2.0"
+    },
+    {
+      "id": "P042",
+      "name": "Siew-Ling Tan",
+      "title": "Principal Actuarial Data Platform Engineer",
+      "institutionType": "Regional Life & Health Insurer",
+      "jurisdiction": "Singapore (MAS)",
+      "yearsExperience": 11,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I genuinely respected `data-lakehouse`, `parquet-columnar-security` calling out unencrypted Parquet footer min/max PII leaks, and `postgresql-wal-pitr` in `Dictionary & Glossary` — those match real actuarial data-mart issues we debate with InfoSec. Beyond that, the dashboard feels built for Silicon Valley SaaS and LLM hype: `data-lakehouse` (#125) and `apache-iceberg-table-format` (#140) duplicate the exact same `Apache Iceberg` trend keyword, `parquet-columnar-security` (#199, -84.9%) looks obsolete on `Heat & Trends`, and there is zero coverage of immutable actuarial valuation snapshots, data contracts, or IFRS 17 / MAS TRM reproducibility.",
+      "loved": [
+        "Sharp first-principles coverage of `parquet-columnar-security` (footer min/max stats leakage) and `data-lakehouse` Iceberg catalog credential vending",
+        "Actionable `questionsForEngineers` and `antiPattern` vs `securePattern` blocks under the `Dual` lens",
+        "Fast `⌘K` search modal jumping straight to mechanisms without clicking through all 11 top-bar tabs"
+      ],
+      "frictions": [
+        "Duplicate `trendKeyword: \"Apache Iceberg\"` across overlapping entries `data-lakehouse` (#125) and `apache-iceberg-table-format` (#140), while core analytical storage controls (`parquet-columnar-security` #199, `apache-arrow-flight` #182) look dead due to global Google search velocity",
+        "Batch-2 `data-storage.json` terms (`apache-iceberg-table-format`, `parquet-columnar-security`, `postgresql-wal-pitr`) repeat copy-pasted boilerplate abuse modes and generic `MITRE ATT&CK / OWASP Top 10` framework tags instead of data governance standards",
+        "Zero actuarial data-platform concepts: data-quality contracts (dbt/Great Expectations), immutable valuation-run versioning, or PDPA health-data de-identification thresholds"
+      ],
+      "requestedFix": "Deduplicate overlapping Lakehouse/Iceberg terms, replace generic `MITRE ATT&CK` tags on data-storage terms with MAS TRM / GDPR / PDPA / IFRS 17 data controls, and add an actuarial/regulated Data Contracts & Immutable Valuation Snapshot domain pack.",
+      "missingTerms": [
+        "Data Contracts & Schema-Enforcement Gates (dbt / Great Expectations)",
+        "Immutable Actuarial Valuation Snapshots & Audit Reproducibility (IFRS 17)",
+        "Purpose-Based Access Control (PBAC) & Dynamic Row/Column Masking (Unity Catalog / Ranger)",
+        "Sensitive Health/Underwriting Data De-Identification & K-Anonymity"
+      ],
+      "regulatoryAnchor": "MAS Guidelines on Technology Risk Management (MAS TRM), Singapore PDPA & IFRS 17 / MAS Notice 133"
+    },
+    {
+      "id": "P043",
+      "name": "Vikram Nair",
+      "title": "Head of Financial Crime ML & Graph Analytics",
+      "institutionType": "Global Commercial & Retail Bank",
+      "jurisdiction": "Singapore & APAC (MAS / HKMA)",
+      "yearsExperience": 8,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "knowledge-graph",
+      "comment": "Seeing `synthetic-media-deepfakes` (#13 BREAKOUT) with C2PA provenance, `graph-database` noting fraud rings and parameterized Cypher, and `event-streaming-kafka` with per-topic ACLs gave me initial hope that this atlas understood financial-crime stacks. Then I scanned all 31 terms in `ai-agents.json` and realized 95% are chatbots, RAG, and MCP — there is literally nothing on tabular or graph ML adversarial evasion, AML structuring/smurfing threshold probing, SAR feedback-loop label poisoning, or population/concept drift monitoring. Meanwhile `Heat & Trends` ranks `sqlite-local-first` (#8) way above `graph-database` (#40) and `event-streaming-kafka` (#88), which tells me zero about FinCrime ML risk priority.",
+      "loved": [
+        "`graph-database` explicitly referencing fraud rings alongside parameterized Cypher query snippets",
+        "`synthetic-media-deepfakes` (#13 BREAKOUT) directly relevant to eKYC onboarding liveness spoofing",
+        "`7-Layer Map` (`knowledge-graph`) visualizing how streaming (`event-streaming-kafka`), graph stores, and AI layers connect"
+      ],
+      "frictions": [
+        "`ai-agents` layer is almost exclusively Generative AI / LLM / MCP with zero classical/tabular/GNN machine learning security terms used in AML/KYC and payment fraud",
+        "No coverage of adversarial evasion (structuring transactions to evade ML thresholds), SAR/chargeback label poisoning, or entity-resolution privacy/PII leakage across cross-border AML hubs",
+        "`Heat & Trends` composite score weights consumer Google search hype over FI regulatory risk, burying `differential-privacy-federated` (#148) and `data-lineage-governance` (#54) behind dev-toy rankings"
+      ],
+      "requestedFix": "Expand the AI layer beyond GenAI to add Classical/Tabular & Graph ML Security terms (adversarial evasion, label poisoning, concept drift/PSI, privacy-preserving cross-bank federated AML) and allow sorting `Heat & Trends` by FI regulatory impact rather than consumer search volume.",
+      "missingTerms": [
+        "Adversarial Evasion Against Tabular & Graph Fraud/AML Models",
+        "Feedback-Loop & SAR Disposition Label Poisoning",
+        "Model Concept Drift & Population Stability Index (PSI / CSI) Monitoring",
+        "Privacy-Preserving Cross-Bank AML Data Sharing (PETs / Clean Rooms)"
+      ],
+      "regulatoryAnchor": "MAS Notice 626 (AML/CFT) & HKMA Guideline on Anti-Money Laundering and Counter-Financing of Terrorism"
+    },
+    {
+      "id": "P044",
+      "name": "Dr. Catherine Holloway",
+      "title": "Executive Director, Independent Model Risk Validation (AI & Quantitative)",
+      "institutionType": "Global Systemically Important Bank (G-SIB)",
+      "jurisdiction": "United Kingdom & Hong Kong (PRA / HKMA / Fed)",
+      "yearsExperience": 12,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I liked the conceptual precision of `fine-tuning-lora` warning about safety unalignment, `speculative-decoding-quantization` citing ETH Zurich's quantization-activated backdoors, and `aibom-cyclonedx-ml` — those are real second-line validation findings. Yet as an MRM validator, I cannot rely on this tool: across all 215 terms there is ZERO mention of SR 11-7, PRA SS1/23, MAS FEAT, or EU AI Act Annex III high-risk credit/insurance models, and the top-bar lens (`Dual` / `Sec` / `Eng`) ignores Risk & Model Validation completely. Worse, Batch-2 entries like `aibom-cyclonedx-ml` and `ai-evals-security-benchmarks` stamp lazy `MITRE ATT&CK / OWASP Top 10` tags and identical copy-pasted telemetry lines — my internal auditors would flag that boilerplate immediately.",
+      "loved": [
+        "Rigorous first-principles `trustBoundary` statements on `llm-transformer`, `fine-tuning-lora`, and `speculative-decoding-quantization` (citing real ETH Zurich & ICLR papers)",
+        "Inclusion of `aibom-cyclonedx-ml` and `ai-evals-security-benchmarks` linking model provenance to CI/CD release gates",
+        "Visible `GATE PASS` watchdog badge in the hero strip signaling deterministic content checks (even though the gate currently misses boilerplate and truncated auto-ingested stubs)"
+      ],
+      "frictions": [
+        "Complete absence of Model Risk Management regulatory anchors (SR 11-7, PRA SS1/23, HKMA GenAI Circular, MAS FEAT/Veritas, EU AI Act High-Risk Annex III)",
+        "Top-bar perspective switcher offers only `Dual`, `🛡️ Sec`, and `🔧 Eng` — no `Risk / MRM Validator` lens covering model inventory tiering, conceptual soundness, backtesting, explainability, and challenger models",
+        "Template boilerplate across Batch-2 AI terms (`aibom-cyclonedx-ml`, `owasp-llm-agentic-top10`, `ai-evals-security-benchmarks`) with generic `frameworks: [\"MITRE ATT&CK\", \"OWASP Top 10\"]`, empty `confusedWith`, and verbatim `\"Control-plane misconfiguration or unmonitored fallback path...\"` strings"
+      ],
+      "requestedFix": "Add a dedicated Model Risk Management & AI Governance framework mapping (SR 11-7, PRA SS1/23, HKMA GenAI, MAS FEAT, EU AI Act Annex III), add a 3rd `MRM / Risk` lens or Export Studio MRM Validation Checklist, and strip copy-pasted boilerplate via the deterministic quality gate.",
+      "missingTerms": [
+        "Model Risk Management Lifecycle & Independent Validation (SR 11-7 / PRA SS1/23)",
+        "Explainable AI (SHAP / LIME / Counterfactual Adverse-Action Explanations)",
+        "Algorithmic Fairness, Bias Auditing & Proxy-Variable Testing (MAS FEAT)",
+        "Champion-Challenger & Shadow Model Validation Frameworks",
+        "EU AI Act High-Risk AI Conformity & Technical Documentation (Annex III/IV)"
+      ],
+      "regulatoryAnchor": "US Federal Reserve SR 11-7 / OCC 2011-12, UK PRA SS1/23 & HKMA Circular on GenAI Model Risk"
+    },
+    {
+      "id": "P045",
+      "name": "Kenji Takahashi",
+      "title": "Lead Data Scientist, Claims Fraud & Computer Vision",
+      "institutionType": "Tier-1 General & Motor Insurer",
+      "jurisdiction": "Japan (FSA)",
+      "yearsExperience": 7,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "google-trends-radar",
+      "comment": "The `Heat & Trends` UI is genuinely pleasant to use — the IME-safe persistent search box doesn't break Japanese typing, the 52-week SVG hover crosshair is snappy, and spotting `synthetic-media-deepfakes` (#13, +113.6% BREAKOUT) plus `multimodal-voice-agent-security` immediately helped me frame our motor-claims AI-forged damage-photo risk for IT Security. Still, it feels thin for day-to-day claims fraud modeling: there is nothing on tabular GBDT/anomaly pipelines or image forensics beyond C2PA, `Heat & Trends` locks the default chart to `agentic-workflows/mcp/kubernetes/prompt-injection` with no multi-layer filter (`ai-agents` + `data-storage`), and sharing a filtered chart URL drops my selections because `writeHashState` in `main.jsx` only saves `view`, `term`, and `lens`.",
+      "loved": [
+        "IME-safe search input and responsive 52-week SVG hover crosshair tooltip in `Heat & Trends` (`google-trends-radar`)",
+        "`synthetic-media-deepfakes` (C2PA provenance) and `multimodal-voice-agent-security` (PDF/image injection) directly connecting to motor & medical claims intake fraud",
+        "Clean Dark/Light theme toggle and keyboard-first `?` / `⌘K` navigation"
+      ],
+      "frictions": [
+        "URL hash persistence (`writeHashState` in `site/src/main.jsx`) only stores `view`, `term`, and `lens` — sharing a `Heat & Trends` layer filter, tier filter, or 4-term comparison chart resets to hardcoded `['agentic-workflows', 'mcp', 'kubernetes', 'prompt-injection']`",
+        "Cannot multi-select layers (`ai-agents` + `data-storage`) simultaneously in `Heat & Trends`, nor export the filtered ranking slice as CSV/JSON for quarterly R&D planning",
+        "Zero coverage of computer-vision media forensics (EXIF/ELA/diffusion-artifact detection), tabular fraud feature leakage, or SIU human-in-the-loop investigation feedback security"
+      ],
+      "requestedFix": "Persist `layer`, `tier`, `sort`, and `compare` series in the URL hash in `main.jsx`/`google-trends-radar`, allow multi-layer filtering + CSV export, and add multimodal media-forensics and claims fraud ML terms.",
+      "missingTerms": [
+        "AI-Generated Image Forensics & Claims Photo Tampering Detection",
+        "Tabular ML Feature Leakage & Target Leakage Prevention",
+        "Model Extraction & Decision-Boundary Probing in Fraud APIs"
+      ],
+      "regulatoryAnchor": "Japan FSA AI Utilization Guidelines & APPI (Act on the Protection of Personal Information)"
+    },
+    {
+      "id": "P046",
+      "name": "Priya Subramanian",
+      "title": "VP, Enterprise Data Governance & Lakehouse Security",
+      "institutionType": "Pan-APAC Retail Bank & Bancassurance Group",
+      "jurisdiction": "Hong Kong & Singapore (PDPO / PDPA / PIPL)",
+      "yearsExperience": 10,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "dictionary-core",
+      "comment": "Whoever authored the core `data-storage.json` entries actually understands regulated lakehouses: `data-lakehouse` nails catalog credential vending and Iceberg `expire_snapshots` for GDPR/PDPO erasure, `embeddings-semantic-search` cites Cornell's Vec2Text to prove raw vectors are reversible PII, and `searchable-fpe-encryption` correctly contrasts CipherSweet blind indexing against broken unsalted SHA-256. My biggest annoyance is watching critical privacy controls like `searchable-fpe-encryption` (#213, -90%) and `data-classification-pii-discovery` (#205, -89.8%) buried at the absolute bottom of `Heat & Trends` while near-duplicate entries (`dspm` vs `data-classification-pii-discovery`, `data-lakehouse` vs `apache-iceberg-table-format`) split context and drop APAC privacy statutes.",
+      "loved": [
+        "Vec2Text embedding-inversion warning in `embeddings-semantic-search` — huge ammunition when arguing with data teams who think vectors are anonymized",
+        "High-craft data security entries: `dspm` (toxic combinations & prod-to-dev shadow copies), `data-lakehouse` (catalog credential vending + snapshot expiry), `dlp-tokenization`, `parquet-columnar-security`, and `searchable-fpe-encryption`",
+        "Structured `questionsForEngineers` inside `Dictionary & Glossary` that double as Architecture Review Board (ARB) sign-off questions"
+      ],
+      "frictions": [
+        "Raw Google Trends velocity drags mandatory banking PII controls (`searchable-fpe-encryption` #213 at -90%, `data-classification-pii-discovery` #205 at -89.8%) into the bottom 15 ranks, giving junior engineers the wrong signal about importance",
+        "Noticeable term overlap across `data-storage.json` (`data-lakehouse` vs `apache-iceberg-table-format`, `dspm` vs `data-classification-pii-discovery`, `in-memory-cache-redis` vs `redis-valkey-acl-isolation`) with inconsistent framework metadata",
+        "Zero APAC cross-border data residency or consent-enforcement mapping (HK PDPO DPP3/DPP4, Singapore PDPA, China PIPL/CBDT, or Apache Ranger/Unity Catalog tag-based masking)"
+      ],
+      "requestedFix": "Consolidate duplicate data-storage terms (or explicitly cross-link them via `confusedWith`), add a `Regulatory Criticality / Bridge Urgency` default view option on `Heat & Trends`, and add APAC cross-border data sovereignty & lakehouse ABAC governance terms.",
+      "missingTerms": [
+        "Cross-Border Data Residency & Sovereign Lakehouse Partitioning (PDPO / PIPL / PDPA)",
+        "Lakehouse Fine-Grained ABAC, Row Filters & Dynamic Column Masking (Unity Catalog / Apache Ranger)",
+        "Consent & Purpose-Limitation Enforcement in Customer Data Platforms",
+        "Crypto-Shredding for Immutable Backups & Event Streams (Right to Erasure)"
+      ],
+      "regulatoryAnchor": "Hong Kong PDPO (DPP3/DPP4), Singapore PDPA & China PIPL Cross-Border Data Transfer Measures"
+    },
+    {
+      "id": "P047",
+      "name": "Chloe Wong",
+      "title": "Staff AI Engineer, Underwriting & Policy Search",
+      "institutionType": "Global Life & Health Insurer",
+      "jurisdiction": "Hong Kong (HKIA)",
+      "yearsExperience": 5,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "security-playground",
+      "comment": "As an engineer building an internal RAG copilot over 40,000 policy wordings and underwriting guidelines, I genuinely loved `rag-acl-document-permissions` (OpenFGA pre-retrieval filters + canary CI tests), `vector-database` (Qdrant payload filters + ACL revocation sync), `constrained-decoding-structured` for strict citation JSON, and the mastery XP loop (`+5/+25 XP`) that nudged me to review adjacent AppSec terms. Still, when I pasted a realistic indirect injection hidden inside a mock broker PDF exclusion clause into `Sec Lab`'s `MCP / Prompt Scanner`, it returned `LOW_RISK` because the regex only hunts textbook phrases like `ignore previous instructions` — and two of the five linked deep-dive pills (`guardrails`, `agentic-sandboxing`) failed to show up at all.",
+      "loved": [
+        "Concrete engineering snippets in `rag-acl-document-permissions`, `vector-database` (Qdrant `must` pre-filter), `graphrag-knowledge-retrieval`, and `constrained-decoding-structured`",
+        "Instant `⌘K` search + `Sec Lab` `RAG Markdown Exfil Beacon` preset demonstrating why `img-src 'self'` CSP matters for AI chat frontends",
+        "Gamified `Learning` / `Mastered` pills with immediate toast feedback (`+5/+25 XP`) encouraging cross-training into identity and browser CSP controls"
+      ],
+      "frictions": [
+        "`Sec Lab`'s `analyzePromptInjection` relies on 6 narrow regexes and misses domain-realistic indirect RAG injections (e.g., subtle instruction hijacks inside insurance policy exclusions, roleplay framing, or multilingual payloads) and silently drops `guardrails` & `agentic-sandboxing` due to invalid term IDs",
+        "`rag` (#114, -49.5%) and `rag-acl-document-permissions` (#147) split one architecture into two entries, while `constrained-decoding-structured` sits at #201 (-90%) despite being essential for production underwriting citation reliability",
+        "No guidance on RAG evaluation security metrics (faithfulness, groundedness, hallucinated policy-coverage claims) or document-chunking boundary attacks (splitting disclaimers across chunks)"
+      ],
+      "requestedFix": "Fix broken `linkedTerms` in `security-playground`, add an interactive RAG ACL-bypass & chunk-poisoning simulator tab/preset in `Sec Lab`, and add RAG groundedness/citation-hallucination and chunking-boundary security patterns.",
+      "missingTerms": [
+        "RAG Groundedness, Faithfulness & Hallucination Evaluation Gates",
+        "Document Ingestion Parser & Chunking-Boundary Poisoning (PDF/DOCX Hidden Layers)",
+        "ACL Revocation Sync Lag & Real-Time ReBAC Enforcement for Enterprise Search"
+      ],
+      "regulatoryAnchor": "HKIA GL20 (Guideline on Cybersecurity) & HKIA Treating Customers Fairly (Policy Disclosure Accuracy)"
+    },
+    {
+      "id": "P048",
+      "name": "Marcus Lindqvist",
+      "title": "Senior MLOps & Real-Time Credit Inference Engineer",
+      "institutionType": "Digital Consumer Bank",
+      "jurisdiction": "Sweden / European Union (EBA / EU AI Act)",
+      "yearsExperience": 6,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "incident-simulator",
+      "comment": "I actually enjoyed running `Incident Drill`'s `'GPU Cluster Cryptomining & Model Weights Exfiltration via Port 8265'` scenario and reading `model-supply-chain` (Safetensors vs Pickle RCE) alongside `redis-valkey-acl-isolation` — those hit real scars from running online inference clusters. Where the atlas loses me is pretending MLOps equals LLM serving (`vLLM`, `LangGraph`, `GGUF`): in real-time credit scoring (<30ms p99), my security and audit battles are Feast/Tecton online-offline feature store parity, signed MLflow/ONNX model promotion gates, shadow champion-challenger rollouts, and EU AI Act Annex III adverse-action explainability — none of which exist in the 215 terms.",
+      "loved": [
+        "`Incident Drill` (`incident-simulator`) scenario on Ray/GPU cluster Port 8265 compromise and model-weight exfiltration",
+        "`model-supply-chain` clearly explaining Pickle deserialization RCE vs Safetensors and OpenSSF Model Signing",
+        "`redis-valkey-acl-isolation` and `event-streaming-kafka` hardening rules directly applicable to low-latency online feature serving"
+      ],
+      "frictions": [
+        "Almost total omission of classical/tabular MLOps architecture: Feature Stores (Feast/Tecton), Training-Serving Skew, Model Registries (MLflow/Vertex/SageMaker), and ONNX/XGBoost artifact signing",
+        "Zero EU AI Act Annex III creditworthiness controls (automated decision logging, human-override paths, reproducible feature-vector replay for regulatory dispute audits)",
+        "In `STATIC SNAPSHOT` mode, bookmarks/mastery live only in `localStorage` with no lightweight JSON export/import on the top bar for sharing squad MLOps onboarding checklists"
+      ],
+      "requestedFix": "Add a Classical MLOps & Real-Time Scoring cluster (Feature Stores, Model Registries, Shadow/Champion-Challenger Deployment, Inference Audit Replay) and add a 1-click progress/bookmark JSON export-import for static-hosted teams.",
+      "missingTerms": [
+        "Feature Stores & Online/Offline Training-Serving Skew Security (Feast / Tecton)",
+        "ML Model Registry, Artifact Signing & Promotion Gates (MLflow / ONNX)",
+        "Real-Time Inference Audit Replay & Deterministic Feature Snapshot Logging",
+        "Shadow Mode & Canary / Champion-Challenger ML Deployment Controls"
+      ],
+      "regulatoryAnchor": "EU AI Act Annex III (High-Risk Creditworthiness AI) & EBA Guidelines on Loan Origination and Monitoring"
+    },
+    {
+      "id": "P049",
+      "name": "Jonathan Kwok",
+      "title": "Director, Wealth Management LLM Guardrails & Suitability Controls",
+      "institutionType": "Private Bank & Wealth Manager",
+      "jurisdiction": "Hong Kong & Switzerland (SFC / FINMA)",
+      "yearsExperience": 8,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "`Sec ↔ IT Bridge` plus the `Dual` lens in `ai-gateway-guardrails`, `langgraph-stateful-agents` (per-tenant `thread_id` checkpoint scoping and deterministic `interrupt()` HITL gates), `ai-evals-security-benchmarks`, and `shadow-ai` map cleanly to how I govern Relationship Manager advisory copilots. What holds me back from sharing this directly with Wealth Legal & Compliance is two things: `garak-llm-scanner` is visibly broken with truncated Wikipedia text right at the end of `ai-agents.json`, and `Sec Lab` tests developer SSH-key theft rather than financial-conduct guardrail failures like unlicensed structured-product advice, hallucinated yield guarantees, or cross-client portfolio leakage in EN/ZH conversations.",
+      "loved": [
+        "`langgraph-stateful-agents` catching predictable `thread_id` checkpoint hijacking and enforcing deterministic `interrupt()` HITL approvals",
+        "`ai-gateway-guardrails` (virtual keys, Presidio PII redaction, OTel GenAI audit traces, blocking direct egress) and `ai-evals-security-benchmarks` (Promptfoo CI ASR gates)",
+        "`Sec ↔ IT Bridge` translating probabilistic AI security failures into deterministic engineering controls that compliance and dev leads both understand"
+      ],
+      "frictions": [
+        "Visibly broken `garak-llm-scanner` entry (`auto-ingested`, truncated glossary/howItWorks, missing Google Trends data — one of the 5 missing series out of 215) undermines executive credibility when shared with Compliance",
+        "`Sec Lab`'s `MCP / Prompt Scanner` lacks wealth/financial-conduct test cases (suitability bypass, guaranteed-return hallucination, non-PI product promotion, cross-client portfolio PII leakage, or multi-turn crescendo jailbreaks)",
+        "No coverage of SFC/FINMA/HKMA GenAI recordkeeping requirements (immutable prompt+retrieved-chunk+model-version+response archival for 7-year regulatory inspection)"
+      ],
+      "requestedFix": "Repair `garak-llm-scanner` and enforce a deterministic gate check banning truncated sentences/boilerplate, add a Wealth/FI Conduct Guardrail preset suite to `Sec Lab`, and add Immutable AI Interaction Archival & Suitability Guardrails terms.",
+      "missingTerms": [
+        "Financial Suitability & Unlicensed-Advice LLM Output Guardrails",
+        "Immutable GenAI Audit Trail Archival (Prompt + Context + Model Version + Output)",
+        "Multi-Turn Crescendo & Bilingual Code-Switching Jailbreak Defenses",
+        "Client Portfolio Isolation & Private-Bank Chinese Wall Enforcement in AI Copilots"
+      ],
+      "regulatoryAnchor": "HK SFC Circular on Use of Generative AI Language Models (Nov 2024) & FINMA Guidance 08/2024 (AI Governance)"
+    },
+    {
+      "id": "P050",
+      "name": "Ananya Deshmukh",
+      "title": "Lead Catastrophe (CAT) Modeling & Geospatial Data Engineer",
+      "institutionType": "Global Property & Casualty Reinsurer",
+      "jurisdiction": "Switzerland & United Kingdom (FINMA / PRA / EU DORA)",
+      "yearsExperience": 9,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I was pleasantly surprised to find `apache-arrow-flight` (zero-copy columnar RPC), `duckdb-embedded-olap`, `object-storage-s3` WORM locks, and `backup-airgap-ransomware-recovery` — those genuinely touch how we move multi-terabyte event-loss tables and safeguard cedent exposure portfolios. However, landing on `Heat & Trends` surrounded by 11 tabs (`Daily Quest`, `Socratic Dojo`, `News & Buzz`) felt noisy, and seeing `apache-arrow-flight` (#182, -83.3%) and `parquet-columnar-security` (#199, -84.9%) labeled `EMERGING` with massive negative velocity makes no sense for reinsurance analytics. Worse, there is zero coverage of HPC/distributed simulation cluster security (Ray/Dask/Slurm), cedent bordereaux ingestion validation, or confidential data clean rooms practical for catastrophe modeling.",
+      "loved": [
+        "Rare inclusion of `apache-arrow-flight` and `duckdb-embedded-olap` with real security trust boundaries (Arrow Flight gRPC auth middleware, Parquet security)",
+        "`backup-airgap-ransomware-recovery` emphasizing separate vault IdP isolation and clean-room restoration for critical analytical assets",
+        "Modular `Plugins (11/11)` toggle modal allowing me to switch off gamified tabs (`Daily Quest`, `Socratic Dojo`) when using the site as a pure architecture reference"
+      ],
+      "frictions": [
+        "11 top-level navigation tabs with `Heat & Trends` as the forced default view creates high cognitive load when I just want a clean Data & Compute Security reference",
+        "Google Trends velocity misclassifies foundational scientific/columnar data technologies (`apache-arrow-flight` #182 at -83.3%, `parquet-columnar-security` #199 at -84.9%) as plummeting",
+        "No reinsurance/actuarial HPC or third-party data-exchange patterns: stochastic HPC/Dask/Ray cluster tenant isolation, cedent exposure bordereaux ingestion validation, or practical clean-room/TEE data collaboration (`homomorphic-confidential-sql` is orders of magnitude too slow for 100k-year CAT runs)"
+      ],
+      "requestedFix": "Offer role-based landing presets (e.g., `Data & AI Architect` focusing on Dictionary + 7-Layer Map + Sec Lab), add HPC/distributed analytics compute security and confidential clean-room/bordereaux data-exchange terms, and separate global search hype from enterprise architectural criticality.",
+      "missingTerms": [
+        "Distributed Analytics & HPC Grid Security (Ray / Dask / Slurm Multi-Tenant Isolation)",
+        "Third-Party Bordereaux & Geospatial Exposure Data Ingestion Validation",
+        "Confidential Data Clean Rooms & Sovereign TEE Analytics (Cross-Insurer/Reinsurer)",
+        "Deterministic Seed & Data-Lineage Reproducibility for Internal Capital Models (Solvency II / SST)"
+      ],
+      "regulatoryAnchor": "EU DORA (ICT Data & Third-Party Risk) & Solvency II / Swiss SST Internal Catastrophe Model Data Governance"
+    }
+  ]
+}

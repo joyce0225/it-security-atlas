@@ -1,0 +1,1108 @@
+/* Official Mono-Plugin #12: fi-insurance-hub ("FI & Insurance") */
+.fih-root,
+.fih-root * {
+  box-sizing: border-box;
+}
+
+.fih-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fih-hero,
+.fih-card,
+.fih-subcard,
+.fih-panel,
+.fih-persona-controls {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Hero & Stats */
+.fih-hero {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(91, 157, 255, 0.11), rgba(16, 185, 129, 0.08));
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fih-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.fih-hero-copy {
+  flex: 1 1 360px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fih-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent-from);
+  letter-spacing: 0.06em;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.fih-hero h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: var(--text-strong);
+  letter-spacing: -0.02em;
+}
+
+.fih-hero p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 780px;
+}
+
+.fih-hero-actions,
+.fih-detail-actions,
+.fih-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fih-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.fih-stat-tile {
+  background: var(--bg-solid);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-sm);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.fih-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fih-stat-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-strong);
+  font-family: var(--mono);
+}
+
+.fih-stat-val small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.fih-stat-green {
+  color: var(--success);
+}
+
+.fih-stat-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Buttons & Inputs */
+.fih-btn,
+.fih-btn-primary,
+.fih-nav-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 100%;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.fih-btn:hover,
+.fih-nav-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+.fih-btn-primary {
+  background: var(--accent-grad);
+  color: #07111f;
+  border: none;
+}
+
+.fih-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.fih-nav-btn {
+  background: var(--bg-solid);
+  color: var(--link);
+}
+
+.fih-search,
+.fih-select {
+  height: 35px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-border);
+  background: var(--bg-solid);
+  color: var(--text);
+  font-size: 12.5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fih-search {
+  flex: 1 1 240px;
+}
+
+.fih-search:focus,
+.fih-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Sub-tabs */
+.fih-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fih-subtab {
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  max-width: 100%;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.fih-subtab:hover {
+  color: var(--text-strong);
+  border-color: var(--accent);
+}
+
+.fih-subtab.is-active {
+  color: var(--text-strong);
+  background: var(--surface-2);
+  border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(34, 211, 238, 0.14);
+}
+
+/* Toast & Board Brief Preview */
+.fih-toast {
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  color: var(--text-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fih-toast.tone-pass {
+  border-left: 4px solid var(--success);
+}
+
+.fih-toast.tone-warn {
+  border-left: 4px solid var(--warn);
+}
+
+.fih-toast-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.fih-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fih-pre {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--bg-solid);
+  border: 1px solid var(--surface-border);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text);
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Cards & Panels */
+.fih-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fih-panel[hidden] {
+  display: none;
+}
+
+.fih-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fih-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.fih-detail-head > div {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.fih-card h3 {
+  margin: 0 0 5px;
+  font-size: 17.5px;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.fih-card h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-strong);
+}
+
+.fih-lead {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.fih-muted {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.fih-mono {
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.fih-mt {
+  margin-top: 12px !important;
+}
+
+/* Sub-view 1: Role Pills */
+.fih-role-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fih-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 100%;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.fih-role-pill:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.fih-role-pill.is-active {
+  background: var(--accent-blue-soft);
+  border-color: var(--accent);
+  color: var(--text-strong);
+}
+
+.fih-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.fih-subcard {
+  background: var(--bg-solid);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-sm);
+  padding: 13px 14px;
+}
+
+.fih-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.fih-reg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: 11.5px;
+  cursor: pointer;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.fih-reg-chip:hover {
+  border-color: var(--accent);
+}
+
+.fih-clock-mini {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--warn-text);
+}
+
+.fih-bullet-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.fih-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--surface-border);
+}
+
+/* Term Cards */
+.fih-terms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.fih-term-card {
+  text-align: left;
+  background: var(--bg-solid);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-sm);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text);
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.fih-term-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+.fih-term-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fih-term-top strong {
+  font-size: 13px;
+  color: var(--text-strong);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.fih-urgency {
+  color: var(--accent-from);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fih-term-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.fih-term-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  min-width: 0;
+}
+
+.fih-chip,
+.fih-pill-ok,
+.fih-pill-info,
+.fih-pill-star {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--muted);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.fih-chip-fw {
+  color: var(--text);
+}
+
+.fih-pill-ok {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--success);
+}
+
+.fih-pill-info {
+  border-color: rgba(91, 157, 255, 0.45);
+  background: var(--accent-blue-soft);
+  color: var(--link);
+}
+
+.fih-pill-star {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.13);
+  color: var(--warn-text);
+}
+
+/* Sub-view 2: Regulatory Matrix */
+.fih-reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+
+.fih-reg-card {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-sm);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text);
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.fih-reg-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.fih-reg-card.is-active {
+  background: var(--accent-blue-soft);
+  border-color: var(--accent);
+}
+
+.fih-reg-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.fih-reg-card-top strong {
+  font-size: 12.5px;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.fih-reg-meta {
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.fih-clock-badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.fih-clock-badge.sev-critical {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: var(--danger);
+}
+
+.fih-clock-badge.sev-high {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--warn-text);
+}
+
+.fih-clock-badge.sev-medium {
+  background: var(--accent-blue-soft);
+  border-color: rgba(91, 157, 255, 0.45);
+  color: var(--link);
+}
+
+.fih-clock-banner {
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--surface-border);
+  background: var(--bg-solid);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fih-clock-banner.sev-critical {
+  border-left: 4px solid var(--danger);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.fih-clock-banner.sev-high {
+  border-left: 4px solid var(--warn);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.fih-clock-banner.sev-medium {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-blue-soft);
+}
+
+.fih-clock-banner-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-strong);
+}
+
+.fih-clock-banner p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.48;
+}
+
+.fih-clause-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.fih-clause-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fih-clause-ref {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--surface-border);
+  color: var(--accent-from);
+  font-weight: 800;
+}
+
+.fih-clause-row strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-strong);
+  margin-bottom: 2px;
+}
+
+.fih-clause-row p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Sub-view 3: 100-Persona Audit */
+.fih-cohort-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.fih-cohort-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 270px) minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--bg-solid);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.fih-cohort-row:hover {
+  border-color: var(--accent);
+}
+
+.fih-cohort-row.is-active {
+  border-color: var(--accent);
+  background: var(--accent-blue-soft);
+}
+
+.fih-cohort-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.fih-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--meter-track);
+  overflow: hidden;
+  display: block;
+  min-width: 0;
+}
+
+.fih-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.fih-bar-fill.tone-high { background: var(--success); }
+.fih-bar-fill.tone-mid { background: var(--warn); }
+.fih-bar-fill.tone-low { background: var(--danger); }
+
+.fih-cohort-score {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.fih-persona-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-md);
+}
+
+.fih-persona-controls[hidden] {
+  display: none;
+}
+
+.fih-seg {
+  display: inline-flex;
+  background: var(--bg-solid);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.fih-seg button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.fih-seg button.is-active {
+  background: var(--surface-2);
+  color: var(--text-strong);
+}
+
+.fih-count-pill {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.fih-persona-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.fih-persona-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-md);
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fih-persona-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fih-persona-idblock {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fih-pid {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-solid);
+  border: 1px solid var(--surface-border);
+  color: var(--accent-from);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.fih-persona-idblock h4 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.fih-persona-title {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.fih-persona-scores {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fih-score-pill {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.fih-score-pill.tone-high {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--success);
+}
+
+.fih-score-pill.tone-mid {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--warn-text);
+}
+
+.fih-score-pill.tone-low {
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--danger);
+}
+
+.fih-sent-pill {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.fih-sent-pill.is-enjoy { color: var(--success); }
+.fih-sent-pill.is-skeptic { color: var(--warn-text); }
+
+.fih-persona-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.fih-persona-reg {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--link);
+  background: var(--bg-solid);
+  border: 1px solid var(--surface-border);
+  border-radius: 7px;
+  padding: 5px 8px;
+  overflow-wrap: anywhere;
+}
+
+.fih-persona-quote {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--surface-border);
+  background: var(--bg-solid);
+  border-radius: 0 7px 7px 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.fih-persona-friction {
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.fih-persona-friction strong {
+  color: var(--warn-text);
+}
+
+.fih-shipped-box {
+  margin-top: auto;
+  padding: 10px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fih-shipped-head {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--success);
+  overflow-wrap: anywhere;
+}
+
+.fih-shipped-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.fih-shipped-box p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.fih-shipped-also {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.fih-empty-audit {
+  text-align: left;
+}
+
+/* Light theme contrast polish */
+:root[data-theme="light"] .fih-shipped-box {
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+:root[data-theme="light"] .fih-clock-banner.sev-critical {
+  background: rgba(239, 68, 68, 0.07);
+}
+
+:root[data-theme="light"] .fih-clock-banner.sev-high {
+  background: rgba(245, 158, 11, 0.09);
+}
+
+/* Responsive — zero horizontal overflow down to 390px mobile */
+@media (max-width: 900px) {
+  .fih-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .fih-hero,
+  .fih-card,
+  .fih-persona-controls {
+    padding: 13px;
+  }
+
+  .fih-hero h2 {
+    font-size: 17.5px;
+  }
+
+  .fih-stats-grid,
+  .fih-reg-grid,
+  .fih-terms-grid,
+  .fih-persona-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fih-cohort-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .fih-clause-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fih-btn,
+  .fih-btn-primary,
+  .fih-subtab,
+  .fih-select,
+  .fih-search {
+    width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  .fih-hero-actions,
+  .fih-detail-actions {
+    width: 100%;
+  }
+
+  .fih-count-pill {
+    margin-left: 0;
+  }
+}

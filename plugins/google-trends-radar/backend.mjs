@@ -21,12 +21,23 @@ export async function activate({ dataDirectory, host, publish, log }) {
       if (!ds) throw new Error('Atlas dataset unavailable');
 
       if (method === 'rankings') {
-        const { layer = 'all', tier = 'all', limit = 105 } = args;
-        let rows = ds.rankings;
+        const { layer = 'all', tier = 'all', sortBy = 'composite', limit = 105 } = args;
+        const termMap = new Map((ds.terms || []).map(t => [t.id, t]));
+        let rows = [...ds.rankings];
         if (layer !== 'all') rows = rows.filter(r => r.layer === layer);
         if (tier !== 'all') rows = rows.filter(r => r.tier === tier);
+        if (sortBy === 'criticality' || sortBy === 'urgency') {
+          rows.sort((a, b) => {
+            const ub = termMap.get(b.termId)?.bridgeUrgency ?? b.breakdown?.bridgeUrgency ?? 0;
+            const ua = termMap.get(a.termId)?.bridgeUrgency ?? a.breakdown?.bridgeUrgency ?? 0;
+            return ub - ua || b.composite - a.composite;
+          });
+        } else if (sortBy === 'velocity') {
+          rows.sort((a, b) => b.velocityPct - a.velocityPct);
+        }
         return rows.slice(0, limit).map(r => ({
           ...r,
+          bridgeUrgency: termMap.get(r.termId)?.bridgeUrgency ?? r.breakdown?.bridgeUrgency ?? null,
           trend: ds.trends[r.termId] || null,
           buzz: ds.buzz[r.termId] || null,
         }));

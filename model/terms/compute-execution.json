@@ -133,7 +133,10 @@
       ],
       "frameworks": [
         "MITRE ATT&CK T1014 (Rootkit)",
-        "MITRE ATT&CK T1205 (Traffic Signaling)"
+        "MITRE ATT&CK T1205 (Traffic Signaling)",
+        "NIST CSF 2.0 (DE.CM)",
+        "CIS Kubernetes Benchmark",
+        "MAS TRM"
       ],
       "questionsForEngineers": [
         "Is kernel.unprivileged_bpf_disabled set to 1 or 2 across all production nodes?",
@@ -1969,8 +1972,10 @@
         "Host kernel dmesg/auditd alerts"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST SP 800-190 (Application Container Security)",
+        "CIS Kubernetes Benchmark",
+        "PCI-DSS v4.0.1 (Req 2.2 Workload Isolation)",
+        "MAS TRM (Multi-Tenant Isolation)"
       ],
       "questionsForEngineers": [
         "Which multi-tenant or AI-code-execution pods enforce RuntimeClass gvisor or kata?",
@@ -2062,8 +2067,11 @@
         "Falco priority alerts enriched with K8s pod/namespace metadata"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "MITRE ATT&CK for Containers",
+        "CNCF Cloud Native Security Whitepaper",
+        "PCI-DSS v4.0.1 (Req 10 & Req 11.5 Runtime Detection)",
+        "HKMA C-RAF 2.0",
+        "NIST CSF 2.0 (DE.CM)"
       ],
       "questionsForEngineers": [
         "Are Tetragon TracingPolicies running in enforce (Sigkill) mode on sensitive credential paths?",
@@ -2150,8 +2158,10 @@
         "TPM2/SecureBoot attestation measurements"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "CIS Distribution-Independent Linux & Kubernetes Benchmarks",
+        "NIST SP 800-190 (Immutable Host OS)",
+        "PCI-DSS v4.0.1 (Req 2.2 Minimal Attack Surface)",
+        "SOX ITGC (Immutable Prod Infrastructure)"
       ],
       "questionsForEngineers": [
         "Is the Talos management API restricted to private bastion/VPN CIDRs?",
@@ -2238,8 +2248,10 @@
         "Kernel LSM hooks (security_file_open) rather than raw syscall table hooks"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "Linux Kernel Security & seccomp-bpf Hardening",
+        "MITRE ATT&CK (Defense Evasion — Syscall Bypass)",
+        "NIST SP 800-190",
+        "CIS Linux Benchmark"
       ],
       "questionsForEngineers": [
         "Does our production seccomp profile block io_uring_setup for workloads that do not require it?",
@@ -2325,8 +2337,10 @@
         "PodSecurityAdmission violations for hostUsers: true"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST SP 800-190 (Container Resource Isolation)",
+        "CIS Docker & Kubernetes Benchmarks",
+        "ISO 27001 (A.8.6 Capacity Management)",
+        "EU DORA (Operational Resilience)"
       ],
       "questionsForEngineers": [
         "Are Kubernetes user namespaces (hostUsers: false) enabled for stateless workloads?",
@@ -2413,8 +2427,9 @@
         "Edge worker runtime invocation logs, CPU-time quota breaches, and subrequest egress audit trails"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP ASVS v4.0 (Sandboxing & Multi-Tenancy)",
+        "NIST SP 800-190",
+        "PCI-DSS v4.0.1 (Edge Workload Segmentation)"
       ],
       "questionsForEngineers": [
         "Do multi-tenant isolate runtimes enforce hardware process isolation between untrusted security tiers?",
@@ -2501,8 +2516,10 @@
         "CPU microcode & firmware version inventory"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "Confidential Computing Consortium (Remote Attestation)",
+        "FIPS 140-3 & NIST SP 800-193 (Hardware Root of Trust)",
+        "HK PDPO / EU GDPR (Data-in-Use Protection)",
+        "MAS TRM (Sensitive Cloud Workload Isolation)"
       ],
       "questionsForEngineers": [
         "Does our KMS key policy cryptographically verify the TDX/SEV-SNP measurement quote before releasing data keys?",
@@ -2588,8 +2605,9 @@
         "Linux auditd EACCES/LSM denial records and eBPF LSM hook telemetry (Tetragon/Falco)"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST SP 800-53 (AC-6 Least Privilege & SC-39 Process Isolation)",
+        "CIS Linux Benchmark",
+        "OWASP ASVS v4.0 (Process Sandboxing)"
       ],
       "questionsForEngineers": [
         "Can our parsers, build workers, and AI agent runners self-sandbox with Landlock before handling untrusted input?",
@@ -2675,8 +2693,10 @@
         "XDP_DROP / XDP_PASS per-CPU map counters exported to Prometheus alongside NIC driver ring drops"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST SP 800-53 (SC-5 Denial-of-Service Protection)",
+        "HKMA C-RAF 2.0 (DDoS Resilience)",
+        "UK PRA SS1/21 (Availability & Impact Tolerance)",
+        "EU DORA (Art. 9 Network Availability)"
       ],
       "questionsForEngineers": [
         "Are eBPF/XDP programs inventoried and restricted to CAP_BPF infrastructure DaemonSets?",
@@ -2763,8 +2783,10 @@
         "Container Runtime Interface structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "CIS Kubernetes Benchmark (Worker Node & Kubelet Hardening)",
+        "NIST SP 800-190",
+        "PCI-DSS v4.0.1 (Req 2.2)",
+        "MAS TRM (Container Infrastructure)"
       ],
       "questionsForEngineers": [
         "Is mounting /run/containerd/containerd.sock blocked by admission policy?",
@@ -2814,5 +2836,123 @@
       "sigstore"
     ],
     "confusedWith": []
+  },
+  {
+    "id": "active-active-dr-cyber-vault",
+    "name": "Active-Active Multi-Region DR, Split-Brain Fencing & Sheltered Harbor Cyber Vaults",
+    "aliases": [
+      "Active-Active DR",
+      "Split-Brain Fencing",
+      "Sheltered Harbor",
+      "Cyber Vault",
+      "STONITH",
+      "RPO Zero"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "trendKeyword": "Active Active DR",
+    "trendTier": "mid",
+    "bridgeUrgency": 94,
+    "tags": [
+      "dr",
+      "active-active",
+      "split-brain",
+      "fencing",
+      "sheltered-harbor",
+      "cyber-vault",
+      "bcp"
+    ],
+    "glossary": "Combining consensus-fenced multi-region Active-Active disaster recovery (preventing split-brain ledger divergence during network partitions) with an immutable, logically air-gapped Sheltered Harbor / CMORG Cyber Vault to survive catastrophic ransomware or destructive insider wipe.",
+    "firstPrinciples": {
+      "whyItExists": "Active-Active synchronous replication solves physical data-center outages with near-zero RTO/RPO, but it instantaneously replicates ransomware encryption or accidental `DROP TABLE` across all regions—and naive 2-site failover without quorum fencing causes catastrophic split-brain dual-primary corruption.",
+      "howItWorks": "Multi-region Active-Active clusters run odd-numbered consensus quorums (3+ failure domains via Raft/Paxos or a neutral 3rd-zone witness) paired with monotonic fencing tokens / STONITH hardware watchdogs so an isolated former primary is guaranteed halted before a new leader accepts writes. In parallel, a dedicated Cyber Vault (following Sheltered Harbor / BoE CMORG principles) sits outside the primary cloud organization/AD domain, pulls daily immutable WORM snapshots in standardized account-position format over ephemeral ingress links, runs out-of-band integrity/malware forensics, and can restore core customer balances inside a clean-room enclave.",
+      "mentalModel": "[Region A + Region B + Witness Quorum (Fencing/STONITH: Zero Split-Brain)] --(Pull-Only Ephemeral Link)--> [Separate-Org Immutable WORM Cyber Vault + Clean-Room Forensics (Survives Ransomware!)]",
+      "trustBoundary": "Two orthogonal trust boundaries: consensus fencing protects data consistency against network partitions, while organizational + cryptographic air-gapping (separate IAM root, separate KMS/HSM keys, pull-only WORM lock) protects the Cyber Vault even if primary production root admins and Active Directory are totally compromised."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "2-region active-active designs lacking a 3rd witness/fencing mechanism (split-brain silent ledger divergence), cyber vaults residing inside the same AWS Organization / Entra ID / AD forest as production (allowing attackers to delete backups or disable Object Lock), and unverified vault snapshots silently archiving dormant ransomware.",
+      "abuseModes": [
+        "Triggering or exploiting a WAN partition between two banking data centers without STONITH/quorum fencing, causing both regions to accept conflicting customer withdrawals (\"split-brain\") that cannot be reconciled cleanly",
+        "Compromising the primary cloud organization root or backup-appliance AD credentials to wipe primary clusters, DR replicas, AND \"immutable\" backups hosted in the same IAM blast radius",
+        "Restoring corrupted or malware-laced VM images from an unscanned cyber vault straight back into production during a high-pressure recovery window"
+      ],
+      "telemetry": [
+        "Consensus leader-election/quorum-health alerts, Patroni/Pacemaker fencing events, and WAL replication-lag / LSN divergence alarms across regions",
+        "Cyber Vault pull-job completion hashes, WORM/Object-Lock compliance-mode verification, zero-outbound-traffic firewall checks, and scheduled clean-room restoration timing metrics"
+      ],
+      "frameworks": [
+        "Sheltered Harbor Data Vaulting Standard",
+        "UK PRA SS1/21 & BoE CMORG Cyber Vault Principles",
+        "EU DORA (Art. 11–12 Recovery & Backup)",
+        "HKMA C-RAF 2.0 & TM-G-1",
+        "MAS TRM (RTO/RPO & BCM)",
+        "NIST SP 800-34 Rev. 1"
+      ],
+      "questionsForEngineers": [
+        "In a full WAN partition between Region A and Region B, what deterministic quorum witness or STONITH fencing mechanism guarantees the isolated primary cannot accept a single split-brain write?",
+        "If our primary cloud organization root and Tier-0 Active Directory were completely owned today, is our immutable Cyber Vault isolated in an independent account/identity domain with pull-only ingestion and verified clean-room restore times?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Deploying a 2-node active-active database without a 3rd witness or fencing watchdog, and storing \"cyber vault\" backups in an S3 bucket inside the exact same AWS Organization using push-based production IAM roles.",
+      "securePattern": "Run 3-zone Raft/Patroni quorum with hardware watchdog/STONITH fencing for regional HA, paired with a separate-organization pull-only WORM Compliance-Mode Cyber Vault with automated integrity attestation and quarterly clean-room recovery drills.",
+      "hardeningRules": [
+        "Never deploy 2-site active-active without an independent 3rd-zone consensus witness and monotonic fencing tokens / Linux kernel watchdog (STONITH) to eliminate split-brain",
+        "Host the Cyber Vault in a completely separate cloud organization/identity domain with independent HSM/KMS keys, pull-only ephemeral transfer windows, and WORM Compliance Lock (cannot be shortened even by root)",
+        "Validate vault snapshots automatically inside an isolated clean-room enclave (malware/entropy scan + schema/balance integrity checks) and time full end-to-end recovery drills against Impact Tolerances"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Patroni HA fencing + Sheltered Harbor pull-only Cyber Vault baseline\npatroni_ha:\n  dcs_quorum_nodes: 3          # Odd-numbered Raft/etcd quorum across 3 AZs/Regions\n  use_pg_rewind: true\n  watchdog:\n    mode: required             # Hardware/softdog STONITH prevents split-brain primary\n    safety_margin: 5\ncyber_vault:\n  separate_org_and_idp: true   # Zero trust overlap with production AD/Org root\n  ingestion_direction: pull_only\n  worm_lock_mode: COMPLIANCE\n  cleanroom_restore_drill_days: 90"
+    },
+    "repos": [
+      {
+        "name": "cockroachdb/cockroach",
+        "url": "https://github.com/cockroachdb/cockroach",
+        "why": "Distributed SQL database using Raft consensus and leaseholder fencing to sustain active-active multi-region survival without split-brain"
+      },
+      {
+        "name": "patroni/patroni",
+        "url": "https://github.com/patroni/patroni",
+        "why": "PostgreSQL HA orchestrator using DCS leader leases and kernel watchdog fencing to prevent split-brain primary promotion"
+      },
+      {
+        "name": "ClusterLabs/pacemaker",
+        "url": "https://github.com/ClusterLabs/pacemaker",
+        "why": "Enterprise high-availability cluster resource manager implementing STONITH hardware power fencing"
+      }
+    ],
+    "articles": [
+      {
+        "title": "AWS Architecture Blog: Building a Sheltered Harbor Compliant Data Vault on AWS",
+        "url": "https://aws.amazon.com/blogs/industries/building-a-sheltered-harbor-compliant-data-vault-on-aws/",
+        "source": "AWS Industries Blog"
+      },
+      {
+        "title": "AWS Whitepaper: Disaster Recovery of Workloads on AWS (Multi-Site Active-Active)",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html",
+        "source": "AWS Documentation"
+      },
+      {
+        "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
+        "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/final",
+        "source": "NIST CSRC"
+      }
+    ],
+    "prerequisites": [
+      "backup-airgap-ransomware-recovery",
+      "postgresql-wal-pitr",
+      "chaos-resilience"
+    ],
+    "related": [
+      "double-entry-core-ledger",
+      "dora-craf-tlpt-resilience",
+      "backup-immutability"
+    ],
+    "confusedWith": [
+      {
+        "termId": "backup-airgap-ransomware-recovery",
+        "distinction": "Cyber recovery vaults protect against destructive ransomware corruption via immutable out-of-band snapshots (Sheltered Harbor); Active-Active Multi-Region DR targets near-zero RTO/RPO regional outages via Raft/quorum fencing, and pairing both prevents instant replication of ransomware corruption across regions."
+      }
+    ]
   }
 ]

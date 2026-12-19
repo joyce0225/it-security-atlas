@@ -3,7 +3,7 @@
   "id": "incident-simulator",
   "name": "Incident & PR Security Drill",
   "version": "1.0.0",
-  "description": "Interactive first-principles SOC Alert & Engineering PR security diagnosis simulator across all 7 IT layers with deep links into the Atlas dictionary.",
+  "description": "Interactive first-principles SOC Alert, Engineering PR, FI/Insurance & SRE/DR resilience diagnosis simulator across all 7 IT layers with locked first-attempt audit scoring and Atlas deep links.",
   "kind": "surface",
   "author": "joyce0225",
   "icon": "drill",

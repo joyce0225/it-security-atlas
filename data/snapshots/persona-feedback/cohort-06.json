@@ -1,0 +1,313 @@
+{
+  "cohortId": "cohort-06-ciso",
+  "cohortName": "CISOs, CTOs & Executive Leadership",
+  "personas": [
+    {
+      "id": "P051",
+      "name": "Kenneth Chow",
+      "title": "Chief Information Security Officer (CISO)",
+      "institutionType": "APAC Regional Commercial & Retail Bank",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 19,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "I opened this 90 seconds before a Board Risk Committee briefing and immediately hit cognitive overload: 11 flat tabs in a single bar where the rightmost four silently clip on my 13-inch ThinkPad because the scrollbar is hidden, a sticky hero banner eating a fifth of my screen on every tab, and a Duolingo-style '0d · 0 XP' flame pill I would never screen-share to directors. Worse, landing on Heat & Trends ranks Tailscale (+267.5%) and SQLite ahead of ransomware recovery or HSMs—Google search velocity is developer hype, not bank risk materiality. I clicked 'Health & Audit' expecting control-audit posture and got Playwright E2E test assertions and Node c8 coverage. The dual-lens security-to-engineering philosophy is genuinely smart and I will share it with my AppSec and SOC leads, but as an executive tool it is completely unready for the C-suite.",
+      "loved": [
+        "First-principles thesis ('Every security issue is a broken assumption inside an IT mechanism') directly addresses the chronic vocabulary gap between my SOC and engineering teams",
+        "Dual | Sec | Eng lens switch in the topbar gives my security architects and platform engineers a shared reference frame",
+        "Instant Cmd+K search across 215 verified mechanisms makes quick pre-meeting fact checks fast once you ignore the tab sprawl"
+      ],
+      "frictions": [
+        "11 undifferentiated horizontal tabs with hidden horizontal scroll overflow (no scroll cue or grouping) cause immediate navigation fatigue in a 90-second executive scan",
+        "'Health & Audit' is a severe banking false-friend: executives expect regulatory/internal audit readiness, not Node c8 line coverage and Playwright E2E logs",
+        "Developer chrome ('Mono-Plugin v3', 'STATIC SNAPSHOT · GATE PASS', 'Plugins (11/11)') and gamified '0d · 0 XP' pills make the interface unusable for live boardroom screen-sharing",
+        "Default Heat & Trends ranking conflates Google search/Hacker News buzz with financial-sector risk materiality, with no regulatory urgency weighting"
+      ],
+      "requestedFix": "Add a dedicated 90-Second Executive Brief landing mode (and an 'Exec / Board' lens option) that collapses the 11 tabs into 4 role-based hubs, hides XP streaks and CI/plugin developer chrome behind a toggle, and outputs a 1-page printable Board Risk Brief mapped to regulatory domains.",
+      "missingTerms": [
+        "HKMA C-RAF & SPM TM-G-1 Control Mapping",
+        "Threat-Led Penetration Testing (iCAST / TLPT)",
+        "Third-Party Risk Management (TPRM) & Fourth-Party Concentration Risk",
+        "Board Cyber KRI/KPI Design"
+      ],
+      "regulatoryAnchor": "HKMA SPM TM-G-1, C-RAF 2.0 & OR-2"
+    },
+    {
+      "id": "P052",
+      "name": "Priya Subramanian",
+      "title": "Deputy CISO & Head of Cyber Transformation",
+      "institutionType": "Global Life & Health Insurer (APAC Regional Hub)",
+      "jurisdiction": "Singapore (MAS)",
+      "yearsExperience": 16,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "daily-quest",
+      "comment": "For upskilling my 350 engineers and 45 cyber analysts across eight APAC insurance markets, this is honestly one of the strongest free training foundations I have seen—I would gladly pilot Daily Quest, Spaced Review, and the 7-Layer Mastery Rings across our security champions guild. Where it falls down for a Deputy CISO is operationalization: the Weekly Team SaaS Briefing is buried two clicks deep inside Daily Quest's third sub-tab, packed with fire emojis, and hardcodes public github.io links that our corporate email DLP strips. More critically, progress is trapped in browser localStorage with a manual 'Copy Sync JSON' paste box—that wipes every Friday on our non-persistent VDI desktops and gives me zero org-wide completion evidence when MAS asks for proof of role-based security training.",
+      "loved": [
+        "3-minute Daily Quest + SM-2 spaced repetition and 7-Layer Mastery Rings create a lightweight, practical habit loop for busy engineering squads",
+        "Dual-lens explanations bridge how SOC analysts diagnose abuse versus how software engineers apply structural fixes",
+        "Pre-compiled Weekly Team Digest lowers the effort required to run Monday security-engineering micro-briefings"
+      ],
+      "frictions": [
+        "Zero enterprise identity or team telemetry: localStorage persistence and manual JSON copy-paste sync fail in corporate VDI environments and provide no audit trail for MAS TRM training compliance",
+        "Weekly Team Briefing is hidden inside Daily Quest -> sub-tab 3 instead of surfaced in an executive/manager hub, and embeds external GitHub Pages links plus casual emoji tone",
+        "11 top-level tabs force new learners to guess where to begin (Heat & Trends vs. Dictionary vs. Daily Quest vs. Socratic Dojo)",
+        "Export Studio offers Anki and Obsidian formats for individuals but lacks a manager cohort summary or corporate LMS/SCORM/CSV export"
+      ],
+      "requestedFix": "Build an enterprise-ready Team Enablement & Manager Rollup view with SSO/OIDC or importable team completion CSVs, configurable internal base URLs for the Weekly Team Digest, and a corporate-tone toggle free of Duolingo hearts and emojis.",
+      "missingTerms": [
+        "MAS TRM Technology Risk Governance",
+        "Cross-Border Data Residency & Sovereign Cloud Controls (PDPA / PIPL)",
+        "SaaS Security Posture Management (SSPM)",
+        "Identity Governance & Administration (IGA) & Segregation of Duties (SoD)"
+      ],
+      "regulatoryAnchor": "MAS Technology Risk Management (TRM) Guidelines & Singapore PDPA"
+    },
+    {
+      "id": "P053",
+      "name": "Derek Leung",
+      "title": "Chief Technology Officer (CTO)",
+      "institutionType": "Hong Kong Virtual Bank (Digital-Only Licensed Bank)",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 15,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "google-trends-radar",
+      "comment": "As a cloud-native virtual bank CTO running Kubernetes, Envoy, and internal AI agents, I actually enjoy this tool and would drop the link into our #architecture and #sec-eng Slack channels today. The 52-week interactive comparison chart in Heat & Trends, instant Cmd+K lookup, and one-click llms.txt export in Export Studio—which I can feed straight into our internal engineering copilot—are genuinely useful. Even seeing 91.2% Node coverage and 110/110 Playwright assertions in coverage-watchdog reassures me this isn't fragile vaporware if we self-host the SQLite Hub. Still, the UX needs executive editing: 11 flat tabs wrap clumsily on a 14-inch MacBook, the same hero strip repeats on every single tab wasting precious vertical space, and Heat & Trends buries 'Security<->IT Urgency' inside a sort dropdown while leading with raw Google search hype.",
+      "loved": [
+        "Interactive 52-week Google Trends SVG overlay with weekly hover crosshairs makes scanning macro shifts like Agentic AI Workflows and MCP effortless",
+        "Export Studio's llms.txt and structured JSON API let my platform team ground internal AI coding assistants in verified first-principles trust boundaries",
+        "Zero-dependency mono-plugin architecture with both static GitHub Pages and local SQLite Hub modes makes internal air-gapped hosting realistic"
+      ],
+      "frictions": [
+        "Topbar jams brand, 11 flat plugin tabs, XP streak button, lens switcher, Search, Plugins counter, Help, and Theme toggle into one wrapping container",
+        "Global hero strip repeats the exact same tagline and 'STATIC SNAPSHOT' badge on every view instead of staying only on the overview page",
+        "Heat & Trends defaults to search-volume composite heat rather than surfacing 'Security<->IT Urgency' or FI production risk impact up front",
+        "Export Studio mixes consumer knowledge exports with 'npm run create-plugin' CLI scaffolding on the same canvas"
+      ],
+      "requestedFix": "Consolidate the 11 tabs into 4 clean top-level workspaces (Executive & Trends, Atlas & Map, Labs & Drills, Team & Export), render the hero banner only on the home view, and add a 'Hype vs. Security Urgency' toggle directly on the Heat & Trends hero chart.",
+      "missingTerms": [
+        "Financial-grade API (FAPI 2.0) & Open Banking Security",
+        "Cloud Concentration Risk & Regulatory Exit Strategy",
+        "AI Model Risk Management (HKMA GenAI Circular)",
+        "Real-Time Fraud & AML Transaction Monitoring Architecture"
+      ],
+      "regulatoryAnchor": "HKMA Virtual Bank Guidelines, SPM SA-2 & HKMA GenAI Circular"
+    },
+    {
+      "id": "P054",
+      "name": "Astrid Lindqvist-van der Berg",
+      "title": "Group Head of Information Security",
+      "institutionType": "Multinational P&C Insurance & Reinsurance Group",
+      "jurisdiction": "European Union / UK (DORA & PRA)",
+      "yearsExperience": 21,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "export-studio",
+      "comment": "I have 60 seconds between an EU DORA readiness steering committee and our cyber-insurance renewal broker call, and this dashboard actively fights me at every turn. The header advertises 'Mono-Plugin v3' and 'Plugins (11/11)', the persistent pill says 'STATIC SNAPSHOT · GATE PASS', and the right-hand actions flash a gamified streak counter. When I open Export & SDK looking for a board-ready briefing or control matrix, I get Anki flashcards, Obsidian wikilinks, and half a screen of npm bash commands—zero PDF Board Brief, zero PowerPoint summary, zero CSV risk register. Clicking 'Health & Audit' only to find Chromium V8 CSS byte coverage was the moment I closed the tab. There is real substance hidden inside the 215 mechanisms, so my architects can use it privately, but I would never put this in front of my CRO or Audit Committee.",
+      "loved": [
+        "Deep coverage of modern enterprise risk primitives like Shadow AI Governance, Cyber Recovery Vaults, and NIST OSCAL inside the underlying corpus",
+        "Portable offline-first client-side export engine works without pushing sensitive internal selections to third-party SaaS clouds"
+      ],
+      "frictions": [
+        "Zero executive or board deliverable formats in Export Studio—no 1-page Board Brief PDF, no PPTX executive slide deck, no CSV control-mapping export",
+        "Developer implementation internals ('Mono-Plugin v3', 'atlasApi: 1', 'npm run create-plugin', Playwright E2E tables) pollute primary navigation and destroy executive credibility",
+        "Gamification elements (streak flames, XP counters, hearts, 'Packet Novice' ranks) clash badly with senior board and risk-committee expectations",
+        "Complete absence of DORA ICT risk, cyber-insurance underwriting controls, or quantitative cyber risk framing anywhere in the dashboard"
+      ],
+      "requestedFix": "Ship a clean 'Executive / Board Mode' that removes all gamification and developer/CI chrome from the header and Export Studio, introduces a curated 1-page Board Risk Brief (Print/PDF & CSV) exporter, and maps top emerging mechanisms to DORA / ISO 27001 / NIST CSF 2.0.",
+      "missingTerms": [
+        "DORA ICT Third-Party Risk & Register of Information",
+        "Cyber Insurance Insurability Controls & Underwriting Telemetry",
+        "Threat-Led Penetration Testing (TIBER-EU / DORA TLPT)",
+        "Cyber Risk Quantification (FAIR / Cyber VaR)"
+      ],
+      "regulatoryAnchor": "EU DORA (Regulation 2022/2554) & Solvency II"
+    },
+    {
+      "id": "P055",
+      "name": "Marcus Tan",
+      "title": "Managing Director, Global Cyber Architecture & Engineering",
+      "institutionType": "Tier-1 Global Investment Bank",
+      "jurisdiction": "Singapore / Hong Kong / London",
+      "yearsExperience": 22,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "coverage-watchdog",
+      "comment": "Unlike a pure governance CISO, I run 200+ security architects and platform engineers—and I genuinely respect the engineering craft here. Having an auditable atlasApi: 1 plugin contract, deterministic quality gates, 91.2% c8 coverage, and 110/110 Playwright dual-mode E2E checks in coverage-watchdog tells me my team could fork this internally and write an enricher plugin linking Atlas terms to our Confluence control standards and Jira owners. I will definitely circulate this to our architecture guild and tech graduates. My blunt critique is information architecture: 11 flat tabs are too many even for technical leaders, 'Health & Audit' and 'Plugins (11/11)' belong in a discreet System Status drawer rather than primary navigation, and Cmd+K only searches terms—it cannot jump across views, filter layers, or trigger exports.",
+      "loved": [
+        "Evidence-based engineering transparency in coverage-watchdog (c8, Playwright dual-mode E2E, deterministic gate checks, honest scorecard gaps) builds immediate self-hosting trust",
+        "Extensible mono-plugin SDK (Source, Enricher, UI Surface, Exporter) maps cleanly to how tier-1 banks attach internal runbooks and control owners",
+        "Deep coverage of infrastructure primitives like eBPF, Intel TDX/SEV-SNP, HSM FIPS 140-3, and Detection-as-Code avoids shallow vendor marketing fluff"
+      ],
+      "frictions": [
+        "11 flat tabs lack logical hierarchy and force horizontal scrolling without visual overflow indicators on laptop viewports",
+        "'Health & Audit' and 'Plugins (11/11)' occupy prime top-level chrome even though they are infrequent engineering/admin diagnostics",
+        "Cmd+K Command Palette only indexes term definitions and ignores plugin tabs, layers, lens toggles, and export actions",
+        "Export & SDK awkwardly mixes end-user exports with developer plugin CLI onboarding on a single cluttered page"
+      ],
+      "requestedFix": "Demote 'Health & Audit' and 'Plugins (11/11)' into a footer/settings System Governance drawer, group the remaining tabs into 4 clean workspaces, and upgrade Cmd+K into a true universal command palette covering views, lenses, watchlists, and exports.",
+      "missingTerms": [
+        "Crypto-Agility & Cryptographic Bill of Materials (CBOM)",
+        "SWIFT CSP & ISO 20022 Payment Messaging Security",
+        "Mainframe / Core Banking Modernization & Strangler-Fig Security",
+        "Enterprise VDI & Privileged Session Isolation"
+      ],
+      "regulatoryAnchor": "MAS TRM, HKMA C-RAF & UK PRA SS2/21"
+    },
+    {
+      "id": "P056",
+      "name": "Mei-Ling Ho",
+      "title": "Regional Chief Information Officer (CIO), Bancassurance",
+      "institutionType": "Pan-APAC Bancassurance Joint Venture (Bank + Life Insurer)",
+      "jurisdiction": "Hong Kong & Greater Bay Area (HKIA + HKMA)",
+      "yearsExperience": 20,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "knowledge-graph",
+      "comment": "My job is bridging legacy insurance policy administration with modern bank mobile channels and defending a HK$400M IT and cyber budget to a joint-venture ExCo. The 7-Layer stack model is genuinely helpful for explaining to non-technical executives why AI agents and cloud APIs cannot be secured with perimeter firewalls alone. Beyond that, the first 90 seconds feel exhausting: it opens dark-mode-first into 11 jargon-heavy tabs ('Sec <-> IT Bridge', 'Sec Lab', 'Socratic Dojo'), a dense 215-row table, and zero '3-Bullet Executive Takeaways' summarizing what actually shifted this quarter for CIO budgets. Even when I tried light mode to print a snapshot for my iPad board pack, there is no clean executive one-pager layout—just raw web chrome and Markdown tables.",
+      "loved": [
+        "7-Layer computing taxonomy and 7-Layer Heat Index offer an intuitive mental model for non-specialist executives reviewing architecture investments",
+        "Concise plain-English glossary lines help bridge terminology during joint bank-insurer architecture steering committees"
+      ],
+      "frictions": [
+        "No 90-second Executive Summary landing screen answering 'What changed this quarter, why does it matter to FI budgets, and what should we ask our teams?'",
+        "11 tabs with engineer-centric labels ('Sec Lab', 'Socratic Dojo', 'Export & SDK', 'Health & Audit') create immediate cognitive load for CIOs and business-aligned IT leaders",
+        "Dark-mode default and lack of print/PDF executive styling make capturing board-pack exhibits cumbersome",
+        "Heavy Silicon Valley cloud-native bias with virtually no coverage of legacy core modernization, bancassurance partner API governance, or GBA cross-border data rules"
+      ],
+      "requestedFix": "Introduce a concise 'Executive Overview' default (or 1-click toggle) featuring 3 auto-generated quarterly risk takeaways, a 7-layer heat summary, and a clean light-mode Printable Board One-Pager PDF export, while pruning primary tabs from 11 down to 4–5.",
+      "missingTerms": [
+        "HKIA GL20 Cybersecurity Governance",
+        "Cross-Border Data Transfer & GBA Data Residency (PDPO / PIPL)",
+        "Legacy Core & Policy System Strangler-Fig Security",
+        "Third-Party & Bancassurance Partner API Governance"
+      ],
+      "regulatoryAnchor": "HKIA GL20, HKMA SPM TM-G-1 & Hong Kong PDPO"
+    },
+    {
+      "id": "P057",
+      "name": "Rohan Deshmukh",
+      "title": "VP of Engineering",
+      "institutionType": "Series-C Digital InsurTech (Embedded & Health Claims Platform)",
+      "jurisdiction": "Singapore / APAC & Australia",
+      "yearsExperience": 13,
+      "wouldEnjoy": true,
+      "enjoymentScore": 9,
+      "favoritePlugin": "daily-quest",
+      "comment": "I'm honestly stoked on this—I would roll this out to my 90 product engineers and 6 security engineers tomorrow morning. Most security portals are boring compliance PDFs that engineers immediately ignore; pairing the Dual | Sec | Eng lens with a 3-minute Daily Quest, SM-2 spaced repetition, interactive Sec Lab, and a Monday Slack digest hits the exact sweet spot for building security-literate squads. The llms.txt export is also clutch for seeding our internal AI code review rules. My only real blockers to making this a permanent team ritual are (1) 11 flat tabs overwhelm first-time engineers who don't know where to start, and (2) progress sync relies on manual JSON copy-paste in localStorage instead of a lightweight SSO/Slack team integration—plus the Slack digest should push via webhook instead of manual copy-paste every Monday.",
+      "loved": [
+        "Daily Quest's 3-minute habit loop, spaced repetition, and ready-to-paste Weekly Team Slack Digest make continuous security enablement fun rather than punitive",
+        "Dual-lens architecture teaches product engineers the exact structural fix alongside the SOC detection signal",
+        "Zero-friction static deployment plus llms.txt and JSON exports integrate immediately into modern engineering workflows"
+      ],
+      "frictions": [
+        "11 undifferentiated top-level tabs lack guided onboarding—new engineers need a clear 'Start Here' grouping instead of a wall of 11 plugins",
+        "Manual Copy/Restore Sync JSON in Daily Quest is brittle across laptops/browsers and lacks team-level SSO progress visibility for engineering managers",
+        "Weekly Team Digest requires manual copy-paste from a buried sub-tab instead of offering scheduled Slack/Teams webhook templates",
+        "Missing practical SaaS/InsurTech governance topics like SSPM, SOC 2 continuous evidence, and claims/API fraud defense"
+      ],
+      "requestedFix": "Group the 11 tabs into 4 clear workflows (Intelligence, Knowledge Atlas, Hands-On Practice, Team & Export) with a role-based 'Start Here' picker, and add lightweight SSO team progress sync plus automated Slack/Teams webhook templates for the weekly digest.",
+      "missingTerms": [
+        "SaaS Security Posture Management (SSPM) & Shadow SaaS Governance",
+        "AI Model Risk Management & EU AI Act Compliance",
+        "SOC 2 Type II & ISO 27001 Continuous Evidence",
+        "Real-Time Claims Fraud & API Abuse Defense"
+      ],
+      "regulatoryAnchor": "MAS TRM, APRA CPS 234 & ISO/IEC 27001"
+    },
+    {
+      "id": "P058",
+      "name": "Fiona Gallagher",
+      "title": "Group Head of Operational Resilience & Technology Risk",
+      "institutionType": "Major Australian Retail & Institutional Bank",
+      "jurisdiction": "Australia (APRA)",
+      "yearsExperience": 18,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "incident-simulator",
+      "comment": "Under APRA CPS 230 and CPS 234, my remit is severe-but-plausible disruption scenarios, impact tolerances, material service provider concentration, and board-level recovery assurance. I was encouraged to see Incident Drill alongside real entries for Immutable Backups and Cyber Recovery Vaults, so I will point my resilience architects to those specific cards. For my own 90-second executive workflow, though, the dashboard misses the mark: Heat & Trends elevates Google search popularity as its headline signal with zero mapping to outage blast radius or regulatory deadlines; 'Health & Audit' baited me with an assurance label only to show unit-test line coverage; and Export Studio has zero Board Risk Committee or CPS 230/234 control-mapping exports. The 11-tab sprawl and arcade-like XP counter make it feel built for individual hobbyists rather than enterprise risk leaders.",
+      "loved": [
+        "Inclusion of Incident Drill plus concrete recovery mechanisms like Immutable Backups, WORM, and Cyber Recovery Vaults shows practical awareness beyond pure AppSec",
+        "Clear trust-boundary framing helps operational risk teams articulate single points of failure during architecture reviews"
+      ],
+      "frictions": [
+        "Heat & Trends prioritizes Google Trends search velocity rather than operational blast radius, exploitability, or regulatory materiality",
+        "Top-level tab named 'Health & Audit' misleads risk and compliance executives by displaying CI/CD test coverage instead of governance or resilience assurance",
+        "11 tabs plus persistent hero strip and XP flame badge create heavy visual noise and bury executive-relevant insights",
+        "Export Studio offers personal study tools (Anki, Obsidian) but zero executive brief PDFs or structured CSV risk/control matrices"
+      ],
+      "requestedFix": "Rename and move CI test coverage out of primary navigation, introduce an 'Executive / Risk' lens that ranks mechanisms by blast radius and operational resilience impact, and add a 1-page Board Resilience Brief + CSV control export.",
+      "missingTerms": [
+        "Impact Tolerance & Severe-but-Plausible Operational Resilience Scenarios",
+        "Active-Active Multi-Region Failover & Split-Brain Recovery",
+        "Cloud Concentration Risk & Material Service Provider Exit Strategy",
+        "APRA CPS 230 & CPS 234 Control Mapping"
+      ],
+      "regulatoryAnchor": "APRA CPS 230 (Operational Risk Management) & CPS 234"
+    },
+    {
+      "id": "P059",
+      "name": "Dr. Hiroshi Takahashi",
+      "title": "Board Risk Committee Independent Technical Advisor",
+      "institutionType": "Tier-1 Japanese Megabank & Global Commercial Bank Boards",
+      "jurisdiction": "Japan / Global (JFSA & Basel)",
+      "yearsExperience": 28,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I advise non-executive board directors who constantly ask me in the hallway before meetings: 'What exactly is MCP, why is Agentic AI risky, and what should we ask the CIO?' For my own preparation, Dictionary & Glossary and the 7-Layer Map are refreshingly clear and technically honest—far better than consultant slideware—so I do find value here. Yet I hesitate to hand the URL directly to fellow board members. Eleven horizontal tabs, hidden horizontal scrollbars, 'Mono-Plugin v3' developer subtitles, and '0d · 0 XP' badges feel noisy and parochial. What is conspicuously missing from the Dual | Sec | Eng lens switcher is a fourth 'Board / Exec' perspective summarizing business impact and three sharp oversight questions for management, paired with a clean 1-page PDF briefing memo builder for 3–5 selected topics.",
+      "loved": [
+        "First-principles mental models in Dictionary & Glossary distill complex mechanisms like eBPF, MCP, and Post-Quantum Cryptography without vendor hype",
+        "Cmd+K quick lookup lets me verify technical definitions and trust boundaries in seconds between committee sessions",
+        "Transparent snapshot timestamps and open-source auditability inspire greater confidence than black-box analyst quadrants"
+      ],
+      "frictions": [
+        "Lens switch only offers Dual, Sec, and Eng—there is no Board/Executive lens translating mechanisms into business risk, regulatory exposure, and management oversight questions",
+        "11-tab navigation bar plus six action buttons and a repeated hero banner create severe visual clutter for time-constrained directors",
+        "Export Studio only exports entire layers or all 215 terms at once; there is no way to curate a crisp 1-page printable Board Briefing Memo on 3–5 priority topics",
+        "Developer terminology ('Mono-Plugin v3', 'atlasApi: 1', 'STATIC SNAPSHOT · GATE PASS') distracts non-engineering stakeholders"
+      ],
+      "requestedFix": "Add a 'Board / Exec' lens to every term ('Business Risk, Regulatory Exposure & 3 Questions for Management') and a 'Curate 1-Page Board Memo (Print/PDF)' builder inside Export Studio, paired with a distraction-free Executive Header mode.",
+      "missingTerms": [
+        "Board Cyber KRI/KPI Design & Regulatory Incident Reporting (24h/72h)",
+        "Cyber Risk Quantification (FAIR / Cyber VaR)",
+        "AI Governance & Model Risk Management (SR 11-7 / JFSA AI Guidelines)",
+        "Crypto-Agility & Post-Quantum Migration Roadmap Governance"
+      ],
+      "regulatoryAnchor": "JFSA Cybersecurity Guidelines & Basel BCBS Principles for Operational Resilience"
+    },
+    {
+      "id": "P060",
+      "name": "Dr. Evelyn Kwok",
+      "title": "Executive Program Director, Wholesale CBDC & Tokenized Settlement",
+      "institutionType": "Central Bank / Sovereign Financial Market Infrastructure (FMI) Program",
+      "jurisdiction": "Hong Kong / APAC Cross-Border (FMI / BIS Ecosystem)",
+      "yearsExperience": 17,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "google-trends-radar",
+      "comment": "I expected another shallow SaaS checklist, so I was genuinely surprised to find rigorous coverage of Post-Quantum Cryptography (ML-KEM & ML-DSA), Threshold MPC Key Custody, FIPS 140-3 HSMs, Intel TDX / AMD SEV-SNP, and Zero-Knowledge Proofs already inside the 215-term atlas. I would share this with our sovereign architecture working group and use Heat & Trends for macro horizon scanning. Still, the executive UX trips over avoidable gaps: the default 52-week comparison chart hardcodes Agentic AI, MCP, Kubernetes, and Prompt Injection, and URL hashes only preserve view, term, and lens—I cannot save or send a deep-linked custom watchlist of our four high-assurance crypto mechanisms to our deputy governors. Combine that with 11 flat tabs hiding overflow without scroll indicators, a repeated hero strip, and no 1-page executive brief PDF, and it takes too many clicks to extract board-ready value.",
+      "loved": [
+        "Unusually strong high-assurance depth covering Post-Quantum Crypto, Threshold MPC, HSM FIPS 140-3, Confidential Computing TEEs, and Zero-Knowledge Proofs",
+        "52-week anchored Google Trends overlay lets program directors compare macro adoption trajectories across competing security primitives",
+        "Clean client-side JSON export and local SQLite Hub option respect sovereign data-residency and air-gap constraints"
+      ],
+      "frictions": [
+        "URL hash state only syncs view, term, and lens—custom 4-term executive comparison watchlists and layer filters cannot be bookmarked or shared with leadership",
+        "11 flat tabs with invisible scrollbars and a repeated global hero banner create avoidable cognitive load and cramped viewport hierarchy",
+        "Export Studio lacks a curated Executive Briefing PDF/DOCX summary for selected watchlist terms, offering only full-corpus technical dumps or study flashcards",
+        "Lacks financial market infrastructure, wholesale CBDC/DLT settlement security, SWIFT CSP/ISO 20022, and cryptographic discovery (CBOM) governance primitives"
+      ],
+      "requestedFix": "Persist custom Executive Watchlists (selected comparison terms + layer filter) in shareable URL hashes with a 1-click 'Export Watchlist as 1-Page Executive PDF' button, streamline the 11 tabs into 4 grouped sections with clear overflow cues, and add FMI & Crypto-Agility terms.",
+      "missingTerms": [
+        "Wholesale CBDC & Tokenized Deposit Settlement Security (mBridge / DLT)",
+        "Crypto-Agility & Cryptographic Bill of Materials (CBOM)",
+        "SWIFT CSP & ISO 20022 Payment Messaging Security",
+        "Cross-Border Sovereign Cloud & Data Residency Controls"
+      ],
+      "regulatoryAnchor": "CPMI-IOSCO PFMI, BIS Cyber Resilience Guidance & HKMA FMI Oversight"
+    }
+  ]
+}

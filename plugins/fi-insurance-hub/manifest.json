@@ -1,0 +1,40 @@
+{
+  "atlasApi": 1,
+  "id": "fi-insurance-hub",
+  "name": "FI & Insurance Command Hub",
+  "version": "1.0.0",
+  "description": "Dedicated Financial Institution & Insurance security command center: 10 practitioner role workspaces, 10 regulatory frameworks with mandatory incident notification clocks, 90-second Board Brief & Audit CSV exports, and the live 100-Persona Audit remediation board.",
+  "kind": "surface",
+  "author": "joyce0225",
+  "icon": "shield",
+  "order": 2,
+  "ui": "ui.mjs",
+  "css": "panel.css",
+  "backend": "backend.mjs",
+  "files": [
+    "ui.mjs",
+    "panel.css",
+    "backend.mjs"
+  ],
+  "hooks": [
+    "fi-insurance",
+    "export"
+  ],
+  "permissions": [
+    "data:read",
+    "export:files",
+    "ui:panel"
+  ],
+  "views": [
+    {
+      "id": "fi-insurance-hub",
+      "title": "FI & Insurance",
+      "surfaces": ["page"],
+      "defaultSurfaces": ["page"]
+    }
+  ],
+  "defaults": {
+    "enabled": true,
+    "background": false
+  }
+}

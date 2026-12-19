@@ -19,17 +19,41 @@ export const RSS_SOURCES = [
   { id: 'aws-sec', name: 'AWS Security Blog', category: 'security', url: 'https://aws.amazon.com/blogs/security/feed/' },
 ];
 
+const NAMED_XML_ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  ndash: '–',
+  mdash: '—',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  hellip: '…',
+};
+
 function decodeXmlEntities(s) {
-  return String(s || '')
+  let out = String(s || '')
     .replaceAll('<![CDATA[', '')
-    .replaceAll(']]>', '')
-    .replaceAll('&amp;', '&')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&#8217;', "'")
-    .replaceAll('&#8211;', '-')
+    .replaceAll(']]>', '');
+  out = out.replace(/&amp;(#\d+;|#x[0-9a-f]+;|[a-z]+;)/gi, '&$1');
+  out = out.replace(/&#(\d+);/g, (_, dec) => {
+    const cp = Number.parseInt(dec, 10);
+    return cp >= 0x20 && cp <= 0x10ffff && (cp < 0xd800 || cp > 0xdfff)
+      ? String.fromCodePoint(cp)
+      : '';
+  });
+  out = out.replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+    const cp = Number.parseInt(hex, 16);
+    return cp >= 0x20 && cp <= 0x10ffff && (cp < 0xd800 || cp > 0xdfff)
+      ? String.fromCodePoint(cp)
+      : '';
+  });
+  out = out.replace(/&([a-z]+);/gi, (m, name) => NAMED_XML_ENTITIES[name.toLowerCase()] ?? m);
+  return out
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();

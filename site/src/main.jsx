@@ -7,6 +7,10 @@ const STORAGE_BOOKMARKS = 'it-security-atlas:bookmarks:v1';
 const STORAGE_PROGRESS = 'it-security-atlas:progress:v1';
 const STORAGE_PLUGINS = 'it-security-atlas:disabled-plugins:v1';
 const STORAGE_THEME = 'it-security-atlas:theme:v1';
+const STORAGE_EXEC_MODE = 'it-security-atlas:exec-mode:v1';
+const VALID_LENSES = ['both', 'security', 'engineer', 'grc'];
+const VALID_MASTERIES = new Set(['unread', 'learning', 'mastered']);
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 function readJsonLocal(key, fallback) {
   try {
@@ -17,6 +21,85 @@ function readJsonLocal(key, fallback) {
   }
 }
 
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
+}
+
+function sanitizeWorkspaceImport(rawText, validPluginIds) {
+  const parsed = JSON.parse(String(rawText || '').trim());
+  if (!isPlainObject(parsed)) {
+    throw new Error('Workspace backup must be a JSON object.');
+  }
+  const hasKnownKey = ['bookmarks', 'progress', 'disabledPlugins', 'theme', 'execMode'].some(
+    k => Object.prototype.hasOwnProperty.call(parsed, k)
+  );
+  if (!hasKnownKey) {
+    throw new Error('Missing expected workspace fields (bookmarks, progress, disabledPlugins, theme, execMode).');
+  }
+
+  const result = {};
+
+  if (parsed.bookmarks !== undefined) {
+    if (!isPlainObject(parsed.bookmarks)) {
+      throw new Error('Invalid "bookmarks" field: expected an object keyed by termId.');
+    }
+    const cleanBookmarks = {};
+    for (const [key, rec] of Object.entries(parsed.bookmarks)) {
+      if (FORBIDDEN_KEYS.has(key) || !isPlainObject(rec)) continue;
+      const termId = typeof rec.termId === 'string' && rec.termId.trim() ? rec.termId.trim() : key;
+      if (FORBIDDEN_KEYS.has(termId)) continue;
+      const mastery = VALID_MASTERIES.has(rec.mastery) ? rec.mastery : 'learning';
+      cleanBookmarks[termId] = {
+        termId,
+        mastery,
+        note: typeof rec.note === 'string' ? rec.note.slice(0, 4000) : '',
+        updatedAt: typeof rec.updatedAt === 'string' ? rec.updatedAt : new Date().toISOString(),
+      };
+    }
+    result.bookmarks = cleanBookmarks;
+  }
+
+  if (parsed.progress !== undefined) {
+    if (!isPlainObject(parsed.progress)) {
+      throw new Error('Invalid "progress" field: expected an object.');
+    }
+    const cleanProgress = {};
+    for (const [k, v] of Object.entries(parsed.progress)) {
+      if (FORBIDDEN_KEYS.has(k)) continue;
+      cleanProgress[k] = v;
+    }
+    cleanProgress.xp = Number.isFinite(Number(cleanProgress.xp)) ? Math.max(0, Math.round(Number(cleanProgress.xp))) : 0;
+    cleanProgress.streak = Number.isFinite(Number(cleanProgress.streak)) ? Math.max(0, Math.round(Number(cleanProgress.streak))) : 0;
+    if (cleanProgress.masteredXpIds !== undefined && !Array.isArray(cleanProgress.masteredXpIds)) {
+      cleanProgress.masteredXpIds = [];
+    }
+    if (cleanProgress.learningXpIds !== undefined && !Array.isArray(cleanProgress.learningXpIds)) {
+      cleanProgress.learningXpIds = [];
+    }
+    result.progress = cleanProgress;
+  }
+
+  if (parsed.disabledPlugins !== undefined) {
+    if (!Array.isArray(parsed.disabledPlugins)) {
+      throw new Error('Invalid "disabledPlugins" field: expected an array.');
+    }
+    const filtered = [...new Set(parsed.disabledPlugins.filter(id => typeof id === 'string' && validPluginIds.has(id)))];
+    if (filtered.length < validPluginIds.size) {
+      result.disabledPlugins = filtered;
+    }
+  }
+
+  if (parsed.theme === 'dark' || parsed.theme === 'light') {
+    result.theme = parsed.theme;
+  }
+
+  if (typeof parsed.execMode === 'boolean') {
+    result.execMode = parsed.execMode;
+  }
+
+  return result;
+}
+
 function parseHashState() {
   try {
     const raw = window.location.hash.replace(/^#/, '');
@@ -25,7 +108,7 @@ function parseHashState() {
     return {
       view: sp.get('view') || 'trends-radar',
       termId: sp.get('term') || null,
-      lens: ['both', 'security', 'engineer'].includes(sp.get('lens')) ? sp.get('lens') : null,
+      lens: VALID_LENSES.includes(sp.get('lens')) ? sp.get('lens') : null,
     };
   } catch {
     return { view: 'trends-radar', termId: null, lens: null };
@@ -36,7 +119,7 @@ function writeHashState(view, termId, lens) {
   const sp = new URLSearchParams();
   if (view) sp.set('view', view);
   if (termId) sp.set('term', termId);
-  if (lens && lens !== 'both') sp.set('lens', lens);
+  if (lens && lens !== 'both' && VALID_LENSES.includes(lens)) sp.set('lens', lens);
   const nextHash = `#${sp.toString()}`;
   if (window.location.hash !== nextHash) {
     window.history.replaceState(null, '', nextHash);
@@ -87,6 +170,7 @@ function AtlasApp() {
   const [error, setError] = useState(null);
   const [theme, setTheme] = useState(() => localStorage.getItem(STORAGE_THEME) || 'dark');
   const [lens, setLens] = useState(() => initialHash.lens || 'both');
+  const [execMode, setExecMode] = useState(() => readJsonLocal(STORAGE_EXEC_MODE, false) === true);
   const [disabledPlugins, setDisabledPlugins] = useState(() => readJsonLocal(STORAGE_PLUGINS, []));
   const [bookmarks, setBookmarks] = useState(() => readJsonLocal(STORAGE_BOOKMARKS, {}));
   const [progress, setProgress] = useState(() => readJsonLocal(STORAGE_PROGRESS, { xp: 0, streak: 0 }));
@@ -94,10 +178,17 @@ function AtlasApp() {
   const [viewParams, setViewParams] = useState(() => (initialHash.termId ? { termId: initialHash.termId } : {}));
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
+  const [cmdActiveIdx, setCmdActiveIdx] = useState(0);
   const [pluginsOpen, setPluginsOpen] = useState(false);
+  const [vdiPasteOpen, setVdiPasteOpen] = useState(false);
+  const [vdiPasteText, setVdiPasteText] = useState('');
   const [helpOpen, setHelpOpen] = useState(false);
   const [toast, setToast] = useState(null);
+  const [tabsScroll, setTabsScroll] = useState({ left: false, right: false });
   const toastTimerRef = useRef(null);
+  const tabsRef = useRef(null);
+  const cmdActiveRowRef = useRef(null);
+  const vdiFileInputRef = useRef(null);
 
   const showToast = (message, tone = 'info') => {
     setToast({ message, tone, id: Date.now() });
@@ -108,8 +199,22 @@ function AtlasApp() {
   // Sync theme to document root
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem(STORAGE_THEME, theme);
+    try {
+      localStorage.setItem(STORAGE_THEME, theme);
+    } catch {
+      // ignore storage restrictions
+    }
   }, [theme]);
+
+  // Sync Executive / Audit Focus Mode to storage & document root
+  useEffect(() => {
+    document.documentElement.dataset.execMode = execMode ? 'true' : 'false';
+    try {
+      localStorage.setItem(STORAGE_EXEC_MODE, JSON.stringify(execMode));
+    } catch {
+      // ignore storage restrictions
+    }
+  }, [execMode]);
 
   // Sync URL hash for shareable deep links & reload persistence
   useEffect(() => {
@@ -122,7 +227,7 @@ function AtlasApp() {
       const parsed = parseHashState();
       setActiveView(parsed.view);
       setViewParams(parsed.termId ? { termId: parsed.termId } : {});
-      if (parsed.lens) setLens(parsed.lens);
+      setLens(parsed.lens || 'both');
     }
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -177,36 +282,14 @@ function AtlasApp() {
     return () => { cancelled = true; };
   }, []);
 
-  // Global Cmd+K / Ctrl+K Command Palette & ? Keyboard Shortcut Cheat-Sheet
-  useEffect(() => {
-    function onKey(e) {
-      const tag = (e.target?.tagName || '').toLowerCase();
-      const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setCmdOpen(v => !v);
-        setCmdQuery('');
-      } else if (!typing && e.key === '?' && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        setHelpOpen(v => !v);
-      } else if (e.key === 'Escape') {
-        setCmdOpen(false);
-        setPluginsOpen(false);
-        setHelpOpen(false);
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
   const enabledPlugins = useMemo(
     () => PLUGINS.filter(p => !disabledPlugins.includes(p.id)),
     [disabledPlugins]
   );
 
   // Keep latest callbacks in refs so `pluginHost` stays a true singleton without stale closures
-  const latestRef = useRef({ hubMode, bookmarks, lens, progress, dataset });
-  latestRef.current = { hubMode, bookmarks, lens, progress, dataset };
+  const latestRef = useRef({ hubMode, bookmarks, lens, progress, dataset, execMode });
+  latestRef.current = { hubMode, bookmarks, lens, progress, dataset, execMode };
 
   const navigate = (viewId, params = {}, { scrollTop = true } = {}) => {
     setActiveView(viewId);
@@ -267,12 +350,13 @@ function AtlasApp() {
           }
         }
         const totalMastered = Object.values(next).filter(b => b.mastery === 'mastered').length;
-        const totalTerms = latestRef.current.dataset?.terms?.length || 215;
+        const totalTerms = latestRef.current.dataset?.terms?.length || 227;
         const label = args.termName ? args.termName.split('(')[0].trim() : args.termId;
+        const xpSuffix = xpDelta && !latestRef.current.execMode ? ` (+${xpDelta} XP)` : '';
         if (nextMastery === 'mastered') {
-          showToast(`✓ ${label} marked Mastered${xpDelta ? ` (+${xpDelta} XP)` : ''} · ${totalMastered}/${totalTerms} mastered`, 'mastered');
+          showToast(`✓ ${label} marked Mastered${xpSuffix} · ${totalMastered}/${totalTerms} mastered`, 'mastered');
         } else if (nextMastery === 'learning') {
-          showToast(`📖 ${label} added to Learning Queue${xpDelta ? ` (+${xpDelta} XP)` : ''}`, 'learning');
+          showToast(`📖 ${label} added to Learning Queue${xpSuffix}`, 'learning');
         } else {
           showToast(`○ ${label} reset to Unread`, 'info');
         }
@@ -333,18 +417,278 @@ function AtlasApp() {
     });
   };
 
+  const toggleExecMode = () => {
+    const next = !execMode;
+    setExecMode(next);
+    showToast(
+      next
+        ? '🏢 Executive Focus Mode enabled — XP hidden & compact header active'
+        : 'Standard Workspace Mode restored',
+      'info'
+    );
+  };
+
+  const exportWorkspaceJson = async () => {
+    const payload = {
+      schema: 'it-security-atlas:workspace:v1',
+      exportedAt: new Date().toISOString(),
+      bookmarks,
+      progress,
+      disabledPlugins,
+      theme,
+      execMode,
+    };
+    const json = JSON.stringify(payload, null, 2);
+    const stamp = payload.exportedAt.slice(0, 10);
+    let downloaded = false;
+    try {
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `it-security-atlas-workspace-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloaded = true;
+    } catch {
+      // ignore blocked downloads in locked-down VDI browsers
+    }
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(json);
+        copied = true;
+      }
+    } catch {
+      // clipboard API may be restricted in strict VDI frames
+    }
+    if (downloaded && copied) {
+      showToast('✓ Workspace JSON exported (downloaded & copied)', 'mastered');
+    } else if (downloaded) {
+      showToast('✓ Workspace JSON exported (.json downloaded)', 'mastered');
+    } else if (copied) {
+      showToast('✓ Workspace JSON copied to clipboard', 'mastered');
+    } else {
+      setVdiPasteText(json);
+      setVdiPasteOpen(true);
+      showToast('Workspace JSON ready in box below — copy manually', 'info');
+    }
+  };
+
+  const applyWorkspaceImport = async rawText => {
+    try {
+      const validIds = new Set(PLUGINS.map(p => p.id));
+      const imported = sanitizeWorkspaceImport(rawText, validIds);
+      const restoredParts = [];
+
+      if (imported.bookmarks !== undefined) {
+        setBookmarks(imported.bookmarks);
+        localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(imported.bookmarks));
+        restoredParts.push(`${Object.keys(imported.bookmarks).length} bookmarks`);
+        if (latestRef.current.hubMode === 'hub') {
+          for (const rec of Object.values(imported.bookmarks)) {
+            fetch('./api/bookmarks', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(rec),
+            }).catch(() => {});
+          }
+        }
+      }
+
+      if (imported.progress !== undefined) {
+        setProgress(imported.progress);
+        localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(imported.progress));
+        restoredParts.push(`${imported.progress.xp || 0} XP`);
+        if (latestRef.current.hubMode === 'hub') {
+          fetch('./api/progress', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ progress: imported.progress }),
+          }).catch(() => {});
+        }
+      }
+
+      if (imported.disabledPlugins !== undefined) {
+        setDisabledPlugins(imported.disabledPlugins);
+        localStorage.setItem(STORAGE_PLUGINS, JSON.stringify(imported.disabledPlugins));
+        restoredParts.push('plugin layout');
+      }
+
+      if (imported.theme !== undefined) {
+        setTheme(imported.theme);
+      }
+
+      if (imported.execMode !== undefined) {
+        setExecMode(imported.execMode);
+      }
+
+      setVdiPasteText('');
+      setVdiPasteOpen(false);
+      showToast(
+        `✓ Workspace restored (${restoredParts.length ? restoredParts.join(', ') : 'preferences updated'})`,
+        'mastered'
+      );
+    } catch (err) {
+      showToast(`✗ Import failed: ${err?.message || 'Invalid JSON backup'}`, 'error');
+    }
+  };
+
+  const onImportWorkspaceFile = e => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      applyWorkspaceImport(String(reader.result || ''));
+    };
+    reader.onerror = () => {
+      showToast('✗ Could not read selected JSON file', 'error');
+    };
+    reader.readAsText(file);
+  };
+
   const cmdMatches = useMemo(() => {
     if (!dataset) return [];
     const q = cmdQuery.toLowerCase().trim();
     const rankMap = new Map(dataset.rankings.map(r => [r.termId, r]));
     const list = q
-      ? dataset.terms.filter(t => `${t.name} ${t.id} ${(t.aliases || []).join(' ')} ${t.glossary}`.toLowerCase().includes(q))
-      : dataset.terms.slice(0, 12);
+      ? dataset.terms.filter(t => {
+          const searchable = [
+            t.name,
+            t.id,
+            (t.aliases || []).join(' '),
+            t.glossary || '',
+            (t.forSecurityAnalysts?.frameworks || []).join(' '),
+            (t.tags || []).join(' '),
+            t.forSecurityAnalysts?.attackSurface || '',
+            (t.forSecurityAnalysts?.telemetry || []).join(' '),
+            (t.articles || []).map(a => a.title || '').join(' '),
+          ].join(' ').toLowerCase();
+          return searchable.includes(q);
+        })
+      : [...dataset.terms];
     return list
       .sort((a, b) => (rankMap.get(b.id)?.composite ?? 0) - (rankMap.get(a.id)?.composite ?? 0))
       .slice(0, 14)
       .map(t => ({ term: t, rank: rankMap.get(t.id) }));
   }, [dataset, cmdQuery]);
+
+  const safeCmdIdx = cmdMatches.length > 0 ? Math.min(cmdActiveIdx, cmdMatches.length - 1) : 0;
+
+  useEffect(() => {
+    setCmdActiveIdx(0);
+  }, [cmdQuery, cmdOpen]);
+
+  useEffect(() => {
+    if (cmdOpen && cmdActiveRowRef.current) {
+      cmdActiveRowRef.current.scrollIntoView({ block: 'nearest' });
+    }
+  }, [cmdOpen, safeCmdIdx]);
+
+  const cmdStateRef = useRef({ cmdOpen, cmdMatches, safeCmdIdx });
+  cmdStateRef.current = { cmdOpen, cmdMatches, safeCmdIdx };
+
+  // Global Cmd+K / Ctrl+K Command Palette, Arrow/Enter palette nav & ? Keyboard Shortcut Cheat-Sheet
+  useEffect(() => {
+    function onKey(e) {
+      const tag = (e.target?.tagName || '').toLowerCase();
+      const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
+      const cmdState = cmdStateRef.current;
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen(v => !v);
+        setCmdQuery('');
+        setCmdActiveIdx(0);
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        setCmdOpen(false);
+        setPluginsOpen(false);
+        setHelpOpen(false);
+        return;
+      }
+
+      if (cmdState.cmdOpen) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (cmdState.cmdMatches.length > 0) {
+            setCmdActiveIdx(prev => (prev + 1) % cmdState.cmdMatches.length);
+          }
+          return;
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (cmdState.cmdMatches.length > 0) {
+            setCmdActiveIdx(prev => (prev - 1 + cmdState.cmdMatches.length) % cmdState.cmdMatches.length);
+          }
+          return;
+        }
+        if (e.key === 'Enter' && !e.isComposing) {
+          const picked = cmdState.cmdMatches[cmdState.safeCmdIdx] || cmdState.cmdMatches[0];
+          if (picked) {
+            e.preventDefault();
+            callbacksRef.current.navigate('dictionary', { termId: picked.term.id });
+          }
+          return;
+        }
+      }
+
+      if (!typing && e.key === '?' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setHelpOpen(v => !v);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  // Measure horizontal scrollability of .atlas-tabs so 1280px/1366px/tablet/mobile show subtle fade + scroll cue
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return undefined;
+    const updateScrollCue = () => {
+      const left = el.scrollLeft > 4;
+      const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+      setTabsScroll(prev => (prev.left === left && prev.right === right ? prev : { left, right }));
+    };
+    updateScrollCue();
+    el.addEventListener('scroll', updateScrollCue, { passive: true });
+    window.addEventListener('resize', updateScrollCue);
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(updateScrollCue);
+      ro.observe(el);
+    }
+    return () => {
+      el.removeEventListener('scroll', updateScrollCue);
+      window.removeEventListener('resize', updateScrollCue);
+      ro?.disconnect();
+    };
+  }, [enabledPlugins.length]);
+
+  // Keep active tab comfortably visible inside the horizontal scroll strip without shifting page scrollY
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const activeBtn = el.querySelector('.atlas-tab.is-active');
+    if (!activeBtn) return;
+    const leftEdge = activeBtn.offsetLeft;
+    const rightEdge = leftEdge + activeBtn.offsetWidth;
+    if (leftEdge < el.scrollLeft + 12) {
+      el.scrollTo({ left: Math.max(0, leftEdge - 16), behavior: 'smooth' });
+    } else if (rightEdge > el.scrollLeft + el.clientWidth - 12) {
+      el.scrollTo({ left: rightEdge - el.clientWidth + 16, behavior: 'smooth' });
+    }
+  }, [activePlugin?.id]);
+
+  const scrollTabs = delta => {
+    tabsRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  };
 
   const masteredCount = useMemo(
     () => Object.values(bookmarks).filter(b => b.mastery === 'mastered').length,
@@ -354,7 +698,7 @@ function AtlasApp() {
   const gateOk = dataset?.gate?.passed !== false;
 
   return (
-    <div className="atlas-shell">
+    <div className={`atlas-shell ${execMode ? 'is-exec-mode' : ''}`}>
       <header className="atlas-topbar">
         <div className="atlas-topbar-inner">
           <button className="atlas-brand" onClick={() => navigate('trends-radar')}>
@@ -365,37 +709,74 @@ function AtlasApp() {
             </span>
           </button>
 
-          <nav className="atlas-tabs" aria-label="Plugins">
-            {enabledPlugins.map(p => {
-              const view = p.manifest.views?.[0];
-              if (!view) return null;
-              const isActive = activePlugin?.id === p.id;
-              return (
-                <button
-                  key={p.id}
-                  className={`atlas-tab ${isActive ? 'is-active' : ''}`}
-                  onClick={() => navigate(view.id)}
-                >
-                  {view.title}
-                </button>
-              );
-            })}
-          </nav>
+          <div
+            className={`atlas-tabs-wrap ${tabsScroll.left ? 'can-scroll-left' : ''} ${tabsScroll.right ? 'can-scroll-right' : ''}`}
+          >
+            {tabsScroll.left && (
+              <button
+                type="button"
+                className="atlas-tabs-nudge is-left"
+                onClick={() => scrollTabs(-220)}
+                aria-label="Scroll tabs left"
+                title="Scroll tabs left"
+              >
+                ‹
+              </button>
+            )}
+            <nav ref={tabsRef} className="atlas-tabs" aria-label="Plugins">
+              {enabledPlugins.map(p => {
+                const view = p.manifest.views?.[0];
+                if (!view) return null;
+                const isActive = activePlugin?.id === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    className={`atlas-tab ${isActive ? 'is-active' : ''}`}
+                    onClick={() => navigate(view.id)}
+                  >
+                    {view.title}
+                  </button>
+                );
+              })}
+            </nav>
+            {tabsScroll.right && (
+              <button
+                type="button"
+                className="atlas-tabs-nudge is-right"
+                onClick={() => scrollTabs(220)}
+                aria-label="Scroll more tabs right"
+                title="Scroll more tabs right"
+              >
+                ›
+              </button>
+            )}
+          </div>
 
           <div className="atlas-actions">
-            <button
-              className={`atlas-streak-btn ${(progress?.streak || 0) > 0 ? 'is-lit' : ''}`}
-              onClick={() => navigate('daily-quest')}
-              title="Open Daily 3-Min Security & IT Quest"
-            >
-              🔥 {progress?.streak || 0}d · ⚡ {progress?.xp || 0} XP
-            </button>
-            <div className="atlas-lens-switch" title="Switch primary explanation perspective">
+            {!execMode && (
+              <button
+                className={`atlas-streak-btn ${(progress?.streak || 0) > 0 ? 'is-lit' : ''}`}
+                onClick={() => navigate('daily-quest')}
+                title="Open Daily 3-Min Security & IT Quest"
+              >
+                🔥 {progress?.streak || 0}d · ⚡ {progress?.xp || 0} XP
+              </button>
+            )}
+            <div className="atlas-lens-switch" title="Switch primary explanation perspective" role="group" aria-label="Explanation lens">
               <button className={lens === 'both' ? 'is-active' : ''} onClick={() => setLens('both')}>Dual</button>
               <button className={lens === 'security' ? 'is-active' : ''} onClick={() => setLens('security')}>🛡️ Sec</button>
               <button className={lens === 'engineer' ? 'is-active' : ''} onClick={() => setLens('engineer')}>🔧 Eng</button>
+              <button className={lens === 'grc' ? 'is-active' : ''} onClick={() => setLens('grc')}>⚖️ GRC</button>
             </div>
-            <button className="atlas-icon-btn" onClick={() => { setCmdOpen(true); setCmdQuery(''); }}>
+            <button
+              className={`atlas-icon-btn atlas-exec-btn ${execMode ? 'is-active' : ''}`}
+              onClick={toggleExecMode}
+              aria-pressed={execMode}
+              title="Executive / Audit Focus Mode (hides XP gamification & collapses hero)"
+            >
+              {execMode ? '🏢 Exec ✓' : '🏢 Exec'}
+            </button>
+            <button className="atlas-icon-btn" onClick={() => { setCmdOpen(true); setCmdQuery(''); setCmdActiveIdx(0); }}>
               Search <span className="atlas-kbd">⌘K</span>
             </button>
             <button className="atlas-icon-btn" onClick={() => setPluginsOpen(true)}>
@@ -421,13 +802,19 @@ function AtlasApp() {
         </div>
       </header>
 
-      <section className="atlas-hero-strip">
-        <div>
-          <h1>Every security issue is a broken assumption inside an IT mechanism.</h1>
-          <p>
-            {dataset?.terms?.length || 215} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
-            Real-time Security &amp; Hacker News buzz · Dual-lens translator for Security Analysts &amp; Engineers.
-          </p>
+      <section className={`atlas-hero-strip ${execMode ? 'is-compact' : ''}`}>
+        <div className="atlas-hero-copy">
+          <h1>
+            {execMode
+              ? 'IT & Security Atlas — Executive & Audit Focus Mode'
+              : 'Every security issue is a broken assumption inside an IT mechanism.'}
+          </h1>
+          {!execMode && (
+            <p>
+              {dataset?.terms?.length || 227} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
+              Real-time Security &amp; Hacker News buzz · Multi-lens translator for Security Analysts, Engineers &amp; GRC.
+            </p>
+          )}
         </div>
         <div className="atlas-watchdog" title="Deterministic Quality Gate & Runtime Mode">
           <span className={`atlas-status-dot ${gateOk ? '' : 'warn'}`} />
@@ -482,30 +869,53 @@ function AtlasApp() {
 
       {cmdOpen && (
         <div className="atlas-modal-backdrop" onClick={() => setCmdOpen(false)}>
-          <div className="atlas-modal" onClick={e => e.stopPropagation()}>
+          <div className="atlas-modal" onClick={e => e.stopPropagation()} role="dialog" aria-label="Quick Jump Command Palette">
             <div className="atlas-modal-head">
               <input
                 autoFocus
-                placeholder="Jump to any IT & Security term (e.g., MCP, eBPF, BOLA, OAuth, SPIFFE)..."
+                placeholder="Search terms, frameworks, RFCs or telemetry (e.g., HKMA, DORA, PCI-DSS, FAPI, eBPF, RFC)..."
                 value={cmdQuery}
                 onChange={e => setCmdQuery(e.target.value)}
               />
               <button className="atlas-icon-btn" onClick={() => setCmdOpen(false)}>ESC</button>
             </div>
             <div className="atlas-modal-body">
-              {cmdMatches.map(({ term, rank }) => (
-                <button
-                  key={term.id}
-                  className="atlas-cmd-row"
-                  onClick={() => navigate('dictionary', { termId: term.id })}
-                >
-                  <div>
-                    <strong>{term.name}</strong>
-                    <span>{term.glossary.slice(0, 115)}...</span>
-                  </div>
-                  <span className="atlas-kbd">#{rank?.rank ?? '-'} {rank?.tier || ''}</span>
-                </button>
-              ))}
+              {cmdMatches.length === 0 ? (
+                <div className="atlas-cmd-empty">
+                  No terms match &ldquo;{cmdQuery}&rdquo;. Try a regulator (HKMA, DORA, PCI-DSS, FAPI), protocol, or RFC.
+                </div>
+              ) : (
+                cmdMatches.map(({ term, rank }, idx) => {
+                  const isSelected = idx === safeCmdIdx;
+                  const fws = (term.forSecurityAnalysts?.frameworks || []).slice(0, 4);
+                  return (
+                    <button
+                      key={term.id}
+                      ref={isSelected ? cmdActiveRowRef : null}
+                      className={`atlas-cmd-row ${isSelected ? 'is-selected' : ''}`}
+                      aria-selected={isSelected}
+                      onMouseEnter={() => setCmdActiveIdx(idx)}
+                      onClick={() => navigate('dictionary', { termId: term.id })}
+                    >
+                      <div className="atlas-cmd-copy">
+                        <strong>{term.name}</strong>
+                        <span>{term.glossary.slice(0, 115)}...</span>
+                        {fws.length > 0 && (
+                          <div className="atlas-cmd-meta">
+                            {fws.map(fw => <span key={fw} className="atlas-cmd-fw">{fw}</span>)}
+                          </div>
+                        )}
+                      </div>
+                      <span className="atlas-kbd">#{rank?.rank ?? '-'} {rank?.tier || ''}</span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+            <div className="atlas-modal-foot">
+              <span><span className="atlas-kbd">↑</span> <span className="atlas-kbd">↓</span> navigate</span>
+              <span><span className="atlas-kbd">↵</span> open term</span>
+              <span><span className="atlas-kbd">ESC</span> close</span>
             </div>
           </div>
         </div>
@@ -519,11 +929,16 @@ function AtlasApp() {
               <button className="atlas-icon-btn" onClick={() => setHelpOpen(false)}>ESC</button>
             </div>
             <div className="atlas-modal-body">
-              <div className="atlas-shortcut-row"><strong>Quick-jump any of {dataset?.terms?.length || 215} terms</strong><span className="atlas-kbd">⌘K / Ctrl+K</span></div>
+              <div className="atlas-shortcut-row"><strong>Quick-jump any of {dataset?.terms?.length || 227} terms, frameworks &amp; RFCs</strong><span className="atlas-kbd">⌘K / Ctrl+K</span></div>
+              <div className="atlas-shortcut-row"><strong>Navigate &amp; jump directly inside Command Palette</strong><span className="atlas-kbd">↑ ↓ · ↵</span></div>
               <div className="atlas-shortcut-row"><strong>Open or close this shortcuts cheat-sheet</strong><span className="atlas-kbd">?</span></div>
               <div className="atlas-shortcut-row"><strong>Close active modal / search overlay</strong><span className="atlas-kbd">ESC</span></div>
+              <div className="atlas-shortcut-row"><strong>FI &amp; Insurance Hub (10 Roles, Regulators &amp; 100-Persona Audit)</strong><span>FI &amp; Insurance tab</span></div>
+              <div className="atlas-shortcut-row"><strong>⚖️ GRC Lens (Regulatory risk, frameworks &amp; audit evidence)</strong><span>Topbar → ⚖️ GRC</span></div>
+              <div className="atlas-shortcut-row"><strong>🏢 Exec Mode (Hide XP gamification &amp; compact executive bar)</strong><span>Topbar → 🏢 Exec</span></div>
+              <div className="atlas-shortcut-row"><strong>VDI Workspace Backup &amp; Restore (Export / Import JSON)</strong><span>Plugins modal</span></div>
               <div className="atlas-shortcut-row"><strong>Mark term Learning (+5 XP) or Mastered (+25 XP)</strong><span>Dictionary → Mastery pills</span></div>
-              <div className="atlas-shortcut-row"><strong>Test JWT, SSRF, CSP &amp; Prompt Injection payloads</strong><span>Sec Lab tab (100% client-side)</span></div>
+              <div className="atlas-shortcut-row"><strong>Test JWT/JWE, SSRF, CSP &amp; Prompt Injection payloads</strong><span>Sec Lab tab (100% client-side)</span></div>
               <div className="atlas-shortcut-row"><strong>Jane Street Socratic mastery + Devil&apos;s Advocate</strong><span>Socratic Dojo tab</span></div>
               <div className="atlas-shortcut-row"><strong>Keep streak alive &amp; practice flashcards</strong><span>Daily Quest tab</span></div>
             </div>
@@ -533,12 +948,71 @@ function AtlasApp() {
 
       {pluginsOpen && (
         <div className="atlas-modal-backdrop" onClick={() => setPluginsOpen(false)}>
-          <div className="atlas-modal" onClick={e => e.stopPropagation()}>
+          <div className="atlas-modal" onClick={e => e.stopPropagation()} role="dialog" aria-label="Plugins and Workspace Portability">
             <div className="atlas-modal-head">
               <strong>Loaded Mono-Plugins (atlasApi: 1)</strong>
               <button className="atlas-icon-btn" onClick={() => setPluginsOpen(false)}>Close</button>
             </div>
             <div className="atlas-modal-body">
+              <div className="atlas-vdi-card">
+                <div className="atlas-vdi-head">
+                  <div>
+                    <h4>Workspace Portability (Non-Persistent VDI Backup &amp; Restore)</h4>
+                    <p>
+                      Save bookmarks, analyst notes, mastery progress, plugin layout &amp; Exec Mode before VDI logoff, or restore on a fresh session.
+                    </p>
+                  </div>
+                </div>
+                <div className="atlas-vdi-actions">
+                  <button type="button" className="atlas-icon-btn atlas-vdi-primary" onClick={exportWorkspaceJson}>
+                    ⬇ Export Workspace JSON
+                  </button>
+                  <button
+                    type="button"
+                    className="atlas-icon-btn"
+                    onClick={() => vdiFileInputRef.current?.click()}
+                  >
+                    ⬆ Import Workspace JSON
+                  </button>
+                  <button
+                    type="button"
+                    className="atlas-icon-btn"
+                    onClick={() => setVdiPasteOpen(v => !v)}
+                    aria-expanded={vdiPasteOpen}
+                  >
+                    {vdiPasteOpen ? 'Hide Paste Box' : '📋 Paste JSON'}
+                  </button>
+                  <input
+                    ref={vdiFileInputRef}
+                    type="file"
+                    accept="application/json,.json"
+                    onChange={onImportWorkspaceFile}
+                    style={{ display: 'none' }}
+                    aria-label="Import Workspace JSON file"
+                  />
+                </div>
+                {vdiPasteOpen && (
+                  <div className="atlas-vdi-paste">
+                    <textarea
+                      rows={4}
+                      placeholder='Paste exported workspace JSON here (e.g. {"bookmarks": {...}, "progress": {...}})...'
+                      value={vdiPasteText}
+                      onChange={e => setVdiPasteText(e.target.value)}
+                    />
+                    <div className="atlas-vdi-paste-bar">
+                      <button
+                        type="button"
+                        className="atlas-icon-btn atlas-vdi-primary"
+                        onClick={() => applyWorkspaceImport(vdiPasteText)}
+                        disabled={!vdiPasteText.trim()}
+                      >
+                        Restore From Pasted JSON
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {PLUGINS.map(p => {
                 const isOn = !disabledPlugins.includes(p.id);
                 return (

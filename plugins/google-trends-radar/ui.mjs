@@ -1,6 +1,7 @@
 /**
  * Browser UI for `google-trends-radar` plugin (`atlasApi: 1`).
- * Upgraded v2: IME-safe persistent search input + interactive SVG hover crosshair tooltip!
+ * Upgraded v3: IME-safe persistent search input, interactive SVG hover crosshair tooltip,
+ * Criticality (FI Urgency) sort, and RFC-4180 formula-safe Export CSV button.
  */
 
 const CHART_PALETTE = ['#22d3ee', '#a78bfa', '#34d399', '#fbbf24'];
@@ -11,6 +12,56 @@ function esc(str) {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+}
+
+function escapeCsvCell(value) {
+  let s = String(value ?? '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  if (/^[\t\n ]*[=+\-@]/.test(s)) {
+    s = `'${s}`;
+  }
+  if (/[",\n]/.test(s)) {
+    return `"${s.replaceAll('"', '""')}"`;
+  }
+  return s;
+}
+
+function buildRadarCsv(rows, termMap, layerMap) {
+  const headers = [
+    'Rank',
+    'Term ID',
+    'Technology',
+    'Layer',
+    'Tier',
+    'Composite Heat',
+    'FI Urgency',
+    '90d Velocity (%)',
+    'Anchored Search Volume',
+    'Community Buzz',
+    'Regulatory Frameworks',
+    'Brief Glossary',
+  ];
+  const lines = [headers.map(escapeCsvCell).join(',')];
+  for (const r of rows) {
+    const t = termMap.get(r.termId);
+    const l = layerMap.get(r.layer);
+    const urgency = t?.bridgeUrgency ?? r.breakdown?.bridgeUrgency ?? '';
+    const cols = [
+      r.rank,
+      r.termId,
+      r.name,
+      l?.shortName || r.layer,
+      r.tier,
+      r.composite,
+      urgency,
+      r.velocityPct,
+      r.relativeVolume,
+      r.breakdown?.communityBuzz ?? '',
+      (t?.forSecurityAnalysts?.frameworks || []).join('; '),
+      t?.glossary || '',
+    ];
+    lines.push(cols.map(escapeCsvCell).join(','));
+  }
+  return lines.join('\n') + '\n';
 }
 
 function renderSparklineSvg(timeline, color = '#22d3ee', width = 96, height = 26) {
@@ -97,6 +148,7 @@ export function activate(ctx) {
         query: '',
         compared: [],
       };
+      let lastFilteredRows = [];
 
       function ensureDefaultCompared(ds) {
         if (state.compared.length > 0) return;
@@ -117,18 +169,19 @@ export function activate(ctx) {
         <section class="gtr-card gtr-table-card">
           <div class="gtr-toolbar">
             <div class="gtr-filters">
-              <input type="search" class="gtr-search" placeholder="Filter technologies..." aria-label="Filter technologies" />
+              <input type="search" class="gtr-search" placeholder="Filter technologies or frameworks..." aria-label="Filter technologies" />
               <div class="gtr-tier-pills"></div>
             </div>
             <div class="gtr-sort-group">
               <label class="gtr-muted">Sort:</label>
               <select class="gtr-select" aria-label="Sort technologies">
                 <option value="composite">Composite Heat Rank</option>
+                <option value="criticality">Criticality (FI Urgency)</option>
                 <option value="velocity">90d Google Trends Velocity</option>
                 <option value="volume">Anchored Search Volume</option>
                 <option value="buzz">HN / News / GitHub Buzz</option>
-                <option value="urgency">Security↔IT Urgency</option>
               </select>
+              <button type="button" class="gtr-pill gtr-export-btn" data-export-csv title="Export filtered radar rows as RFC-4180 CSV">⬇ Export CSV</button>
               <span class="gtr-clear-slot"></span>
             </div>
           </div>
@@ -142,6 +195,7 @@ export function activate(ctx) {
       const searchEl = root.querySelector('.gtr-search');
       const tierPillsEl = root.querySelector('.gtr-tier-pills');
       const selectEl = root.querySelector('.gtr-select');
+      const exportCsvBtn = root.querySelector('[data-export-csv]');
       const clearSlotEl = root.querySelector('.gtr-clear-slot');
       const tableWrapEl = root.querySelector('.gtr-table-wrap');
 
@@ -153,6 +207,21 @@ export function activate(ctx) {
       selectEl.addEventListener('change', e => {
         state.sortBy = e.target.value;
         renderTableOnly();
+      });
+
+      exportCsvBtn.addEventListener('click', () => {
+        const ds = state.dataset;
+        if (!ds) return;
+        const termMap = new Map(ds.terms.map(t => [t.id, t]));
+        const layerMap = new Map(ds.layers.map(l => [l.id, l]));
+        const csv = buildRadarCsv(lastFilteredRows, termMap, layerMap);
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `it-security-atlas-radar-${state.layer}-${state.sortBy}.csv`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
 
       function wireChartHover(comparedSeries) {
@@ -245,7 +314,7 @@ export function activate(ctx) {
               </div>
               <div class="gtr-legend">
                 ${comparedSeries.map((s, idx) => `
-                  <button class="gtr-legend-pill" data-remove-compare="${esc(s.termId)}" title="Click to remove from chart">
+                  <button type="button" class="gtr-legend-pill" data-remove-compare="${esc(s.termId)}" title="Click to remove from chart">
                     <span class="gtr-dot" style="background:${CHART_PALETTE[idx % CHART_PALETTE.length]}"></span>
                     ${esc(s.name.split('(')[0].trim())}
                     <span class="gtr-x">×</span>
@@ -265,7 +334,7 @@ export function activate(ctx) {
             </div>
             <div class="gtr-layer-list">
               ${layerHeat.map(lh => `
-                <button class="gtr-layer-row ${state.layer === lh.layer.id ? 'is-active' : ''}" data-layer="${esc(lh.layer.id)}">
+                <button type="button" class="gtr-layer-row ${state.layer === lh.layer.id ? 'is-active' : ''}" data-layer="${esc(lh.layer.id)}">
                   <div class="gtr-layer-meta">
                     <span class="gtr-dot" style="background:${lh.layer.colorDark}"></span>
                     <strong>${esc(lh.layer.shortName)}</strong>
@@ -311,7 +380,7 @@ export function activate(ctx) {
         const termMap = new Map(ds.terms.map(t => [t.id, t]));
 
         tierPillsEl.innerHTML = ['all', 'BREAKOUT', 'SURGING', 'HOT', 'STEADY', 'EMERGING'].map(tier => `
-          <button class="gtr-pill ${state.tier === tier ? 'is-active' : ''}" data-tier="${tier}">
+          <button type="button" class="gtr-pill ${state.tier === tier ? 'is-active' : ''}" data-tier="${tier}">
             ${tier === 'all' ? 'All Tiers' : tier}
           </button>
         `).join('');
@@ -324,7 +393,7 @@ export function activate(ctx) {
         });
 
         clearSlotEl.innerHTML = state.layer !== 'all'
-          ? `<button class="gtr-pill" data-clear-layer>Clear Layer ×</button>`
+          ? `<button type="button" class="gtr-pill" data-clear-layer>Clear Layer ×</button>`
           : '';
         clearSlotEl.querySelector('[data-clear-layer]')?.addEventListener('click', () => {
           state.layer = 'all';
@@ -338,19 +407,31 @@ export function activate(ctx) {
           if (state.tier !== 'all' && r.tier !== state.tier) return false;
           if (q) {
             const t = termMap.get(r.termId);
-            const hay = `${r.name} ${r.termId} ${(t?.aliases || []).join(' ')} ${(t?.tags || []).join(' ')}`.toLowerCase();
+            const hay = [
+              r.name,
+              r.termId,
+              ...(t?.aliases || []),
+              ...(t?.tags || []),
+              ...(t?.forSecurityAnalysts?.frameworks || []),
+            ].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         });
 
         rows.sort((a, b) => {
+          if (state.sortBy === 'criticality' || state.sortBy === 'urgency') {
+            const ub = termMap.get(b.termId)?.bridgeUrgency ?? b.breakdown?.bridgeUrgency ?? 0;
+            const ua = termMap.get(a.termId)?.bridgeUrgency ?? a.breakdown?.bridgeUrgency ?? 0;
+            return ub - ua || b.composite - a.composite;
+          }
           if (state.sortBy === 'velocity') return b.velocityPct - a.velocityPct;
           if (state.sortBy === 'volume') return b.relativeVolume - a.relativeVolume;
           if (state.sortBy === 'buzz') return b.breakdown.communityBuzz - a.breakdown.communityBuzz;
-          if (state.sortBy === 'urgency') return b.breakdown.bridgeUrgency - a.breakdown.bridgeUrgency;
           return b.composite - a.composite;
         });
+
+        lastFilteredRows = rows;
 
         tableWrapEl.innerHTML = `
           <table class="gtr-table">
@@ -364,7 +445,7 @@ export function activate(ctx) {
                 <th>90d Vel</th>
                 <th>Search Vol</th>
                 <th>Buzz</th>
-                <th>Heat Score</th>
+                <th>${state.sortBy === 'criticality' ? 'FI Urgency' : 'Heat Score'}</th>
               </tr>
             </thead>
             <tbody>
@@ -373,6 +454,8 @@ export function activate(ctx) {
                 const l = layerMap.get(r.layer);
                 const trend = ds.trends?.[r.termId];
                 const checked = state.compared.includes(r.termId);
+                const urgency = t?.bridgeUrgency ?? r.breakdown?.bridgeUrgency ?? 0;
+                const displayScore = state.sortBy === 'criticality' ? urgency : r.composite;
                 return `<tr data-open-term="${esc(r.termId)}">
                   <td class="gtr-plot-cell">
                     <input type="checkbox" data-toggle-compare="${esc(r.termId)}" ${checked ? 'checked' : ''} aria-label="Compare ${esc(r.name)}" />
@@ -382,6 +465,7 @@ export function activate(ctx) {
                     <div class="gtr-term-title">
                       <strong>${esc(r.name)}</strong>
                       <span class="gtr-tier-badge tier-${r.tier.toLowerCase()}">${r.tier}</span>
+                      ${state.sortBy === 'criticality' ? `<span class="gtr-fi-badge">FI ${urgency}/100</span>` : ''}
                     </div>
                     <div class="gtr-term-gloss">${esc(t?.glossary || '')}</div>
                   </td>
@@ -393,8 +477,8 @@ export function activate(ctx) {
                   <td class="gtr-num">${r.relativeVolume}</td>
                   <td class="gtr-num">${r.breakdown.communityBuzz}</td>
                   <td class="gtr-score-cell">
-                    <strong>${r.composite}</strong>
-                    <div class="gtr-mini-bar"><div style="width:${r.composite}%;background:${l?.colorDark || '#22d3ee'}"></div></div>
+                    <strong>${displayScore}</strong>
+                    <div class="gtr-mini-bar"><div style="width:${Math.min(100, displayScore)}%;background:${l?.colorDark || '#22d3ee'}"></div></div>
                   </td>
                 </tr>`;
               }).join('')}

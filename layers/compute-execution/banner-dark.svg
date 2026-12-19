@@ -9,7 +9,7 @@
   <rect x="1" y="1" width="1198" height="218" rx="15" fill="url(#g-compute-execution-dark)" stroke="rgba(255,255,255,0.12)"/>
   <rect x="0" y="0" width="8" height="220" rx="4" fill="#f472b6"/>
   <rect x="44" y="34" width="122" height="28" rx="7" fill="#141923" stroke="#f472b6" stroke-opacity="0.5"/>
-  <text x="105" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#f472b6">LAYER 07 · 30 TERMS</text>
+  <text x="105" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#f472b6">LAYER 07 · 31 TERMS</text>
   <text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="34" font-weight="800" fill="#f4f8ff">Compute &amp; Execution Foundations</text>
   <text x="44" y="142" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="16" fill="#9aa7b8">How does untrusted or multi-tenant code execute on hardware without escaping its isolation boundary?</text>
   <text x="44" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#f472b6">Primary failure mode: Container escapes, kernel privilege escalation, memory corruption, and noisy-neighbor side channels</text>

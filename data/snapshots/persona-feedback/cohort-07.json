@@ -1,0 +1,316 @@
+{
+  "cohortId": "cohort-07-payments",
+  "cohortName": "Payments, Core Banking & Cryptography",
+  "personas": [
+    {
+      "id": "P061",
+      "name": "Terence Kwan",
+      "title": "Principal Real-Time Payments Architect (HKMA FPS & Cross-Border Clearing)",
+      "institutionType": "Tier-1 Retail & Commercial Bank (Hong Kong Note-Issuing Bank)",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 14,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I opened the Atlas hoping to use it as a shared language between our FPS clearing gateway engineers and our cyber defense team. The general transport and identity hygiene is solid—`mtls`, `zero-downtime-key-rotation`, `rate-limiting-token-bucket`, and `event-streaming-kafka` are clean, and the dual-lens Security/Engineer cards in `dictionary-core` genuinely help junior devs grasp trust boundaries. But for real-time banking rails, it is a desert: zero hits for ISO 20022 (`pacs.008`/`pacs.002`), FPS, RTGS, or CHATS. `quic-http3` mentions 0-RTT payment replay in one line, yet nowhere do you cover payment idempotency keys, irrevocable 24x7 settlement windows, XML-DSig payload non-repudiation to HKICL, or FPS proxy-ID enumeration abuse. Worse, the search bar promises 'Search terms, attacks, fixes, RFCs...' yet searching 'FAPI' or 'PCI-DSS' returns zero hits because `frameworks` and `articles` aren't indexed in `filterTerms()`. Useful as a generic cloud primer, not as a payments architecture reference.",
+      "loved": [
+        "Dual-lens 'For Security Analysts' vs 'For IT / Software Engineers' layout with explicit Core Trust Boundary callouts in `dictionary-core`",
+        "`zero-downtime-key-rotation` 3-phase overlap model (Publish -> Switch -> Retire) and `kid` drain telemetry—directly applicable to clearing gateway cert rotations",
+        "`mtls` explicitly emphasizing SAN/URI authorization rather than naive CA-chain trust"
+      ],
+      "frictions": [
+        "Zero coverage of real-time payment rails (HKMA FPS, Faster Payments, FedNow, SEPA Instant), ISO 20022 XML messaging/signing, or irrevocable settlement idempotency controls",
+        "`plugins/dictionary-core/ui.mjs` `filterTerms()` omits `frameworks`, `articles`, `attackSurface`, and `telemetry` from search—so searching 'FAPI', 'PCI-DSS', or 'RFC 9700' yields 0 results despite the search placeholder inviting RFC searches",
+        "Default 'Sort: Heat Rank' uses Google Trends consumer buzz, burying core banking infrastructure (`mtls`, `pki-x509`, `hsm-fips-key-custody`) beneath 31 AI/agent terms",
+        "Personal Study Notes store text in browser `localStorage`/local SQLite with no data-classification warning against pasting internal bank topology or clearing gateway details"
+      ],
+      "requestedFix": "Add a Real-Time Payments & ISO 20022 term cluster (ISO 20022 XML-DSig/non-repudiation, payment idempotency & replay defense, FPS/RTP proxy enumeration & Confirmation of Payee controls) and fix `dictionary-core` search to index `frameworks`, `articles`, and regulatory tags.",
+      "missingTerms": [
+        "ISO 20022 (pacs.008 / camt.053) & XML-DSig Non-Repudiation",
+        "Real-Time Payment Rails (HKMA FPS / FedNow / SEPA Instant) Security",
+        "Payment Idempotency Keys & Irrevocable Settlement Replay Defense",
+        "Confirmation of Payee (CoP) & Proxy ID Enumeration Hardening"
+      ],
+      "regulatoryAnchor": "HKMA SPM TM-E-1 (Risk Management of E-banking), HKMA FPS Security Requirements & HKMA SPM OR-2 (Operational Resilience)"
+    },
+    {
+      "id": "P062",
+      "name": "Amelie Laurent",
+      "title": "SWIFT CSP & ISO 20022 Messaging Security Lead",
+      "institutionType": "Global Correspondent & Corporate Bank (G-SIB)",
+      "jurisdiction": "European Union / Belgium (ECB / EBA)",
+      "yearsExperience": 16,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "Every correspondent bank on Earth lives and dies by the annual SWIFT Customer Security Controls Framework (CSCF) attestation, yet across 215 terms there is not a single mention of SWIFT, SWIFT Secure Zones, Alliance Access/Gateway, Local Authentication (LAU), RMA counterparty controls, or ISO 20022 CBPR+. Seeing 31 dedicated AI/MCP terms while SWIFT CSP and interbank messaging sit at zero makes the Atlas feel built for Silicon Valley SaaS startups rather than regulated FIs. I did appreciate `security-it-bridge`'s Six First-Principles Bridge Strategies and `hardware-security-keys-piv` / `pam-jit` for explaining break-glass FIDO2 and jump-host hygiene to payment ops—and `saml` has a decent XML Signature Wrapping explanation that partially transfers to ISO 20022 XML-DSig. Still, `security-it-bridge` only ships 4 hardcoded tracks (none for financial messaging or payment ops) and silently truncates the Confused Pairs Comparator at 48 of 129 pairs with zero pagination cue.",
+      "loved": [
+        "Six First-Principles Bridge Strategies (LASR-inspired) in `security-it-bridge` give a crisp checklist for joint payment-ops and security architecture reviews",
+        "`pam-jit` and `hardware-security-keys-piv` clearly articulate zero-standing-privilege break-glass workflows and dual hardware key issuance",
+        "`backup-airgap-ransomware-recovery` rightly flags shared IdP/AD trust between production and recovery vaults"
+      ],
+      "frictions": [
+        "Complete absence of SWIFT CSP (CSCF), SWIFT Secure Zone microsegmentation, LAU HMAC integrity, RMA authorization, and ISO 20022 CBPR+ messaging security",
+        "`plugins/security-it-bridge/ui.mjs` hardcodes only 4 tracks (Cloud/App, Engineer Fixes, AI/MCP, Zero Trust) with zero Regulated Financial Infrastructure / SWIFT / Payments track",
+        "Confused Pairs Comparator silently clips results via `pairs.slice(0, 48)`—hiding 81 of 129 curated pairs with no pagination or truncation warning",
+        "`network-segmentation-microseg` is framed purely around Kubernetes NetworkPolicies and carries copy-pasted boilerplate telemetry ('OpenTelemetry trace correlation in SIEM') unusable for air-gapped/on-prem SWIFT Secure Zone jump hosts"
+      ],
+      "requestedFix": "Add dedicated SWIFT CSP / Secure Zone and ISO 20022 CBPR+ / LAU terms, create a 5th 'Payments, Clearing & Regulated FI' track in `security-it-bridge`, and remove the silent 48-pair cap in the Confused Pairs Comparator.",
+      "missingTerms": [
+        "SWIFT CSP (CSCF) & SWIFT Secure Zone Architecture",
+        "ISO 20022 CBPR+ Messaging & Local Authentication (LAU)",
+        "SWIFT Relationship Management Application (RMA) & Four-Eyes Payment Controls",
+        "3SKey & SwiftNet PKI Operator Authentication"
+      ],
+      "regulatoryAnchor": "SWIFT Customer Security Controls Framework (CSCF v2026) & EU DORA (Regulation 2022/2554)"
+    },
+    {
+      "id": "P063",
+      "name": "Rajesh Subramanian",
+      "title": "VP, Payment HSM & PKCS#11 Cryptographic Key Custodian",
+      "institutionType": "Tier-1 Regional Bank & Card Processor",
+      "jurisdiction": "Singapore (MAS)",
+      "yearsExperience": 18,
+      "wouldEnjoy": false,
+      "enjoymentScore": 3,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I actually cheered when I spotted `hsm-fips-key-custody` in `identity-crypto.json`—and then immediately lost confidence after reading it. It treats every HSM as an AWS CloudHSM general-purpose box signing CI/CD binaries (`Origin: AWS_CLOUDHSM`, `ECC_NIST_P256`). In banking, Payment HSMs (Thales payShield 10K, Futurex, Atalla) are a completely different universe governed by PCI-PTS HSM, LMK/ZMK/ZPK key hierarchies, ANSI X9.143 (TR-31) key blocks, TR-34 remote key loading, PIN block translation, and physical dual-control M-of-N smartcard key ceremonies. Even on PKCS#11, telling engineers `CKA_EXTRACTABLE=FALSE` without warning about `CKA_WRAP` / `CKA_WRAP_WITH_TRUSTED` key-extraction oracle attacks is dangerous half-knowledge. Worse, `hsm-fips-key-custody` has blatant copy-pasted boilerplate: its second abuse mode is the generic template 'Control-plane misconfiguration or unmonitored fallback path bypassing Hardware Security Modules enforcement boundaries', its telemetry asks for 'OpenTelemetry trace correlation in SIEM', its frameworks list 'OWASP Top 10' instead of PCI-PTS HSM / FIPS 140-3 / NIST SP 800-57, and `confusedWith` is empty!",
+      "loved": [
+        "Calling out HSM signing-oracle abuse ('attacker cannot steal the key, but can make the HSM sign malicious artifacts') as the primary real-world HSM threat",
+        "`encryption-envelope` accurately highlights AES-GCM nonce reuse and missing AAD row-swapping attacks with a concrete `setAAD` snippet",
+        "`post-quantum-crypto` emphasizes Cryptographic Bill of Materials (CBOM) and crypto-agility rather than vague quantum fearmongering"
+      ],
+      "frictions": [
+        "`hsm-fips-key-custody` conflates general-purpose cloud HSMs with banking Payment HSMs—zero coverage of PCI-PTS HSM, LMK/ZMK/ZPK, TR-31 key blocks, TR-34 RKI, or physical split-knowledge key ceremonies",
+        "Auto-generated boilerplate plagues `hsm-fips-key-custody` (and ~47 newer terms): generic 'Control-plane misconfiguration...' abuse mode, nonsensical 'OpenTelemetry trace correlation' telemetry, and `frameworks: ['MITRE ATT&CK', 'OWASP Top 10']`",
+        "PKCS#11 hardening omits `CKA_WRAP_WITH_TRUSTED`, `CKA_UNWRAP_TEMPLATE`, and classic PKCS#11 wrap/decrypt key-exfiltration oracle attacks",
+        "`confusedWith` is `[]` on `hsm-fips-key-custody`, missing essential banking contrasts (GP-HSM vs Payment HSM vs Cloud KMS vs TPM)"
+      ],
+      "requestedFix": "Rewrite `hsm-fips-key-custody` to strip all auto-generated boilerplate and add proper FIPS 140-3 / PCI-PTS / NIST SP 800-57 frameworks plus PKCS#11 wrap-oracle defenses, and add dedicated terms for Payment HSMs (LMK/ZPK/TR-31/TR-34) and Dual-Control Key Ceremonies.",
+      "missingTerms": [
+        "Payment HSM Architecture (PCI-PTS HSM, LMK/ZMK/ZPK Hierarchy)",
+        "ANSI X9.143 (TR-31) Key Blocks & TR-34 Remote Key Loading",
+        "Dual-Control M-of-N Physical Key Ceremonies & Split Knowledge",
+        "PKCS#11 Key-Wrapping Oracle Attacks & CKA_WRAP_WITH_TRUSTED Hardening"
+      ],
+      "regulatoryAnchor": "MAS Technology Risk Management (TRM) Guidelines Section 11 (Cryptography), PCI-PTS HSM v4 & ANSI X9.143 (TR-31)"
+    },
+    {
+      "id": "P064",
+      "name": "Priya Deshmukh",
+      "title": "Staff Card Issuing & EMV 3DS2 Platform Engineer",
+      "institutionType": "Digital Bank & Card Issuer Processor",
+      "jurisdiction": "United Kingdom (FCA / PSR)",
+      "yearsExperience": 9,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "security-playground",
+      "comment": "Half my job is building modern card-issuing APIs and mobile-app SCA flows, and for THAT layer the Atlas is genuinely enjoyable. I used `security-playground`'s live JWT analyzer and the `jwt`, `passkeys-webauthn`, `oauth-dpop-sender-constrained`, and `rate-limiting-token-bucket` entries to walk two new backend hires through why JWS is signed-not-encrypted and why DPoP beats raw Bearer tokens on mobile banking apps. Where it falls short is everything specific to card issuing: zero terms for EMV 3-D Secure 2 (ACS/DS/3DS Server JWS+JWE flows), EMV chip ARQC/ARPC cryptograms, dynamic CVV2, EMVCo network tokenization (MDES/VTS), or PSD2 dynamic linking binding an SCA challenge to exact payee + amount. `rate-limiting-token-bucket` talks about login brute-force and LLM token burn, completely missing distributed BIN-attack / card-testing velocity patterns across merchant IDs. Good bridge for web/mobile engineers joining payments, incomplete for card-scheme mechanics.",
+      "loved": [
+        "`security-playground` interactive JWT workbench (`alg: none`, `kid` injection, hardened `ES256`) is immediately useful in engineering brown-bags",
+        "`passkeys-webauthn` clearly nails the #1 real-world SCA weakness: insecure SMS/helpdesk fallback downgrades undermining FIDO2",
+        "`jwt` explicitly flags that JWS payloads are Base64-readable (crucial when devs log 3DS2 tokens containing cardholder metadata) and pins `algorithms: ['ES256']`"
+      ],
+      "frictions": [
+        "Zero coverage of EMV 3DS2 (ACS/DS architecture, JWS/JWE payload signing, FIDO/Passkey SCA dynamic linking), EMV ARQC/ARPC cryptograms, or MDES/VTS network tokenization",
+        "`incident-simulator` has 12 scenarios—all SaaS/AI/Cloud (MCP rug-pull, GPU mining, GraphQL alias batching)—with zero card-issuing, 3DS2 bypass, or payment-fraud drills",
+        "`rate-limiting-token-bucket` ignores card-enumeration / BIN-attack telemetry (velocity across PAN ranges, expiry/CVV retries, MCC/MID correlation)",
+        "`security-playground` has no interactive JWE/DPoP/RFC 9421 signature lab beyond basic JWT header inspection"
+      ],
+      "requestedFix": "Add Card Issuing & EMV 3DS2 terms (3DS2 ACS/DS JWS-JWE & Dynamic Linking SCA, EMV ARQC/ARPC cryptograms, EMVCo Network Tokenization) and add a DPoP / Detached-JWS verifier tab to `security-playground`.",
+      "missingTerms": [
+        "EMV 3-D Secure 2 (3DS2 ACS/DS JWS-JWE & FIDO SCA)",
+        "EMV Chip Cryptograms (ARQC/ARPC) & Issuer Scripting",
+        "EMVCo Network Tokenization (MDES / VTS) & Cryptogram Validation",
+        "Card-Testing & BIN Enumeration Velocity Defense"
+      ],
+      "regulatoryAnchor": "PCI 3DS Core Security Standard, UK FCA Strong Customer Authentication (SCA-RTS) & EMVCo 3DS 2.3.1"
+    },
+    {
+      "id": "P065",
+      "name": "Kenji Takahashi",
+      "title": "Principal Low-Latency FX & Electronic Trading Network Engineer",
+      "institutionType": "Investment Bank & Institutional FX Market Maker",
+      "jurisdiction": "Japan / Global Markets (JFSA / MiFID II)",
+      "yearsExperience": 15,
+      "wouldEnjoy": false,
+      "enjoymentScore": 3,
+      "favoritePlugin": "knowledge-graph",
+      "comment": "Credit where due: the 7-layer taxonomy in `knowledge-graph` is crisp, and seeing `ebpf-xdp-packet-filtering`, `io-uring-async-syscalls`, `bgp-rpki-roa-routing`, and `packet-capture-zeek-suricata` shows whoever built this understands modern Linux networking. Unfortunately, `network-transport.json` assumes every mission-critical system sits behind Cloudflare, Envoy, HTTP/3, and Istio Ambient Mesh. If an InfoSec analyst reads this Atlas and tells my FX desk to put a sidecar or ztunnel service mesh in front of a 4-microsecond FIX/SBE matching engine, we will lose millions in latency arbitrage before lunch. There is ZERO mention of FIX protocol session security, kernel-bypass networking (DPDK, Solarflare OpenOnload, RDMA—where host iptables, eBPF, and Cilium literally never see a single packet!), IEEE 1588 PTP hardware clock-sync security (mandatory under MiFID II RTS 25 and JFSA), or UDP multicast market-data spoofing. I also spotted a broken auto-ingested glossary cut off mid-sentence in `openziti-programmable-ztna` ('...even if they are connected to a') and malformed `confusedWith` strings in `sniffnet-network`—sloppy QA for a reference tool.",
+      "loved": [
+        "`bgp-rpki-roa-routing` and `bgp-anycast` correctly pair strict exact-`maxLength` ROAs with BGPalerter/Routinator monitoring—directly relevant to bank ASNs and extranet edges",
+        "`ebpf-xdp-packet-filtering` and `packet-capture-zeek-suricata` provide good wire-level visibility concepts for non-bypassed corporate and DMZ segments",
+        "`knowledge-graph` makes it easy to show non-network security analysts how L3/L4 transport dependencies underpin application controls"
+      ],
+      "frictions": [
+        "100% blind to capital-markets & FX trading transport: zero coverage of FIX 4.4/FIXT 1.1/SBE, DPDK/OpenOnload/RDMA kernel-bypass security blind spots, UDP multicast feeds, or IEEE 1588 PTP time-sync spoofing",
+        "Zero warning in `cni-cilium`, `service-mesh`, or `istio-ambient-mesh` that L7 proxies and kernel eBPF hooks break sub-10-microsecond trading SLAs or get completely bypassed by user-space NIC drivers (DPDK/EF_VI)",
+        "Editorial QA defects in `network-transport.json`: `openziti-programmable-ztna` glossary and `howItWorks` are truncated mid-sentence (`...connected to a` / `...they were prev`), and `sniffnet-network` has string-typed `confusedWith` that breaks `security-it-bridge` comparator ingestion",
+        "No low-latency / private-extranet (Equinix/SFTI/leased-line) architecture patterns—everything assumes public internet + CDN + SaaS"
+      ],
+      "requestedFix": "Add capital-markets & low-latency transport terms (FIX/SBE security, DPDK/kernel-bypass optical-TAP monitoring, IEEE 1588 PTP clock integrity, hardware pre-trade kill switches), add explicit latency-budget caveats to service-mesh terms, and fix the truncated `openziti-programmable-ztna` / malformed `sniffnet-network` entries.",
+      "missingTerms": [
+        "FIX Protocol (FIX 4.4 / FIXT 1.1 / SBE) Session Security",
+        "Kernel-Bypass Networking (DPDK / OpenOnload / RDMA) Security & Monitoring",
+        "IEEE 1588 Precision Time Protocol (PTP) & GNSS Spoofing Defense",
+        "UDP Multicast Market Data Integrity & Pre-Trade Hardware Kill Switches"
+      ],
+      "regulatoryAnchor": "JFSA Comprehensive Guidelines for Financial Instruments Business Operators, MiFID II RTS 6 & RTS 25 (Clock Synchronization)"
+    },
+    {
+      "id": "P066",
+      "name": "Hannah Lindqvist",
+      "title": "Staff Core Banking Ledger Database Architect",
+      "institutionType": "Cloud-Native Core Banking Platform & Tier-2 Retail Bank",
+      "jurisdiction": "United Kingdom / European Union (PRA / DORA)",
+      "yearsExperience": 12,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "dictionary-core",
+      "comment": "Honestly, `data-storage.json` is stronger than I expected. The `multi-tenant-saas-isolation` warning about session-scoped `SET app.tenant_id` leaking across PgBouncer transaction pooling is the exact kind of subtle real-world bug I see in banking SaaS reviews, and `relational-sql`, `postgresql-wal-pitr`, `cdc-data-pipelines` (Debezium column exclusion!), `backup-immutability`, and `event-streaming-kafka` give our DBREs and security architects genuinely useful common ground. Why 7/10 instead of 9/10? Because `relational-sql` mentions 'ledgers' once in `whyItExists` and never goes deeper than parameterized SQL and RLS! Core banking security lives at the transactional integrity layer: double-entry append-only ledger invariants, concurrent double-spend race conditions under `READ COMMITTED` vs `SERIALIZABLE` isolation, active-active multi-region consensus (CockroachDB/Spanner/TigerBeetle) split-brain RPO=0 guarantees, and cryptographic hash-chained audit logs. Also, `postgresql-wal-pitr` suffers from the same copy-pasted boilerplate (`OWASP Top 10` framework, `OpenTelemetry trace correlation`) and its `pgBackRest` snippet uses `aes-256-cbc` with no note on authenticated encryption or KMS key custody.",
+      "loved": [
+        "`multi-tenant-saas-isolation` nails the PgBouncer `SET LOCAL` + `FORCE ROW LEVEL SECURITY` pitfall that causes silent cross-tenant data bleed",
+        "`cdc-data-pipelines` explicitly demonstrates Debezium `table.include.list` and `column.exclude.list` so auth/balance tables aren't blindly dumped into analytics lakes",
+        "`backup-immutability` and `postgresql-wal-pitr` emphasize append-only `s3:PutObject` (no delete) into cross-account WORM Compliance Mode vaults"
+      ],
+      "frictions": [
+        "Zero coverage of core banking ledger mechanics: double-entry immutability, TOCTOU / race-condition double-spend exploits under non-serializable isolation, active-active Raft/Paxos split-brain recovery, or hash-chained audit ledgers",
+        "`postgresql-wal-pitr` includes verbatim copy-pasted boilerplate (`Control-plane misconfiguration...`, `OWASP Top 10`, `OpenTelemetry trace correlation`) and an unannotated `aes-256-cbc` pgBackRest snippet",
+        "No discussion of consistency-preserving PITR across coupled ledger + Kafka/CDC outbox pipelines (rewinding Postgres to T-1s while Kafka already settled external payments causes reconciliation corruption!)",
+        "No regulatory filter or mapping to PRA SS1/21, EU DORA ICT recovery, or BCBS 239 data-integrity controls"
+      ],
+      "requestedFix": "Add Core Banking Ledger & Active-Active Distributed SQL terms (double-entry invariants, serializable double-spend defense, Raft/Spanner active-active RPO=0 failover, hash-chained ledgers), strip boilerplate from `postgresql-wal-pitr`, and add a coupled DB+event-bus recovery scenario to `incident-simulator`.",
+      "missingTerms": [
+        "Double-Entry Immutable Core Ledgers & Accounting Invariant Enforcement",
+        "Active-Active Distributed SQL Consensus (Spanner / CockroachDB / TigerBeetle)",
+        "Serializable Isolation & Payment Double-Spend Race Condition Defense",
+        "Cryptographic Hash-Chained / Merkle Audit Ledgers"
+      ],
+      "regulatoryAnchor": "UK PRA SS1/21 (Operational Resilience), EU DORA Art. 11–12 (ICT Recovery) & BCBS 239 (Risk Data Integrity)"
+    },
+    {
+      "id": "P067",
+      "name": "Marcus Chen",
+      "title": "Lead Digital Assets & Tokenized Deposit Custody Security Engineer",
+      "institutionType": "Licensed Virtual Asset Custodian & Tokenized Deposit Consortium Bank",
+      "jurisdiction": "Hong Kong (HKMA / SFC)",
+      "yearsExperience": 8,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "I was pleasantly surprised to find `threshold-signatures-mpc`, `zero-knowledge-proofs`, `intel-tdx-amd-sev-snp`, `confidential-computing`, and `verifiable-credentials-did` already in the 215-term atlas—most enterprise security glossaries skip all of those. Calling out the #1 real-world MPC anti-pattern ('Running all 3-of-5 MPC signer nodes inside the exact same Kubernetes cluster with the same IAM admin' and orchestrator policy bypass) actually shows genuine architectural insight, and I'd use `security-it-bridge` to educate traditional bank risk officers transitioning onto HKMA Project Ensemble tokenized deposits. That said, the digital-asset custody coverage stops right before real production threats: `threshold-signatures-mpc` only shows a toy FROST Schnorr YAML and completely misses ECDSA TSS (CGGMP21/GG20) used by Ethereum/stablecoins, proactive key-share refresh, cold/warm/hot wallet segregation (mandatory 98% cold under HK SFC VATP!), smart-contract mint/burn/freeze admin key governance, and blind-signing / frontend UI supply-chain attacks (the exact vector behind billion-dollar multisig heists). Also, a jarring QA bug: `threshold-signatures-mpc` lists an article titled 'NIST Multi-Party Threshold Cryptography Project' whose URL actually points to Wikipedia (`en.wikipedia.org/wiki/Threshold_cryptosystem`)!",
+      "loved": [
+        "`threshold-signatures-mpc` explicitly nails the orchestrator-bypass and co-located-quorum anti-patterns that break real-world MPC deployments",
+        "Strong adjacent cryptographic stack (`zero-knowledge-proofs`, `intel-tdx-amd-sev-snp`, `confidential-computing`, `post-quantum-crypto`) linked cleanly via prerequisites and related concepts",
+        "`security-it-bridge` Confused Pairs (`Confidential Computing vs Zero-Knowledge Proofs`) helps non-crypto bank auditors stop conflating TEEs with ZK math"
+      ],
+      "frictions": [
+        "Broken/misleading citation in `threshold-signatures-mpc`: article titled 'NIST Multi-Party Threshold Cryptography Project' actually links to Wikipedia, alongside copy-pasted boilerplate (`OWASP Top 10`, `OpenTelemetry trace correlation`) and empty `confusedWith`",
+        "Zero coverage of institutional digital-asset custody operations: cold/warm/hot tiering, ECDSA CGGMP21 vs EdDSA FROST, blind-signing / transaction-simulation verification, hardware multisig (Safe) vs MPC-TSS, or stablecoin mint/burn/freeze governance",
+        "Zero coverage of blockchain/tokenized-deposit operational security (smart-contract upgrade timelocks, RPC node integrity, FATF Travel Rule PII exchange)",
+        "`incident-simulator` lacks any treasury/custody signing-policy compromise or blind-signing UI tampering drill"
+      ],
+      "requestedFix": "Fix the Wikipedia mis-link and boilerplate in `threshold-signatures-mpc`, add `MPC-TSS vs Hardware Multisig vs HSM` to Confused Pairs, and add dedicated terms for Institutional Digital Asset Custody (Cold/Warm/Hot + Policy Engines), Blind-Signing Defense, and Regulated Stablecoin Smart-Contract Governance.",
+      "missingTerms": [
+        "Institutional Digital Asset Custody (Cold/Warm/Hot Segregation & Policy Engines)",
+        "ECDSA Threshold Signatures (CGGMP21 / GG20) & Proactive Share Refresh",
+        "Blind-Signing Defense, Transaction Simulation & Safe Multisig Hardening",
+        "Regulated Stablecoin & Tokenized Deposit Smart Contract Governance (Mint/Burn/Freeze)"
+      ],
+      "regulatoryAnchor": "Hong Kong SFC VATP Guidelines (98% Cold Storage & Custody), HKMA Stablecoin Issuers Regulatory Regime & FATF Recommendation 16 (Travel Rule)"
+    },
+    {
+      "id": "P068",
+      "name": "Elena Morales",
+      "title": "Principal PCI-DSS Tokenization & Merchant Acquiring Security Lead",
+      "institutionType": "Global Payment Service Provider (PSP) & Merchant Acquirer",
+      "jurisdiction": "United States / Global (PCI SSC)",
+      "yearsExperience": 13,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "dictionary-core",
+      "comment": "There is solid foundational value here for educating merchant-integration and platform developers: `encryption-envelope`, `dlp-tokenization`, `searchable-fpe-encryption`, `data-classification-pii-discovery`, and `xss-trusted-types-csp` are written clearly enough that I can drop a `#view=dictionary&term=...` deep link straight into a Jira ticket. However, from the seat of a PCI-DSS Level 1 acquirer and token-vault operator, two gaps really stung. First, `dlp-tokenization` waves away cardholder security with 'Tokenize PANs via Stripe/Adyen at ingress so 95% of your stack is out of scope'—great advice for a Shopify startup, completely useless when WE ARE the tokenization vault operator designing CDE segmentation, vaulted vs vaultless FPE trade-offs, and BIN-6/BIN-8 + Luhn preservation! Second, `searchable-fpe-encryption` cites NIST SP 800-38G FF1 without warning about NIST's deprecation of FF3-1, uses a generic email HMAC example instead of PAN tokenization, and drops copy-pasted 'OWASP Top 10' boilerplate. Worst UX surprise: typing `PCI-DSS` into `dictionary-core`'s search box returned ZERO results because `frameworks` isn't searched!",
+      "loved": [
+        "Deep-linkable `#view=dictionary&term=...` URLs and copyable hardening snippets make it effortless to drop concrete guidance into PR reviews and QSA remediation tickets",
+        "`searchable-fpe-encryption` correctly warns against deterministic AES-ECB or unsalted SHA-256 blind indexes and separates AEAD keys from blind-index keys",
+        "`xss-trusted-types-csp` and `data-classification-pii-discovery` cover log-redaction middleware (`pino` redact) and strict CSP concepts relevant to checkout pages"
+      ],
+      "frictions": [
+        "Searching 'PCI-DSS' or 'NIST SP 800-38G' in `dictionary-core` returns 0 results because `filterTerms()` excludes `frameworks` and `articles` from the search haystack",
+        "`dlp-tokenization` assumes SaaS outsourcing to Stripe/Adyen rather than explaining PCI CDE network/identity segmentation, vaulted vs vaultless PAN tokenization, or detokenization velocity controls",
+        "`searchable-fpe-encryption` omits FF3-1 deprecation, PAN BIN-6/8 + last-4 truncation rules, and carries boilerplate `OWASP Top 10` / `OpenTelemetry` filler with empty `confusedWith`",
+        "`xss-trusted-types-csp` and `browser-security-model` never mention PCI-DSS v4.0.1 Requirements 6.4.3 & 11.6.1 (payment-page client-side script authorization, SRI, and anti-Magecart tamper monitoring—the #1 headache for every merchant acquirer right now!)"
+      ],
+      "requestedFix": "Index `frameworks` and `articles` in `dictionary-core` search (plus add a PCI-DSS 4.0.1 filter chip), expand `dlp-tokenization` and `searchable-fpe-encryption` for actual vault operators (vaulted vs vaultless FPE, FF3-1 deprecation, BIN-8/Luhn rules), and add PCI-DSS 4.0.1 Req 6.4.3/11.6.1 payment-page script integrity coverage.",
+      "missingTerms": [
+        "PCI-DSS v4.0.1 CDE Segmentation & Scope Reduction Architecture",
+        "Vaulted vs Vaultless PAN Tokenization & BIN-8 / Luhn Preservation",
+        "PCI-DSS Req 6.4.3 & 11.6.1 Client-Side Payment Page Script Integrity (Anti-Magecart)",
+        "NIST SP 800-38G FF1 vs Deprecated FF3-1 PAN FPE Hardening"
+      ],
+      "regulatoryAnchor": "PCI-DSS v4.0.1 (Requirements 3, 6.4.3, 11.6.1, 12.5.2) & PCI Tokenization Product Security Guidelines"
+    },
+    {
+      "id": "P069",
+      "name": "Daniel Okafor",
+      "title": "Lead Cross-Border Treasury & Open Banking API Security Engineer",
+      "institutionType": "Multinational Corporate & Institutional Bank",
+      "jurisdiction": "United Kingdom / Australia (OBIE / CDR)",
+      "yearsExperience": 10,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "dictionary-core",
+      "comment": "Out of all the payments specialties, modern Open Banking and corporate treasury APIs sit right in this Atlas's sweet spot—and I genuinely enjoyed exploring it! Finding `oauth-dpop-sender-constrained` (RFC 9449 with `cnf.jkt`, `DPoP-Nonce`, and a real link to the OpenID FAPI 2.0 final spec), `oauth-pkce-par-hardening` (RFC 7636 + RFC 9126), `mtls` (RFC 8705), `zero-downtime-key-rotation`, `bola-idor-object-authorization`, and `openfga-zanzibar-rebac` all connected by prerequisite links is awesome for onboarding treasury API developers and InfoSec reviewers alike. Two real flaws kept it from a 9/10: first, when I typed 'FAPI' and 'RFC 9700' into the `dictionary-core` search box—which literally says 'Search terms, attacks, fixes, RFCs...'—I got ZERO results because `filterTerms()` skips `frameworks` and `articles`! Second, FAPI 2.0 deserves its own flagship term covering JAR (RFC 9101), JARM, Rich Authorization Requests (RFC 9396) for payment-consent scoping, HTTP Message Signatures (RFC 9421) / Detached JWS (`x-jws-signature`) payload non-repudiation, and eIDAS QWAC/QSEAL trust directories. Add a Financial APIs track in `security-it-bridge` and my whole squad would bookmark this.",
+      "loved": [
+        "`oauth-dpop-sender-constrained`, `oauth-pkce-par-hardening`, and `mtls` form an unusually crisp, spec-accurate foundation for RFC 9449 / RFC 9126 / RFC 8705 sender-constrained APIs",
+        "`openfga-zanzibar-rebac` and `bola-idor-object-authorization` directly map to multi-entity corporate treasury entitlement checks (parent subsidiary -> account -> payment limit)",
+        "`dictionary-core` prerequisite & 'Commonly Confused With' jump buttons (`DPoP vs mTLS`, `OAuth vs OIDC`) make self-guided API security onboarding fast and frictionless"
+      ],
+      "frictions": [
+        "Search bug in `plugins/dictionary-core/ui.mjs`: typing 'FAPI' or 'RFC 9700' returns 0 hits even though both strings exist in `forSecurityAnalysts.frameworks` and `articles`",
+        "No standalone FAPI 2.0 / Open Banking Security Profile term covering JAR (RFC 9101), JARM, RAR (RFC 9396), HTTP Message Signatures (RFC 9421) / Detached JWS non-repudiation, or QWAC/QSEAL directory PKI",
+        "`oauth-pkce-par-hardening` and `openfga-zanzibar-rebac` still contain generic copy-pasted boilerplate (`OWASP Top 10`, `Control-plane misconfiguration...`) and empty `confusedWith` arrays",
+        "`security-it-bridge` has no Open Banking / Financial APIs fast-track bridge, and `infisical-identity` has a broken string-typed `confusedWith` entry silently ignored by `collectConfusedPairs()`"
+      ],
+      "requestedFix": "Fix `dictionary-core` search indexing to include `frameworks` and `articles`, publish a dedicated FAPI 2.0 & Message-Level Non-Repudiation (JAR/JARM/RAR/RFC 9421) term cluster, and add a 'Financial & Open Banking APIs' track to `security-it-bridge`.",
+      "missingTerms": [
+        "OpenID FAPI 2.0 Security Profile (End-to-End Open Banking & Treasury)",
+        "JAR (RFC 9101), JARM & Rich Authorization Requests (RFC 9396)",
+        "HTTP Message Signatures (RFC 9421) & Detached JWS Payload Non-Repudiation",
+        "eIDAS QWAC/QSEAL & Open Banking Trust Directory PKI"
+      ],
+      "regulatoryAnchor": "OpenID FAPI 2.0 Security Profile, UK Open Banking / PSD2 RTS & Australia Consumer Data Right (CDR)"
+    },
+    {
+      "id": "P070",
+      "name": "Carlos Mendoza",
+      "title": "Senior ATM & POS Payment Switch Security Specialist",
+      "institutionType": "National EFT Switch & ATM Acquiring Network",
+      "jurisdiction": "Australia / APAC (APRA / AusPayNet)",
+      "yearsExperience": 19,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "I'll be blunt: this dashboard reads like retail banking hardware and EFT switches vanished in 2015. Across 215 terms, there is zero mention of ISO 8583 authorization switches (BASE24, Postilion, Way4), ISO 9564 PIN blocks (Format 0/4) and zone PIN key (ZPK) translation, ANSI X9.24 AES-DUKPT, PCI P2PE, TR-34 remote key injection to ATM Encrypting PIN Pads (EPPs), or ATM jackpotting/black-box dispenser defense. Even `firmware-uefi-tpm` and `hsm-fips-key-custody` only look at cloud servers and CI pipelines, never physical PED/EPP tamper-responsive boundaries or ISO 9797-1 message MACing on private bank-to-switch lines. Why a 4 instead of a 2? Because our younger engineers wrapping REST/mTLS APIs around legacy switches genuinely need first-principles grounding in `tls-13`, `mtls`, `zero-downtime-key-rotation`, `network-segmentation-microseg`, and `backup-airgap-ransomware-recovery`, and `security-it-bridge`'s Confused Pairs Comparator is a nice teaching aid. Just don't market it to FI payment infrastructure teams until it actually speaks ISO 8583 and PCI PIN.",
+      "loved": [
+        "`security-it-bridge` Confused Pairs Comparator and `dictionary-core` brief A-Z glossary table are effective for cross-training legacy switch engineers onto modern TLS/mTLS/cloud concepts",
+        "`zero-downtime-key-rotation` and `backup-airgap-ransomware-recovery` capture operational resilience realities (dual-active key windows, separate recovery IdPs) that matter on 24x7 EFT switches",
+        "Clean, fast static browser UI with zero login wall makes it viable to inspect inside restricted banking environments (if self-hosted)"
+      ],
+      "frictions": [
+        "Total blind spot for retail EFT/ATM/POS switch security: 0 terms for ISO 8583, ISO 9564 PIN blocks, ZPK/ZMK translation, AES-DUKPT, PCI P2PE, TR-34 RKI, or ATM EPP tamper/jackpotting defense",
+        "No distinction between public-internet TLS/JWT web security and private bank-to-switch host-to-host MPLS/IPsec + message MACing (ISO 9797-1 / CMAC) architectures",
+        "Heavy Silicon Valley AI bias (31 AI/Agent terms vs 0 banking-switch/payment-rail terms) and Google Trends ranking make traditional financial infrastructure feel like an afterthought",
+        "No compliance-framework view mapping controls to PCI PIN, PCI P2PE, or APRA CPS 234"
+      ],
+      "requestedFix": "Add an EFT Switch & Hardware Payment Security mini-pack (ISO 8583, ISO 9564 PIN Blocks & ZPK Translation, AES-DUKPT & PCI P2PE, ATM EPP Tamper/TR-34 RKI) and add a Regulatory/Criticality sort mode so non-hyped banking primitives aren't buried by Google Trends.",
+      "missingTerms": [
+        "ISO 8583 Card Authorization Switch Messaging & Field Validation",
+        "ISO 9564 PIN Block Formats (Format 0/4) & Zone PIN Key (ZPK) Translation",
+        "ANSI X9.24 AES-DUKPT & PCI Point-to-Point Encryption (P2PE)",
+        "ATM Encrypting PIN Pad (EPP) Tamper Boundaries & Jackpotting Defense"
+      ],
+      "regulatoryAnchor": "PCI PIN Security Requirements v3.1, PCI P2PE v3.1, ANSI X9.24 (DUKPT) & APRA CPS 234"
+    }
+  ]
+}

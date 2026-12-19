@@ -3,12 +3,66 @@
  * Zero Node built-in imports so both Node backend RPC & Browser UI share identical deterministic logic.
  *
  * Powers:
- *   1. Deterministic Daily 5-Question Micro-Quest (fresh every UTC calendar day across 140 terms)
+ *   1. Deterministic Daily 5-Question Micro-Quest (fresh every local calendar day, with roleTrack prioritization)
  *   2. Streaks, Streak Freezes, XP, Levels & Rank Progression
  *   3. Lightweight SM-2 Spaced Repetition Review Queue ("Due Today")
  *   4. 7-Layer Mastery Rings + 8 Unlockable Achievement Badges
  *   5. Shareable Wordle/Duolingo Emoji Score Card + Weekly Team SaaS Slack/Email Digest
  */
+
+export const ROLE_TRACKS = [
+  { id: 'dual', label: 'All Tracks', icon: '🌐', desc: 'Balanced across all 7 IT & Security layers' },
+  { id: 'soc', label: 'SOC / Security', icon: '🛡️', desc: 'Threat detection, telemetry, SIEM/SOAR, IR & abuse patterns' },
+  { id: 'appsec', label: 'AppSec / Eng', icon: '🔧', desc: 'API authz, OAuth/JWT, SSRF, XSS, AI guardrails & secure patterns' },
+  { id: 'fi-grc', label: 'FI / GRC & Audit', icon: '🏦', desc: 'HKMA, MAS, DORA, PCI-DSS, SWIFT, HSM, OSCAL, PII & cyber vaults' },
+  { id: 'cloud-sre', label: 'Cloud / SRE', icon: '☁️', desc: 'Kubernetes, eBPF, Terraform, PostgreSQL WAL/PITR, DR & resilience' },
+];
+
+const VALID_ROLE_TRACKS = new Set(ROLE_TRACKS.map(t => t.id));
+
+const ROLE_TRACK_PATTERNS = {
+  soc: {
+    layers: new Set(['app-observability-secops', 'network-transport', 'identity-crypto']),
+    regex: /\b(soc|siem|soar|edr|xdr|sigma|yara|mitre|threat|forensic|incident|phishing|ransomware|deception|canary|bloodhound|packet|zeek|suricata|osquery|wazuh|tetragon|falco|purple|triage|detection|easm|adcs|kerberos)\b/i,
+  },
+  appsec: {
+    layers: new Set(['app-observability-secops', 'ai-agents', 'identity-crypto']),
+    regex: /\b(owasp|bola|idor|ssrf|xss|csrf|jwt|oauth|oidc|graphql|rest|openapi|smuggling|deserialization|sast|dast|sca|sbom|vex|devsecops|prompt-injection|mcp|guardrails|browser|csp|rust|memory-safety|api-gateway|shadow-drift|bug-bounty|supply-chain|sigstore)\b/i,
+  },
+  'fi-grc': {
+    layers: new Set(['identity-crypto', 'data-storage', 'app-observability-secops']),
+    regex: /\b(hkma|mas|dora|hkia|pci|swift|iso\s*27001|nist|oscal|sox|pdpo|hipaa|fapi|hsm|fips|tokenization|pii|dlp|dspm|compliance|audit|grc|governance|insurance|banking|payment|ledger|backup|airgap|ransomware|resilience|lineage|mrm|kyc|aml|ftc|pra|apra|tr31|3ds|fhir|mft|bordereaux|sod|tlpt)\b/i,
+  },
+  'cloud-sre': {
+    layers: new Set(['cloud-supply-chain', 'compute-execution', 'data-storage', 'network-transport']),
+    regex: /\b(kubernetes|k8s|container|terraform|gitops|cilium|ebpf|istio|service-mesh|sre|chaos|resilience|wal|pitr|backup|autoscaling|karpenter|finops|kubecost|cloud|microvm|gvisor|kata|sandbox|cgroups|kafka|nats|redis|postgres|postgresql|dr|active-active|landing-zone|crossplane|talos|nix|buildkit|opentelemetry)\b/i,
+  },
+};
+
+export function normalizeRoleTrack(track) {
+  if (track === 'all' || !track) return 'dual';
+  if (track === 'security') return 'soc';
+  if (track === 'engineer') return 'appsec';
+  return VALID_ROLE_TRACKS.has(track) ? track : 'dual';
+}
+
+export function matchesRoleTrack(term, roleTrack = 'dual') {
+  const track = normalizeRoleTrack(roleTrack);
+  if (track === 'dual') return true;
+  const spec = ROLE_TRACK_PATTERNS[track];
+  if (!spec || !term) return true;
+  const haystack = [
+    term.id,
+    term.name,
+    term.glossary,
+    ...(term.tags || []),
+    ...(term.aliases || []),
+    ...(term.forSecurityAnalysts?.frameworks || []),
+    term.forSecurityAnalysts?.attackSurface || '',
+  ].join(' ');
+  if (spec.regex.test(haystack)) return true;
+  return spec.layers.has(term.layer) && track !== 'fi-grc';
+}
 
 export const RANK_LADDER = [
   { level: 1, minXp: 0, title: 'Packet Novice', icon: '🌱' },
@@ -44,13 +98,21 @@ function countCoveredLayers(bookmarks, ds) {
   return layers.size;
 }
 
+/**
+ * Compute YYYY-MM-DD date key in the user's LOCAL timezone (preventing HKT/SGT 08:00 streak breaks).
+ * Pass a specific Date or use explicit dateKey overrides for deterministic tests.
+ */
 export function getTodayKey(date = new Date()) {
-  return date.toISOString().slice(0, 10);
+  const d = date instanceof Date ? date : new Date(date);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 export function shiftDateKey(dateKey, deltaDays) {
-  const d = new Date(`${dateKey}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + deltaDays);
+  const [y, m, day] = String(dateKey).split('-').map(Number);
+  const d = new Date(Date.UTC(y || 1970, (m || 1) - 1, (day || 1) + deltaDays));
   return d.toISOString().slice(0, 10);
 }
 
@@ -92,6 +154,7 @@ export function createDefaultProgress() {
     streakFreezes: 1,
     lastCompletedDate: null,
     completedDates: [],
+    badges: [],
     perfectQuests: 0,
     srsReviews: 0,
     dailyGoalXp: 100,
@@ -99,7 +162,112 @@ export function createDefaultProgress() {
     todayDate: getTodayKey(),
     dailyHistory: {}, // dateKey -> { score, total, results: boolean[], xpEarned }
     srs: {}, // termId -> { intervalDays, reps, dueDate, misses }
-    roleTrack: 'dual', // dual | security | engineer
+    roleTrack: 'dual', // dual | soc | appsec | fi-grc | cloud-sre
+  };
+}
+
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Safely sanitize and restore a portable Progress Sync JSON object.
+ * Preserves completedDates (with legacy completedDays fallback), badges, xp, streak,
+ * streakFreezes (preserving 0 accurately!), dailyHistory, srs history, and roleTrack.
+ */
+export function sanitizeRestoredProgress(parsed) {
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('Sync payload must be a JSON object');
+  }
+  const base = createDefaultProgress();
+  const streak = Math.max(0, Math.min(3650, Math.floor(Number(parsed.streak) || 0)));
+  const bestStreak = Math.max(streak, Math.min(3650, Math.floor(Number(parsed.bestStreak) || 0)));
+
+  const rawFreeze = parsed.streakFreezes !== undefined ? parsed.streakFreezes : parsed.freezes;
+  const parsedFreeze = Number(rawFreeze);
+  const streakFreezes = rawFreeze !== undefined && Number.isFinite(parsedFreeze)
+    ? Math.max(0, Math.min(5, Math.floor(parsedFreeze)))
+    : base.streakFreezes;
+
+  const rawDates = Array.isArray(parsed.completedDates)
+    ? parsed.completedDates
+    : (Array.isArray(parsed.completedDays) ? parsed.completedDays : []);
+  const completedDates = [...new Set(
+    rawDates
+      .filter(d => typeof d === 'string')
+      .map(d => d.slice(0, 10))
+      .filter(d => ISO_DATE_RE.test(d))
+  )].sort().slice(-730);
+
+  const rawBadges = Array.isArray(parsed.badges) ? parsed.badges : [];
+  const badges = [...new Set(
+    rawBadges
+      .map(b => (typeof b === 'string' ? b : (b && typeof b === 'object' && b.unlocked && typeof b.id === 'string' ? b.id : null)))
+      .filter(Boolean)
+  )];
+
+  const srs = {};
+  if (parsed.srs && typeof parsed.srs === 'object' && !Array.isArray(parsed.srs)) {
+    for (const [k, v] of Object.entries(parsed.srs)) {
+      if (UNSAFE_KEYS.has(k) || !v || typeof v !== 'object' || Array.isArray(v)) continue;
+      srs[k] = {
+        intervalDays: Math.max(1, Math.min(365, Math.round(Number(v.intervalDays) || 1))),
+        reps: Math.max(0, Math.min(1000, Math.floor(Number(v.reps) || 0))),
+        misses: Math.max(0, Math.min(1000, Math.floor(Number(v.misses) || 0))),
+        dueDate: typeof v.dueDate === 'string' && ISO_DATE_RE.test(v.dueDate.slice(0, 10))
+          ? v.dueDate.slice(0, 10)
+          : getTodayKey(),
+      };
+    }
+  }
+
+  const dailyHistory = {};
+  if (parsed.dailyHistory && typeof parsed.dailyHistory === 'object' && !Array.isArray(parsed.dailyHistory)) {
+    for (const [dk, entry] of Object.entries(parsed.dailyHistory)) {
+      if (UNSAFE_KEYS.has(dk) || !ISO_DATE_RE.test(dk) || !entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+      const results = Array.isArray(entry.results) ? entry.results.map(Boolean).slice(0, 20) : [];
+      dailyHistory[dk] = {
+        score: Math.max(0, Math.min(20, Math.floor(Number(entry.score) || results.filter(Boolean).length))),
+        total: Math.max(1, Math.min(20, Math.floor(Number(entry.total) || results.length || 5))),
+        results,
+        xpEarned: Math.max(0, Math.min(5000, Math.floor(Number(entry.xpEarned) || 0))),
+        ...(entry.roleTrack ? { roleTrack: normalizeRoleTrack(entry.roleTrack) } : {}),
+      };
+    }
+  }
+
+  const sanitizeIdList = arr => Array.isArray(arr)
+    ? [...new Set(arr.filter(id => typeof id === 'string' && id.length > 0 && id.length < 120))].slice(0, 1000)
+    : undefined;
+
+  const masteredXpIds = sanitizeIdList(parsed.masteredXpIds);
+  const learningXpIds = sanitizeIdList(parsed.learningXpIds);
+  const solvedDrillIds = sanitizeIdList(parsed.solvedDrillIds);
+
+  return {
+    ...base,
+    xp: Math.max(0, Math.min(1000000, Math.floor(Number(parsed.xp) || 0))),
+    streak,
+    bestStreak,
+    streakFreezes,
+    lastCompletedDate: typeof parsed.lastCompletedDate === 'string' && ISO_DATE_RE.test(parsed.lastCompletedDate.slice(0, 10))
+      ? parsed.lastCompletedDate.slice(0, 10)
+      : (completedDates.length ? completedDates[completedDates.length - 1] : null),
+    completedDates,
+    badges,
+    perfectQuests: Math.max(0, Math.min(10000, Math.floor(Number(parsed.perfectQuests) || 0))),
+    srsReviews: Math.max(0, Math.min(100000, Math.floor(Number(parsed.srsReviews) || 0))),
+    dailyGoalXp: Math.max(20, Math.min(2000, Math.floor(Number(parsed.dailyGoalXp) || base.dailyGoalXp))),
+    todayDate: typeof parsed.todayDate === 'string' && ISO_DATE_RE.test(parsed.todayDate.slice(0, 10))
+      ? parsed.todayDate.slice(0, 10)
+      : base.todayDate,
+    todayXp: Math.max(0, Math.min(50000, Math.floor(Number(parsed.todayXp) || 0))),
+    dailyHistory,
+    srs,
+    roleTrack: normalizeRoleTrack(parsed.roleTrack),
+    ...(masteredXpIds ? { masteredXpIds } : {}),
+    ...(learningXpIds ? { learningXpIds } : {}),
+    ...(solvedDrillIds ? { solvedDrillIds } : {}),
+    ...(Number.isFinite(Number(parsed.socraticXp)) ? { socraticXp: Math.max(0, Math.floor(Number(parsed.socraticXp))) } : {}),
   };
 }
 
@@ -123,20 +291,36 @@ export function computeLevelInfo(xp = 0) {
   };
 }
 
-/**
- * Generates today's fresh 5-question Duolingo-style micro-quest deterministically from the 140-term model.
- * Mixes 4 distinct question types: Trust Boundary Match, Security Telemetry Pick, Engineer Fix Pick, Glossary Speed Match.
- */
-export function generateDailyQuest(ds, dateKey = getTodayKey()) {
-  const terms = ds?.terms || [];
-  if (terms.length < 8) return { dateKey, questions: [], termOfTheDay: null };
+const FORMATS_BY_TRACK = {
+  dual: ['trust-boundary', 'security-abuse', 'engineer-fix', 'glossary-match', 'confused-or-telemetry'],
+  soc: ['security-abuse', 'confused-or-telemetry', 'trust-boundary', 'security-abuse', 'glossary-match'],
+  appsec: ['engineer-fix', 'trust-boundary', 'security-abuse', 'engineer-fix', 'glossary-match'],
+  'fi-grc': ['trust-boundary', 'security-abuse', 'glossary-match', 'confused-or-telemetry', 'engineer-fix'],
+  'cloud-sre': ['engineer-fix', 'trust-boundary', 'confused-or-telemetry', 'engineer-fix', 'glossary-match'],
+};
 
-  const rng = makeRng(`it-security-atlas:${dateKey}`);
-  const shuffled = seededShuffle(terms, rng);
+/**
+ * Generates today's fresh 5-question Duolingo-style micro-quest deterministically.
+ * Supports roleTrack prioritization (`dual` | `soc` | `appsec` | `fi-grc` | `cloud-sre`).
+ */
+export function generateDailyQuest(ds, dateKey = getTodayKey(), roleTrack = 'dual') {
+  const terms = ds?.terms || [];
+  const track = normalizeRoleTrack(roleTrack);
+  const trackMeta = ROLE_TRACKS.find(t => t.id === track) || ROLE_TRACKS[0];
+  if (terms.length < 8) {
+    return { dateKey, roleTrack: track, roleTrackLabel: trackMeta.label, matchedTermCount: 0, questions: [], termOfTheDay: null };
+  }
+
+  const seed = track === 'dual' ? `it-security-atlas:${dateKey}` : `it-security-atlas:${dateKey}:${track}`;
+  const rng = makeRng(seed);
+
+  const trackMatches = track === 'dual' ? terms : terms.filter(t => matchesRoleTrack(t, track));
+  const candidatePool = trackMatches.length >= 6 ? trackMatches : terms;
+  const shuffled = seededShuffle(candidatePool, rng);
   const picked = shuffled.slice(0, 5);
   const termOfTheDay = shuffled[5] || picked[0];
 
-  const formats = ['trust-boundary', 'security-abuse', 'engineer-fix', 'glossary-match', 'confused-or-telemetry'];
+  const formats = FORMATS_BY_TRACK[track] || FORMATS_BY_TRACK.dual;
 
   const questions = picked.map((target, idx) => {
     const distractors = seededShuffle(
@@ -145,14 +329,20 @@ export function generateDailyQuest(ds, dateKey = getTodayKey()) {
     ).slice(0, 3);
     const pool = seededShuffle([target, ...distractors], rng);
     const fmt = formats[idx % formats.length];
+    const baseMeta = {
+      id: `${dateKey}-${track}-q${idx + 1}`,
+      termId: target.id,
+      termName: target.name,
+      layer: target.layer,
+      roleTrack: track,
+      roleTrackLabel: trackMeta.label,
+    };
 
     if (fmt === 'trust-boundary') {
       return {
-        id: `${dateKey}-q${idx + 1}`,
+        ...baseMeta,
         type: 'Trust Boundary Match',
         badge: '⚡ FIRST PRINCIPLES',
-        termId: target.id,
-        layer: target.layer,
         prompt: `Which IT mechanism directly enforces or introduces this trust boundary?`,
         clue: target.firstPrinciples.trustBoundary,
         options: pool.map(t => ({ id: t.id, label: t.name, sub: t.layer })),
@@ -163,11 +353,9 @@ export function generateDailyQuest(ds, dateKey = getTodayKey()) {
 
     if (fmt === 'security-abuse') {
       return {
-        id: `${dateKey}-q${idx + 1}`,
+        ...baseMeta,
         type: 'SOC Abuse Diagnosis',
         badge: '🛡️ SECURITY LENS',
-        termId: target.id,
-        layer: target.layer,
         prompt: `A SOC analyst flags this abuse pattern. Which mechanism is under attack?`,
         clue: target.forSecurityAnalysts.abuseModes?.[0] || target.forSecurityAnalysts.attackSurface,
         options: pool.map(t => ({ id: t.id, label: t.name, sub: t.layer })),
@@ -178,17 +366,15 @@ export function generateDailyQuest(ds, dateKey = getTodayKey()) {
 
     if (fmt === 'engineer-fix') {
       return {
-        id: `${dateKey}-q${idx + 1}`,
+        ...baseMeta,
         type: 'Engineering Root Fix',
         badge: '🔧 ENGINEER LENS',
-        termId: target.id,
-        layer: target.layer,
         prompt: `How do you structurally fix this engineering anti-pattern in ${target.name}?`,
         clue: `Anti-pattern: ${target.forEngineers.antiPattern}`,
         options: pool.map(t => ({
           id: t.id,
           label: t.forEngineers.securePattern.slice(0, 145),
-          sub: t.id === target.id ? target.layer : t.layer,
+          sub: t.layer,
         })),
         correctId: target.id,
         explanation: `Hardening rule: ${target.forEngineers.hardeningRules?.[0] || target.forEngineers.securePattern}`,
@@ -197,11 +383,9 @@ export function generateDailyQuest(ds, dateKey = getTodayKey()) {
 
     if (fmt === 'glossary-match') {
       return {
-        id: `${dateKey}-q${idx + 1}`,
+        ...baseMeta,
         type: '60-Second Glossary Sprint',
         badge: '📖 GLOSSARY',
-        termId: target.id,
-        layer: target.layer,
         prompt: `Identify the technology from its plain-English first-principles glossary definition:`,
         clue: target.glossary,
         options: pool.map(t => ({ id: t.id, label: t.name, sub: t.layer })),
@@ -212,11 +396,9 @@ export function generateDailyQuest(ds, dateKey = getTodayKey()) {
 
     // 5th question: telemetry / mental model check
     return {
-      id: `${dateKey}-q${idx + 1}`,
+      ...baseMeta,
       type: 'Detection Signal Match',
       badge: '📡 TELEMETRY',
-      termId: target.id,
-      layer: target.layer,
       prompt: `Which security telemetry signal best detects abuse of ${target.name}?`,
       clue: `Attack surface: ${target.forSecurityAnalysts.attackSurface}`,
       options: pool.map(t => ({
@@ -231,6 +413,9 @@ export function generateDailyQuest(ds, dateKey = getTodayKey()) {
 
   return {
     dateKey,
+    roleTrack: track,
+    roleTrackLabel: trackMeta.label,
+    matchedTermCount: trackMatches.length,
     questions,
     termOfTheDay: {
       id: termOfTheDay.id,
@@ -246,7 +431,7 @@ export function generateDailyQuest(ds, dateKey = getTodayKey()) {
  * Apply completion of today's Daily Quest with streak calculation, streak freeze protection,
  * combo XP bonus, and SM-2 scheduling for any missed questions.
  */
-export function recordDailyQuestCompletion(prevProgress, { dateKey = getTodayKey(), results = [], missedTermIds = [] }) {
+export function recordDailyQuestCompletion(prevProgress, { dateKey = getTodayKey(), results = [], missedTermIds = [], roleTrack } = {}) {
   const p = { ...createDefaultProgress(), ...(prevProgress || {}) };
   const correctCount = results.filter(Boolean).length;
   const total = results.length || 5;
@@ -295,7 +480,7 @@ export function recordDailyQuestCompletion(prevProgress, { dateKey = getTodayKey
     };
   }
 
-  return {
+  const nextState = {
     ...p,
     xp: (p.xp || 0) + xpEarned,
     streak,
@@ -313,10 +498,22 @@ export function recordDailyQuestCompletion(prevProgress, { dateKey = getTodayKey
         total,
         results,
         xpEarned,
+        ...(roleTrack ? { roleTrack: normalizeRoleTrack(roleTrack) } : {}),
       },
     },
     srs: nextSrs,
   };
+
+  // Persist earned progress-based badge IDs directly so portable backup/restore preserves them cleanly
+  const earnedBadges = new Set(Array.isArray(p.badges) ? p.badges : []);
+  for (const b of BADGE_DEFS) {
+    if (b.id === 'first-quest' || b.id === 'streak-3' || b.id === 'perfect-5' || b.id === 'srs-reviewer' || b.id === 'xp-500') {
+      if (b.check(nextState, {}, null)) earnedBadges.add(b.id);
+    }
+  }
+  nextState.badges = [...earnedBadges];
+
+  return nextState;
 }
 
 /**
@@ -344,7 +541,7 @@ export function recordSrsReview(prevProgress, { termId, rating = 'good', dateKey
   }
 
   const xpGain = rating === 'again' ? 5 : 15;
-  return {
+  const nextState = {
     ...p,
     xp: (p.xp || 0) + xpGain,
     srsReviews: (p.srsReviews || 0) + 1,
@@ -360,14 +557,23 @@ export function recordSrsReview(prevProgress, { termId, rating = 'good', dateKey
       },
     },
   };
+
+  const earnedBadges = new Set(Array.isArray(p.badges) ? p.badges : []);
+  if (nextState.srsReviews >= 5) earnedBadges.add('srs-reviewer');
+  if (nextState.xp >= 500) earnedBadges.add('xp-500');
+  nextState.badges = [...earnedBadges];
+
+  return nextState;
 }
 
 /**
  * Build the prioritized Spaced-Repetition queue ("Due Today") combining missed quiz items,
- * `learning` bookmarks, and top surging mechanisms not yet mastered.
+ * `learning` bookmarks, and top surging mechanisms not yet mastered (prioritizing active roleTrack).
  */
 export function getReviewQueue(ds, progress, bookmarks = {}, dateKey = getTodayKey(), limit = 8) {
   const srs = progress?.srs || {};
+  const activeTrack = normalizeRoleTrack(progress?.roleTrack);
+  const trackMeta = ROLE_TRACKS.find(t => t.id === activeTrack);
   const due = [];
   const seen = new Set();
 
@@ -376,32 +582,58 @@ export function getReviewQueue(ds, progress, bookmarks = {}, dateKey = getTodayK
     if (!state.dueDate || state.dueDate <= dateKey) {
       const term = (ds?.terms || []).find(t => t.id === termId);
       if (term) {
-        due.push({ term, reason: state.misses > 0 ? `Missed ${state.misses}x · Reinforce` : 'Scheduled Review', state });
+        due.push({
+          term,
+          reason: state.misses > 0 ? `Missed ${state.misses}x · Reinforce` : 'Scheduled Review',
+          state,
+          trackMatch: matchesRoleTrack(term, activeTrack),
+        });
         seen.add(termId);
       }
     }
   }
 
-  // 2. User-bookmarked `learning` terms
-  for (const [termId, bm] of Object.entries(bookmarks || {})) {
-    if (bm.mastery === 'learning' && !seen.has(termId)) {
-      const term = (ds?.terms || []).find(t => t.id === termId);
-      if (term) {
-        due.push({ term, reason: 'In Progress Bookmark', state: srs[termId] || { intervalDays: 1, reps: 0 } });
-        seen.add(termId);
-      }
-    }
+  // 2. User-bookmarked `learning` terms (prioritize active roleTrack first)
+  const learningEntries = Object.entries(bookmarks || {})
+    .filter(([termId, bm]) => bm.mastery === 'learning' && !seen.has(termId))
+    .map(([termId]) => (ds?.terms || []).find(t => t.id === termId))
+    .filter(Boolean)
+    .sort((a, b) => Number(matchesRoleTrack(b, activeTrack)) - Number(matchesRoleTrack(a, activeTrack)));
+
+  for (const term of learningEntries) {
+    due.push({
+      term,
+      reason: activeTrack !== 'dual' && matchesRoleTrack(term, activeTrack)
+        ? `In Progress · ${trackMeta?.label || activeTrack}`
+        : 'In Progress Bookmark',
+      state: srs[term.id] || { intervalDays: 1, reps: 0 },
+      trackMatch: matchesRoleTrack(term, activeTrack),
+    });
+    seen.add(term.id);
   }
 
-  // 3. Fill remaining slots with top rising ranked terms not yet mastered
-  for (const r of ds?.rankings || []) {
+  // 3. Fill remaining slots with top rising ranked terms not yet mastered (prioritizing active roleTrack)
+  const rankedCandidates = (ds?.rankings || [])
+    .filter(r => !seen.has(r.termId) && bookmarks?.[r.termId]?.mastery !== 'mastered')
+    .map(r => ({ r, term: (ds?.terms || []).find(t => t.id === r.termId) }))
+    .filter(x => Boolean(x.term));
+
+  if (activeTrack !== 'dual') {
+    rankedCandidates.sort((a, b) => Number(matchesRoleTrack(b.term, activeTrack)) - Number(matchesRoleTrack(a.term, activeTrack)));
+  }
+
+  for (const { r, term } of rankedCandidates) {
     if (due.length >= limit) break;
-    if (seen.has(r.termId) || bookmarks?.[r.termId]?.mastery === 'mastered') continue;
-    const term = (ds?.terms || []).find(t => t.id === r.termId);
-    if (term) {
-      due.push({ term, reason: `#${r.rank} ${r.tier} Priority`, state: srs[r.termId] || { intervalDays: 1, reps: 0 } });
-      seen.add(r.termId);
-    }
+    const isTrackMatch = activeTrack !== 'dual' && matchesRoleTrack(term, activeTrack);
+    due.push({
+      term,
+      reason: isTrackMatch
+        ? `${trackMeta?.icon || ''} ${trackMeta?.label} · #${r.rank} ${r.tier}`.trim()
+        : `#${r.rank} ${r.tier} Priority`,
+      state: srs[r.termId] || { intervalDays: 1, reps: 0 },
+      trackMatch: isTrackMatch,
+    });
+    seen.add(r.termId);
   }
 
   return due.slice(0, limit);
@@ -423,9 +655,9 @@ export function buildShareCard({ dateKey, results = [], streak = 1, xpEarned = 1
 /**
  * Build a ready-to-paste Weekly Team Slack / Teams / Email Digest (SaaS Team Retention Hook!).
  */
-export function buildWeeklyTeamDigest(ds, dateKey = getTodayKey()) {
+export function buildWeeklyTeamDigest(ds, dateKey = getTodayKey(), roleTrack = 'dual') {
   const topBreakouts = (ds?.rankings || []).slice(0, 3);
-  const quest = generateDailyQuest(ds, dateKey);
+  const quest = generateDailyQuest(ds, dateKey, roleTrack);
   const q1 = quest.questions[0];
   const totd = quest.termOfTheDay;
 
@@ -468,12 +700,13 @@ export function computeReadinessStats(ds, progress, bookmarks = {}) {
     };
   });
 
+  const savedBadges = new Set(Array.isArray(progress?.badges) ? progress.badges : []);
   const badges = BADGE_DEFS.map(b => ({
     id: b.id,
     icon: b.icon,
     name: b.name,
     desc: b.desc,
-    unlocked: Boolean(b.check(progress || {}, bookmarks, ds)),
+    unlocked: Boolean(b.check(progress || {}, bookmarks, ds) || savedBadges.has(b.id)),
   }));
 
   const avgLayerPct = layers.length ? layers.reduce((s, l) => s + l.pct, 0) / layers.length : 0;
@@ -490,13 +723,14 @@ export async function activate({ host }) {
       const ds = await host.getDataset();
       if (!ds) throw new Error('Atlas dataset unavailable');
       const dateKey = args.dateKey || getTodayKey();
+      const roleTrack = normalizeRoleTrack(args.roleTrack);
 
       if (method === 'dailyQuest') {
-        return generateDailyQuest(ds, dateKey);
+        return generateDailyQuest(ds, dateKey, roleTrack);
       }
 
       if (method === 'weeklyDigest') {
-        return { dateKey, markdown: buildWeeklyTeamDigest(ds, dateKey) };
+        return { dateKey, roleTrack, markdown: buildWeeklyTeamDigest(ds, dateKey, roleTrack) };
       }
 
       if (method === 'readiness') {

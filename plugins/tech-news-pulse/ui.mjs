@@ -1,7 +1,46 @@
 /**
  * Browser UI for `tech-news-pulse` plugin (`atlasApi: 1`).
- * Upgraded v2: IME-safe persistent search input + zero mobile overflow.
+ * Upgraded v3: numeric/named HTML entity decoding before escape, recency pills (All / 24h / 7d),
+ * CVE/KEV Only quick toggle, IME-safe search, and zero mobile overflow.
  */
+
+const NAMED_HTML_ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  ndash: '–',
+  mdash: '—',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  hellip: '…',
+};
+
+const CVE_KEV_RE = /\b(cve-\d{4}-\d{4,7}|kev|known exploited|zero[- ]?day|0[- ]?day|actively exploited|under active attack|cisa\s+(flags|adds|warns))\b/i;
+
+function decodeHtmlEntities(str) {
+  let out = String(str ?? '');
+  if (!out.includes('&')) return out;
+  out = out.replace(/&amp;(#\d+;|#x[0-9a-f]+;|[a-z]+;)/gi, '&$1');
+  out = out.replace(/&#(\d+);/g, (_, dec) => {
+    const cp = Number.parseInt(dec, 10);
+    return cp >= 0x20 && cp <= 0x10ffff && (cp < 0xd800 || cp > 0xdfff)
+      ? String.fromCodePoint(cp)
+      : '';
+  });
+  out = out.replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+    const cp = Number.parseInt(hex, 16);
+    return cp >= 0x20 && cp <= 0x10ffff && (cp < 0xd800 || cp > 0xdfff)
+      ? String.fromCodePoint(cp)
+      : '';
+  });
+  out = out.replace(/&([a-z]+);/gi, (m, name) => NAMED_HTML_ENTITIES[name.toLowerCase()] ?? m);
+  return out;
+}
 
 function esc(str) {
   return String(str ?? '')
@@ -11,12 +50,34 @@ function esc(str) {
     .replaceAll('"', '&quot;');
 }
 
+function escDecoded(str) {
+  return esc(decodeHtmlEntities(str));
+}
+
+function isCveOrKev(item) {
+  if (!item) return false;
+  if (/cisa/i.test(String(item.source || ''))) return true;
+  const text = decodeHtmlEntities(`${item.title || ''} ${item.summary || ''}`);
+  return CVE_KEV_RE.test(text);
+}
+
+function getRecencyCutoffMs(ds, recency) {
+  if (recency !== '24h' && recency !== '7d') return null;
+  const hours = recency === '24h' ? 24 : 24 * 7;
+  const nowMs = Date.now();
+  const snapMs = ds?.generatedAt ? Date.parse(ds.generatedAt) : NaN;
+  const anchorMs = Number.isFinite(snapMs) && (nowMs - snapMs > 24 * 3600 * 1000) ? snapMs : nowMs;
+  return anchorMs - hours * 3600 * 1000;
+}
+
 export function activate(ctx) {
   return {
     mount(container, initialContext) {
       const state = {
         dataset: initialContext.dataset,
         category: 'all',
+        recency: 'all', // 'all' | '24h' | '7d'
+        cveOnly: false,
         termFilter: 'all',
         query: '',
       };
@@ -29,7 +90,9 @@ export function activate(ctx) {
             <div class="tnp-toolbar">
               <div class="tnp-pills"></div>
               <div class="tnp-search-row">
-                <input type="search" class="tnp-search" placeholder="Search trending stories..." aria-label="Search trending stories" />
+                <input type="search" class="tnp-search" placeholder="Search trending stories or CVEs..." aria-label="Search trending stories" />
+                <div class="tnp-recency-group" role="group" aria-label="Filter by recency"></div>
+                <span class="tnp-cve-slot"></span>
                 <span class="tnp-term-clear"></span>
               </div>
             </div>
@@ -42,6 +105,8 @@ export function activate(ctx) {
 
       const pillsEl = root.querySelector('.tnp-pills');
       const searchEl = root.querySelector('.tnp-search');
+      const recencyEl = root.querySelector('.tnp-recency-group');
+      const cveSlotEl = root.querySelector('.tnp-cve-slot');
       const clearEl = root.querySelector('.tnp-term-clear');
       const feedEl = root.querySelector('.tnp-feed');
       const asideEl = root.querySelector('.tnp-aside');
@@ -63,7 +128,7 @@ export function activate(ctx) {
           ['hn', '🔥 Hacker News Discussions'],
           ['engineering', '⚙️ Cloud & Infra Engineering'],
         ].map(([id, label]) => `
-          <button class="tnp-pill ${state.category === id ? 'is-active' : ''}" data-cat="${id}">${label}</button>
+          <button type="button" class="tnp-pill ${state.category === id ? 'is-active' : ''}" data-cat="${id}">${label}</button>
         `).join('');
 
         pillsEl.querySelectorAll('[data-cat]').forEach(btn => {
@@ -73,8 +138,33 @@ export function activate(ctx) {
           });
         });
 
+        recencyEl.innerHTML = [
+          ['all', 'All'],
+          ['24h', '24h'],
+          ['7d', '7d'],
+        ].map(([id, label]) => `
+          <button type="button" class="tnp-subpill ${state.recency === id ? 'is-active' : ''}" data-recency="${id}" aria-pressed="${state.recency === id ? 'true' : 'false'}">${label}</button>
+        `).join('');
+
+        recencyEl.querySelectorAll('[data-recency]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.recency = btn.dataset.recency;
+            renderFeedAndControls();
+          });
+        });
+
+        cveSlotEl.innerHTML = `
+          <button type="button" class="tnp-subpill tnp-cve-toggle ${state.cveOnly ? 'is-active' : ''}" data-toggle-cve aria-pressed="${state.cveOnly ? 'true' : 'false'}">
+            🚨 CVE / KEV Only
+          </button>
+        `;
+        cveSlotEl.querySelector('[data-toggle-cve]')?.addEventListener('click', () => {
+          state.cveOnly = !state.cveOnly;
+          renderFeedAndControls();
+        });
+
         clearEl.innerHTML = state.termFilter !== 'all'
-          ? `<button class="tnp-pill is-active" data-term-filter="all">Term: ${esc(termMap.get(state.termFilter)?.name || state.termFilter)} ×</button>`
+          ? `<button type="button" class="tnp-pill is-active" data-term-filter="all">Term: ${esc(termMap.get(state.termFilter)?.name || state.termFilter)} ×</button>`
           : '';
         clearEl.querySelector('[data-term-filter]')?.addEventListener('click', () => {
           state.termFilter = 'all';
@@ -82,38 +172,49 @@ export function activate(ctx) {
           renderAside();
         });
 
+        const cutoffMs = getRecencyCutoffMs(ds, state.recency);
         const q = state.query.toLowerCase().trim();
         const items = (ds.news || []).filter(n => {
           if (state.category !== 'all' && n.category !== state.category) return false;
           if (state.termFilter !== 'all' && !(n.linkedTerms || []).includes(state.termFilter)) return false;
+          if (state.cveOnly && !isCveOrKev(n)) return false;
+          if (cutoffMs !== null) {
+            const ts = Date.parse(n.publishedAt || '');
+            if (!Number.isFinite(ts) || ts < cutoffMs) return false;
+          }
           if (q) {
-            const hay = `${n.title} ${n.source} ${n.summary} ${(n.linkedTerms || []).join(' ')}`.toLowerCase();
+            const decodedTitle = decodeHtmlEntities(n.title);
+            const decodedSummary = decodeHtmlEntities(n.summary);
+            const hay = `${decodedTitle} ${n.source} ${decodedSummary} ${(n.linkedTerms || []).join(' ')}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         });
 
         feedEl.innerHTML = items.length === 0
-          ? `<div class="tnp-empty">No matching stories found. Clear filters to view all live tech &amp; security items.</div>`
-          : items.slice(0, 60).map((n, idx) => `
+          ? `<div class="tnp-empty">No matching stories found for current filters (${esc(state.recency)}${state.cveOnly ? ' · CVE/KEV Only' : ''}). Clear filters to view all live tech &amp; security items.</div>`
+          : items.slice(0, 60).map((n, idx) => {
+            const cveBadge = isCveOrKev(n) ? '<span class="tnp-cve-badge">CVE / KEV</span>' : '';
+            return `
             <article class="tnp-card">
               <div class="tnp-card-top">
                 <span class="tnp-rank">#${idx + 1}</span>
                 <span class="tnp-cat cat-${esc(n.category)}">${esc(n.source)}</span>
+                ${cveBadge}
                 <span class="tnp-date">${esc((n.publishedAt || '').slice(0, 10))}</span>
                 ${n.points ? `<span class="tnp-pts">▲ ${n.points} pts${n.comments ? ` · ${n.comments} comments` : ''}</span>` : ''}
                 <span class="tnp-score">Score ${n.trendScore ?? '—'}</span>
               </div>
               <h4>
-                <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>
+                <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${escDecoded(n.title)}</a>
               </h4>
-              ${n.summary ? `<p class="tnp-summary">${esc(n.summary)}</p>` : ''}
+              ${n.summary ? `<p class="tnp-summary">${escDecoded(n.summary)}</p>` : ''}
               <div class="tnp-footer">
                 <div class="tnp-tags">
                   ${(n.linkedTerms || []).map(tid => {
                     const t = termMap.get(tid);
                     const l = layerMap.get(t?.layer);
-                    return `<button class="tnp-term-btn" style="--lc:${l?.colorDark || '#5b9dff'}" data-open-term="${esc(tid)}" title="Click to read 60s first-principles mechanism">
+                    return `<button type="button" class="tnp-term-btn" style="--lc:${l?.colorDark || '#5b9dff'}" data-open-term="${esc(tid)}" title="Click to read 60s first-principles mechanism">
                       ${esc(t?.name?.split('(')[0]?.trim() || tid)} →
                     </button>`;
                   }).join('')}
@@ -121,7 +222,8 @@ export function activate(ctx) {
                 ${n.hnUrl ? `<a class="tnp-hn-link" href="${esc(n.hnUrl)}" target="_blank" rel="noopener noreferrer">HN Thread ↗</a>` : ''}
               </div>
             </article>
-          `).join('');
+          `;
+          }).join('');
 
         feedEl.querySelectorAll('[data-open-term]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -156,12 +258,12 @@ export function activate(ctx) {
               ${hotMentioned.map(h => {
                 const l = layerMap.get(h.term.layer);
                 return `<div class="tnp-hot-row">
-                  <button class="tnp-hot-filter ${state.termFilter === h.id ? 'is-active' : ''}" data-term-filter="${esc(h.id)}">
+                  <button type="button" class="tnp-hot-filter ${state.termFilter === h.id ? 'is-active' : ''}" data-term-filter="${esc(h.id)}">
                     <span class="tnp-dot" style="background:${l?.colorDark || '#5b9dff'}"></span>
                     <strong>${esc(h.term.name.split('(')[0].trim())}</strong>
                     <span class="tnp-count">${h.count} stories</span>
                   </button>
-                  <button class="tnp-go" data-open-term="${esc(h.id)}" title="Open term in Dictionary">↗</button>
+                  <button type="button" class="tnp-go" data-open-term="${esc(h.id)}" title="Open term in Dictionary" aria-label="Open ${esc(h.term.name)} in Dictionary">↗</button>
                 </div>`;
               }).join('')}
             </div>

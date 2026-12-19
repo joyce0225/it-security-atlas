@@ -1,0 +1,319 @@
+{
+  "cohortId": "cohort-01-soc",
+  "cohortName": "SOC, Threat Hunting & CSIRT",
+  "personas": [
+    {
+      "id": "P001",
+      "name": "Carmen Kwok",
+      "title": "SOC L1 Triage Analyst",
+      "institutionType": "Tier-1 Retail & Commercial Bank",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 2,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "security-it-bridge",
+      "comment": "On the 2am Hong Kong night shift I constantly escalate alerts involving Envoy, OAuth Device Code, or PgBouncer without knowing what the infra team's jargon actually means, so the Sec ↔ IT Bridge 10-step 'Security Analyst → IT Infra' track and the Dual/Sec/Eng toggle are a lifesaver. My main annoyance is landing on Heat & Trends (Google Search hype) instead of a triage-first view, and Cmd+K search completely misses MITRE ATT&CK technique IDs like T1071.004 because it only indexes term names, aliases, and glossaries. Also, finishing drills in Incident Drill saves to its own localStorage key and awards zero XP or streak credit toward the header counter, which broke my motivation on night three.",
+      "loved": [
+        "Sec ↔ IT Bridge 'Security Analyst → IT Infra' 10-step fast-track with live mastery progress bar",
+        "Dual / 🛡️ Sec / 🔧 Eng lens toggle synced directly into shareable URL hashes (#view=dictionary&term=...&lens=security)",
+        "Incident Drill's Entra ID Device Code phishing and Autonomous SOC indirect prompt injection scenarios with clickable deep-dive term chips",
+        "Dictionary 'Questions for Engineers' bullets that help L1 analysts sound credible on 3am bridge calls"
+      ],
+      "frictions": [
+        "Default landing tab is Heat & Trends (Google Search volume) rather than an operational SOC/Triage starting view",
+        "Global Cmd+K search in main.jsx only matches name, id, aliases, and glossary—zero matches when pasting a MITRE ATT&CK ID (e.g., T1071.004), Windows Event ID, or CVE",
+        "Incident Drill stores progress separately in atlas-incident-drill-v1 localStorage without feeding XP or streak counts into the topbar Daily Quest tracker",
+        "No L1 escalation cheat-sheet mapping alert severity to HKMA 2-hour major cyber incident reporting clocks"
+      ],
+      "requestedFix": "Expand Cmd+K full-text indexing to include MITRE ATT&CK technique IDs, tags, telemetry signals, and abuse modes, wire Incident Drill completions into the unified XP/streak progress model, and add a 'SOC L1 Triage' role preset that sets Dictionary/Incident Drill as the default landing view.",
+      "missingTerms": [
+        "Alert Fatigue & Tier-1 Triage Playbooks",
+        "Windows Event Logs & Sysmon Telemetry",
+        "SOC Shift Handover & Escalation SLAs",
+        "Email Phishing Header & Attachment Forensics"
+      ],
+      "regulatoryAnchor": "HKMA SPM TM-G-1 & C-RAF 2.0 (2-Hour Major Cyber Incident Notification)"
+    },
+    {
+      "id": "P002",
+      "name": "Desmond Tan",
+      "title": "Lead DFIR Responder",
+      "institutionType": "Regional Life & Health Insurer",
+      "jurisdiction": "Singapore (MAS)",
+      "yearsExperience": 9,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I opened Dictionary & Glossary hoping for a first-principles DFIR workbench I could hand junior investigators during a live breach, and while the cloud containment cards like incident-response-forensics and duckdb-embedded-olap are crisp, the Windows and memory forensics gap is glaring—zero hits across all 215 terms for Volatility, KAPE, LSASS, AMSI, or Volume Shadow Copy tampering. Incident Drill only ships 12 single-question MCQs (just 7 SOC alerts) with laughably obvious distractors like 'S3 Versioning only works on files smaller than 5 MB' that no real responder would ever fall for. Until drills support multi-stage artifact pivoting and real host-forensics depth, this stays a weekend study site rather than a DFIR desk bookmark.",
+      "loved": [
+        "First-principles 'Trust Boundary' and 'Mental Model' framing on incident-response-forensics, edr-xdr, and osquery-wazuh-host-telemetry",
+        "Copyable AWS IAM inline session-revocation policy snippet and DuckDB Parquet log-forensics coverage",
+        "100% static/local execution option (LOCAL HUB SQLite or offline browser) that avoids leaking case notes to third-party SaaS"
+      ],
+      "frictions": [
+        "Severe endpoint and memory DFIR blind spot: zero mentions of Volatility, KAPE, LSASS credential dumping, AMSI bypass, or VSS deletion across 215 terms, and only 2 fleeting hits each for Sysmon and Velociraptor",
+        "Incident Drill has only 7 SOC scenarios, all single-turn multiple-choice with cartoonishly weak wrong options instead of plausible red herrings",
+        "No forensic evidence chain-of-custody workflow, timeline reconstruction lab, or Volatility/Velociraptor artifact walkthrough",
+        "Zero coverage of MAS 1-hour critical incident notification obligations or insurer health-data breach preservation steps"
+      ],
+      "requestedFix": "Upgrade Incident Drill from 1-step MCQs to multi-stage DFIR case chains (Alert → Host/Cloud Artifact Pivot → Containment Action → Forensic Preservation) with realistic distractors, and add a dedicated Endpoint & Memory Forensics cluster covering Sysmon, Velociraptor, KAPE, Volatility 3, and LSASS/AMSI/ETW tampering.",
+      "missingTerms": [
+        "Memory Forensics (Volatility 3 & LSASS Analysis)",
+        "Windows Endpoint Artifacts (KAPE, Amcache & Prefetch)",
+        "Live Fleet DFIR Triage (Velociraptor & VQL)",
+        "AMSI, ETW & Windows Kernel Telemetry Tampering"
+      ],
+      "regulatoryAnchor": "MAS Technology Risk Management (TRM) Guidelines & MAS Notice 127 (1-Hour Incident Notification)"
+    },
+    {
+      "id": "P003",
+      "name": "Priya Subramanian",
+      "title": "SWIFT & Payment Fraud CSIRT Responder",
+      "institutionType": "Tier-1 Wholesale & Correspondent Bank",
+      "jurisdiction": "United Kingdom / EU (FCA, PRA & SWIFT CSP)",
+      "yearsExperience": 11,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "security-playground",
+      "comment": "I typed SWIFT, ISO 20022, ISO 8583, and mainframe into Cmd+K and hit absolute zero across all 215 terms—this entire 11-tab Atlas is built for Silicon Valley Kubernetes startups, not wholesale banking CSIRT teams defending high-value payment rails. Even News & Buzz pulls 181 stories dominated by 71 Hacker News threads plus BleepingComputer and CNCF with zero FS-ISAC, SWIFT Customer Security Programme bulletins, or financial-sector threat feeds. The only tab I genuinely trust on a segregated CSIRT workstation is Sec Lab because its JWT, SSRF, CSP, and prompt-injection analyzers run 100% client-side with zero outbound telemetry, though it still lacks financial-rail or HSM triage tools.",
+      "loved": [
+        "Sec Lab's strict 100% client-side offline analysis guarantee—safe for inspecting scrubbed artifacts without violating bank DLP rules",
+        "Solid cryptographic foundation cards including hsm-fips-key-custody, pki-x509, bgp-anycast, and mtls",
+        "Clean dark/light theme and zero-404 static bundle architecture that could be air-gap hosted inside a bank intranet"
+      ],
+      "frictions": [
+        "Complete absence (0/215 terms) of SWIFT Alliance/CSP architecture, ISO 20022 messaging integrity, mainframe z/OS security, and correspondent-banking payment-fraud containment",
+        "News & Buzz mixes 71 developer Hacker News discussions into the feed with zero FS-ISAC, SWIFT ISAC, BoE/FCA, or financial CERT advisories",
+        "Zero Incident Drill scenarios touching wire-fraud tampering, HSM key-custody compromise, or payment-gateway lateral movement",
+        "11 top-bar tabs with gamified streaks ('🔥 0d · ⚡ 0 XP') feel mismatched to a high-stakes wholesale banking CSIRT environment"
+      ],
+      "requestedFix": "Add a Financial Infrastructure & Payment Rail CSIRT track (SWIFT CSP, ISO 20022/8583, HSM/PKCS#11 abuse, mainframe telemetry, wire-fraud kill-switch drills) and let News & Buzz ingest configurable RSS/STIX sources including FS-ISAC and financial CERT advisories.",
+      "missingTerms": [
+        "SWIFT Alliance & CSP Security Architecture",
+        "ISO 20022 Financial Messaging Security",
+        "Payment Rail Anomaly & Wire-Fraud Containment",
+        "Mainframe z/OS RACF & CICS Security Telemetry"
+      ],
+      "regulatoryAnchor": "SWIFT Customer Security Controls Framework (CSCF), UK PRA/FCA Operational Resilience & EU DORA Art. 17–19"
+    },
+    {
+      "id": "P004",
+      "name": "Marcus Leung",
+      "title": "Senior Detection Engineer",
+      "institutionType": "Licensed Virtual Bank",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 7,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "incident-simulator",
+      "comment": "For a cloud-native virtual bank running EKS, Cilium, Entra ID, and ClickHouse/Sentinel, the coverage of ebpf, tetragon-falco-runtime, clickhouse-security-lakes, and detection-as-code-ci plus Incident Drill's k8s-ssrf-imds and s3-cross-account-ransomware drills is genuinely sharp. What jumped out immediately when I inspected the term cards is a quality cliff on newer terms: 56 of 215 terms recycle the exact same boilerplate telemetry line ('structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM') and 72 terms carry generic ['MITRE ATT&CK', 'OWASP Top 10'] tags—even BloodHound and osquery are tagged with OWASP Top 10! On top of that, across all 30 app-observability-secops terms and all 12 Incident Drills, there are literally zero executable KQL queries and only two Sigma snippets.",
+      "loved": [
+        "Deep cloud-native detection vocabulary: cni-cilium, tetragon-falco-runtime, clickhouse-security-lakes, sigma-yara-detection-rules, and detection-as-code-ci",
+        "Incident Drill scenarios like entra-device-code, s3-cross-account-ransomware (SSE-C + DeleteObjectVersion), and graphql-alias-batching map directly to real virtual-bank detection engineering gaps",
+        "Every Dictionary term separates 'Attack Surface & Telemetry' (Security lens) from 'Hardening Rules & Code Snippet' (Engineer lens), making cross-team detection-vs-prevention design reviews fast"
+      ],
+      "frictions": [
+        "Zero runnable KQL queries across all 30 app-observability-secops terms and zero copyable Sigma/KQL/SPL rules inside Incident Drill's 'Security Analyst Detection Signal' feedback box (prose only)",
+        "Noticeable template boilerplate on newer corpus entries: 56/215 terms repeat an identical generic telemetry bullet and 72/215 default to ['MITRE ATT&CK', 'OWASP Top 10'] even on AD/endpoint terms like bloodhound-attack-path-mgmt",
+        "Sec Lab offers JWT, SSRF, CSP/CORS, and Prompt Injection testers, but has no client-side Sigma-to-KQL/SPL syntax validator or OCSF log mapper",
+        "No deterministic gate check rejecting generic OWASP Top 10 framework tags on non-web infrastructure/detection terms"
+      ],
+      "requestedFix": "Add copyable, gate-validated Sigma + KQL + Splunk SPL detection queries to every Incident Drill and SecOps Dictionary card, and purge the 56 boilerplate telemetry lines and 72 misplaced generic OWASP Top 10 framework tags via the deterministic quality gate.",
+      "missingTerms": [
+        "KQL / SPL Cross-SIEM Query Translation",
+        "BYOVD (Bring Your Own Vulnerable Driver) EDR Evasion",
+        "Living-off-the-Land Binaries (LOLBins) & Script-Block Logging",
+        "OCSF Normalized Telemetry Schema Engineering"
+      ],
+      "regulatoryAnchor": "HKMA SPM TM-E-1 (Risk Management of E-banking) & HKMA C-RAF 2.0 Detection Maturity"
+    },
+    {
+      "id": "P005",
+      "name": "Lukas Meier",
+      "title": "Principal Threat Hunter",
+      "institutionType": "Global Reinsurer",
+      "jurisdiction": "Switzerland / EU (FINMA & DORA)",
+      "yearsExperience": 10,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "knowledge-graph",
+      "comment": "I genuinely appreciate 7-Layer Map for tracing prerequisite mechanisms all the way down to linux-kernel, io-uring-async-syscalls, and packet-capture-zeek-suricata, and I already exported the Obsidian wikilink vault from Export & SDK into my hunt notebook. Where the Atlas loses me as a threat hunter is its almost total lack of real adversary tradecraft: zero dedicated entries for Evilginx AiTM reverse proxies, Cobalt Strike/Sliver C2 beaconing, RMM tool abuse, or Kerberoasting/DCSync hunting, and no MITRE ATT&CK Matrix view or ATT&CK Navigator JSON export. In News & Buzz, having to filter manually through 181 unprioritized articles without CVE/KEV tags, threat-actor labels, or date-range filters makes it noisy for hypothesis-driven hunting.",
+      "loved": [
+        "7-Layer Map prerequisite pathfinder linking high-level cloud/identity attacks back to kernel, transport, and storage primitives",
+        "Export & SDK Obsidian wikilink (.md) and llms.txt generators for building offline hunt knowledge bases",
+        "Strong network telemetry references including Zeek, Suricata, DoH/DoT blind spots, and JA4 TLS fingerprinting"
+      ],
+      "frictions": [
+        "No MITRE ATT&CK Tactic/Technique coverage matrix or Export & SDK export to ATT&CK Navigator layer JSON",
+        "Adversary tradecraft gaps: zero mentions of Evilginx, Cobalt Strike, Sliver, or RMM abuse (AnyDesk/ScreenConnect), and minimal coverage of LOLBins (1 hit) and DCSync (2 hits)",
+        "News & Buzz lacks threat-actor/TTP/CVE/KEV tagging, severity sorting, and 24h/7d/30d time-window filters, burying threat intel under 71 Hacker News dev discussions",
+        "Incident Drill lacks hypothesis-driven hunting exercises (e.g., spotting anomalous Zeek/DNS entropy or Kerberos service-ticket spikes across raw log lines)"
+      ],
+      "requestedFix": "Add a MITRE ATT&CK TTP pivot filter and ATT&CK Navigator JSON exporter in Export & SDK, add adversary-tradecraft cards (AiTM Evilginx, C2 beaconing, RMM abuse, Kerberoasting/DCSync), and add CVE/KEV/TTP badges plus time-window filters to News & Buzz.",
+      "missingTerms": [
+        "AiTM Reverse-Proxy Phishing Frameworks (Evilginx)",
+        "C2 Framework Beaconing & Malleable Profiles (Cobalt Strike / Sliver)",
+        "RMM (Remote Monitoring & Management) Abuse Detection",
+        "Kerberoasting, Silver Ticket & DCSync Detection Mechanics"
+      ],
+      "regulatoryAnchor": "EU DORA (Regulation 2022/2554) Threat-Led Penetration Testing (TLPT / TIBER-EU) & FINMA Circular 2023/1"
+    },
+    {
+      "id": "P006",
+      "name": "Rachel Chen-O'Brien",
+      "title": "Purple Team Lead",
+      "institutionType": "Regional Bancassurance Group",
+      "jurisdiction": "Australia (APRA)",
+      "yearsExperience": 8,
+      "wouldEnjoy": true,
+      "enjoymentScore": 9,
+      "favoritePlugin": "socratic-tutor",
+      "comment": "This is the rare security tool that actually speaks both blue-team and software-engineering fluently—I ran a bancassurance post-exercise debrief using Socratic Dojo's zero-flattery Devil's Advocate pressure tests, Sec Lab's live SSRF IPv6-mapped IMDS preset, and Sec ↔ IT Bridge's 6 LASR-inspired questions, and our engineers finally stopped asking for regex WAF bandages. Two nagging bugs tripped us up live on screen: Sec ↔ IT Bridge's Commonly Confused Pairs Comparator advertises 129 curated contrasts in the header yet silently truncates the grid at 48 items (.slice(0, 48)) with no 'Show All' button, and Incident Drill lets participants re-click the correct answer immediately after seeing the explanation to inflate their score to 12/12. Fix those polish issues and add a Prevented/Logged/Alerted purple-team validation matrix and I will mandate this across every squad.",
+      "loved": [
+        "Socratic Dojo's zero-flattery 0–5 ASCII skill map, Devil's Advocate challenges, unannounced ambush demotions, and copyable Weakest Blind-Spots Markdown Dossier",
+        "Dual-lens architecture ('Questions for Engineers' + 'Anti-Pattern vs Secure Pattern') that turns adversarial purple-team findings into structural engineering fixes",
+        "Sec Lab's instant one-click attack presets (alg:none, IPv6-mapped IMDS, gopher:// Redis smuggling, MCP hidden-instruction poisoning) for live workshops",
+        "Sec ↔ IT Bridge's 6 LASR-inspired first-principles defensive strategies"
+      ],
+      "frictions": [
+        "Silent UI truncation bug in plugins/security-it-bridge/ui.mjs: header counts 129 Commonly Confused Pairs while rendering only pairs.slice(0, 48) with zero pagination or 'Show All' control",
+        "Incident Drill has no first-attempt lock or workshop facilitator mode—users can immediately overwrite a wrong pick to display 12/12",
+        "No interactive Purple Team Control Validation Matrix (ATT&CK Technique × Prevented / Logged / Alerted / MTTD) or Atomic Red Team / Stratus Red Team exercise export",
+        "Confused Pairs comparator lacks high-value SOC/Purple operational pairs like EDR vs NDR vs XDR, Sigma vs YARA vs Suricata, and AiTM vs Device Code Phishing"
+      ],
+      "requestedFix": "Remove the silent 48-pair truncation in Sec ↔ IT Bridge (add pagination / 'Show All 129' + SOC/DFIR contrast pairs), lock first-attempt scoring with a Workshop/Facilitator toggle in Incident Drill, and add a Purple Team Control Validation Matrix linked to ATT&CK techniques.",
+      "missingTerms": [
+        "Breach & Attack Simulation (Atomic Red Team & Stratus Red Team)",
+        "MITRE ATT&CK Control Validation Matrix",
+        "Threat-Led Penetration Testing (TIBER-EU / iCAST / CORIE)",
+        "EDR Bypass & Process Injection Mechanics"
+      ],
+      "regulatoryAnchor": "APRA CPS 234 (Information Security Control Testing & Assurance) & CORIE"
+    },
+    {
+      "id": "P007",
+      "name": "Kenji Takahashi",
+      "title": "Cloud Incident Response Lead",
+      "institutionType": "Global Investment Bank",
+      "jurisdiction": "Japan / APAC (FSA & NYDFS)",
+      "yearsExperience": 9,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "incident-simulator",
+      "comment": "I love that Incident Drill actually gets real cloud failure modes right—S3 SSE-C ransomware bypassing plain versioning via DeleteObjectVersion, EKS IMDSv2 hop-limit=1, BuildKit shared cache poisoning, and MCP rug-pulls—and being able to paste a deep-linked URL hash straight into our Tokyo/London war-room Teams chat saves 15 minutes of explaining cloud mechanics to execs. Still, 12 single-question drills barely scratch multi-cloud investment-bank IR, and the corpus skews heavily AWS while leaving Azure M365 Unified Audit Logs, Entra token-replay forensics, and GCP VPC-SC/Audit Log containment thin. News & Buzz also misses JPCERT/CC, HKCERT, SingCERT, Azure MSRC, and Google Cloud Security Bulletins—only AWS Security Blog made the cut among hyperscalers.",
+      "loved": [
+        "High-signal cloud/AI incident drills (s3-cross-account-ransomware, k8s-ssrf-imds, buildkit-cache-poisoning, mcp-tool-poisoning) grounded in real mechanisms",
+        "Shareable URL hash deep links (#view=dictionary&term=...&lens=security) that survive reloads and work seamlessly in war-room chats",
+        "Strong cloud architecture cards: cloud-cross-account-kms, cloud-iam-permission-boundaries, kubernetes-kubelet-cri, and backup-airgap-ransomware-recovery"
+      ],
+      "frictions": [
+        "Incident Drill stops at 12 one-shot questions instead of branching multi-step Cloud IR playbooks (detect CloudTrail spike → revoke STS sessions → freeze KMS key policy → acquire forensic EBS snapshot)",
+        "Heavy AWS bias in cloud IR snippets and scenarios; thin operational depth on Microsoft Sentinel/Defender XDR, M365 Unified Audit Logs, and GCP Cloud Audit Log containment",
+        "News & Buzz covers AWS Security Blog but completely omits Azure MSRC, Google Cloud Security Bulletins, JPCERT/CC, and APAC national CERTs",
+        "No side-by-side multi-cloud containment equivalence table (AWS vs Azure vs GCP identity revocation, log immutability, and network quarantine)"
+      ],
+      "requestedFix": "Build branching 4-step Cloud IR containment scenarios covering AWS, Azure/Entra/M365, and GCP side by side, and expand News & Buzz RSS feeds to include MSRC, GCP Security Bulletins, and JPCERT/HKCERT/SingCERT.",
+      "missingTerms": [
+        "Microsoft Sentinel & Defender XDR Cloud Forensics",
+        "Azure / M365 Unified Audit Log & Entra Token Forensics",
+        "Cloud Disk & EBS Forensic Snapshot Acquisition",
+        "Multi-Cloud Containment Automation (GCP / Azure / AWS)"
+      ],
+      "regulatoryAnchor": "Japan FSA Cybersecurity Guidelines for Financial Institutions & NYDFS 23 NYCRR Part 500 (72-Hour Notice)"
+    },
+    {
+      "id": "P008",
+      "name": "Nadia Al-Mansoor",
+      "title": "Lead Cyber Threat Intelligence (CTI) Analyst",
+      "institutionType": "Regional Commercial Bank",
+      "jurisdiction": "Singapore / APAC (MAS & APAC CERTs)",
+      "yearsExperience": 6,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "tech-news-pulse",
+      "comment": "News & Buzz nails one brilliant CTI workflow I haven't seen elsewhere: every breaking advisory auto-links clickable mechanism pills straight into a 60-second first-principles Dictionary card, which saves me huge time translating CVEs for banking architecture committees. However, for real APAC financial CTI the feed is way too US-tech heavy—71 of 181 items are Hacker News threads, zero APAC CERTs (SingCERT, HKCERT, ACSC, JPCERT), zero FS-ISAC or DFIR Report/Unit 42/Mandiant writeups, and the static UTC snapshot footer gives no 'Updated Xh ago' freshness warning or 24h/7d filter. Even though stix-taxii-threat-intel is a dedicated Dictionary term, Export & SDK exports Anki and Obsidian but offers zero STIX 2.1 bundle or MISP JSON export.",
+      "loved": [
+        "Automatic story-to-mechanism linking (tnp-term-btn pills) bridging breaking security news to underlying IT primitives in one click",
+        "News & Buzz 'Most Talked-About Right Now' velocity sidebar for spotting emerging technology risk waves quickly",
+        "Dedicated stix-taxii-threat-intel card highlighting deterministic IOC quality gates (blocking empty SHA-256 hashes and benign domains)"
+      ],
+      "frictions": [
+        "News & Buzz sources are US/cloud-tech skewed (Hacker News 71/181, plus BleepingComputer, THN, Krebs, CISA, Cloudflare, AWS, Trail of Bits, CNCF) with zero APAC CERTs, FS-ISAC, or threat-research blogs (DFIR Report, Mandiant, Unit 42)",
+        "No date-range filter (24h / 7d / 30d), no CISA KEV / CVE / EPSS filter badge, opaque 'Score' number with no formula tooltip, and hard 60-item feed cap (items.slice(0, 60)) without pagination",
+        "Static snapshot timestamp in footer ('Snapshot: YYYY-MM-DD HH:MM UTC') lacks a human-readable staleness badge or manual refresh status for active threat monitoring",
+        "Export & SDK has zero STIX 2.1, MISP JSON, or executive CTI flash-brief Markdown export formats"
+      ],
+      "requestedFix": "Add APAC CERT + threat-research RSS feeds (SingCERT, HKCERT, ACSC, DFIR Report, Unit 42), add KEV/CVE/timeframe filters and a visible freshness indicator to News & Buzz, and add STIX 2.1 / Executive CTI Flash-Brief templates to Export & SDK.",
+      "missingTerms": [
+        "Financial Sector Threat Intel Sharing (FS-ISAC & APAC CERTs)",
+        "Ransomware Extortion Ecosystem & Initial Access Brokers (IABs)",
+        "Diamond Model & Intrusion Set Attribution",
+        "Threat Actor Infrastructure Tracking (Passive DNS, ASN & Pivot Graphs)"
+      ],
+      "regulatoryAnchor": "MAS Cyber Threat Intelligence Sharing (FS-ISAC APAC) & Singapore CSA SingCERT Advisories"
+    },
+    {
+      "id": "P009",
+      "name": "Gareth Holloway",
+      "title": "Ransomware Incident Commander (CSIRT)",
+      "institutionType": "General & P&C Insurer",
+      "jurisdiction": "United Kingdom (PRA / FCA & ICO)",
+      "yearsExperience": 13,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "dictionary-core",
+      "comment": "I respect the engineering clarity on backup-airgap-ransomware-recovery, backup-immutability, and adcs-certificate-abuse, which explain why plain S3 versioning or unhardened ADCS templates get insurers wiped out. That said, opening an 11-tab dashboard that greets me with Google Trends sparklines, a Duolingo streak badge ('🔥 0d · ⚡ 0 XP'), and zero crisis-command runbooks makes it feel like a solo study app rather than something a CSIRT commander can lean on during an ESXi locker outage. On GitHub Pages static mode, Personal Study & Team Notes only live in one person's browser localStorage, and there is zero coverage of clean-room Active Directory forest recovery, ESXi hypervisor triage, or overlapping ICO/FCA/DORA regulatory reporting timelines.",
+      "loved": [
+        "Practical ransomware-resilience cards: backup-airgap-ransomware-recovery, backup-immutability, adcs-certificate-abuse, and bloodhound-attack-path-mgmt",
+        "S3 SSE-C ransomware drill (s3-cross-account-ransomware) exposes a real attacker tactic that fools backup teams who trust versioning alone",
+        "Watchdog deterministic quality badge (GATE PASS) builds confidence that technical content isn't unverified LLM slop"
+      ],
+      "frictions": [
+        "Zero Incident Drill scenarios covering enterprise ransomware command decisions: ESXi hypervisor encryption, ADCS ESC1–ESC8 / Golden Ticket domain takeover, RMM persistence, or third-party claims-broker lateral entry",
+        "11 cluttered top-bar tabs with gamification chrome (XP, streaks, hearts, Google Trends default view) distract from urgent CSIRT reference workflows",
+        "Personal Study & Team Notes on the live static site persist only to local browser localStorage—no shared team runbook sync or exportable incident-readiness packet unless self-hosting the Local Hub SQLite server",
+        "No regulatory notification clock/matrix mapping technical containment milestones to UK ICO 72h, FCA Principle 11, PRA SS1/21, and EU DORA 4h/72h/1-month reports"
+      ],
+      "requestedFix": "Add a Crisis / Ransomware CSIRT Mode (hiding gamification chrome) featuring multi-stage ESXi/ADCS/clean-room recovery tabletop drills, exportable runbook notes, and an integrated regulatory notification timeline overlay (DORA/FCA/ICO/HKMA/MAS).",
+      "missingTerms": [
+        "ESXi & Virtualization Hypervisor Ransomware Containment",
+        "Active Directory Forest Recovery & Clean-Room Rebuild",
+        "Volume Shadow Copy (VSS) Tampering & Wiper Defense",
+        "Regulatory Cyber Incident Notification Timelines (DORA / HKMA / MAS / ICO)"
+      ],
+      "regulatoryAnchor": "UK PRA SS1/21 & FCA PS21/3 Operational Resilience, UK GDPR/ICO 72-Hour Notification & EU DORA"
+    },
+    {
+      "id": "P010",
+      "name": "Michelle Wong",
+      "title": "24x7 SOC Shift Manager",
+      "institutionType": "Card & Digital Payment Processor",
+      "jurisdiction": "Hong Kong / APAC (PCI-DSS & HKMA SVF)",
+      "yearsExperience": 12,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "daily-quest",
+      "comment": "Training rotating 24x7 SOC analysts to understand modern APIs, OAuth DPoP, Kubernetes, and GraphQL alias-batching attacks is my biggest operational bottleneck, so Daily Quest spaced repetition, Sec ↔ IT Bridge tracks, and Socratic Dojo's copyable 'Brutal Weakest Blind-Spots Dossier' are immediately useful for my 1-on-1 shift coaching. Where it falls short for a regulated payment processor is governance and scope: every single completion, note, and drill score is trapped in an individual browser's localStorage (with Incident Drill not even syncing to the Local Hub SQLite API!), leaving me zero CSV/audit evidence for PCI-DSS v4.0.1 Requirement 12.6 security training reviews. Also, throwing 11 top-bar tabs at a new L1 hire without a clean 'SOC Onboarding View' creates unnecessary cognitive overload, and payment-specific SOC threats like PCI CDE segmentation breaches, card-testing botnets, and ISO 8583/3DS2 anomalies are completely absent.",
+      "loved": [
+        "Daily Quest's 3-minute spaced-repetition flashcards and 7-Layer Mastery Rings for building daily shift-start study habits",
+        "Socratic Dojo's copyable Markdown Blind-Spots Dossier—genuinely actionable for quarterly analyst competency reviews",
+        "GraphQL alias-batching OTP brute-force and OAuth DPoP replay drills directly mirror real fintech/payment API abuse patterns",
+        "Plugins drawer ('Plugins 11/11') lets an individual analyst manually disable noisy tabs once they discover it"
+      ],
+      "frictions": [
+        "Zero team-level export or compliance audit report (CSV/JSON training transcript of mastered terms, Socratic Dojo levels, and Incident Drill first-attempt scores) for PCI-DSS v4.0.1 Req 12.6 / HKMA SVF audits",
+        "Fragmented persistence: bookmarks and Daily Quest XP sync to Local Hub SQLite when hosted, while Incident Drill (atlas-incident-drill-v1) and Socratic Dojo (it-security-atlas:socratic:v1) stay isolated in browser localStorage",
+        "11 top-bar tabs overwhelm new rotating-shift analysts with no one-click role preset ('SOC Analyst' vs 'Engineer' vs 'Executive') to declutter navigation",
+        "Payment-processor SOC blind spots: only 2 fleeting mentions of PCI-DSS across 215 terms, and zero coverage of CDE segmentation, ISO 8583 switch anomalies, EMV 3DS2 abuse, or card-testing botnets"
+      ],
+      "requestedFix": "Unify all plugin progress (Bookmarks, Daily Quest, Incident Drill first-attempt scores, and Socratic Dojo mastery levels) into a single exportable JSON/CSV Training & Competency Transcript for PCI-DSS/HKMA audits, add one-click Role Presets to simplify the 11-tab header, and add a Payment & Card-Processing SOC drill pack.",
+      "missingTerms": [
+        "PCI-DSS Cardholder Data Environment (CDE) Segmentation & Logging",
+        "ISO 8583 & EMV 3-D Secure (3DS2) Transaction Abuse",
+        "Credential Stuffing & Card-Testing Botnet Mitigation",
+        "SOC Readiness Metrics (MTTD, MTTC & False-Positive Burn-Down)"
+      ],
+      "regulatoryAnchor": "PCI-DSS v4.0.1 (Req 10, 11, 12.6, 12.10 Incident Response) & HKMA Stored Value Facilities (SVF) Guidelines"
+    }
+  ]
+}

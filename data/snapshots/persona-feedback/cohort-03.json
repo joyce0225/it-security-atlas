@@ -1,0 +1,323 @@
+{
+  "cohortId": "cohort-03-cloud",
+  "cohortName": "Cloud, Platform & DevSecOps",
+  "personas": [
+    {
+      "id": "P021",
+      "name": "Kenneth Cheung",
+      "title": "Regulated OpenShift & Kubernetes Platform Lead",
+      "institutionType": "Tier-1 Global Bank (APAC Core Banking Platform)",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 11,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "Dictionary & Glossary",
+      "comment": "The dual-lens split in Dictionary & Glossary (Security Analysts vs IT Engineers) is legitimately the sharpest bridge I have seen for settling weekly arguments with our InfoSec review board over `automountServiceAccountToken: false`, `PodSecurity: restricted`, and eBPF runtime sensors. Entries like `kubernetes`, `cni-cilium`, `talos-bottlerocket-os`, and `kyverno-admission-control` nail the right mechanisms. That said, the entire 215-term corpus reads like a Silicon Valley EKS startup: Red Hat OpenShift (OCP/ROSA/ARO, Security Context Constraints, OVN-Kubernetes, disconnected OperatorHub) has literally zero mentions, even though most Tier-1 banks in Hong Kong run OpenShift in production. And tagging `kyverno-admission-control` with generic `MITRE ATT&CK` and `OWASP Top 10` instead of CIS Kubernetes Benchmark / NSA-CISA Hardening / HKMA TM-G-1 makes it feel auto-generated on the newer terms.",
+      "loved": [
+        "Dual-lens `🛡️ Sec` / `🔧 Eng` switcher in the topbar and side-by-side attack-surface vs secure-pattern cards on `kubernetes`, `containers-oci`, and `cni-cilium`",
+        "Concrete copyable YAML hardening snippets (`runAsNonRoot: true`, `seccompProfile: RuntimeDefault`, Kyverno `verifyImages`, Cilium FQDN egress policy)",
+        "The `Sharp Questions to Ask Engineers` prompts that stop auditors from asking vague checkbox questions",
+        "Fast `⌘K` Command Palette jump across all 215 mechanisms"
+      ],
+      "frictions": [
+        "Zero mentions of Red Hat OpenShift, SCCs, ROSA/ARO, OVN-Kubernetes, or Red Hat Quay across all 215 terms",
+        "41 cloud/compute/identity/network terms (including `kyverno-admission-control`, `crossplane-control-planes`, and `talos-bottlerocket-os`) use lazy boilerplate `frameworks: [\"MITRE ATT&CK\", \"OWASP Top 10\"]`",
+        "Sec Lab only has 4 web/LLM widgets (JWT, SSRF, CSP/CORS, Prompt Injection) — no interactive Kubernetes RBAC, PodSecurity/SCC, or NetworkPolicy manifest validator",
+        "On a standard 1366px corporate bank laptop, the 11 topbar tabs silently clip in `.atlas-tabs` (`scrollbar-width: none`) with no scroll indicator"
+      ],
+      "requestedFix": "Add an interactive Kubernetes / OpenShift Manifest & RBAC Policy Analyzer tab to Sec Lab, replace boilerplate `OWASP Top 10` tags across infrastructure terms with CIS/NSA-CISA/FI regulatory citations, and add dedicated OpenShift SCC + air-gapped cluster operation entries.",
+      "missingTerms": [
+        "Red Hat OpenShift (OCP / ROSA / ARO & Security Context Constraints)",
+        "OVN-Kubernetes & Multus Multi-Interface CNI",
+        "Air-Gapped OperatorHub & Disconnected Registry Mirroring",
+        "Kubernetes Multi-Cluster Federation & Fleet Policy Governance"
+      ],
+      "regulatoryAnchor": "HKMA SPM TM-G-1 & C-RAF v2.0 (Containerized Workload Isolation & Change Integrity)"
+    },
+    {
+      "id": "P022",
+      "name": "Priya Subramaniam",
+      "title": "Principal Multi-Cloud Landing Zone Architect",
+      "institutionType": "Pan-Asian Life & Health Insurer",
+      "jurisdiction": "Singapore (MAS)",
+      "yearsExperience": 13,
+      "wouldEnjoy": true,
+      "enjoymentScore": 7,
+      "favoritePlugin": "7-Layer Map",
+      "comment": "I genuinely like the first-principles thesis and the `7-Layer Map` Prerequisite Pathfinder — tracing bottom-up from Layer 01 hardware/kernel primitives to Cloud & Supply Chain makes architecture onboarding for new cloud architects much clearer. `multi-cloud-landing-zone` (linking AWS LZA and GCP Cloud Foundation Fabric) and `iac-terraform` (highlighting OpenTofu client-side state encryption and split read-only `plan` vs protected `apply`) are spot-on. My biggest gripes: first, the default landing page is `Heat & Trends` with 3 of 4 pre-plotted lines dominated by GenAI hype (`agentic-workflows`, `mcp`, `prompt-injection`), burying foundational org-guardrail controls by public Google search volume. Second, `7-Layer Map` is just flat pill bands — there is no interactive node-edge Architecture SVG or multi-account blast-radius topology diagram in the dashboard (`docs/architecture.svg` is just a static diagram of the Atlas app itself!), and `focusId` hardcodes `mcp` without syncing to the URL hash so I cannot share a deep link to a specific prerequisite chain with my regional teams.",
+      "loved": [
+        "Prerequisite Pathfinder and High-Leverage Foundation Hubs in `7-Layer Map` for sequencing cloud architecture onboarding",
+        "Strong practical depth in `multi-cloud-landing-zone`, `iac-terraform` (OpenTofu state encryption snippet), and `cloud-cross-account-kms` (`sts:ExternalId` confused-deputy defense)",
+        "Clean `Commonly Confused With` contrasts (e.g., IaC vs GitOps, Landing Zone vs Terraform)",
+        "Zero-404 static snapshot delivery that works cleanly behind strict insurer web proxies"
+      ],
+      "frictions": [
+        "Landing Zone coverage is heavily AWS-centric (`SCPs`, `CloudTrail`, `GuardDuty`) with thin Azure Management Groups/Azure Policy/Entra Blueprints and zero Alibaba Cloud/regional sovereign governance",
+        "`7-Layer Map` defaults to `focusId: 'mcp'`, lacks an interactive topology/blast-radius SVG diagram, does not show mastery badges on the 215 pills, and does not persist `focusId` in the URL hash (only `dictionary` persists `termId`)",
+        "`Heat & Trends` ranks by Google search hype rather than enterprise blast-radius or MAS TRM control criticality",
+        "`cloud-iam-permission-boundaries` repeats the exact same `cloudtrail:StopLogging` SCP snippet already used in `multi-cloud-landing-zone` and tags it with `OWASP Top 10`"
+      ],
+      "requestedFix": "Make `7-Layer Map` shareable via URL hash (`#view=stack-map&focus=...`), add an interactive multi-account/7-layer SVG blast-radius & data-flow visualizer, deduplicate AWS SCP snippets in favor of side-by-side AWS SCP + Azure Policy + GCP Org Policy equivalents, and add a 'Regulated Cloud Foundation' preset in Heat & Trends.",
+      "missingTerms": [
+        "Azure Landing Zones (Management Groups, Azure Policy & Blueprints)",
+        "AWS Control Tower & Account Factory for Terraform (AFT)",
+        "Multi-Cloud Sovereign Region & Data Residency Guardrails",
+        "Centralized Cloud Egress Inspection Hub (Transit Gateway / Azure Firewall)"
+      ],
+      "regulatoryAnchor": "MAS TRM Guidelines (Section 6 Cloud Computing & Section 11 System Development) & MAS Guidelines on Outsourcing"
+    },
+    {
+      "id": "P023",
+      "name": "Martin Lindner",
+      "title": "Mainframe z/OS & Hybrid Cloud Connectivity Architect",
+      "institutionType": "Tier-1 Universal Bank",
+      "jurisdiction": "Germany / EU (BaFin / DORA)",
+      "yearsExperience": 22,
+      "wouldEnjoy": false,
+      "enjoymentScore": 4,
+      "favoritePlugin": "7-Layer Map",
+      "comment": "Intellectually, I admire the discipline of the 7-layer first-principles model and how cleanly `7-Layer Map` separates Compute, Network, Identity, Data, and Cloud layers. For a greenfield SaaS team, this is a solid 8/10. For a European Tier-1 bank trying to modernize hybrid core banking under EU DORA, it is a 4/10 because half of our production reality simply does not exist here. I searched all 215 terms: zero mentions of Mainframe, z/OS, RACF, CICS, IBM MQ, Direct Connect, ExpressRoute, PrivateLink, or MACsec. Every payment instruction in my bank crosses from cloud API Gateways over private circuits and IBM MQ into z/OS ledgers protected by RACF and hardware crypto cards. Telling my cloud engineers that 'Compute & Execution' stops at Linux containers, Firecracker, and vLLM leaves a massive blind spot right at our most dangerous hybrid trust boundary — where cloud IAM meets legacy mainframe identity.",
+      "loved": [
+        "Clear first-principles framing ('Every security issue is a broken assumption inside an IT mechanism') that resonates with veteran systems architects",
+        "Strong Layer 01–03 primitives (`hypervisor`, `firmware-uefi-tpm`, `bgp-anycast`, `mtls`, `pki-x509`) that don't hand-wave lower layers",
+        "Offline-capable `Export & SDK` plugin (`glossary-md`, `llms.txt`) and clean `atlasApi: 1` extensibility story if an internal team wanted to fork it"
+      ],
+      "frictions": [
+        "Complete 0/215 blind spot on Mainframe z/OS, RACF/ACF2/Top Secret, CICS/IMS, IBM MQ, z/OS Connect, and COBOL-to-Cloud strangler-fig trust boundaries",
+        "Zero coverage of dedicated hybrid cloud interconnects (AWS Direct Connect, Azure ExpressRoute, Google Cloud Interconnect, MACsec/IPsec encryption, BGP route-leak isolation between on-prem WAN and cloud VPCs)",
+        "Zero EU DORA / BaFin BAIT / ICT third-party concentration risk mapping anywhere in the corpus or tracks",
+        "`Heat & Trends` actively penalizes critical enterprise infrastructure that doesn't trend on public Google Search or Hacker News"
+      ],
+      "requestedFix": "Add a dedicated 'Hybrid & Core Financial Interconnects' module (z/OS RACF/IBM MQ/CICS API bridges, Direct Connect/ExpressRoute + MACsec, legacy-to-cloud identity translation) and a 5th track in `Sec ↔ IT Bridge` for Hybrid Bank Modernization under DORA.",
+      "missingTerms": [
+        "Mainframe z/OS Security (RACF, ACF2 & Top Secret)",
+        "IBM MQ & CICS/IMS Hybrid API Bridges (z/OS Connect)",
+        "Private Cloud Interconnects (AWS Direct Connect, Azure ExpressRoute & MACsec)",
+        "Mainframe Pervasive Encryption & IBM Crypto Express HSM"
+      ],
+      "regulatoryAnchor": "EU DORA (Regulation 2022/2554 — ICT Risk Management & Legacy/Hybrid Interdependencies) & BaFin BAIT"
+    },
+    {
+      "id": "P024",
+      "name": "Mei-Ling Tan",
+      "title": "Lead DevSecOps Pipeline Gatekeeper",
+      "institutionType": "Regional Retail & Commercial Bank",
+      "jurisdiction": "Singapore (MAS)",
+      "yearsExperience": 9,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "Health & Audit",
+      "comment": "As someone who builds CI/CD security gates for a living, I loved seeing this dashboard practice what it preaches! `cicd-pipelines` calling out `pull_request_target` pwn requests, 40-char SHA pinning, `zizmor`, and StepSecurity Harden-Runner is far above typical security glossaries; `devsecops-paved-roads` accurately roasts the 'Shift-Left Dumping' anti-pattern; and `Incident Drill` even includes a realistic 'CI/CD Supply Chain Compromise via Shared BuildKit Registry Cache' scenario. I also nerdily loved `Health & Audit` (`coverage-watchdog`) exposing real deterministic CI gate checks (9/9 pass), 91.23% c8 coverage, and 110/110 Playwright assertions. My main critique: `Health & Audit` uses prime top-level tab real estate to show internal developer metrics of the Atlas repo itself (like 'Browser CSS Bytes Used 44.9%' and unclickable `npm run ingest:promote -- <id>` CLI commands), while enterprise FI CI/CD stacks (GitLab Enterprise, Azure DevOps, hardened Jenkins agents, JFrog Artifactory, Nexus, SonarQube/Checkmarx, and ServiceNow CAB evidence gates) barely exist compared to public GitHub Actions.",
+      "loved": [
+        "Dogfooded deterministic quality gate in `Health & Audit` (`gate-evidence.json`, 9/9 checks, 336/336 verified repos, 96/100 Self-Improvement Scorecard)",
+        "Sharp, current DevSecOps content in `cicd-pipelines`, `slsa`, `buildkit-layer-caching`, `devsecops-paved-roads`, and `detection-as-code-ci`",
+        "Realistic BuildKit cache-poisoning scenario in `Incident Drill` that mirrors real pipeline security reviews",
+        "`Export & SDK` plugin architecture (`npm run verify:plugins`) making deterministic contract testing visible"
+      ],
+      "frictions": [
+        "`Health & Audit` mixes internal app-dev telemetry (`Browser V8 CSS Bytes Used`, CLI commands `npm run audit:coverage` / `npm run ingest:discover`) into a top-level user tab instead of tucking app diagnostics under a footer/modal and giving engineers an actual Pipeline Control Checklist",
+        "Heavy GitHub Actions bias: `github-actions-oidc-hardening` exists as its own term (and carries generic `OWASP Top 10` framework tags), while GitLab CI, Azure DevOps, Jenkins, JFrog Artifactory, Nexus, SonarQube, and Checkmarx have 0–2 mentions total",
+        "`Export & SDK` only exports study formats (Markdown, Anki TSV, Obsidian, `llms.txt`, JSON) — no ready-to-import CI/CD gate templates (OPA/Rego, Checkov/Trivy configs, or OSCAL control-evidence JSON)",
+        "No segregation-of-duties (SoD) or automated CAB/change-ticket evidence pattern required by MAS TRM Section 11"
+      ],
+      "requestedFix": "Move internal Atlas Playwright/c8 metrics into the topbar watchdog badge drawer (freeing a top-level tab), add enterprise non-GitHub CI/CD & artifact-proxy hardening (GitLab/ADO/Jenkins/Artifactory/CAB SoD gates), and add Policy-as-Code / CI-Gate Starter Bundle export to `Export & SDK`.",
+      "missingTerms": [
+        "Enterprise CI/CD Hardening (GitLab CI, Azure DevOps & Hardened Jenkins Agents)",
+        "Artifact Repository Governance (JFrog Artifactory & Sonatype Nexus Proxying)",
+        "Automated CAB & Change-Ticket Evidence Gates (Segregation of Duties in CI/CD)",
+        "Enterprise SAST/SCA Policy Gates (SonarQube, Checkmarx & Reachability VEX)"
+      ],
+      "regulatoryAnchor": "MAS TRM Guidelines (Section 11 Software Development & Change Management) & NIST SSDF SP 800-218"
+    },
+    {
+      "id": "P025",
+      "name": "Alistair MacLeod",
+      "title": "Financial Network Microsegmentation Engineer",
+      "institutionType": "Global Investment Bank",
+      "jurisdiction": "United Kingdom (PRA / FCA)",
+      "yearsExperience": 14,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "Dictionary & Glossary",
+      "comment": "There is real networking competence in parts of `network-transport.json` — `cni-cilium`, `ebpf-xdp-packet-filtering`, `istio-ambient-mesh`, `bgp-rpki-roa-routing`, and `ssrf-egress-control` are well-written and accurate. But as the person responsible for east-west microsegmentation across both Kubernetes and 14,000 VM/bare-metal trading and settlement hosts, `network-segmentation-microseg` was a letdown: it reduces enterprise microsegmentation to a 5-line Kubernetes `default-deny-all` `NetworkPolicy` YAML and lists `OWASP Top 10` as a compliance framework! There is zero mention of VMware NSX, Illumio, AWS PrivateLink, Transit Gateway, Azure Virtual WAN, PCI DSS 4.0 CDE segmentation, or explicit corporate egress inspection proxies. Visually, `7-Layer Map` doesn't render an interactive network/trust-boundary topology diagram, and on my 1280px bank Citrix desktop, the 11 horizontal tabs clip off-screen because `.atlas-tabs` hides the scrollbar.",
+      "loved": [
+        "High-caliber Linux/eBPF networking entries (`cni-cilium`, `ebpf-xdp-packet-filtering`, `istio-ambient-mesh`, `packet-capture-zeek-suricata`)",
+        "Clear distinction between attack surface, telemetry logs, and concrete hardening patterns in the dual-lens view",
+        "SSRF bypass payload presets in `Sec Lab` (`decimalLoopback`, `ipv6Imds`, `authConfusion`) that help convince app devs why naive egress blocklists fail"
+      ],
+      "frictions": [
+        "`network-segmentation-microseg` is Kubernetes-only, thin on multi-tier VM/bare-metal segmentation (zero NSX/Illumio/host-firewall orchestration), and mislabeled with `OWASP Top 10` instead of PCI DSS 4.0 Req. 1 / NIST SP 800-207",
+        "Zero coverage of cloud private networking primitives: AWS PrivateLink, Azure Private Link, GCP Private Service Connect, Transit Gateway, and corporate forward-proxy TLS inspection",
+        "11 topbar tabs packed into a single `flex-wrap: nowrap; scrollbar-width: none` row clip silently on 1280px–1366px bank VDI screens, hiding `Sec Lab` and `Socratic Dojo`",
+        "`7-Layer Map` only plots prerequisite chains (learning order), not runtime network/east-west blast-radius paths"
+      ],
+      "requestedFix": "Expand `network-segmentation-microseg` to cover hybrid VM/bare-metal + K8s + cloud private-endpoint segmentation (NSX/Illumio/PrivateLink/Transit Gateway + PCI DSS 4.0), group the 11 topbar tabs into 5–6 logical menus so nothing clips on 1280px VDI screens, and add an interactive trust-boundary/east-west flow mode to `7-Layer Map`.",
+      "missingTerms": [
+        "Enterprise VM & Bare-Metal Microsegmentation (VMware NSX & Illumio)",
+        "Private Cloud Endpoints (AWS PrivateLink, Azure Private Link & GCP PSC)",
+        "Hub-and-Spoke Cloud Transit Networking (AWS Transit Gateway & Azure vWAN)",
+        "East-West TLS Inspection & Explicit Corporate Egress Proxies"
+      ],
+      "regulatoryAnchor": "PRA SS2/21, FCA Operational Resilience & PCI DSS v4.0 (Req. 1 Network Security Controls & CDE Segmentation)"
+    },
+    {
+      "id": "P026",
+      "name": "Sofia Morales",
+      "title": "PAM & Zero-Trust IAM Architecture Lead",
+      "institutionType": "Tier-1 Retail & Wealth Bank",
+      "jurisdiction": "United States (NYDFS / FFIEC)",
+      "yearsExperience": 12,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "Sec ↔ IT Bridge",
+      "comment": "The `identity-crypto` layer is honestly one of the strongest parts of the Atlas — covering `spiffe-spire`, `non-human-identity`, `pam-jit`, `adcs-certificate-abuse` (ESC1–ESC8), `oauth-dpop-sender-constrained`, `openfga-zanzibar-rebac`, and `bloodhound-attack-path-mgmt` under one roof is rare. The `Architect Track: Zero Trust` and the `Commonly Confused Pairs Comparator` in `Sec ↔ IT Bridge` are immediately useful for upskilling IAM and app-platform squads. Still, two real enterprise gaps hold it back from a 9 or 10: first, `pam-jit` only cites cloud-native startup tools (Teleport, Entra PIM, Common Fate) while ignoring the reality of bank PAM vaults (CyberArk, BeyondTrust, Delinea), session recording, AD Tier-0 Forest isolation, and four-eyes break-glass workflows required under NYDFS 500.7. Second, because GitHub Pages runs in `STATIC SNAPSHOT` mode with `localStorage`-only bookmarks and notes, our non-persistent bank VDI desktops wipe all saved XP, mastery progress, and team runbook notes every evening!",
+      "loved": [
+        "Exceptional breadth across modern IAM & identity attack paths (`spiffe-spire`, `non-human-identity`, `adcs-certificate-abuse`, `oauth-dpop-sender-constrained`, `bloodhound-attack-path-mgmt`)",
+        "`Sec ↔ IT Bridge` 10-step `Architect Track: Zero Trust` and searchable `Commonly Confused Pairs Comparator` (OAuth vs OIDC, SPIFFE vs mTLS)",
+        "`Incident Drill` scenarios covering `OAuth 2.0 Device Code Phishing Bypassing FIDO2 Passkeys` and `Stolen OAuth Access Token Replayed`",
+        "Client-side JWT vulnerability inspector (`alg: none`, `kid` path traversal, `jku` spoofing) in `Sec Lab`"
+      ],
+      "frictions": [
+        "`pam-jit` omits enterprise FI PAM suites (CyberArk/BeyondTrust/Delinea), privileged session recording, AD Tier-0/ESAE hardening, and dual-control four-eyes break-glass governance",
+        "Static Snapshot mode persists mastery, XP, and `Personal Study & Team Notes` solely in browser `localStorage` with zero JSON backup/restore button — volatile bank VDI sessions wipe all progress daily",
+        "`Sec Lab` has a great JWT analyzer, but no interactive Cloud IAM Policy / AWS SCP / Entra Conditional Access / Cedar policy simulator",
+        "No NYDFS 23 NYCRR 500 or FFIEC IAM control mapping for justifying Zero Trust / PAM migration budgets"
+      ],
+      "requestedFix": "Add an interactive Cloud IAM / SCP / Policy-Evaluation Sandbox to `Sec Lab`, add one-click Import/Export JSON for bookmarks/notes/progress so VDI users don't lose state, and enrich `pam-jit` with enterprise PAM vaulting, session recording, and AD Tier-0 break-glass patterns.",
+      "missingTerms": [
+        "Enterprise PAM Vaulting & Session Recording (CyberArk / BeyondTrust / Delinea)",
+        "Active Directory Tier-0 Isolation (ESAE / Enterprise Access Model)",
+        "Break-Glass Emergency Access & Four-Eyes Dual-Control Workflows",
+        "Identity Threat Detection & Response (ITDR) & Conditional Access Policies"
+      ],
+      "regulatoryAnchor": "NYDFS 23 NYCRR 500 (Section 500.7 Access Privileges & 500.12 MFA) & FFIEC IT Examination Handbook"
+    },
+    {
+      "id": "P027",
+      "name": "Lukas Weber",
+      "title": "Cloud KMS & Sovereign Encryption Architect",
+      "institutionType": "European Private Bank & Asset Manager",
+      "jurisdiction": "Switzerland / EU (FINMA / GDPR / DORA)",
+      "yearsExperience": 15,
+      "wouldEnjoy": false,
+      "enjoymentScore": 5,
+      "favoritePlugin": "Dictionary & Glossary",
+      "comment": "I was encouraged at first to see `hsm-fips-key-custody`, `kms-secrets-vault`, `encryption-envelope`, `zero-downtime-key-rotation`, `post-quantum-crypto`, and `intel-tdx-amd-sev-snp` listed in the 215 terms. Unfortunately, once I clicked into `hsm-fips-key-custody`, the depth fell off a cliff: it gives a bare 4-line AWS CloudHSM snippet, lists `OWASP Top 10` as its regulatory framework (!), and completely ignores the core architectural battles European banks fight every week — Hold Your Own Key (HYOK), AWS External Key Store (XKS), GCP Cloud EKM, Azure Managed HSM / Double Key Encryption, cross-border sovereign key custody under Schrems II & FINMA 2023/1, M-of-N key ceremonies, and Cryptographic Bills of Materials (CBOM) for post-quantum migration. Meanwhile, `kms-secrets-vault` has a `gitleaks` pre-commit snippet instead of an actual envelope-encryption or Vault Transit/HSM auto-unseal pattern!",
+      "loved": [
+        "Presence of `post-quantum-crypto` (ML-KEM / ML-DSA), `intel-tdx-amd-sev-snp`, `threshold-signatures-mpc`, and `searchable-fpe-encryption` in the taxonomy",
+        "Clean `Trust Boundary` callout box on every Dictionary card that centers architectural reviews on cryptographic custody boundaries",
+        "Portable `llms.txt` and full JSON export in `Export & SDK` for feeding internal architecture review assistants"
+      ],
+      "frictions": [
+        "`hsm-fips-key-custody` is shallow, cites `OWASP Top 10` instead of FIPS 140-3 / NIST SP 800-57 / FINMA / DORA, and has zero coverage of HYOK, AWS XKS, GCP Cloud EKM, or sovereign key residency",
+        "`kms-secrets-vault` puts a `gitleaks` git-scanner command in its code snippet rather than a KMS envelope-encryption, Vault HSM auto-unseal, or External Secrets Operator pattern",
+        "Zero mentions of `HYOK`, `EKM`, `sovereign`, or `CBOM` across the entire 215-term dataset (`BYOK` appears only once)",
+        "`Export & SDK` exports Anki flashcards and Obsidian vaults, but lacks an OSCAL / Compliance Control Matrix export usable in cloud risk committees"
+      ],
+      "requestedFix": "Rewrite `hsm-fips-key-custody` and `kms-secrets-vault` with true cryptographic custody comparisons (Provider-Managed vs CMK vs BYOK vs HYOK/XKS/EKM, HSM split-knowledge quorum, FIPS 140-3 / NIST SP 800-57 / FINMA / DORA citations) and add an OSCAL/CSV Control Crosswalk exporter to `Export & SDK`.",
+      "missingTerms": [
+        "Hold Your Own Key (HYOK), AWS XKS & GCP Cloud EKM",
+        "Sovereign Cloud Controls & Cross-Border Key Residency (Schrems II)",
+        "Cryptographic Bill of Materials (CBOM) & Post-Quantum Crypto-Agility",
+        "HSM Key Ceremony, Split-Knowledge Quorum (M-of-N) & BYOK Lifecycle"
+      ],
+      "regulatoryAnchor": "FINMA Circular 2023/1 (Operational Risks & Cloud Outsourcing), GDPR Schrems II & EU DORA"
+    },
+    {
+      "id": "P028",
+      "name": "Hannah O'Connor",
+      "title": "Insurance Container Supply Chain Engineer",
+      "institutionType": "Global General & Specialty Insurer",
+      "jurisdiction": "Australia (APRA)",
+      "yearsExperience": 8,
+      "wouldEnjoy": true,
+      "enjoymentScore": 8,
+      "favoritePlugin": "Dictionary & Glossary",
+      "comment": "Our container supply chain guild loved the quality of `sigstore`, `sbom`, `slsa`, `container-registry`, `buildkit-layer-caching`, and `trivy-syft-grype-scanners`. Even subtle pitfalls I constantly catch in PR reviews are right there in the text — like verifying both `--certificate-oidc-issuer` AND `--certificate-identity` in Cosign, and warning teams not to leak private repo names into the public Rekor transparency log! That level of nuance earns real credibility. Where it trips up for an APRA-regulated insurer: first, it assumes internet-connected GitHub Actions + GHCR + public Sigstore rather than air-gapped/private Sigstore deployments and mirrored Nexus/Artifactory registries; second, insurers rely heavily on commercial vendor container images (policy/claims platforms) we cannot rebuild from source, so we desperately need VEX waiver & compensating-control workflows; third, a funny real bug in `plugins/dictionary-core/ui.mjs` — `Copy Snippet` prints `Copied ✓` inside the `catch` block even when our locked-down corporate browser blocks `navigator.clipboard`!",
+      "loved": [
+        "Nuanced supply-chain security guidance in `sigstore` (pinning both OIDC issuer + workflow identity and avoiding public Rekor internal-repo leakage)",
+        "Complete end-to-end supply chain chain across `sbom`, `slsa`, `container-registry` (Harbor + Trivy), `buildkit-layer-caching`, and `reproducible-builds`",
+        "Clear `SBOM vs SLSA` and `SLSA vs Sigstore` contrasts in `Commonly Confused With` that stop procurement and audit teams from conflating them",
+        "Live 52-week Google Trends sparklines and verified GitHub repo stars (`anchore/syft`, `sigstore/cosign`, `goharbor/harbor`)"
+      ],
+      "frictions": [
+        "Silent clipboard failure bug in `dictionary-core/ui.mjs`: `Copy Snippet` sets text to `Copied ✓` in the `catch` handler even when clipboard write fails under strict enterprise browser policies",
+        "Assumes public cloud-connected GitHub Actions + GHCR + public Fulcio/Rekor; misses private/air-gapped Sigstore, Quay/Artifactory proxies, and third-party vendor container image VEX waiver patterns",
+        "No APRA CPS 234 third-party software assurance mapping or hardened base-image factory guidance (Chainguard / Red Hat UBI golden images)",
+        "`Export & SDK` cannot export starter Kyverno `ClusterPolicy` / OPA Rego admission bundles directly from the selected Cloud & Supply Chain layer"
+      ],
+      "requestedFix": "Fix the `Copy Snippet` fallback in `dictionary-core/ui.mjs` (use textarea fallback + honest error state), add Private/Air-Gapped Sigstore + Vendor Image VEX Waiver patterns, and add a 'Policy-as-Code Bundle (.yaml/.rego)' export option in `Export & SDK`.",
+      "missingTerms": [
+        "Air-Gapped & Private Sigstore (Self-Hosted Fulcio, Rekor & Timestamp Authority)",
+        "Third-Party Vendor Container Image VEX Waivers & Compensating Controls",
+        "Hardened Base Image Factories (Chainguard / Red Hat UBI Golden Pipelines)",
+        "OCI Artifact Attestation Verification in Disconnected Clusters"
+      ],
+      "regulatoryAnchor": "APRA CPS 234 (Information Security — Third-Party Software & Supply Chain Assurance) & NIST SP 800-190"
+    },
+    {
+      "id": "P029",
+      "name": "Jason Leung",
+      "title": "Virtual Bank Infrastructure Security Engineer",
+      "institutionType": "Licensed Virtual Bank (Cloud-Native)",
+      "jurisdiction": "Hong Kong (HKMA)",
+      "yearsExperience": 6,
+      "wouldEnjoy": true,
+      "enjoymentScore": 9,
+      "favoritePlugin": "Incident Drill",
+      "comment": "Because we are a 100% cloud-native Hong Kong virtual bank running AWS EKS, Terraform, Cilium, Argo CD, and GitHub Actions with zero legacy mainframe baggage, this dashboard hits almost every nerve of our stack! I spent 40 minutes straight in `Incident Drill` running `Kubernetes Pod Webhook Previewer -> Cloud Account Takeover` and `Cloud Storage Ransomware via Stolen IAM Key + Unprotected Backups`, then jumped straight into `Sec Lab` to test IPv6 IMDS SSRF bypasses (`[::ffff:169.254.169.254]`). The 52-week interactive SVG crosshair chart in `Heat & Trends` and `⌘K` search feel genuinely snappy. Only three things keep it from a 10/10 for my 8-person infra-sec squad: the default `Heat & Trends` comparison chart wastes 3 of 4 slots on GenAI (`agentic-workflows`, `mcp`, `prompt-injection`) instead of offering role presets; `Sec Lab` needs Cloud IAM/SCP and K8s PodSecurity labs; and we need HKMA virtual-bank cloud circular mappings plus team-synced bookmarks/notes (without having to self-host the local SQLite hub on a single laptop).",
+      "loved": [
+        "Hyper-relevant cloud-native `Incident Drill` scenarios (`Kubernetes Pod Webhook Previewer -> Cloud Account Takeover`, `Cloud Storage Ransomware`, `Shared BuildKit Registry Cache`)",
+        "`Sec Lab` SSRF presets (`ipv6Imds`, `decimalLoopback`, `authConfusion`) that double as live developer training demos",
+        "Snappy `Heat & Trends` 52-week SVG hover crosshair tooltip, 7-Layer Heat Index bar breakdown, and `⌘K` instant jump",
+        "Rich cloud-native catalog (`karpenter-node-autoscaling`, `kyverno-admission-control`, `tetragon-falco-runtime`, `openbao-external-secrets`, `kubecost-cloud-attribution`)"
+      ],
+      "frictions": [
+        "`Heat & Trends` hardcodes `['agentic-workflows', 'mcp', 'kubernetes', 'prompt-injection']` as default chart series with no 'Cloud/Platform Sec' or 'Zero-Trust IAM' quick preset buttons",
+        "`Sec Lab` lacks interactive AWS IAM/SCP policy evaluation and Kubernetes NetworkPolicy/PodSecurity testers",
+        "No HKMA Virtual Bank / SPM TM-G-1 / Cloud Computing circular mapping tags on cloud terms for audit evidence",
+        "Team readiness & study notes only persist in single-browser `localStorage` on GitHub Pages (Local SQLite Hub isn't multi-user SaaS for a distributed squad)"
+      ],
+      "requestedFix": "Add role-based chart presets to `Heat & Trends` (e.g., 'Cloud & K8s Sec', 'Zero-Trust IAM', 'AI/MCP'), add an IAM Policy / K8s Manifest Sandbox to `Sec Lab`, and support Git-backed or shareable URL/JSON team progress snapshots.",
+      "missingTerms": [
+        "AWS IMDSv2 & Cloud Instance Metadata Hardening",
+        "Cloud-Native WAF, Bot & DDoS Edge Failover Architecture",
+        "Kubernetes etcd KMS v2 Envelope Encryption & Backup Isolation",
+        "Infrastructure Policy-as-Code Testing (Conftest, Regula & Checkov CI Gates)"
+      ],
+      "regulatoryAnchor": "HKMA Guideline on Authorization of Virtual Banks & HKMA SPM TM-G-1 / Cloud Computing Risk Management"
+    },
+    {
+      "id": "P030",
+      "name": "Takeshi Sato",
+      "title": "Global Reinsurer Endpoint, Server & EDR Platform Admin",
+      "institutionType": "Global Reinsurer",
+      "jurisdiction": "Japan (JFSA)",
+      "yearsExperience": 10,
+      "wouldEnjoy": true,
+      "enjoymentScore": 6,
+      "favoritePlugin": "Dictionary & Glossary",
+      "comment": "Credit where it is due: I opened `edr-xdr` expecting textbook fluff and was pleasantly surprised to see the July 2024 CrowdStrike kernel-driver outage lesson, BYOVD driver abuse, staged canary rollout rings, Microsoft's shift out of Windows kernel mode, plus `osquery-wazuh-host-telemetry` and `tetragon-falco-runtime`. That proved an actual practitioner helped write the core entries. However, the broader platform feels tuned for cloud-native app developers rather than enterprise endpoint and server fleet admins: there is nothing on MDM/Intune/Jamf conditional device compliance, non-persistent Citrix/VDI golden-image EDR sensors, legacy RHEL/Windows Server actuarial compute exclusions, or telemetry routing pipelines (Cribl/Vector) to stop Splunk ingestion bills from exploding. Also, I clicked the `Health & Audit` tab expecting an infrastructure/agent health view — finding Playwright E2E and Node c8 code coverage for the Atlas website itself was confusing, and `7-Layer Map` requiring a double-click to open terms tripped me up repeatedly.",
+      "loved": [
+        "Pragmatic `edr-xdr` entry explicitly referencing the July 2024 kernel-driver outage, staged canary rollout rings, BYOVD, osquery, and Velociraptor",
+        "Strong Linux kernel-to-endpoint lineage (`linux-kernel`, `ebpf`, `seccomp-apparmor`, `firmware-uefi-tpm`, `tetragon-falco-runtime`, `osquery-wazuh-host-telemetry`)",
+        "Clean `EDR/XDR vs SIEM/SOAR` disambiguation and practical `osquery` SQL snippet",
+        "Light/Dark theme toggle (`☀️`/`🌙`) and keyboard shortcuts cheat-sheet (`?`) for quick reference"
+      ],
+      "frictions": [
+        "Zero coverage of enterprise MDM (Intune/Jamf) device-posture enforcement, non-persistent VDI/Citrix EDR sensor cloning issues, or SIEM telemetry routing/filtering pipelines (Cribl/Vector)",
+        "Confusing tab naming & UX: `Health & Audit` sounds like enterprise compliance/system-posture monitoring, not internal Playwright/c8 test telemetry for the Atlas codebase itself",
+        "`7-Layer Map` defaults to `mcp`, requires unintuitive double-clicking on pills to jump to Dictionary, and does not filter or highlight by active `Sec`/`Eng` lens",
+        "Only 8 RSS feeds in `News & Buzz` — missing vendor security advisories (Microsoft MSRC, Red Hat Security, CrowdStrike/SentinelOne/Cisco PSIRT) and APAC CERT feeds (JPCERT/CC, HKCERT, SingCERT)"
+      ],
+      "requestedFix": "Rename or relocate internal `Health & Audit` developer telemetry out of top-level navigation, make `7-Layer Map` open terms cleanly via an explicit action button or single-click side preview, and expand endpoint/server fleet terms (MDM conditional compliance, VDI EDR, telemetry routing pipelines) plus APAC CERT / OS vendor advisory feeds.",
+      "missingTerms": [
+        "Enterprise MDM & Conditional Device Compliance (Microsoft Intune & Jamf Pro)",
+        "Non-Persistent VDI / Citrix Golden Image EDR & Sensor Hardening",
+        "Kernel-Mode vs User-Space Endpoint Sensor Ring Deployment & Safe Rollback",
+        "Security Telemetry Pipelines & SIEM Ingestion Routing (Cribl / Vector / OTel Collector)"
+      ],
+      "regulatoryAnchor": "JFSA Guidelines for Cybersecurity Management in the Financial Sector & ISO/IEC 27001:2022"
+    }
+  ]
+}

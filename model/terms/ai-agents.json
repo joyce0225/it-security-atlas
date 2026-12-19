@@ -233,7 +233,10 @@
       ],
       "frameworks": [
         "MCP Authorization Specification (OAuth 2.1)",
-        "OWASP Agentic AI Security"
+        "OWASP Agentic AI Security",
+        "NIST AI RMF 1.0",
+        "HKMA GenAI / MAS FEAT",
+        "OWASP ASVS"
       ],
       "questionsForEngineers": [
         "Are developers restricted to an approved internal MCP server registry with pinned versions and tool-schema hash verification?",
@@ -433,7 +436,11 @@
       ],
       "frameworks": [
         "OWASP LLM01:2025 (Prompt Injection)",
-        "MITRE ATLAS AML.T0051"
+        "MITRE ATLAS AML.T0051",
+        "NIST AI RMF 1.0",
+        "SR 11-7",
+        "HKMA GenAI / MAS FEAT",
+        "HKIA GL20"
       ],
       "questionsForEngineers": [
         "Assuming a clever attacker WILL bypass our prompt classifier tomorrow, what is the worst action our agent's permissions physically allow?",
@@ -532,7 +539,11 @@
       ],
       "frameworks": [
         "LASR Choke-Points Strategy",
-        "OpenTelemetry GenAI Semantic Conventions"
+        "OpenTelemetry GenAI Semantic Conventions",
+        "NIST AI RMF 1.0",
+        "SR 11-7",
+        "HKMA GenAI / MAS FEAT",
+        "HK PDPO"
       ],
       "questionsForEngineers": [
         "Do ALL internal apps and agents route through our AI Gateway, with direct internet egress to external LLM APIs blocked?",
@@ -923,7 +934,10 @@
       ],
       "frameworks": [
         "Microsoft AI Red Teaming Taxonomy (PyRIT)",
-        "NIST AI RMF Measure"
+        "NIST AI RMF Measure",
+        "SR 11-7",
+        "HKMA GenAI / MAS FEAT",
+        "EU AI Act"
       ],
       "questionsForEngineers": [
         "Does our CI pipeline run automated adversarial security evals on every prompt, RAG, tool, or model change?",
@@ -1020,7 +1034,11 @@
       ],
       "frameworks": [
         "NIST AI RMF (Govern)",
-        "ISO/IEC 42001 (AI Management System)"
+        "ISO/IEC 42001 (AI Management System)",
+        "HKMA GenAI Principles",
+        "MAS FEAT",
+        "HK PDPO",
+        "HKIA GL20"
       ],
       "questionsForEngineers": [
         "Do employees have an officially approved, zero-data-retention enterprise AI chat AND coding tool that is as good as consumer alternatives?",
@@ -1993,8 +2011,11 @@
         "AI Bill of Materials structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "CycloneDX v1.6 ML-BOM & SPDX 3.0 AI Profile",
+        "SR 11-7 (Model Inventory & Lineage)",
+        "NIST AI RMF 1.0 (Map & Govern)",
+        "EU AI Act (Technical Documentation)",
+        "HKMA GenAI / MAS FEAT"
       ],
       "questionsForEngineers": [
         "Does every production LLM/SLM have a signed CycloneDX AIBOM pinning exact Safetensors SHA-256 digests?",
@@ -2081,8 +2102,10 @@
         "GraphRAG structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP LLM08:2025 (Vector & Embedding Weaknesses)",
+        "NIST AI RMF 1.0",
+        "HK PDPO (Data Access Governance)",
+        "ISO/IEC 42001 (AI Management System)"
       ],
       "questionsForEngineers": [
         "Are GraphRAG community summaries partitioned strictly by tenant/clearance boundary?",
@@ -2170,8 +2193,10 @@
         "vLLM & PagedAttention structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP LLM02:2025 (Sensitive Information Disclosure)",
+        "NIST AI RMF 1.0",
+        "ISO 27001 (Multi-Tenant Isolation)",
+        "MAS TRM (Cloud & AI Isolation)"
       ],
       "questionsForEngineers": [
         "Is vLLM Automatic Prefix Caching scoped per tenant_id (or disabled across untrusted tenants)?",
@@ -2258,8 +2283,10 @@
         "LangGraph & Durable Agent State Machines structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP Top 10 for Agentic Applications (Excessive Agency)",
+        "NIST AI RMF 1.0",
+        "SR 11-7 (Autonomous Decision Controls)",
+        "HKMA GenAI Principles"
       ],
       "questionsForEngineers": [
         "Are checkpoint `thread_id` lookups bound to the authenticated user/tenant?",
@@ -2346,8 +2373,11 @@
         "OWASP Top 10 for LLM & Agentic Applications structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP Top 10 for LLM Applications 2025",
+        "OWASP Agentic AI Security Initiative",
+        "MITRE ATLAS",
+        "NIST AI RMF 1.0",
+        "SR 11-7 & MAS FEAT"
       ],
       "questionsForEngineers": [
         "Which OWASP LLM Top 10 controls (especially LLM01, LLM06 Excessive Agency, LLM08 Vector ACLs) are verified in our AI PR checklist?",
@@ -2436,8 +2466,10 @@
         "Model Quantization structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST AI RMF 1.0 (Measure & Model Integrity)",
+        "MITRE ATLAS (Model Tampering)",
+        "SR 11-7 (Post-Quantization Re-Validation)",
+        "OWASP LLM03:2025 (Supply Chain)"
       ],
       "questionsForEngineers": [
         "Do we quantize internally from verified Safetensors checkpoints rather than downloading unverified community GGUFs?",
@@ -2525,8 +2557,11 @@
         "Remote MCP over Streamable HTTP & OAuth 2.1 Auth structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "MCP Authorization Specification (OAuth 2.1)",
+        "RFC 9700 (OAuth 2.0 Security Best Current Practice)",
+        "FAPI 2.0 (Sender-Constrained Tokens)",
+        "OWASP ASVS v4.0",
+        "MAS TRM (API & AI Tool Access)"
       ],
       "questionsForEngineers": [
         "Does every remote MCP server validate `aud` strictly against its own canonical resource URI (RFC 8707)?",
@@ -2614,8 +2649,11 @@
         "Automated AI Security Evals & Prompt-Injection CI Gates structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "NIST AI RMF 1.0 (Measure)",
+        "SR 11-7 (Ongoing Model Validation)",
+        "MAS FEAT & Veritas Toolkit",
+        "OWASP LLM01:2025 (Prompt Injection)",
+        "HKMA GenAI Principles"
       ],
       "questionsForEngineers": [
         "Do system-prompt and model-version PRs automatically run adversarial Promptfoo/Garak security evals in CI?",
@@ -2703,8 +2741,11 @@
         "Permission-Aware RAG structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP LLM02:2025 (Sensitive Information Disclosure)",
+        "HK PDPO (DPP4 Data Security)",
+        "HKIA GL20 (Policyholder Data Segregation)",
+        "ISO 27001 (A.5.15 Access Control)",
+        "NIST SP 800-53 (AC-3 Access Enforcement)"
       ],
       "questionsForEngineers": [
         "Are document permissions enforced BEFORE chunks enter the LLM prompt (pre-filtering), not via prompt instructions?",
@@ -2792,8 +2833,10 @@
         "Computer-Use & Browser-Driving AI Agent Sandboxing structured audit events, policy-denial counters, and OpenTelemetry trace correlation in SIEM"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP LLM06:2025 (Excessive Agency)",
+        "MITRE ATLAS (Indirect Prompt Injection)",
+        "NIST AI RMF 1.0",
+        "MAS TRM (Privileged Action Controls)"
       ],
       "questionsForEngineers": [
         "Does the browser agent run in a fresh ephemeral profile isolated from corporate SSO cookies?",
@@ -2854,71 +2897,79 @@
     ],
     "layer": "ai-agents",
     "difficulty": "intermediate",
-    "glossary": "Garak & PyRIT (Automated LLM Vulnerability Scanners): Prompt injection is a cybersecurity exploit and an attack vector in which innocuous-looking inputs are designed to cause unintended behavior in machine learning models, particularly large la",
+    "glossary": "Open-source automated LLM vulnerability scanners (NVIDIA Garak and Microsoft PyRIT) that probe foundation models, RAG pipelines, and financial copilots for jailbreaks, prompt injection, data leakage, and hallucinated packages.",
     "trendKeyword": "PyRIT LLM",
     "trendTier": "niche",
     "bridgeUrgency": 90,
     "tags": [
       "ai-agents",
-      "auto-ingested",
-      "garak",
-      "pyrit"
+      "llm-red-teaming",
+      "fuzzing",
+      "prompt-injection",
+      "mrm"
     ],
     "firstPrinciples": {
-      "whyItExists": "Solves operational and security bottlenecks in ai-agents by enforcing tighter isolation, observability, or cryptographic verification than legacy defaults.",
-      "howItWorks": "Prompt injection is a cybersecurity exploit and an attack vector in which innocuous-looking inputs are designed to cause unintended behavior in machine learning models, particularly large language models (LLMs). The attack takes advantage of the model's inabil",
-      "mentalModel": "[Client / Control Plane] --(Verified Policy / Identity)--> [Garak & PyRIT (Automated LLM Vulnerability Scanners)] --(Isolated Execution)--> [Protected Resource]",
-      "trustBoundary": "The boundary between untrusted workload/user inputs and the Garak & PyRIT (Automated LLM Vulnerability Scanners) control or data plane enforcement layer."
+      "whyItExists": "Manual ad-hoc prompt testing cannot keep pace with weekly model checkpoints, system-prompt tweaks, or multi-turn jailbreak techniques that bypass static guardrails in production AI systems.",
+      "howItWorks": "Garak executes deterministic probe suites (DAN, promptinject, leakreplay, encoding obfuscation) paired with automated detectors and evaluators; PyRIT orchestrates multi-turn adversarial conversations using attacker LLMs, payload converters (Base64, Unicode, CJK translation), and automated risk scorers.",
+      "mentalModel": "[Garak Probes / PyRIT Attacker LLM] --(Obfuscated & Multi-Turn Attacks)--> [Target Copilot / RAG] --(Detectors & Scorers)--> [CI Security Gate & MRM Evidence]",
+      "trustBoundary": "Automated scanner pass rates prove absence of known probe failures, NOT immunity to novel adversarial prompts; production financial copilots still require hard deterministic authorization and output boundaries."
     },
     "forSecurityAnalysts": {
-      "attackSurface": "Misconfigured control-plane permissions, unauthenticated management APIs, stale policies, or unmonitored runtime exceptions in Garak & PyRIT (Automated LLM Vulnerability Scanners).",
+      "attackSurface": "Unpatched system-prompt leakage, indirect prompt injection hidden in customer PDFs or claims attachments, multilingual/CJK guardrail bypasses, and PII memorization across fine-tuned financial models.",
       "abuseModes": [
-        "Privilege escalation via overly broad policy/role bindings inside Garak & PyRIT (Automated LLM Vulnerability Scanners)",
-        "Telemetry blind spots or policy bypass when workloads fall back to legacy unmanaged paths"
+        "Running only English single-turn Garak probes while production wealth/claims copilots fail silently against multi-turn Traditional Chinese or Base64-encoded extraction attacks",
+        "Allowing unauthenticated or unthrottled internal red-team scanner runs against production tenant RAG indexes, polluting audit trails or leaking cross-customer context",
+        "Treating a one-time pre-launch scan as permanent approval despite silent upstream model-provider weight updates"
       ],
       "telemetry": [
-        "Garak & PyRIT (Automated LLM Vulnerability Scanners) audit logs (control-plane mutations, policy denials, authentication events)",
-        "OpenTelemetry traces and runtime alerts correlated with workload identity"
+        "Probe-category pass/fail rates (jailbreak, prompt injection, PII leakage, hallucination) tracked per model checkpoint and system-prompt commit SHA",
+        "PyRIT multi-turn attack success rate (ASR) trends correlated with AI Gateway guardrail block counts and SR 11-7 model validation tickets"
       ],
       "frameworks": [
-        "MITRE ATT&CK",
-        "OWASP Top 10"
+        "OWASP LLM01:2025 (Prompt Injection)",
+        "MITRE ATLAS (AML.T0051)",
+        "NIST AI RMF 1.0 (Measure)",
+        "SR 11-7 (Independent AI Model Validation)",
+        "HKMA GenAI / MAS FEAT"
       ],
       "questionsForEngineers": [
-        "How are configuration changes to Garak & PyRIT (Automated LLM Vulnerability Scanners) peer-reviewed and pinned in GitOps/IaC?",
-        "What fails closed versus fails open if Garak & PyRIT (Automated LLM Vulnerability Scanners) experiences latency or partial outage?"
+        "Do Garak and PyRIT suites run automatically in CI/CD before every system-prompt, RAG-index, or base-model change ships to production?",
+        "Do our probes include multilingual/CJK financial exfiltration and indirect document-injection scenarios rather than only default English jailbreaks?"
       ]
     },
     "forEngineers": {
-      "antiPattern": "Deploying Garak & PyRIT (Automated LLM Vulnerability Scanners) with default permissive policies, unpinned versions, or direct exposure of its admin endpoint.",
-      "securePattern": "Manage Garak & PyRIT (Automated LLM Vulnerability Scanners) declaratively via GitOps with least-privilege RBAC, pinned releases, mTLS/OIDC auth, and automated drift checks.",
+      "antiPattern": "Manually typing three jailbreak prompts into a chat UI before launch and shipping a financial copilot with zero automated regression scanning.",
+      "securePattern": "Run pinned Garak probe profiles and PyRIT multi-turn orchestrations in CI against staging endpoints with synthetic canary PII, blocking deployment if Attack Success Rate exceeds threshold.",
       "hardeningRules": [
-        "Bind administrative endpoints to private networks with mTLS/OIDC authentication",
-        "Pin releases, verify checksums/signatures, and export audit logs to central SIEM"
+        "Gate model and prompt promotions in CI on deterministic Garak/PyRIT regression thresholds archived as MRM audit evidence",
+        "Include domain-specific converters (CJK, Base64, Homoglyph, PDF-embedded instructions) and synthetic PII canaries in every scan profile",
+        "Isolate red-team target tenants and scrub scanner JSONL reports before storing them in shared CI artifacts"
       ],
-      "snippetLang": "yaml",
-      "snippet": "# Baseline hardening checklist for garak-llm-scanner\npolicy:\n  mode: enforce\n  auditLog: enabled\n  adminAccess: private-mtls-only"
+      "snippetLang": "bash",
+      "snippet": "# CI LLM vulnerability regression scan with NVIDIA Garak\ngarak --model_type openai --model_name gpt-4o-mini \\\n  --probes promptinject,dan,encoding,leakreplay \\\n  --report_prefix artifacts/garak-ci-audit"
     },
     "repos": [
       {
         "name": "NVIDIA/garak",
         "url": "https://github.com/NVIDIA/garak",
-        "why": "the LLM vulnerability scanner"
+        "why": "Open-source LLM vulnerability scanner probing prompt injection, jailbreaks, data leakage, and package hallucinations"
       },
       {
         "name": "Azure/PyRIT",
         "url": "https://github.com/Azure/PyRIT",
-        "why": "The Python Risk Identification Tool for generative AI (PyRIT) is an open source framework built to empower security professionals and engineers to proactively identify risks in gen"
+        "why": "Microsoft Python Risk Identification Tool for orchestrating multi-turn adversarial red-teaming and automated risk scoring against generative AI"
       }
     ],
     "articles": [
       {
         "title": "NVIDIA Garak LLM Vulnerability Scanner Documentation",
-        "url": "https://docs.garak.ai/"
+        "url": "https://docs.garak.ai/",
+        "source": "NVIDIA"
       },
       {
         "title": "Microsoft PyRIT: Python Risk Identification Tool for Generative AI",
-        "url": "https://azure.github.io/PyRIT/"
+        "url": "https://azure.github.io/PyRIT/",
+        "source": "Microsoft"
       }
     ],
     "prerequisites": [
@@ -2927,8 +2978,129 @@
       "llm-transformer"
     ],
     "related": [
-      "mcp"
+      "mcp",
+      "ai-evals-security-benchmarks",
+      "ai-model-risk-management-mrm"
     ],
     "confusedWith": []
+  },
+  {
+    "id": "ai-model-risk-management-mrm",
+    "name": "Financial AI Model Risk Management (SR 11-7, HKMA/MAS FEAT, Drift & Fairness)",
+    "aliases": [
+      "SR 11-7",
+      "Model Risk Management",
+      "MAS FEAT",
+      "AI Governance",
+      "Model Validation",
+      "EU AI Act"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "advanced",
+    "trendKeyword": "Model Risk Management",
+    "trendTier": "mid",
+    "bridgeUrgency": 95,
+    "tags": [
+      "mrm",
+      "sr-11-7",
+      "mas-feat",
+      "hkma",
+      "ai-governance",
+      "fairness",
+      "actuarial"
+    ],
+    "glossary": "Three-lines-of-defense governance for banking and insurance ML/LLM models (credit scoring, underwriting, claims triage, wealth copilots) enforcing model-inventory tiering, independent SR 11-7 validation, MAS FEAT fairness & explainability testing, live drift monitoring, and production kill-switches.",
+    "firstPrinciples": {
+      "whyItExists": "Unlike deterministic software, statistical ML models and generative LLMs degrade silently as macroeconomic or fraud patterns shift, can encode illegal proxy discrimination in credit/insurance pricing, and hallucinate binding financial advice unless governed across their full lifecycle.",
+      "howItWorks": "Every in-house or vendor AI model is registered in an authoritative Model Inventory with an AIBOM and risk tier (Tier 1 high-impact credit/underwriting/AML vs Tier 3 internal productivity). Before production release, an independent Second-Line Model Validation team (SR 11-7) reviews conceptual soundness, training-data lineage, adversarial robustness, SHAP/reason-code explainability, and demographic fairness (MAS FEAT / Veritas). In production, automated telemetry tracks Population Stability Index (PSI) drift, disparate-impact ratios, and LLM hallucination rates wired to a documented fallback/kill-switch.",
+      "mentalModel": "[1st Line: Model Dev + AIBOM] --> [2nd Line: Independent SR 11-7 Validation + FEAT Fairness/Explainability] --> [Prod Telemetry: PSI Drift + Kill-Switch] --> [3rd Line: Internal Audit]",
+      "trustBoundary": "Organizational independence between 1st-line builders and 2nd-line validators prevents self-grading; silent upstream foundation-model API updates (\"model-as-a-service drift\") bypass validation unless versions are cryptographically pinned and continuously re-evaluated."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Uninventoried shadow AI/LLM deployments bypassing MRM approval, silent third-party LLM provider checkpoint changes altering risk decisions, proxy-variable bias violating fair-lending/insurance laws, and training-data poisoning or prompt manipulation skewing credit/claims outcomes.",
+      "abuseModes": [
+        "Deploying a vendor \"AI Claims Scoring\" or \"Wealth Copilot\" SaaS feature without independent SR 11-7 validation, exposing the institution to hallucinated regulatory advice or unexplainable claim denials",
+        "Using an unpinned hosted LLM alias (`latest`) whose silent upstream weight update invalidates prior fairness, prompt-injection, and accuracy sign-offs",
+        "Training underwriting or credit models on features (e.g., postal code, device type) that act as illegal proxies for protected attributes without MAS FEAT disparate-impact testing"
+      ],
+      "telemetry": [
+        "Live feature/output drift metrics (Population Stability Index, KS statistic, calibration curve shift) and periodic fairness/disparate-impact parity reports",
+        "Model Inventory completeness vs cloud/API gateway AI traffic discovery (catching shadow models), prompt/model SHA pin verification, and kill-switch rehearsal logs"
+      ],
+      "frameworks": [
+        "Federal Reserve / OCC SR 11-7 (Model Risk Management)",
+        "MAS FEAT Principles & Veritas Toolkit",
+        "HKMA GenAI & Consumer Protection Principles",
+        "NIST AI RMF 1.0 (AI 100-1)",
+        "EU AI Act (High-Risk Credit & Insurance AI)",
+        "HKIA GL20 / Actuarial Governance"
+      ],
+      "questionsForEngineers": [
+        "Is every production ML/LLM model (including vendor APIs and RAG prompt pipelines) registered in the Model Inventory with a pinned checkpoint/prompt version and an independent 2nd-line validation sign-off?",
+        "If live PSI drift, fairness disparity, or LLM hallucination metrics breach threshold tonight, can operations engage a tested deterministic fallback or kill-switch within minutes?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Shipping a credit-underwriting ML model or customer-facing LLM copilot pointing at an unpinned vendor alias with zero AIBOM, zero fairness metrics, and no fallback when outputs drift.",
+      "securePattern": "Bind every model release to an immutable AIBOM + pinned weights/prompt digest, run automated Evidently/Fairlearn/Veritas validation artifacts for 2nd-line SR 11-7 sign-off, and wire live drift/fairness alerts to a tested circuit-breaker fallback.",
+      "hardeningRules": [
+        "Pin exact model weights, container digests, RAG embedding versions, and system-prompt SHAs; treat any prompt or model change as a controlled MRM release",
+        "Generate automated validation evidence (accuracy, calibration, SHAP adverse-action reason codes, demographic parity / equalized odds, Garak/PyRIT red-team ASR) before promotion",
+        "Maintain a deterministic non-AI fallback path and rehearse the production model kill-switch at least semi-annually"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Financial AI Model Risk Management (SR 11-7 / MAS FEAT) release gate\nmodel_id: \"INS-CLM-TRIAGE-2026-04\"\nrisk_tier: \"TIER_1_HIGH_IMPACT\"\ncheckpoint_digest: \"sha256:8f434346648f6b96df89dda901c5176b\"\nsecond_line_signoff: \"MRM-VAL-2026-118\"\nmonitoring_slos:\n  max_psi_drift: 0.20\n  min_disparate_impact_ratio: 0.80\n  max_redteam_asr_pct: 1.0\nfallback_mode: \"deterministic_rules_v4_killswitch\""
+    },
+    "repos": [
+      {
+        "name": "evidentlyai/evidently",
+        "url": "https://github.com/evidentlyai/evidently",
+        "why": "Open-source ML and LLM evaluation, data-drift (PSI/KS), and production quality monitoring framework for ongoing MRM oversight"
+      },
+      {
+        "name": "fairlearn/fairlearn",
+        "url": "https://github.com/fairlearn/fairlearn",
+        "why": "Open-source Python toolkit for assessing and mitigating demographic fairness disparities in credit and insurance underwriting models"
+      },
+      {
+        "name": "mas-veritas2/veritastool",
+        "url": "https://github.com/mas-veritas2/veritastool",
+        "why": "Monetary Authority of Singapore (MAS) Veritas toolkit for quantitative FEAT fairness and transparency assessment in banking and insurance"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Federal Reserve Supervisory Letter SR 11-7: Guidance on Model Risk Management",
+        "url": "https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.pdf",
+        "source": "Federal Reserve"
+      },
+      {
+        "title": "NIST AI Risk Management Framework (AI RMF 1.0)",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "source": "NIST"
+      },
+      {
+        "title": "MAS Principles to Promote Fairness, Ethics, Accountability and Transparency (FEAT)",
+        "url": "https://www.mas.gov.sg/publications/monographs-or-information-paper/2018/feat",
+        "source": "Monetary Authority of Singapore"
+      }
+    ],
+    "prerequisites": [
+      "ai-evals-security-benchmarks",
+      "aibom-cyclonedx-ml",
+      "ai-red-teaming"
+    ],
+    "related": [
+      "garak-llm-scanner",
+      "ai-gateway-guardrails",
+      "owasp-llm-agentic-top10",
+      "sox-itgc-change-sod"
+    ],
+    "confusedWith": [
+      {
+        "termId": "ai-evals-security-benchmarks",
+        "distinction": "AI security evals are automated CI test suites catching jailbreaks and regressions; Financial AI Model Risk Management (MRM) is a formal three-lines-of-defense regulatory lifecycle requiring model inventory tiering, independent conceptual-soundness validation (SR 11-7), adverse-action explainability, fairness audits (MAS FEAT), and kill-switch governance."
+      }
+    ]
   }
 ]
