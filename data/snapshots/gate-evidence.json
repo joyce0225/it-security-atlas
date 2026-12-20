@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-20T17:21:18.718Z",
+  "evaluatedAt": "2026-12-20T21:36:01.762Z",
   "passed": true,
   "summary": {
     "terms": 234,
@@ -15,28 +15,28 @@
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 93.5,
+        "composite": 94.1,
         "tier": "BREAKOUT"
       },
       {
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 88.1,
+        "composite": 88.6,
         "tier": "BREAKOUT"
       },
       {
         "rank": 3,
         "id": "kubernetes",
         "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 84.6,
+        "composite": 85.3,
         "tier": "BREAKOUT"
       },
       {
         "rank": 4,
         "id": "relational-sql",
         "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 83.8,
+        "composite": 84.5,
         "tier": "BREAKOUT"
       },
       {
