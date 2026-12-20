@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-20T12:13:36.658Z",
+  "evaluatedAt": "2026-12-20T17:21:18.718Z",
   "passed": true,
   "summary": {
     "terms": 234,
@@ -15,35 +15,35 @@
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 93.2,
+        "composite": 93.5,
         "tier": "BREAKOUT"
       },
       {
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 87.8,
+        "composite": 88.1,
         "tier": "BREAKOUT"
       },
       {
         "rank": 3,
         "id": "kubernetes",
         "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 84.1,
+        "composite": 84.6,
         "tier": "BREAKOUT"
       },
       {
         "rank": 4,
         "id": "relational-sql",
         "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 83.3,
+        "composite": 83.8,
         "tier": "BREAKOUT"
       },
       {
         "rank": 5,
         "id": "tailscale-headscale-overlay",
         "name": "Tailscale & Headscale (WireGuard + DERP Mesh Overlays)",
-        "composite": 82.7,
+        "composite": 82.8,
         "tier": "BREAKOUT"
       }
     ]
