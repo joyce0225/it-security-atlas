@@ -1,25 +1,25 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T21:16:30.208Z",
-  "durationMs": 41221,
+  "generatedAt": "2026-12-20T04:57:37.498Z",
+  "durationMs": 13678,
   "scalability": {
     "mode": "rolling-window",
     "totalTerms": 227,
     "trendsBudgetPerRun": 80,
-    "trendsRefreshed": 55,
-    "trendsCacheReused": 172,
+    "trendsRefreshed": 12,
+    "trendsCacheReused": 215,
     "trendsStaleRemaining": 0,
     "reposLiveQueried": 0,
     "reposCacheReused": 363,
-    "hnLiveQueried": 27,
-    "hnCacheReused": 200
+    "hnLiveQueried": 100,
+    "hnCacheReused": 127
   },
   "sources": {
     "googleTrends": {
       "total": 227,
       "fetchedLive": 227,
-      "newlyFetched": 55,
-      "cacheReused": 172,
+      "newlyFetched": 12,
+      "cacheReused": 215,
       "staleRemaining": 0,
       "failed": 0,
       "missingOnly": false,
@@ -46,14 +46,8 @@
         "count": 10
       },
       {
-        "id": "cloudflare",
-        "name": "Cloudflare Blog",
-        "ok": true,
-        "count": 15
-      },
-      {
-        "id": "cisa",
-        "name": "CISA Advisories",
+        "id": "thn",
+        "name": "The Hacker News",
         "ok": true,
         "count": 15
       },
@@ -64,26 +58,32 @@
         "count": 15
       },
       {
+        "id": "cloudflare",
+        "name": "Cloudflare Blog",
+        "ok": true,
+        "count": 15
+      },
+      {
         "id": "cncf",
         "name": "CNCF Blog",
         "ok": true,
         "count": 10
       },
       {
-        "id": "thn",
-        "name": "The Hacker News",
+        "id": "trailofbits",
+        "name": "Trail of Bits",
         "ok": true,
         "count": 15
       },
       {
-        "id": "trailofbits",
-        "name": "Trail of Bits",
+        "id": "cisa",
+        "name": "CISA Advisories",
         "ok": true,
         "count": 15
       }
     ],
     "hn": {
-      "stories": 73
+      "stories": 74
     },
     "github": {
       "verified": 363,
@@ -49117,11 +49117,11 @@
       "tier": "mid",
       "anchor": "Zero Trust",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:06.032Z",
+      "fetchedAt": "2026-12-20T04:57:28.098Z",
       "relativeVolume": 5.6,
-      "velocityPct": -66.4,
-      "recentAvg": 12.5,
-      "baselineAvg": 37.2,
+      "velocityPct": -71.7,
+      "recentAvg": 10.6,
+      "baselineAvg": 37.3,
       "peakValue": 100,
       "peakDate": "2026-06-14",
       "currentValue": 9,
@@ -49208,11 +49208,11 @@
         },
         {
           "date": "2026-05-03",
-          "value": 69
+          "value": 66
         },
         {
           "date": "2026-05-10",
-          "value": 66
+          "value": 69
         },
         {
           "date": "2026-05-17",
@@ -49236,11 +49236,11 @@
         },
         {
           "date": "2026-06-21",
-          "value": 69
+          "value": 74
         },
         {
           "date": "2026-06-28",
-          "value": 69
+          "value": 66
         },
         {
           "date": "2026-07-05",
@@ -49256,11 +49256,11 @@
         },
         {
           "date": "2026-07-26",
-          "value": 23
+          "value": 26
         },
         {
           "date": "2026-08-02",
-          "value": 20
+          "value": 23
         },
         {
           "date": "2026-08-09",
@@ -49320,7 +49320,7 @@
         },
         {
           "date": "2026-11-15",
-          "value": 9
+          "value": 11
         },
         {
           "date": "2026-11-22",
@@ -49337,6 +49337,10 @@
         {
           "date": "2026-12-13",
           "value": 9
+        },
+        {
+          "date": "2026-12-20",
+          "value": 6
         }
       ]
     },
@@ -49345,14 +49349,14 @@
       "tier": "mid",
       "anchor": "Zero Trust",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:06.032Z",
+      "fetchedAt": "2026-12-20T04:57:28.098Z",
       "relativeVolume": 2.2,
-      "velocityPct": -48.9,
-      "recentAvg": 36,
-      "baselineAvg": 70.5,
+      "velocityPct": -55,
+      "recentAvg": 31.3,
+      "baselineAvg": 69.5,
       "peakValue": 100,
       "peakDate": "2026-06-21",
-      "currentValue": 29,
+      "currentValue": 14,
       "timeline": [
         {
           "date": "2025-12-14",
@@ -49360,7 +49364,7 @@
         },
         {
           "date": "2025-12-21",
-          "value": 57
+          "value": 43
         },
         {
           "date": "2025-12-28",
@@ -49376,7 +49380,7 @@
         },
         {
           "date": "2026-01-18",
-          "value": 71
+          "value": 57
         },
         {
           "date": "2026-01-25",
@@ -49388,7 +49392,7 @@
         },
         {
           "date": "2026-02-08",
-          "value": 71
+          "value": 57
         },
         {
           "date": "2026-02-15",
@@ -49424,7 +49428,7 @@
         },
         {
           "date": "2026-04-12",
-          "value": 86
+          "value": 71
         },
         {
           "date": "2026-04-19",
@@ -49460,7 +49464,7 @@
         },
         {
           "date": "2026-06-14",
-          "value": 71
+          "value": 86
         },
         {
           "date": "2026-06-21",
@@ -49565,6 +49569,10 @@
         {
           "date": "2026-12-13",
           "value": 14
+        },
+        {
+          "date": "2026-12-20",
+          "value": 14
         }
       ]
     },
@@ -49573,11 +49581,11 @@
       "tier": "mid",
       "anchor": "Zero Trust",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:06.032Z",
+      "fetchedAt": "2026-12-20T04:57:28.098Z",
       "relativeVolume": 0.8,
-      "velocityPct": -52.1,
-      "recentAvg": 27.6,
-      "baselineAvg": 57.6,
+      "velocityPct": -51.7,
+      "recentAvg": 27.5,
+      "baselineAvg": 57,
       "peakValue": 100,
       "peakDate": "2026-05-10",
       "currentValue": 0,
@@ -49708,7 +49716,7 @@
         },
         {
           "date": "2026-07-19",
-          "value": 67
+          "value": 33
         },
         {
           "date": "2026-07-26",
@@ -49760,7 +49768,7 @@
         },
         {
           "date": "2026-10-18",
-          "value": 0
+          "value": 33
         },
         {
           "date": "2026-10-25",
@@ -49768,7 +49776,7 @@
         },
         {
           "date": "2026-11-01",
-          "value": 0
+          "value": 33
         },
         {
           "date": "2026-11-08",
@@ -49792,6 +49800,10 @@
         },
         {
           "date": "2026-12-13",
+          "value": 0
+        },
+        {
+          "date": "2026-12-20",
           "value": 33
         }
       ]
@@ -49801,11 +49813,11 @@
       "tier": "mid",
       "anchor": "Zero Trust",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:06.032Z",
+      "fetchedAt": "2026-12-20T04:57:28.098Z",
       "relativeVolume": 0.5,
       "velocityPct": -90,
       "recentAvg": 0,
-      "baselineAvg": 43.8,
+      "baselineAvg": 43.9,
       "peakValue": 100,
       "peakDate": "2026-06-14",
       "currentValue": 0,
@@ -49816,7 +49828,7 @@
         },
         {
           "date": "2025-12-21",
-          "value": 0
+          "value": 50
         },
         {
           "date": "2025-12-28",
@@ -50021,6 +50033,10 @@
         {
           "date": "2026-12-13",
           "value": 0
+        },
+        {
+          "date": "2026-12-20",
+          "value": 0
         }
       ]
     },
@@ -50029,11 +50045,11 @@
       "tier": "mid",
       "anchor": "Zero Trust",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:08.526Z",
+      "fetchedAt": "2026-12-20T04:57:30.538Z",
       "relativeVolume": 2.5,
-      "velocityPct": -73.7,
-      "recentAvg": 14.3,
-      "baselineAvg": 54.1,
+      "velocityPct": -79.3,
+      "recentAvg": 11.3,
+      "baselineAvg": 54.3,
       "peakValue": 100,
       "peakDate": "2026-05-03",
       "currentValue": 9,
@@ -50076,7 +50092,7 @@
         },
         {
           "date": "2026-02-15",
-          "value": 45
+          "value": 55
         },
         {
           "date": "2026-02-22",
@@ -50160,7 +50176,7 @@
         },
         {
           "date": "2026-07-12",
-          "value": 36
+          "value": 45
         },
         {
           "date": "2026-07-19",
@@ -50249,6 +50265,10 @@
         {
           "date": "2026-12-13",
           "value": 9
+        },
+        {
+          "date": "2026-12-20",
+          "value": 0
         }
       ]
     },
@@ -50257,11 +50277,11 @@
       "tier": "mid",
       "anchor": "Zero Trust",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:08.526Z",
+      "fetchedAt": "2026-12-20T04:57:30.538Z",
       "relativeVolume": 0.9,
-      "velocityPct": -43,
-      "recentAvg": 21.7,
-      "baselineAvg": 38,
+      "velocityPct": -61.1,
+      "recentAvg": 15,
+      "baselineAvg": 38.5,
       "peakValue": 100,
       "peakDate": "2026-07-19",
       "currentValue": 0,
@@ -50440,7 +50460,7 @@
         },
         {
           "date": "2026-10-11",
-          "value": 20
+          "value": 0
         },
         {
           "date": "2026-10-18",
@@ -50477,6 +50497,10 @@
         {
           "date": "2026-12-13",
           "value": 0
+        },
+        {
+          "date": "2026-12-20",
+          "value": 20
         }
       ]
     },
@@ -50485,13 +50509,13 @@
       "tier": "mid",
       "anchor": "Zero Trust",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:08.526Z",
+      "fetchedAt": "2026-12-20T04:57:30.538Z",
       "relativeVolume": 0.5,
-      "velocityPct": 0,
+      "velocityPct": -90,
       "recentAvg": 0,
-      "baselineAvg": 0,
-      "peakValue": 0,
-      "peakDate": "2026-12-06",
+      "baselineAvg": 2.4,
+      "peakValue": 100,
+      "peakDate": "2026-02-15",
       "currentValue": 0,
       "timeline": [
         {
@@ -50532,7 +50556,7 @@
         },
         {
           "date": "2026-02-15",
-          "value": 0
+          "value": 100
         },
         {
           "date": "2026-02-22",
@@ -50704,6 +50728,10 @@
         },
         {
           "date": "2026-12-13",
+          "value": 0
+        },
+        {
+          "date": "2026-12-20",
           "value": 0
         }
       ]
@@ -50713,54 +50741,54 @@
       "tier": "mid",
       "anchor": "Zero Trust",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:08.526Z",
-      "relativeVolume": 7.4,
-      "velocityPct": -75.8,
-      "recentAvg": 14.3,
-      "baselineAvg": 58.9,
+      "fetchedAt": "2026-12-20T04:57:30.538Z",
+      "relativeVolume": 7.3,
+      "velocityPct": -82,
+      "recentAvg": 10.8,
+      "baselineAvg": 60.1,
       "peakValue": 100,
       "peakDate": "2026-05-31",
       "currentValue": 7,
       "timeline": [
         {
           "date": "2025-12-14",
-          "value": 53
+          "value": 55
         },
         {
           "date": "2025-12-21",
-          "value": 33
+          "value": 34
         },
         {
           "date": "2025-12-28",
-          "value": 33
+          "value": 34
         },
         {
           "date": "2026-01-04",
-          "value": 37
+          "value": 38
         },
         {
           "date": "2026-01-11",
-          "value": 50
+          "value": 52
         },
         {
           "date": "2026-01-18",
-          "value": 57
+          "value": 59
         },
         {
           "date": "2026-01-25",
-          "value": 60
+          "value": 59
         },
         {
           "date": "2026-02-01",
-          "value": 63
+          "value": 69
         },
         {
           "date": "2026-02-08",
-          "value": 60
+          "value": 62
         },
         {
           "date": "2026-02-15",
-          "value": 77
+          "value": 72
         },
         {
           "date": "2026-02-22",
@@ -50768,51 +50796,51 @@
         },
         {
           "date": "2026-03-01",
-          "value": 70
+          "value": 72
         },
         {
           "date": "2026-03-08",
-          "value": 63
+          "value": 66
         },
         {
           "date": "2026-03-15",
-          "value": 63
+          "value": 66
         },
         {
           "date": "2026-03-22",
-          "value": 77
+          "value": 69
         },
         {
           "date": "2026-03-29",
-          "value": 70
+          "value": 72
         },
         {
           "date": "2026-04-05",
-          "value": 67
+          "value": 69
         },
         {
           "date": "2026-04-12",
-          "value": 63
+          "value": 62
         },
         {
           "date": "2026-04-19",
-          "value": 70
-        },
-        {
-          "date": "2026-04-26",
-          "value": 77
-        },
-        {
-          "date": "2026-05-03",
           "value": 83
         },
         {
+          "date": "2026-04-26",
+          "value": 79
+        },
+        {
+          "date": "2026-05-03",
+          "value": 86
+        },
+        {
           "date": "2026-05-10",
-          "value": 97
+          "value": 93
         },
         {
           "date": "2026-05-17",
-          "value": 90
+          "value": 97
         },
         {
           "date": "2026-05-24",
@@ -50824,75 +50852,75 @@
         },
         {
           "date": "2026-06-07",
-          "value": 87
+          "value": 90
         },
         {
           "date": "2026-06-14",
-          "value": 73
+          "value": 76
         },
         {
           "date": "2026-06-21",
-          "value": 83
+          "value": 79
         },
         {
           "date": "2026-06-28",
-          "value": 73
+          "value": 79
         },
         {
           "date": "2026-07-05",
-          "value": 63
+          "value": 69
         },
         {
           "date": "2026-07-12",
-          "value": 33
+          "value": 34
         },
         {
           "date": "2026-07-19",
-          "value": 37
+          "value": 38
         },
         {
           "date": "2026-07-26",
-          "value": 33
+          "value": 34
         },
         {
           "date": "2026-08-02",
-          "value": 27
+          "value": 28
         },
         {
           "date": "2026-08-09",
-          "value": 20
+          "value": 21
         },
         {
           "date": "2026-08-16",
-          "value": 20
+          "value": 21
         },
         {
           "date": "2026-08-23",
-          "value": 20
+          "value": 21
         },
         {
           "date": "2026-08-30",
-          "value": 30
+          "value": 31
         },
         {
           "date": "2026-09-06",
-          "value": 30
+          "value": 31
         },
         {
           "date": "2026-09-13",
-          "value": 40
+          "value": 41
         },
         {
           "date": "2026-09-20",
-          "value": 50
+          "value": 52
         },
         {
           "date": "2026-09-27",
-          "value": 30
+          "value": 31
         },
         {
           "date": "2026-10-04",
-          "value": 13
+          "value": 14
         },
         {
           "date": "2026-10-11",
@@ -50933,6 +50961,10 @@
         {
           "date": "2026-12-13",
           "value": 7
+        },
+        {
+          "date": "2026-12-20",
+          "value": 3
         }
       ]
     },
@@ -50941,30 +50973,30 @@
       "tier": "mid",
       "anchor": "Zero Trust",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:11.013Z",
+      "fetchedAt": "2026-12-20T04:57:32.928Z",
       "relativeVolume": 30.3,
-      "velocityPct": -81,
-      "recentAvg": 9.8,
-      "baselineAvg": 51.7,
+      "velocityPct": -89,
+      "recentAvg": 5.9,
+      "baselineAvg": 53.9,
       "peakValue": 100,
       "peakDate": "2026-05-10",
       "currentValue": 2,
       "timeline": [
         {
           "date": "2025-12-14",
-          "value": 50
+          "value": 53
         },
         {
           "date": "2025-12-21",
-          "value": 30
+          "value": 32
         },
         {
           "date": "2025-12-28",
-          "value": 33
+          "value": 35
         },
         {
           "date": "2026-01-04",
-          "value": 38
+          "value": 39
         },
         {
           "date": "2026-01-11",
@@ -50972,67 +51004,67 @@
         },
         {
           "date": "2026-01-18",
-          "value": 50
+          "value": 52
         },
         {
           "date": "2026-01-25",
-          "value": 59
+          "value": 58
         },
         {
           "date": "2026-02-01",
-          "value": 51
-        },
-        {
-          "date": "2026-02-08",
-          "value": 48
-        },
-        {
-          "date": "2026-02-15",
-          "value": 53
-        },
-        {
-          "date": "2026-02-22",
-          "value": 55
-        },
-        {
-          "date": "2026-03-01",
-          "value": 64
-        },
-        {
-          "date": "2026-03-08",
-          "value": 50
-        },
-        {
-          "date": "2026-03-15",
-          "value": 51
-        },
-        {
-          "date": "2026-03-22",
-          "value": 51
-        },
-        {
-          "date": "2026-03-29",
-          "value": 56
-        },
-        {
-          "date": "2026-04-05",
-          "value": 56
-        },
-        {
-          "date": "2026-04-12",
-          "value": 53
-        },
-        {
-          "date": "2026-04-19",
           "value": 54
         },
         {
+          "date": "2026-02-08",
+          "value": 50
+        },
+        {
+          "date": "2026-02-15",
+          "value": 56
+        },
+        {
+          "date": "2026-02-22",
+          "value": 60
+        },
+        {
+          "date": "2026-03-01",
+          "value": 67
+        },
+        {
+          "date": "2026-03-08",
+          "value": 54
+        },
+        {
+          "date": "2026-03-15",
+          "value": 54
+        },
+        {
+          "date": "2026-03-22",
+          "value": 54
+        },
+        {
+          "date": "2026-03-29",
+          "value": 58
+        },
+        {
+          "date": "2026-04-05",
+          "value": 59
+        },
+        {
+          "date": "2026-04-12",
+          "value": 54
+        },
+        {
+          "date": "2026-04-19",
+          "value": 56
+        },
+        {
           "date": "2026-04-26",
-          "value": 77
+          "value": 76
         },
         {
           "date": "2026-05-03",
-          "value": 92
+          "value": 94
         },
         {
           "date": "2026-05-10",
@@ -51040,19 +51072,19 @@
         },
         {
           "date": "2026-05-17",
-          "value": 69
+          "value": 72
         },
         {
           "date": "2026-05-24",
-          "value": 82
+          "value": 86
         },
         {
           "date": "2026-05-31",
-          "value": 84
+          "value": 86
         },
         {
           "date": "2026-06-07",
-          "value": 79
+          "value": 86
         },
         {
           "date": "2026-06-14",
@@ -51060,35 +51092,35 @@
         },
         {
           "date": "2026-06-21",
-          "value": 80
+          "value": 83
         },
         {
           "date": "2026-06-28",
-          "value": 53
+          "value": 57
         },
         {
           "date": "2026-07-05",
-          "value": 49
+          "value": 52
         },
         {
           "date": "2026-07-12",
-          "value": 24
+          "value": 27
         },
         {
           "date": "2026-07-19",
-          "value": 30
+          "value": 31
         },
         {
           "date": "2026-07-26",
-          "value": 28
+          "value": 30
         },
         {
           "date": "2026-08-02",
-          "value": 19
+          "value": 20
         },
         {
           "date": "2026-08-09",
-          "value": 18
+          "value": 20
         },
         {
           "date": "2026-08-16",
@@ -51096,31 +51128,31 @@
         },
         {
           "date": "2026-08-23",
-          "value": 18
+          "value": 19
         },
         {
           "date": "2026-08-30",
-          "value": 30
+          "value": 29
         },
         {
           "date": "2026-09-06",
-          "value": 32
+          "value": 33
         },
         {
           "date": "2026-09-13",
-          "value": 42
+          "value": 44
         },
         {
           "date": "2026-09-20",
-          "value": 56
+          "value": 59
         },
         {
           "date": "2026-09-27",
-          "value": 24
+          "value": 28
         },
         {
           "date": "2026-10-04",
-          "value": 11
+          "value": 12
         },
         {
           "date": "2026-10-11",
@@ -51132,11 +51164,11 @@
         },
         {
           "date": "2026-10-25",
-          "value": 3
+          "value": 4
         },
         {
           "date": "2026-11-01",
-          "value": 3
+          "value": 4
         },
         {
           "date": "2026-11-08",
@@ -51161,6 +51193,10 @@
         {
           "date": "2026-12-13",
           "value": 2
+        },
+        {
+          "date": "2026-12-20",
+          "value": 4
         }
       ]
     },
@@ -51169,18 +51205,18 @@
       "tier": "niche",
       "anchor": "eBPF",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:13.500Z",
+      "fetchedAt": "2026-12-20T04:57:35.297Z",
       "relativeVolume": 0.5,
       "velocityPct": -90,
       "recentAvg": 0,
-      "baselineAvg": 53.8,
+      "baselineAvg": 38.3,
       "peakValue": 100,
-      "peakDate": "2026-07-05",
+      "peakDate": "2026-06-07",
       "currentValue": 0,
       "timeline": [
         {
           "date": "2025-12-14",
-          "value": 100
+          "value": 33
         },
         {
           "date": "2025-12-21",
@@ -51192,27 +51228,27 @@
         },
         {
           "date": "2026-01-04",
-          "value": 50
+          "value": 67
         },
         {
           "date": "2026-01-11",
-          "value": 100
+          "value": 0
         },
         {
           "date": "2026-01-18",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-01-25",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-02-01",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-02-08",
-          "value": 50
+          "value": 0
         },
         {
           "date": "2026-02-15",
@@ -51224,19 +51260,19 @@
         },
         {
           "date": "2026-03-01",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-03-08",
-          "value": 0
+          "value": 33
         },
         {
           "date": "2026-03-15",
-          "value": 50
+          "value": 67
         },
         {
           "date": "2026-03-22",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-03-29",
@@ -51244,7 +51280,7 @@
         },
         {
           "date": "2026-04-05",
-          "value": 50
+          "value": 67
         },
         {
           "date": "2026-04-12",
@@ -51252,31 +51288,31 @@
         },
         {
           "date": "2026-04-19",
-          "value": 50
+          "value": 33
         },
         {
           "date": "2026-04-26",
-          "value": 50
+          "value": 33
         },
         {
           "date": "2026-05-03",
-          "value": 50
+          "value": 33
         },
         {
           "date": "2026-05-10",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-05-17",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-05-24",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-05-31",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-06-07",
@@ -51284,11 +51320,11 @@
         },
         {
           "date": "2026-06-14",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-06-21",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-06-28",
@@ -51296,7 +51332,7 @@
         },
         {
           "date": "2026-07-05",
-          "value": 100
+          "value": 67
         },
         {
           "date": "2026-07-12",
@@ -51388,6 +51424,10 @@
         },
         {
           "date": "2026-12-13",
+          "value": 0
+        },
+        {
+          "date": "2026-12-20",
           "value": 0
         }
       ]
@@ -51397,14 +51437,14 @@
       "tier": "niche",
       "anchor": "eBPF",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:13.500Z",
+      "fetchedAt": "2026-12-20T04:57:35.297Z",
       "relativeVolume": 0.5,
-      "velocityPct": -85.7,
-      "recentAvg": 8.3,
-      "baselineAvg": 58.1,
+      "velocityPct": -89,
+      "recentAvg": 6.3,
+      "baselineAvg": 56.7,
       "peakValue": 100,
-      "peakDate": "2026-06-21",
-      "currentValue": 25,
+      "peakDate": "2026-06-28",
+      "currentValue": 0,
       "timeline": [
         {
           "date": "2025-12-14",
@@ -51412,15 +51452,15 @@
         },
         {
           "date": "2025-12-21",
-          "value": 0
-        },
-        {
-          "date": "2025-12-28",
           "value": 25
         },
         {
+          "date": "2025-12-28",
+          "value": 0
+        },
+        {
           "date": "2026-01-04",
-          "value": 50
+          "value": 25
         },
         {
           "date": "2026-01-11",
@@ -51428,7 +51468,7 @@
         },
         {
           "date": "2026-01-18",
-          "value": 75
+          "value": 100
         },
         {
           "date": "2026-01-25",
@@ -51448,7 +51488,7 @@
         },
         {
           "date": "2026-02-22",
-          "value": 50
+          "value": 75
         },
         {
           "date": "2026-03-01",
@@ -51468,11 +51508,11 @@
         },
         {
           "date": "2026-03-29",
-          "value": 75
+          "value": 50
         },
         {
           "date": "2026-04-05",
-          "value": 100
+          "value": 75
         },
         {
           "date": "2026-04-12",
@@ -51496,7 +51536,7 @@
         },
         {
           "date": "2026-05-17",
-          "value": 50
+          "value": 75
         },
         {
           "date": "2026-05-24",
@@ -51516,11 +51556,11 @@
         },
         {
           "date": "2026-06-21",
-          "value": 100
+          "value": 75
         },
         {
           "date": "2026-06-28",
-          "value": 75
+          "value": 100
         },
         {
           "date": "2026-07-05",
@@ -51548,11 +51588,11 @@
         },
         {
           "date": "2026-08-16",
-          "value": 0
+          "value": 25
         },
         {
           "date": "2026-08-23",
-          "value": 25
+          "value": 0
         },
         {
           "date": "2026-08-30",
@@ -51580,15 +51620,15 @@
         },
         {
           "date": "2026-10-11",
-          "value": 25
+          "value": 0
         },
         {
           "date": "2026-10-18",
-          "value": 25
+          "value": 0
         },
         {
           "date": "2026-10-25",
-          "value": 0
+          "value": 25
         },
         {
           "date": "2026-11-01",
@@ -51616,7 +51656,11 @@
         },
         {
           "date": "2026-12-13",
-          "value": 25
+          "value": 0
+        },
+        {
+          "date": "2026-12-20",
+          "value": 0
         }
       ]
     },
@@ -51625,122 +51669,122 @@
       "tier": "niche",
       "anchor": "eBPF",
       "source": "google-trends-live",
-      "fetchedAt": "2026-12-19T00:03:13.500Z",
+      "fetchedAt": "2026-12-20T04:57:35.297Z",
       "relativeVolume": 0.5,
-      "velocityPct": -36.2,
-      "recentAvg": 45.8,
-      "baselineAvg": 71.9,
+      "velocityPct": -41.3,
+      "recentAvg": 36.7,
+      "baselineAvg": 62.4,
       "peakValue": 100,
-      "peakDate": "2026-09-20",
-      "currentValue": 25,
+      "peakDate": "2026-06-21",
+      "currentValue": 20,
       "timeline": [
         {
           "date": "2025-12-14",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2025-12-21",
-          "value": 0
+          "value": 40
         },
         {
           "date": "2025-12-28",
-          "value": 50
+          "value": 60
         },
         {
           "date": "2026-01-04",
-          "value": 75
+          "value": 60
         },
         {
           "date": "2026-01-11",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-01-18",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-01-25",
-          "value": 75
+          "value": 80
         },
         {
           "date": "2026-02-01",
-          "value": 75
+          "value": 80
         },
         {
           "date": "2026-02-08",
-          "value": 75
+          "value": 60
         },
         {
           "date": "2026-02-15",
-          "value": 100
+          "value": 60
         },
         {
           "date": "2026-02-22",
-          "value": 100
+          "value": 80
         },
         {
           "date": "2026-03-01",
-          "value": 75
+          "value": 80
         },
         {
           "date": "2026-03-08",
-          "value": 75
+          "value": 60
         },
         {
           "date": "2026-03-15",
-          "value": 100
+          "value": 80
         },
         {
           "date": "2026-03-22",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-03-29",
-          "value": 75
+          "value": 40
         },
         {
           "date": "2026-04-05",
-          "value": 75
+          "value": 60
         },
         {
           "date": "2026-04-12",
-          "value": 100
+          "value": 60
         },
         {
           "date": "2026-04-19",
-          "value": 75
+          "value": 40
         },
         {
           "date": "2026-04-26",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-05-03",
-          "value": 50
+          "value": 60
         },
         {
           "date": "2026-05-10",
-          "value": 75
+          "value": 80
         },
         {
           "date": "2026-05-17",
-          "value": 100
+          "value": 80
         },
         {
           "date": "2026-05-24",
-          "value": 75
+          "value": 80
         },
         {
           "date": "2026-05-31",
-          "value": 100
+          "value": 80
         },
         {
           "date": "2026-06-07",
-          "value": 75
+          "value": 60
         },
         {
           "date": "2026-06-14",
-          "value": 75
+          "value": 80
         },
         {
           "date": "2026-06-21",
@@ -51748,79 +51792,79 @@
         },
         {
           "date": "2026-06-28",
-          "value": 100
+          "value": 80
         },
         {
           "date": "2026-07-05",
-          "value": 75
+          "value": 80
         },
         {
           "date": "2026-07-12",
-          "value": 75
+          "value": 60
         },
         {
           "date": "2026-07-19",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-07-26",
-          "value": 100
+          "value": 80
         },
         {
           "date": "2026-08-02",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-08-09",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-08-16",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-08-23",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-08-30",
-          "value": 75
+          "value": 60
         },
         {
           "date": "2026-09-06",
-          "value": 100
+          "value": 80
         },
         {
           "date": "2026-09-13",
-          "value": 75
+          "value": 80
         },
         {
           "date": "2026-09-20",
-          "value": 100
+          "value": 80
         },
         {
           "date": "2026-09-27",
-          "value": 75
+          "value": 60
         },
         {
           "date": "2026-10-04",
-          "value": 50
+          "value": 60
         },
         {
           "date": "2026-10-11",
-          "value": 75
+          "value": 60
         },
         {
           "date": "2026-10-18",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-10-25",
-          "value": 50
+          "value": 60
         },
         {
           "date": "2026-11-01",
-          "value": 25
+          "value": 20
         },
         {
           "date": "2026-11-08",
@@ -51828,11 +51872,11 @@
         },
         {
           "date": "2026-11-15",
-          "value": 50
+          "value": 40
         },
         {
           "date": "2026-11-22",
-          "value": 50
+          "value": 60
         },
         {
           "date": "2026-11-29",
@@ -51840,300 +51884,304 @@
         },
         {
           "date": "2026-12-06",
-          "value": 25
+          "value": 20
         },
         {
           "date": "2026-12-13",
-          "value": 25
+          "value": 20
+        },
+        {
+          "date": "2026-12-20",
+          "value": 0
         }
       ]
     }
   },
   "buzz": {
     "linux-kernel": {
-      "hnHits30d": 33,
+      "hnHits30d": 34,
       "hnPoints30d": 2582,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 8,
       "topRepoStars": 257143
     },
     "ebpf": {
-      "hnHits30d": 17,
+      "hnHits30d": 16,
       "hnPoints30d": 394,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 2,
       "topRepoStars": 9713
     },
     "containers-oci": {
-      "hnHits30d": 95,
+      "hnHits30d": 92,
       "hnPoints30d": 221,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 2,
       "topRepoStars": 23367
     },
     "microvm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 38592
     },
     "hypervisor": {
       "hnHits30d": 7,
-      "hnPoints30d": 14,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnPoints30d": 15,
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 14237
     },
     "webassembly": {
-      "hnHits30d": 50,
+      "hnHits30d": 48,
       "hnPoints30d": 1364,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 5,
       "topRepoStars": 19011
     },
     "serverless-faas": {
-      "hnHits30d": 3,
-      "hnPoints30d": 133,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnHits30d": 4,
+      "hnPoints30d": 140,
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 6738
     },
     "gpu-inference-runtime": {
       "hnHits30d": 29,
       "hnPoints30d": 100,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 190568
     },
     "memory-safety-rust": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 121679
     },
     "seccomp-apparmor": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 1700
     },
     "confidential-computing": {
       "hnHits30d": 2,
       "hnPoints30d": 6,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 426
     },
     "edge-compute": {
-      "hnHits30d": 16,
+      "hnHits30d": 17,
       "hnPoints30d": 8,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 109147
     },
     "systemd-init": {
-      "hnHits30d": 10,
-      "hnPoints30d": 39,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnHits30d": 11,
+      "hnPoints30d": 47,
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 7,
       "topRepoStars": 17133
     },
     "firmware-uefi-tpm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 4268
     },
     "jvm-v8-runtime": {
       "hnHits30d": 29,
-      "hnPoints30d": 71,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnPoints30d": 72,
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 122579
     },
     "linux-sandboxing-bwrap": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 9932
     },
     "arm-mte-hardware-mitigations": {
       "hnHits30d": 2,
       "hnPoints30d": 4,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 2421
     },
     "ray-distributed-compute": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 44559
     },
     "unikernels-minimal-os": {
       "hnHits30d": 5,
       "hnPoints30d": 9,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 3970
     },
     "gpu-confidential-mig": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 3016
     },
     "gvisor-kata-sandbox": {
-      "hnHits30d": 9,
+      "hnHits30d": 8,
       "hnPoints30d": 89,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 20344
     },
     "tetragon-falco-runtime": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 9713
     },
     "talos-bottlerocket-os": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 11715
     },
     "io-uring-async-syscalls": {
       "hnHits30d": 2,
       "hnPoints30d": 10,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 3846
     },
     "cgroups-v2-resource-isolation": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 33542
     },
     "v8-isolates-workers": {
-      "hnHits30d": 16,
+      "hnHits30d": 17,
       "hnPoints30d": 8,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 109147
     },
     "intel-tdx-amd-sev-snp": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 426
     },
     "linux-lsm-landlock": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 380
     },
     "ebpf-xdp-packet-filtering": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 5410
     },
     "kubernetes-kubelet-cri": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 21614
     },
     "active-active-dr-cyber-vault": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 32684
     },
     "dns-dnssec": {
       "hnHits30d": 2,
       "hnPoints30d": 4,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 39370
     },
     "bgp-anycast": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 1045
     },
     "tls-13": {
       "hnHits30d": 6,
       "hnPoints30d": 34,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 7946
     },
     "quic-http3": {
       "hnHits30d": 5,
       "hnPoints30d": 52,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 2,
       "topRepoStars": 12931
     },
     "reverse-proxy-load-balancer": {
-      "hnHits30d": 12,
+      "hnHits30d": 10,
       "hnPoints30d": 36,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 3,
       "topRepoStars": 80212
     },
     "api-gateway": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 44506
     },
     "waf": {
       "hnHits30d": 4,
       "hnPoints30d": 4,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 4121
     },
     "service-mesh": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 2,
       "topRepoStars": 38602
     },
     "ztna": {
-      "hnHits30d": 13,
-      "hnPoints30d": 14,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnHits30d": 12,
+      "hnPoints30d": 13,
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 21210
     },
     "sase": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 17036
     },
@@ -52147,7 +52195,7 @@
     "cdn-ddos": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 4033
     },
@@ -52161,7 +52209,7 @@
     "websockets-sse": {
       "hnHits30d": 6,
       "hnPoints30d": 11,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 22857
     },
@@ -52175,105 +52223,105 @@
     "kubernetes-gateway-api": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 3221
     },
     "webrtc-realtime-security": {
-      "hnHits30d": 30,
-      "hnPoints30d": 745,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
-      "newsMentions": 2,
+      "hnHits30d": 29,
+      "hnPoints30d": 687,
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
+      "newsMentions": 3,
       "topRepoStars": 22737
     },
     "enterprise-browser-isolation": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 25601
     },
     "http-request-smuggling": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 7067
     },
     "external-attack-surface-easm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 15013
     },
     "istio-ambient-mesh": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 38602
     },
     "tailscale-headscale-overlay": {
       "hnHits30d": 31,
       "hnPoints30d": 817,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 2,
       "topRepoStars": 47013
     },
     "dns-over-https-tls": {
       "hnHits30d": 2,
       "hnPoints30d": 22,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 14527
     },
     "bgp-rpki-roa-routing": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 592
     },
     "acme-cert-manager-automation": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 14215
     },
     "dmarc-dkim-spf-email": {
-      "hnHits30d": 16,
+      "hnHits30d": 15,
       "hnPoints30d": 30,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 16992
     },
     "rate-limiting-token-bucket": {
       "hnHits30d": 2,
       "hnPoints30d": 10,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 78043
     },
     "nat-traversal-stun-turn": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 14638
     },
     "network-segmentation-microseg": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 26029
     },
     "packet-capture-zeek-suricata": {
       "hnHits30d": 1,
       "hnPoints30d": 5,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 8376
     },
@@ -52294,91 +52342,91 @@
     "swift-iso20022-payment-rails": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 296
     },
     "reinsurance-mft-bordereaux": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 12964
     },
     "oauth2": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 38434
     },
     "oidc": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 11320
     },
     "saml": {
       "hnHits30d": 2,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 1119
     },
     "jwt": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 7926
     },
     "passkeys-webauthn": {
       "hnHits30d": 9,
       "hnPoints30d": 21,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 2420
     },
     "mtls": {
       "hnHits30d": 4,
       "hnPoints30d": 8,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 14215
     },
     "spiffe-spire": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 2673
     },
     "iam-rbac-abac": {
       "hnHits30d": 2,
       "hnPoints30d": 3,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 1,
       "topRepoStars": 6291
     },
     "pam-jit": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 21210
     },
     "pki-x509": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 5809
     },
     "kms-secrets-vault": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 2,
       "topRepoStars": 30173
     },
@@ -52392,35 +52440,35 @@
     "zero-knowledge-proofs": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 2229
     },
     "entra-id-active-directory": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 3682
     },
     "non-human-identity": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 31922
     },
     "oauth-dpop-sender-constrained": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 38434
     },
     "oauth-device-code-phishing": {
       "hnHits30d": 1,
       "hnPoints30d": 3,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 2867
     },
@@ -52525,21 +52573,21 @@
     "fapi-open-banking": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 17731
     },
     "payment-hsm-tr31-key-ceremony": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 741
     },
     "emv-3ds2-pci-tokenization": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 47055
     },
@@ -52756,14 +52804,14 @@
     "double-entry-core-ledger": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 17636
     },
     "health-insurance-fhir-pdpo": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 2876
     },
@@ -52987,14 +53035,14 @@
     "dora-craf-tlpt-resilience": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 13023
     },
     "sox-itgc-change-sod": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 15476
     },
@@ -53218,7 +53266,7 @@
     "ai-model-risk-management-mrm": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 8163
     },
@@ -53330,112 +53378,112 @@
     "deception-canary-tokens": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 3217
     },
     "stix-taxii-threat-intel": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 10642
     },
     "api-shadow-drift-discovery": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 1561
     },
     "bug-bounty-vdp-triage": {
       "hnHits30d": 4,
       "hnPoints30d": 12,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 1892
     },
     "purple-teaming-continuous-validation": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 7645
     },
     "epss-kev-risk-prioritization": {
       "hnHits30d": 1,
       "hnPoints30d": 1,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 164
     },
     "oscal-compliance-as-code": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 991
     },
     "sigma-yara-detection-rules": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 11737
     },
     "osquery-wazuh-host-telemetry": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 23886
     },
     "bola-idor-object-authorization": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 6291
     },
     "xss-trusted-types-csp": {
       "hnHits30d": 1,
       "hnPoints30d": 2,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 17593
     },
     "csrf-samesite-fetch-metadata": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 34523
     },
     "deserialization-prototype-pollution": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 44591
     },
     "bloodhound-attack-path-mgmt": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 4242
     },
     "detection-as-code-ci": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 475
     },
     "insurance-pas-claims-api": {
       "hnHits30d": 0,
       "hnPoints30d": 0,
-      "hnUpdatedAt": "2026-12-19T12:02:45.484Z",
+      "hnUpdatedAt": "2026-12-20T04:57:27.648Z",
       "newsMentions": 0,
       "topRepoStars": 4695
     }
@@ -56633,357 +56681,187 @@
       "linkedTerms": []
     },
     {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Observing BGP during an RPKI outage",
-      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-18T16:45:08.000Z",
-      "points": 0,
-      "summary": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the future.",
-      "linkedTerms": [
-        "bgp-anycast",
-        "bgp-rpki-roa-routing"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "A year in milliseconds: 2026 Radar Year in Review",
-      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T14:01:07.000Z",
-      "points": 0,
-      "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
-      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T14:00:00.000Z",
-      "points": 0,
-      "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
-      "linkedTerms": [
-        "oidc",
-        "llm-transformer"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
-      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-16T14:00:00.000Z",
-      "points": 0,
-      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
-      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-14T17:16:25.000Z",
-      "points": 0,
-      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
-      "linkedTerms": [
-        "websockets-sse"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Programmable Flow Protection is now generally available",
-      "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-14T14:00:00.000Z",
-      "points": 0,
-      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally, replay PCAPs, and roll out rules safely for gaming, media, QUIC, and VPNs.",
-      "linkedTerms": [
-        "quic-http3"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
-      "url": "https://blog.cloudflare.com/pq-your-domain/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-11T15:59:41.000Z",
-      "points": 0,
-      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps",
-      "linkedTerms": [
-        "post-quantum-crypto"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
-      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-11T14:00:00.000Z",
-      "points": 0,
-      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re open-sourcing it as a reference implementation and sharing what we learned.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "What we learned from scaling Git to 40 million repos in 3 months",
-      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T14:02:57.000Z",
-      "points": 0,
-      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
-      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T14:00:00.000Z",
-      "points": 0,
-      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls before they take effect.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
-      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-10T10:00:00.000Z",
-      "points": 0,
-      "summary": "On January 9, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the",
-      "linkedTerms": [
-        "dns-dnssec"
-      ]
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
-      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-09T20:27:24.000Z",
-      "points": 0,
-      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
-      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-09T14:00:00.000Z",
-      "points": 0,
-      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
-      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-09T14:00:00.000Z",
-      "points": 0,
-      "summary": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House’s Freedom on the Net report.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
-      "title": "Making sites using Cloudflare easier to find",
-      "url": "https://blog.cloudflare.com/ai-discovery/",
-      "source": "Cloudflare Blog",
-      "category": "engineering",
-      "publishedAt": "2026-12-08T19:06:08.000Z",
-      "points": 0,
-      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Advisories",
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "source": "The Hacker News",
       "category": "security",
-      "publishedAt": "2026-12-18T12:00:00.000Z",
+      "publishedAt": "2026-12-19T07:23:54.000Z",
       "points": 0,
-      "summary": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Inje",
+      "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw'",
       "linkedTerms": [
-        "relational-sql"
+        "linux-kernel"
       ]
     },
     {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Inductive Automation Ignition",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
-      "source": "CISA Advisories",
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+      "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+      "source": "The Hacker News",
       "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "publishedAt": "2026-12-19T06:57:04.000Z",
       "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >",
+      "summary": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your experience",
       "linkedTerms": []
     },
     {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Lantronix Inc. EDS5000",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
-      "source": "CISA Advisories",
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "source": "The Hacker News",
       "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "publishedAt": "2026-12-19T06:49:06.000Z",
       "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lan",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilit",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T17:45:31.000Z",
+      "points": 0,
+      "summary": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicio",
+      "linkedTerms": [
+        "synthetic-media-deepfakes"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T17:44:35.000Z",
+      "points": 0,
+      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their e",
       "linkedTerms": []
     },
     {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "DPS Telecom NetGuardian832-G5",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
-      "source": "CISA Advisories",
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "source": "The Hacker News",
       "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "publishedAt": "2026-12-18T12:02:23.000Z",
       "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to take full control of the device. The following versions of DPS Telecom NetGuardian832-G5 are affected: NetGuardian832-G5 >=v5.0B| CVSS Vendor Equi",
+      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five",
+      "linkedTerms": [
+        "ai-gateway-guardrails"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:37:38.000Z",
+      "points": 0,
+      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
+      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:25:19.000Z",
+      "points": 0,
+      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to ",
+      "linkedTerms": [
+        "ai-gateway-guardrails",
+        "edr-xdr"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T11:13:35.000Z",
+      "points": 0,
+      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests pas",
       "linkedTerms": [
         "sbom-vex-vuln-mgmt"
       ]
     },
     {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Crebri Technologies ERP",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
-      "source": "CISA Advisories",
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "source": "The Hacker News",
       "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "publishedAt": "2026-12-18T08:56:08.000Z",
       "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, ci",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T06:04:58.000Z",
+      "points": 0,
+      "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published ",
+      "linkedTerms": [
+        "systemd-init"
+      ]
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T06:00:54.000Z",
+      "points": 0,
+      "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an ",
+      "linkedTerms": []
+    },
+    {
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "source": "The Hacker News",
+      "category": "security",
+      "publishedAt": "2026-12-18T05:21:43.000Z",
+      "points": 0,
+      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the",
       "linkedTerms": [
         "sbom-vex-vuln-mgmt"
       ]
     },
     {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Tenda Technology Co. HG15",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
-      "source": "CISA Advisories",
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "source": "The Hacker News",
       "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "publishedAt": "2026-12-18T05:21:26.000Z",
       "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. The following versions of Tenda Techn",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
-      "points": 0,
-      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-15175",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X30",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Tycon Systems TPDIN-SC48-20",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "OFFIS DCMTK",
-      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit CVSS Vendor Equipment v3",
+      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9",
       "linkedTerms": [
         "sbom-vex-vuln-mgmt"
       ]
     },
     {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Netis Systems MW5360",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
-      "source": "CISA Advisories",
+      "id": "thn:aHR0cHM6Ly90aGVo",
+      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "source": "The Hacker News",
       "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "publishedAt": "2026-12-18T05:18:19.000Z",
       "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis S",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "LPD-MAX LPD-503",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device's network and Modbus configuration. The following versions of LPD-MAX LPD-503 are affected: LPD-503 vers:a",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Oxford Instruments Imaris Viewer",
-      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-17T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code. The following versions of Oxford Instruments Imaris Viewer are affected: Imaris Viewer CVSS Ven",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-16T12:00:00.000Z",
-      "points": 0,
-      "summary": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2022-0342 Zyxel Multiple Firewalls Improper Authentication Vulnerability CVE-2022-26771 Apple Multipl",
-      "linkedTerms": []
-    },
-    {
-      "id": "cisa:aHR0cHM6Ly93d3cu",
-      "title": "Siemens Polarion",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
-      "source": "CISA Advisories",
-      "category": "security",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "points": 0,
-      "summary": "View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recomme",
+      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code ",
       "linkedTerms": []
     },
     {
@@ -57177,6 +57055,185 @@
       "linkedTerms": []
     },
     {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Observing BGP during an RPKI outage",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-18T16:45:08.000Z",
+      "points": 0,
+      "summary": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the future.",
+      "linkedTerms": [
+        "bgp-anycast",
+        "bgp-rpki-roa-routing"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "A year in milliseconds: 2026 Radar Year in Review",
+      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T14:01:07.000Z",
+      "points": 0,
+      "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "points": 0,
+      "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+      "linkedTerms": [
+        "oidc",
+        "llm-transformer"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "points": 0,
+      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-14T17:16:25.000Z",
+      "points": 0,
+      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
+      "linkedTerms": [
+        "websockets-sse"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Programmable Flow Protection is now generally available",
+      "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-14T14:00:00.000Z",
+      "points": 0,
+      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally, replay PCAPs, and roll out rules safely for gaming, media, QUIC, and VPNs.",
+      "linkedTerms": [
+        "quic-http3"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-11T15:59:41.000Z",
+      "points": 0,
+      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps",
+      "linkedTerms": [
+        "post-quantum-crypto"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-11T14:00:00.000Z",
+      "points": 0,
+      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re open-sourcing it as a reference implementation and sharing what we learned.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T14:02:57.000Z",
+      "points": 0,
+      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "points": 0,
+      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls before they take effect.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-10T10:00:00.000Z",
+      "points": 0,
+      "summary": "On January 9, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the",
+      "linkedTerms": [
+        "dns-dnssec"
+      ]
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-09T20:27:24.000Z",
+      "points": 0,
+      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "points": 0,
+      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "url": "https://blog.cloudflare.com/freedom-on-the-net/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "points": 0,
+      "summary": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House’s Freedom on the Net report.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cloudflare:aHR0cHM6Ly9ibG9n",
+      "title": "Making sites using Cloudflare easier to find",
+      "url": "https://blog.cloudflare.com/ai-discovery/",
+      "source": "Cloudflare Blog",
+      "category": "engineering",
+      "publishedAt": "2026-12-08T19:06:08.000Z",
+      "points": 0,
+      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
+      "linkedTerms": []
+    },
+    {
       "id": "cncf:aHR0cHM6Ly93d3cu",
       "title": "Istio PQC Update",
       "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/",
@@ -57302,190 +57359,6 @@
       "linkedTerms": [
         "service-mesh"
       ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-19T07:23:54.000Z",
-      "points": 0,
-      "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw'",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
-      "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-19T06:57:04.000Z",
-      "points": 0,
-      "summary": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your experience",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-19T06:49:06.000Z",
-      "points": 0,
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilit",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
-      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T17:45:31.000Z",
-      "points": 0,
-      "summary": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicio",
-      "linkedTerms": [
-        "synthetic-media-deepfakes"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T17:44:35.000Z",
-      "points": 0,
-      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their e",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
-      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T12:02:23.000Z",
-      "points": 0,
-      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five",
-      "linkedTerms": [
-        "ai-gateway-guardrails"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
-      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T11:37:38.000Z",
-      "points": 0,
-      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
-      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T11:25:19.000Z",
-      "points": 0,
-      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to ",
-      "linkedTerms": [
-        "ai-gateway-guardrails",
-        "edr-xdr"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T11:13:35.000Z",
-      "points": 0,
-      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests pas",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T08:56:08.000Z",
-      "points": 0,
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, ci",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T06:04:58.000Z",
-      "points": 0,
-      "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published ",
-      "linkedTerms": [
-        "systemd-init"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T06:00:54.000Z",
-      "points": 0,
-      "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an ",
-      "linkedTerms": []
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:21:43.000Z",
-      "points": 0,
-      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:21:26.000Z",
-      "points": 0,
-      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9",
-      "linkedTerms": [
-        "sbom-vex-vuln-mgmt"
-      ]
-    },
-    {
-      "id": "thn:aHR0cHM6Ly90aGVo",
-      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
-      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
-      "source": "The Hacker News",
-      "category": "security",
-      "publishedAt": "2026-12-18T05:18:19.000Z",
-      "points": 0,
-      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code ",
-      "linkedTerms": []
     },
     {
       "id": "trailofbits:aHR0cHM6Ly9ibG9n",
@@ -57662,6 +57535,514 @@
       "points": 0,
       "summary": "As part of Patch the Planet , we received preview access to GPT 5.6-Cyber with a simple task: evaluate its cyber capabilities. Recent events inspired me to give it a challenge to work through: escape the VM I’d normally use for sandboxing. ",
       "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-18T12:00:00.000Z",
+      "points": 0,
+      "summary": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Inje",
+      "linkedTerms": [
+        "relational-sql"
+      ]
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Inductive Automation Ignition",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Lantronix Inc. EDS5000",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lan",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "DPS Telecom NetGuardian832-G5",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to take full control of the device. The following versions of DPS Telecom NetGuardian832-G5 are affected: NetGuardian832-G5 >=v5.0B| CVSS Vendor Equi",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Crebri Technologies ERP",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Tenda Technology Co. HG15",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. The following versions of Tenda Techn",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-15175",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X30",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Tycon Systems TPDIN-SC48-20",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "OFFIS DCMTK",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit CVSS Vendor Equipment v3",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Netis Systems MW5360",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis S",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "LPD-MAX LPD-503",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device's network and Modbus configuration. The following versions of LPD-MAX LPD-503 are affected: LPD-503 vers:a",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Oxford Instruments Imaris Viewer",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code. The following versions of Oxford Instruments Imaris Viewer are affected: Imaris Viewer CVSS Ven",
+      "linkedTerms": [
+        "sbom-vex-vuln-mgmt"
+      ]
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-16T12:00:00.000Z",
+      "points": 0,
+      "summary": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2022-0342 Zyxel Multiple Firewalls Improper Authentication Vulnerability CVE-2022-26771 Apple Multipl",
+      "linkedTerms": []
+    },
+    {
+      "id": "cisa:aHR0cHM6Ly93d3cu",
+      "title": "Siemens Polarion",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
+      "source": "CISA Advisories",
+      "category": "security",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "points": 0,
+      "summary": "View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recomme",
+      "linkedTerms": []
+    },
+    {
+      "id": "hn:50740535",
+      "title": "Agent harnesses need their eBPF",
+      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50740535",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-03T03:55:54Z",
+      "points": 302,
+      "comments": 99,
+      "summary": "302 points · 99 comments on HN",
+      "linkedTerms": [
+        "ebpf"
+      ]
+    },
+    {
+      "id": "hn:50874099",
+      "title": "Tracing PostgreSQL Production Builds with eBPF and Dwarf",
+      "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html",
+      "hnUrl": "https://news.ycombinator.com/item?id=50874099",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-13T08:54:24Z",
+      "points": 65,
+      "comments": 0,
+      "summary": "65 points · 0 comments on HN",
+      "linkedTerms": [
+        "ebpf",
+        "relational-sql"
+      ]
+    },
+    {
+      "id": "hn:50698903",
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "hnUrl": "https://news.ycombinator.com/item?id=50698903",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-30T12:24:47Z",
+      "points": 957,
+      "comments": 477,
+      "summary": "957 points · 477 comments on HN",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "hn:50674218",
+      "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
+      "url": "https://unkernel.dev",
+      "hnUrl": "https://news.ycombinator.com/item?id=50674218",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-28T03:19:20Z",
+      "points": 630,
+      "comments": 172,
+      "summary": "630 points · 172 comments on HN",
+      "linkedTerms": [
+        "linux-kernel",
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50699391",
+      "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
+      "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
+      "hnUrl": "https://news.ycombinator.com/item?id=50699391",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-30T13:15:32Z",
+      "points": 415,
+      "comments": 49,
+      "summary": "415 points · 49 comments on HN",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "hn:50800830",
+      "title": "21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets",
+      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50800830",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-07T21:20:41Z",
+      "points": 364,
+      "comments": 136,
+      "summary": "364 points · 136 comments on HN",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "hn:50647161",
+      "title": "Nfs2root: A 12-year-old pre-auth remote root in the Linux kernel's NFS server",
+      "url": "https://opensec.in/blog/nfs2root-cve-2026-99362",
+      "hnUrl": "https://news.ycombinator.com/item?id=50647161",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-25T20:35:50Z",
+      "points": 216,
+      "comments": 96,
+      "summary": "216 points · 96 comments on HN",
+      "linkedTerms": [
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "hn:50792971",
+      "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
+      "url": "https://wasmdroid.dev/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50792971",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-07T09:06:27Z",
+      "points": 352,
+      "comments": 74,
+      "summary": "352 points · 74 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50761885",
+      "title": "Wax: A User-Friendly Syntax for WebAssembly",
+      "url": "https://tarides.com/blog/2026-11-26-wax/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50761885",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-04T15:12:21Z",
+      "points": 214,
+      "comments": 57,
+      "summary": "214 points · 57 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50891531",
+      "title": "Recalculating How We Use WebAssembly",
+      "url": "https://sarah.dev/blog/recalculating-how-we-use-webassembly/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50891531",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-14T15:39:14Z",
+      "points": 127,
+      "comments": 63,
+      "summary": "127 points · 63 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50673018",
+      "title": "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab",
+      "url": "https://tesseracted.com/experiments-llm-os/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50673018",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-28T00:16:59Z",
+      "points": 41,
+      "comments": 13,
+      "summary": "41 points · 13 comments on HN",
+      "linkedTerms": [
+        "webassembly"
+      ]
+    },
+    {
+      "id": "hn:50607194",
+      "title": "The New Docker: Built to Run on Trust",
+      "url": "https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50607194",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-23T03:34:29Z",
+      "points": 126,
+      "comments": 206,
+      "summary": "126 points · 206 comments on HN",
+      "linkedTerms": [
+        "containers-oci"
+      ]
+    },
+    {
+      "id": "hn:50740889",
+      "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
+      "url": "https://github.com/dellarb/registreasy",
+      "hnUrl": "https://news.ycombinator.com/item?id=50740889",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-03T04:53:34Z",
+      "points": 53,
+      "comments": 33,
+      "summary": "53 points · 33 comments on HN",
+      "linkedTerms": [
+        "containers-oci"
+      ]
+    },
+    {
+      "id": "hn:50670443",
+      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
+      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50670443",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-27T18:59:55Z",
+      "points": 64,
+      "comments": 15,
+      "summary": "64 points · 15 comments on HN",
+      "linkedTerms": [
+        "gpu-inference-runtime",
+        "vllm-kv-cache-security"
+      ]
+    },
+    {
+      "id": "hn:50905886",
+      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+      "url": "https://news.ycombinator.com/item?id=50905886",
+      "hnUrl": "https://news.ycombinator.com/item?id=50905886",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-15T15:10:39Z",
+      "points": 131,
+      "comments": 62,
+      "summary": "131 points · 62 comments on HN",
+      "linkedTerms": [
+        "serverless-faas"
+      ]
+    },
+    {
+      "id": "hn:50940790",
+      "title": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "hnUrl": "https://news.ycombinator.com/item?id=50940790",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-17T19:02:47Z",
+      "points": 58,
+      "comments": 6,
+      "summary": "58 points · 6 comments on HN",
+      "linkedTerms": [
+        "jvm-v8-runtime"
+      ]
+    },
+    {
+      "id": "hn:50774390",
+      "title": "Show HN:GVX - Unprivileged Linux Containers via gVisor (macOS, Windows, Android)",
+      "url": "https://github.com/gfire-sigs/gvx",
+      "hnUrl": "https://news.ycombinator.com/item?id=50774390",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-05T15:20:15Z",
+      "points": 79,
+      "comments": 21,
+      "summary": "79 points · 21 comments on HN",
+      "linkedTerms": [
+        "gvisor-kata-sandbox"
+      ]
+    },
+    {
+      "id": "hn:50591024",
+      "title": "Show HN: PQCrypta Proxy: Rust proxy with HTTP/3, QUIC, hybrid post-quantum TLS",
+      "url": "https://github.com/PQCrypta/pqcrypta-proxy",
+      "hnUrl": "https://news.ycombinator.com/item?id=50591024",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-21T16:46:43Z",
+      "points": 47,
+      "comments": 25,
+      "summary": "47 points · 25 comments on HN",
+      "linkedTerms": [
+        "quic-http3"
+      ]
+    },
+    {
+      "id": "hn:50668145",
+      "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
+      "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
+      "hnUrl": "https://news.ycombinator.com/item?id=50668145",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-11-27T15:40:31Z",
+      "points": 629,
+      "comments": 394,
+      "summary": "629 points · 394 comments on HN",
+      "linkedTerms": [
+        "webrtc-realtime-security"
+      ]
+    },
+    {
+      "id": "hn:50916991",
+      "title": "Encrypted WebRTC calls can still reveal when you are speaking (RFC 6464)",
+      "url": "https://github.com/UmberaAPP/UMBERA/tree/main/research/call-pause-leak",
+      "hnUrl": "https://news.ycombinator.com/item?id=50916991",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-16T09:33:29Z",
+      "points": 43,
+      "comments": 32,
+      "summary": "43 points · 32 comments on HN",
+      "linkedTerms": [
+        "webrtc-realtime-security"
+      ]
+    },
+    {
+      "id": "hn:50750276",
+      "title": "Post-quantum key exchange in Tailscale v1.106",
+      "url": "https://tailscale.com/blog/pqc-key-exchange",
+      "hnUrl": "https://news.ycombinator.com/item?id=50750276",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-03T18:29:02Z",
+      "points": 517,
+      "comments": 100,
+      "summary": "517 points · 100 comments on HN",
+      "linkedTerms": [
+        "tailscale-headscale-overlay"
+      ]
+    },
+    {
+      "id": "hn:50772179",
+      "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
+      "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50772179",
+      "source": "Hacker News",
+      "category": "hn",
+      "publishedAt": "2026-12-05T10:43:18Z",
+      "points": 266,
+      "comments": 119,
+      "summary": "266 points · 119 comments on HN",
+      "linkedTerms": [
+        "tailscale-headscale-overlay"
+      ]
     },
     {
       "id": "hn:50621466",
@@ -57931,22 +58312,6 @@
       "summary": "137 points · 79 comments on HN",
       "linkedTerms": [
         "relational-sql"
-      ]
-    },
-    {
-      "id": "hn:50874099",
-      "title": "Tracing PostgreSQL Production Builds with eBPF and Dwarf",
-      "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html",
-      "hnUrl": "https://news.ycombinator.com/item?id=50874099",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-13T08:54:24Z",
-      "points": 65,
-      "comments": 0,
-      "summary": "65 points · 0 comments on HN",
-      "linkedTerms": [
-        "relational-sql",
-        "ebpf"
       ]
     },
     {
@@ -58310,22 +58675,6 @@
       ]
     },
     {
-      "id": "hn:50670443",
-      "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
-      "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50670443",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-27T18:59:55Z",
-      "points": 64,
-      "comments": 15,
-      "summary": "64 points · 15 comments on HN",
-      "linkedTerms": [
-        "vllm-kv-cache-security",
-        "gpu-inference-runtime"
-      ]
-    },
-    {
       "id": "hn:50657265",
       "title": "AMD-specific fork of llama.cpp",
       "url": "https://devnull.land/amd-specific-llama-cpp",
@@ -58353,292 +58702,6 @@
       "summary": "41 points · 16 comments on HN",
       "linkedTerms": [
         "local-slm-edge-inference"
-      ]
-    },
-    {
-      "id": "hn:50607194",
-      "title": "The New Docker: Built to Run on Trust",
-      "url": "https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50607194",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-23T03:34:29Z",
-      "points": 126,
-      "comments": 206,
-      "summary": "126 points · 206 comments on HN",
-      "linkedTerms": [
-        "containers-oci"
-      ]
-    },
-    {
-      "id": "hn:50740889",
-      "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
-      "url": "https://github.com/dellarb/registreasy",
-      "hnUrl": "https://news.ycombinator.com/item?id=50740889",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-03T04:53:34Z",
-      "points": 53,
-      "comments": 33,
-      "summary": "53 points · 33 comments on HN",
-      "linkedTerms": [
-        "containers-oci"
-      ]
-    },
-    {
-      "id": "hn:50698903",
-      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-      "url": "https://github.com/QuixiAI/nvdriver",
-      "hnUrl": "https://news.ycombinator.com/item?id=50698903",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-30T12:24:47Z",
-      "points": 957,
-      "comments": 477,
-      "summary": "957 points · 477 comments on HN",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50674218",
-      "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
-      "url": "https://unkernel.dev",
-      "hnUrl": "https://news.ycombinator.com/item?id=50674218",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-28T03:19:20Z",
-      "points": 630,
-      "comments": 172,
-      "summary": "630 points · 172 comments on HN",
-      "linkedTerms": [
-        "linux-kernel",
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50699391",
-      "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
-      "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
-      "hnUrl": "https://news.ycombinator.com/item?id=50699391",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-30T13:15:32Z",
-      "points": 415,
-      "comments": 49,
-      "summary": "415 points · 49 comments on HN",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50800830",
-      "title": "21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets",
-      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50800830",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-07T21:20:41Z",
-      "points": 364,
-      "comments": 136,
-      "summary": "364 points · 136 comments on HN",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50647161",
-      "title": "Nfs2root: A 12-year-old pre-auth remote root in the Linux kernel's NFS server",
-      "url": "https://opensec.in/blog/nfs2root-cve-2026-99362",
-      "hnUrl": "https://news.ycombinator.com/item?id=50647161",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-25T20:35:50Z",
-      "points": 216,
-      "comments": 96,
-      "summary": "216 points · 96 comments on HN",
-      "linkedTerms": [
-        "linux-kernel"
-      ]
-    },
-    {
-      "id": "hn:50905886",
-      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
-      "url": "https://news.ycombinator.com/item?id=50905886",
-      "hnUrl": "https://news.ycombinator.com/item?id=50905886",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-15T15:10:39Z",
-      "points": 130,
-      "comments": 62,
-      "summary": "130 points · 62 comments on HN",
-      "linkedTerms": [
-        "serverless-faas"
-      ]
-    },
-    {
-      "id": "hn:50740535",
-      "title": "Agent harnesses need their eBPF",
-      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50740535",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-03T03:55:54Z",
-      "points": 302,
-      "comments": 99,
-      "summary": "302 points · 99 comments on HN",
-      "linkedTerms": [
-        "ebpf"
-      ]
-    },
-    {
-      "id": "hn:50792971",
-      "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
-      "url": "https://wasmdroid.dev/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50792971",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-07T09:06:27Z",
-      "points": 352,
-      "comments": 74,
-      "summary": "352 points · 74 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50761885",
-      "title": "Wax: A User-Friendly Syntax for WebAssembly",
-      "url": "https://tarides.com/blog/2026-11-26-wax/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50761885",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-04T15:12:21Z",
-      "points": 214,
-      "comments": 57,
-      "summary": "214 points · 57 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50891531",
-      "title": "Recalculating How We Use WebAssembly",
-      "url": "https://sarah.dev/blog/recalculating-how-we-use-webassembly/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50891531",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-14T15:39:14Z",
-      "points": 127,
-      "comments": 63,
-      "summary": "127 points · 63 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50673018",
-      "title": "Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab",
-      "url": "https://tesseracted.com/experiments-llm-os/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50673018",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-28T00:16:59Z",
-      "points": 41,
-      "comments": 13,
-      "summary": "41 points · 13 comments on HN",
-      "linkedTerms": [
-        "webassembly"
-      ]
-    },
-    {
-      "id": "hn:50940790",
-      "title": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
-      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
-      "hnUrl": "https://news.ycombinator.com/item?id=50940790",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-17T19:02:47Z",
-      "points": 57,
-      "comments": 6,
-      "summary": "57 points · 6 comments on HN",
-      "linkedTerms": [
-        "jvm-v8-runtime"
-      ]
-    },
-    {
-      "id": "hn:50774390",
-      "title": "Show HN:GVX - Unprivileged Linux Containers via gVisor (macOS, Windows, Android)",
-      "url": "https://github.com/gfire-sigs/gvx",
-      "hnUrl": "https://news.ycombinator.com/item?id=50774390",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-05T15:20:15Z",
-      "points": 79,
-      "comments": 21,
-      "summary": "79 points · 21 comments on HN",
-      "linkedTerms": [
-        "gvisor-kata-sandbox"
-      ]
-    },
-    {
-      "id": "hn:50591024",
-      "title": "Show HN: PQCrypta Proxy: Rust proxy with HTTP/3, QUIC, hybrid post-quantum TLS",
-      "url": "https://github.com/PQCrypta/pqcrypta-proxy",
-      "hnUrl": "https://news.ycombinator.com/item?id=50591024",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-21T16:46:43Z",
-      "points": 47,
-      "comments": 25,
-      "summary": "47 points · 25 comments on HN",
-      "linkedTerms": [
-        "quic-http3"
-      ]
-    },
-    {
-      "id": "hn:50750276",
-      "title": "Post-quantum key exchange in Tailscale v1.106",
-      "url": "https://tailscale.com/blog/pqc-key-exchange",
-      "hnUrl": "https://news.ycombinator.com/item?id=50750276",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-03T18:29:02Z",
-      "points": 517,
-      "comments": 100,
-      "summary": "517 points · 100 comments on HN",
-      "linkedTerms": [
-        "tailscale-headscale-overlay"
-      ]
-    },
-    {
-      "id": "hn:50772179",
-      "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
-      "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
-      "hnUrl": "https://news.ycombinator.com/item?id=50772179",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-12-05T10:43:18Z",
-      "points": 266,
-      "comments": 119,
-      "summary": "266 points · 119 comments on HN",
-      "linkedTerms": [
-        "tailscale-headscale-overlay"
-      ]
-    },
-    {
-      "id": "hn:50668145",
-      "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
-      "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
-      "hnUrl": "https://news.ycombinator.com/item?id=50668145",
-      "source": "Hacker News",
-      "category": "hn",
-      "publishedAt": "2026-11-27T15:40:31Z",
-      "points": 629,
-      "comments": 394,
-      "summary": "629 points · 394 comments on HN",
-      "linkedTerms": [
-        "webrtc-realtime-security"
       ]
     },
     {
