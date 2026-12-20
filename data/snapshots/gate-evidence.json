@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-20T10:34:17.973Z",
+  "evaluatedAt": "2026-12-20T12:13:36.658Z",
   "passed": true,
   "summary": {
     "terms": 234,
@@ -8,35 +8,35 @@
     "edges": 1224,
     "confusedPairs": 151,
     "googleTrendsLive": 234,
-    "newsItems": 237,
+    "newsItems": 240,
     "plugins": 12,
     "topRanked": [
       {
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 93.7,
+        "composite": 93.2,
         "tier": "BREAKOUT"
       },
       {
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 88.3,
+        "composite": 87.8,
         "tier": "BREAKOUT"
       },
       {
         "rank": 3,
         "id": "kubernetes",
         "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 84.4,
+        "composite": 84.1,
         "tier": "BREAKOUT"
       },
       {
         "rank": 4,
         "id": "relational-sql",
         "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 84.1,
+        "composite": 83.3,
         "tier": "BREAKOUT"
       },
       {
@@ -87,7 +87,7 @@
     {
       "name": "live_news_signals",
       "passed": true,
-      "detail": "237 live ranked tech & security news items"
+      "detail": "240 live ranked tech & security news items"
     },
     {
       "name": "plugin_manifests",
