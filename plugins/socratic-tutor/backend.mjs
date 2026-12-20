@@ -49,7 +49,7 @@ function shortTitle(term) {
   return String(term?.name || term?.id || '').split('(')[0].trim();
 }
 
-function clip(str, max = 148) {
+function clip(str, max = 280) {
   const s = String(str || '').replace(/\s+/g, ' ').trim();
   return s.length > max ? `${s.slice(0, max - 1)}…` : s;
 }
@@ -250,10 +250,10 @@ export function buildSocraticPrompt(ds, session) {
       ? '🔥 DEVIL’S ADVOCATE CHALLENGE — PROVE IT WASN’T A LUCKY GUESS'
       : '⚡ DISTINCTION PROBE';
     question = `A teammate argues "${tName}" and "${twinName}" solve the exact same security problem so we can drop one. What is the real first-principles distinction that refutes them?`;
-    correctText = clip(cw.distinction, 165);
+    correctText = clip(cw.distinction, 280);
     distractorTexts = distractors.map(d => {
-      if (d.confusedWith?.[0]?.distinction) return clip(d.confusedWith[0].distinction, 165);
-      return clip(d.firstPrinciples.trustBoundary, 165);
+      if (d.confusedWith?.[0]?.distinction) return clip(d.confusedWith[0].distinction, 280);
+      return clip(d.firstPrinciples.trustBoundary, 280);
     });
     socraticProbe = `Not quite — trace the actual mechanism of ${tName}: "${clip(term.firstPrinciples.mentalModel, 110)}". What responsibility stays strictly inside ${tName} vs ${twinName}?`;
     directExplanation = `${tName} vs ${twinName}: ${cw.distinction}`;
@@ -270,8 +270,8 @@ export function buildSocraticPrompt(ds, session) {
     question = mode === 'devil_advocate'
       ? `Hold on — suppose an engineer claims "${tName}" is already deployed so we're safe. Which real-world abuse mode STILL breaks it if its core assumption fails?`
       : `An incident alert fires involving ${tName}. Which concrete abuse mode exploits its broken trust boundary?`;
-    correctText = clip(term.forSecurityAnalysts.abuseModes[0], 165);
-    distractorTexts = distractors.map(d => clip(d.forSecurityAnalysts.abuseModes[0], 165));
+    correctText = clip(term.forSecurityAnalysts.abuseModes[0], 280);
+    distractorTexts = distractors.map(d => clip(d.forSecurityAnalysts.abuseModes[0], 280));
     socraticProbe = `Look closer at where security breaks inside ${tName}: "${clip(term.firstPrinciples.trustBoundary, 130)}". Which failure directly violates THAT boundary?`;
     directExplanation = `In ${tName}, attackers exploit: ${term.forSecurityAnalysts.abuseModes[0]} (Boundary: ${term.firstPrinciples.trustBoundary})`;
   } else if (angle === 'hardening') {
@@ -281,8 +281,8 @@ export function buildSocraticPrompt(ds, session) {
         ? `🏆 FINAL CAPSTONE ${session.capstoneIndex + 1}/${session.capstoneQueue.length}`
         : `🔧 ENGINEER HARDENING PROBE · ${tName} (Lv.${skill?.level ?? 0}/5)`;
     question = `A PR introduces this anti-pattern for ${tName}: "${clip(term.forEngineers.antiPattern, 135)}". Which secure-by-default pattern actually fixes the root cause?`;
-    correctText = clip(term.forEngineers.securePattern, 165);
-    distractorTexts = distractors.map(d => clip(d.forEngineers.securePattern, 165));
+    correctText = clip(term.forEngineers.securePattern, 280);
+    distractorTexts = distractors.map(d => clip(d.forEngineers.securePattern, 280));
     socraticProbe = `Think from first principles — WHY does "${clip(term.forEngineers.antiPattern, 90)}" fail? Look at "${clip(term.firstPrinciples.mentalModel, 100)}" and pick the control that closes that exact gap.`;
     directExplanation = `Secure pattern for ${tName}: ${term.forEngineers.securePattern}`;
   } else {
@@ -294,8 +294,8 @@ export function buildSocraticPrompt(ds, session) {
           ? `🏆 FINAL CAPSTONE ${session.capstoneIndex + 1}/${session.capstoneQueue.length}`
           : `🧠 TRUST-BOUNDARY PROBE · ${tName} (Lv.${skill?.level ?? 0}/5)`;
     question = `Without looking up docs: what is the core Trust Boundary where security breaks inside ${tName}?`;
-    correctText = clip(term.firstPrinciples.trustBoundary, 165);
-    distractorTexts = distractors.map(d => clip(d.firstPrinciples.trustBoundary, 165));
+    correctText = clip(term.firstPrinciples.trustBoundary, 280);
+    distractorTexts = distractors.map(d => clip(d.firstPrinciples.trustBoundary, 280));
     socraticProbe = `Pause and trace how ${tName} works: "${clip(term.firstPrinciples.whyItExists, 130)}". Where do untrusted inputs meet privileged execution or state?`;
     directExplanation = `${tName} Trust Boundary: ${term.firstPrinciples.trustBoundary}`;
   }

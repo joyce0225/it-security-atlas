@@ -47,7 +47,7 @@ async function main() {
     const v = validateTerm(t);
     if (!v.ok) termErrors.push(...v.errors);
   }
-  record('term_count_minimum', ds.terms.length >= 227, `${ds.terms.length} terms (minimum 227)`);
+  record('term_count_minimum', ds.terms.length >= 234, `${ds.terms.length} terms (minimum 234)`);
   record('term_schema_and_dual_lens', termErrors.length === 0, termErrors.length === 0 ? `All ${ds.terms.length} terms passed strict dual-lens schema` : termErrors.slice(0, 5).join('; '));
 
   // 3. Knowledge graph referential integrity & acyclicity

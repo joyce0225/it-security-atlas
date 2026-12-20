@@ -109,6 +109,15 @@ function renderGrcBrief(term, rank, { compact = false } = {}) {
   const questions = term.forSecurityAnalysts?.questionsForEngineers || [];
   const hardening = (term.forEngineers?.hardeningRules || []).slice(0, 2);
   const businessRisk = `${term.glossary} Failure at the trust boundary (${term.firstPrinciples?.trustBoundary || 'control boundary'}) exposes: ${term.forSecurityAnalysts?.attackSurface || 'core enterprise systems and regulated data'}.`;
+  const trimWord = (txt, max) => { const v = String(txt || ""); if (v.length <= max) return v; const cut = v.slice(0, max); const sp = cut.lastIndexOf(" "); return (sp > max * 0.6 ? cut.slice(0, sp) : cut).trimEnd() + "…"; };
+  const firstTelemetry = telemetry[0] || `${term.name} audit log`;
+  const firstRule = hardening[0] || term.forEngineers?.securePattern || `Enforce ${term.name} control baseline`;
+  const pmImpact = urgency.score >= 92
+    ? `Tier-1 customer/settlement SLA & statutory incident-notice exposure (1h–4h regulator clock). Acceptance Criteria: Given ${term.name} is deployed, When ${term.forSecurityAnalysts?.abuseModes?.[0] ? 'an abuse attempt occurs' : 'controls fail'}, Then alert/block via "${trimWord(firstTelemetry, 84)}" before launch.`
+    : urgency.score >= 85
+      ? `High operational or audit-finding risk if bypassed. Acceptance Criteria: Given ${term.name} handles regulated flows, Then verify "${trimWord(firstRule, 96)}" in pre-release UAT.`
+      : `Baseline control hygiene. Acceptance Criteria: Confirm "${trimWord(firstRule, 96)}" via automated CI check prior to quarterly review.`;
+  const ipeCheck = `Extract full population from "${trimWord(firstTelemetry, 108)}"; retain query filter, UTC run timestamp, SHA-256 hash, and reconcile row count to source-of-record totals.`;
 
   if (compact) {
     return `
@@ -126,13 +135,14 @@ function renderGrcBrief(term, rank, { compact = false } = {}) {
   return `
     <div class="dic-lens-card lens-grc">
       <div class="dic-grc-head">
-        <div class="dic-lens-title">⚖️ Regulatory &amp; Executive Risk Brief (GRC / Audit / Board)</div>
+        <div class="dic-lens-title">⚖️ Regulatory, Product &amp; Executive Risk Brief (GRC / PM / Audit / Board)</div>
         <span class="dic-grc-urgency tone-${urgency.tone}">FI Urgency ${urgency.score}/100 · ${esc(urgency.label)}</span>
       </div>
 
       <div class="dic-grc-risk-box">
         <h4>Plain-English Business Risk</h4>
         <p>${esc(businessRisk)}</p>
+        <p style="margin-top:6px;"><strong>Customer / Revenue / SLA Impact:</strong> ${esc(pmImpact)}</p>
       </div>
 
       <div>
@@ -146,10 +156,11 @@ function renderGrcBrief(term, rank, { compact = false } = {}) {
 
       <div class="dic-grc-columns">
         <div>
-          <h4>Audit Evidence &amp; Telemetry Sampling Checks</h4>
+          <h4>Audit Evidence, Telemetry &amp; IPE Completeness</h4>
           <ul>
             ${telemetry.map(x => `<li><strong>Evidence Log:</strong> ${esc(x)}</li>`).join('')}
             ${hardening.map(x => `<li><strong>Control Assertion:</strong> ${esc(x)}</li>`).join('')}
+            <li><strong>SOX 404 IPE &amp; Population Test:</strong> ${esc(ipeCheck)}</li>
           </ul>
         </div>
         <div>
@@ -161,7 +172,7 @@ function renderGrcBrief(term, rank, { compact = false } = {}) {
       </div>
 
       <div class="dic-grc-actions">
-        <span class="dic-muted">Need workpaper CSVs or a 90-second Board brief?</span>
+        <span class="dic-muted">Need workpaper CSVs, DORA Register of Information, OSCAL JSON, or a printable PDF Board brief?</span>
         <button type="button" class="dic-banner-link" data-open-export>Open Audit Export Studio →</button>
       </div>
     </div>

@@ -3123,7 +3123,8 @@
       "TR-31 Key Block",
       "ANSI X9.143",
       "DUKPT",
-      "Key Ceremony"
+      "Key Ceremony",
+      "TR-34"
     ],
     "layer": "identity-crypto",
     "difficulty": "advanced",
@@ -3162,11 +3163,13 @@
         "ANSI X9.143 (TR-31 Key Blocks)",
         "PCI-DSS v4.0.1 (Req 3.6–3.7)",
         "NIST SP 800-57 Part 1 Rev. 5",
-        "HKMA C-RAF 2.0"
+        "HKMA C-RAF 2.0",
+        "ANSI X9.143 (TR-31) & TR-34 Remote Key Loading"
       ],
       "questionsForEngineers": [
         "Have all legacy key-variant (LMK/KEK) keys been migrated to ANSI X9.143 (TR-31 Version D AES) key blocks with strict key-usage separation?",
-        "Are dangerous Payment HSM diagnostic/clear-PIN host commands physically disabled in production firmware, and are LMK custodians strictly segregated across independent teams?"
+        "Are dangerous Payment HSM diagnostic/clear-PIN host commands physically disabled in production firmware, and are LMK custodians strictly segregated across independent teams?",
+        "Do our PKCS#11 templates prohibit `CKA_EXTRACTABLE=TRUE` and wrap-under-untrusted-key oracle paths, and are legacy TR-31 variant key blocks migrated to Version D (AES)?"
       ]
     },
     "forEngineers": {
@@ -3175,7 +3178,8 @@
       "hardeningRules": [
         "Enforce TR-31 Version D (AES) key blocks for all interbank, processor, and DUKPT Base Derivation Key (BDK) exchanges and disable legacy key-variant compatibility",
         "Disable non-essential Payment HSM host commands (especially clear-PIN generation/decryption and weak PIN-block format downgrades) at the HSM console",
-        "Record tamper-evident dual-control key ceremony scripts, KCV checksums, and segregated physical custody of custodian smartcards and PIN mailers"
+        "Record tamper-evident dual-control key ceremony scripts, KCV checksums, and segregated physical custody of custodian smartcards and PIN mailers",
+        "Explicitly separate GP-HSM (TLS/code-signing/KMS) from PCI-PTS Payment HSMs (PIN blocks, ARQC/EMV, CVV, TR-31 Version D key blocks); enforce PKCS#11 hardening attributes: `CKA_EXTRACTABLE=FALSE`, `CKA_SENSITIVE=TRUE`, `CKA_WRAP_WITH_TRUSTED=TRUE`, and `CKA_MODIFIABLE=FALSE` on all working/LMK keys"
       ],
       "snippetLang": "text",
       "snippet": "# ANSI X9.143 (TR-31 Version D) Key Block Header Anatomy (16-byte header)\n# D   = Version D (AES Key Derivation Binding Method / CMAC)\n# 0112= Total Key Block Length (112 ASCII chars)\n# P0  = Key Usage: PIN Encryption Key (cannot be used for general data decrypt!)\n# A   = Algorithm: AES | E = Mode of Use: Encrypt Only | 00 = Key Version | N = Non-Exportable\nD0112P0AE00N0000<AES_CBC_ENCRYPTED_KEY_HEX><16B_AES_CMAC>"
@@ -3285,7 +3289,8 @@
       "hardeningRules": [
         "Implement PCI-DSS v4.0.1 Req 6.4.3 and 11.6.1 on every payment page: maintain an authorized script inventory, enforce strict CSP/SRI, and monitor HTTP headers + DOM scripts for unauthorized changes",
         "Adopt EMVCo network tokenization + EMV 3DS2 so stored credentials are domain-bound tokens requiring per-transaction cryptograms instead of reusable static PANs",
-        "Validate CDE network segmentation via semi-annual (service providers) or annual (merchants) penetration tests and enforce dedicated MFA/PAM separate from corporate AD"
+        "Validate CDE network segmentation via semi-annual (service providers) or annual (merchants) penetration tests and enforce dedicated MFA/PAM separate from corporate AD",
+        "Pair PCI-validated Point-to-Point Encryption (P2PE) on physical terminals with vaultless/vaulted network tokenization to shrink Cardholder Data Environment (CDE) scope to an isolated zone; verify Req 6.4.3 / 11.6.1 SRI hashes and tamper alerts on every checkout JavaScript asset"
       ],
       "snippetLang": "http",
       "snippet": "# PCI-DSS v4.0.1 Req 6.4.3 / 11.6.1 hardened checkout response headers\nContent-Security-Policy: default-src 'none'; script-src 'nonce-9f8e7d' 'strict-dynamic'; frame-src https://js.stripe.com https://acs.issuer.example; form-action 'self'; base-uri 'none'; report-to csp-pci-monitor\nCache-Control: no-store\nStrict-Transport-Security: max-age=31536000; includeSubDomains"
@@ -3317,6 +3322,11 @@
         "title": "Stripe Guide to PCI Compliance & Scope Reduction",
         "url": "https://stripe.com/guides/pci-compliance",
         "source": "Stripe"
+      },
+      {
+        "title": "PCI Security Standards Council: Point-to-Point Encryption (P2PE)",
+        "url": "https://www.pcisecuritystandards.org/standards/p2pe/",
+        "source": "PCI SSC"
       }
     ],
     "prerequisites": [

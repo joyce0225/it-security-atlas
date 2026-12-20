@@ -597,7 +597,7 @@
     ],
     "layer": "data-storage",
     "difficulty": "intermediate",
-    "trendKeyword": "Apache Iceberg",
+    "trendKeyword": "Data lakehouse",
     "trendTier": "mid",
     "bridgeUrgency": 80,
     "tags": [
@@ -625,7 +625,9 @@
         "Catalog credential-vending logs and DSPM classification across newly landed tables"
       ],
       "frameworks": [
-        "Cloud Data Security Best Practices",
+        "Solvency II & IFRS 17 (Governed Actuarial Lakes)",
+        "HKMA C-RAF 2.0 & MAS TRM (Data Governance)",
+        "SOX ITGC (Immutable Time-Travel Audit)",
         "NIST Privacy Framework"
       ],
       "questionsForEngineers": [
@@ -656,6 +658,10 @@
       {
         "termId": "object-storage-s3",
         "distinction": "S3 is the raw blob storage layer; a Lakehouse (Iceberg + Parquet + Catalog) adds ACID transactions, schema enforcement, time-travel, and SQL analytics on top."
+      },
+      {
+        "termId": "apache-iceberg-table-format",
+        "distinction": "A Data Lakehouse is the overall architecture combining cheap object storage with warehouse ACID governance & BI/ML compute; Apache Iceberg (vs Delta/Hudi) is the specific open table format providing snapshot metadata, ACID commits, and time-travel underneath it."
       }
     ],
     "repos": [
@@ -3112,6 +3118,120 @@
       {
         "termId": "data-classification-pii-discovery",
         "distinction": "PII classification discovers and tags sensitive columns across enterprise stores; health/life insurance ePHI governance combines FHIR patient-compartment consent scopes, SMART OAuth tokens, and formal PDPO/HIPAA Safe Harbor or Expert Determination de-identification before actuarial or AI use."
+      }
+    ]
+  },
+  {
+    "id": "data-contracts-actuarial-quality",
+    "name": "Data Contracts, dbt Tests & Actuarial Data Quality",
+    "aliases": [
+      "Data Contracts",
+      "dbt tests",
+      "Great Expectations",
+      "Solvency II Data Quality",
+      "IFRS 17",
+      "Quarantine Pipeline"
+    ],
+    "layer": "data-storage",
+    "difficulty": "intermediate",
+    "trendKeyword": "Data contracts",
+    "trendTier": "mid",
+    "bridgeUrgency": 88,
+    "tags": [
+      "data-quality",
+      "actuarial",
+      "dbt",
+      "great-expectations",
+      "ifrs17",
+      "solvency-ii",
+      "mrm"
+    ],
+    "glossary": "Machine-enforced producer-consumer schema, freshness, and statistical SLA agreements (data contracts, dbt tests, Great Expectations) preventing silent upstream corruption from poisoning IFRS 17 / Solvency II actuarial reserving, credit scoring, and AI models.",
+    "firstPrinciples": {
+      "whyItExists": "In insurance reserving, IFRS 17, Solvency II (Art. 82), and SR 11-7 credit models, the costliest failures are rarely crashes—they are silent schema drifts (e.g., currency switching from HKD to cents, dropped policy endorsements, NULL birthdates) that quietly skew reserves or capital ratios until an auditor catches the misstatement.",
+      "howItWorks": "Upstream core PAS/ledger teams publish versioned YAML data contracts (ODCS) declaring column types, nullability, enum domains, freshness SLAs, and PII tags. CI/CD runs breaking-change checks before deployment, while ingestion pipelines execute dbt/Great Expectations assertions—routing bad records to a quarantined dead-letter table instead of letting garbage flow into Iceberg gold tables.",
+      "mentalModel": "[Core PAS / Ledger Producer] --(ODCS Data Contract Check in CI)--> [dbt / Great Expectations Gate] --(Fail → Quarantine DLQ) / (Pass → Iceberg Gold + Actuarial Model)]",
+      "trustBoundary": "When analytics/actuarial teams scrape internal operational tables directly without a contractual schema boundary, any benign upstream microservice refactor breaks financial accuracy, regulatory capital filings, and GDPR/PDPO PII classification tags."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Silent upstream data poisoning degrading AML/fraud/underwriting models, undocumented PII leaking into non-restricted analytics tables when new columns appear, unmonitored completeness gaps omitting loss claims before IFRS 17/Solvency II reporting, and missing audit trails for manual overrides.",
+      "abuseModes": [
+        "Introducing unvalidated extreme outlier values or dropped null checks to suppress fraud/AML alerts or distort claims loss-ratio models",
+        "Adding an untagged sensitive column (HKID/medical diagnosis) upstream that slips past DSPM/column-masking policies into BI dashboards",
+        "Bypassing failed data-quality gates via manual ad-hoc SQL patches without SOX 404 change lineage"
+      ],
+      "telemetry": [
+        "Contract test pass/fail rates, freshness SLA breaches, distribution/PSI drift on key actuarial features (claim severity, age bands, sum insured)",
+        "Quarantine DLQ row counts, unmapped/untagged new schema columns triggering DSPM classification review, and lineage break alerts"
+      ],
+      "frameworks": [
+        "Solvency II (Art. 82 Data Quality: Accurate, Complete, Appropriate)",
+        "IFRS 17 (Insurance Contracts Data Governance)",
+        "Federal Reserve SR 11-7 / UK PRA SS1/23 (Data Input Validation)",
+        "SOX Section 404 (IPE Accuracy & Completeness)",
+        "MAS TRM & HKMA C-RAF 2.0",
+        "HK PDPO & Singapore PDPA (Personal Data Accuracy & Retention)"
+      ],
+      "questionsForEngineers": [
+        "When an upstream PAS or payment system adds or alters a field, does an automated data contract block breaking changes in CI and quarantine unexpected values before hitting actuarial/IFRS 17 tables?",
+        "How do we prove SOX 404 Information Produced by Entity (IPE) completeness and accuracy between source ledgers and gold Iceberg tables?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Querying raw operational database replicas directly with implicit schema assumptions, swallowing malformed rows silently with `COALESCE(..., 0)`, and finding out about missing data from CFO/actuaries weeks later.",
+      "securePattern": "Publish versioned ODCS YAML data contracts owned jointly by producer and consumer, enforce dbt/Great Expectations gates at bronze→silver boundaries with quarantine DLQs, and reconcile row counts and monetary sums back to source systems automatically.",
+      "hardeningRules": [
+        "Block breaking schema or PII-tag changes in CI using `datacontract-cli` / schema-registry compatibility checks",
+        "Assert completeness (`not_null`, source-vs-target sum reconciliation), uniqueness, valid ranges, and freshness SLAs in dbt/Great Expectations before promoting tables to Gold/IFRS 17",
+        "Emit immutable data-quality scorecards alongside every actuarial/model training run for SR 11-7 and SOX 404 IPE evidence",
+        "Pair Unity Catalog / PBAC column-level dynamic masking and k-anonymity/tokenization policies with contract PII tags before granting actuarial or BI query access"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# datacontract.yaml — Actuarial claims table contract (ODCS / dbt aligned)\nmodels:\n  claims_events:\n    fields:\n      claim_id: { type: string, required: true, unique: true }\n      paid_hkd_minor: { type: integer, required: true, minimum: 0 }\n      policyholder_hkid_hash: { type: string, classification: restricted }\nquality:\n  - type: sql\n    query: \"SELECT COUNT(*) FROM claims_events WHERE updated_at < CURRENT_TIMESTAMP - INTERVAL '24 hours'\""
+    },
+    "repos": [
+      {
+        "name": "dbt-labs/dbt-core",
+        "url": "https://github.com/dbt-labs/dbt-core",
+        "why": "Analytics transformation framework with built-in SQL schema/data quality assertions and lineage docs"
+      },
+      {
+        "name": "great-expectations/great_expectations",
+        "url": "https://github.com/great-expectations/great_expectations",
+        "why": "Automated data validation suite generating audit-ready expectation docs and quarantine triggers"
+      },
+      {
+        "name": "datacontract/datacontract-cli",
+        "url": "https://github.com/datacontract/datacontract-cli",
+        "why": "CLI tool to lint, test, diff, and enforce YAML data contracts in CI/CD pipelines"
+      }
+    ],
+    "articles": [
+      {
+        "title": "dbt Documentation: Built-in Data Tests & Assertions",
+        "url": "https://docs.getdbt.com/docs/build/data-tests",
+        "source": "dbt Labs"
+      },
+      {
+        "title": "Data Contract Specification (Open Standard)",
+        "url": "https://datacontract.com/",
+        "source": "DataContract.com"
+      }
+    ],
+    "prerequisites": [
+      "data-lineage-governance",
+      "apache-iceberg-table-format"
+    ],
+    "related": [
+      "data-lakehouse",
+      "ai-model-risk-management-mrm",
+      "sox-itgc-change-sod",
+      "insurance-pas-claims-api"
+    ],
+    "confusedWith": [
+      {
+        "termId": "apache-iceberg-table-format",
+        "distinction": "Apache Iceberg is the ACID lakehouse storage format (snapshots, time-travel, schema evolution); data contracts & dbt/GX govern semantic accuracy, completeness, and producer-consumer SLAs of the records stored inside those tables."
       }
     ]
   }

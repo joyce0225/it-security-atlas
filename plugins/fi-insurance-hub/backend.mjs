@@ -1262,7 +1262,7 @@ export function generateAuditCsv(ds, { regId = null, bookmarks = {} } = {}) {
 }
 
 /**
- * Match a persona's critique, frictions, and requested fix to shipped v3.2 fixes.
+ * Match a persona's critique, frictions, and requested fix to shipped v3.3 fixes.
  * Guarantees deterministic, relevant remediation mapping for every persona P001–P100.
  */
 export function matchFixesForPersona(persona) {
@@ -1304,7 +1304,7 @@ export function matchFixesForPersona(persona) {
 
   scored.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 
-  // Ensure every persona always receives at least 1 grounded shipped v3.2 fix
+  // Ensure every persona always receives at least 1 grounded shipped v3.3 fix
   const topFixes = scored.length > 0
     ? scored.slice(0, 3)
     : [
@@ -1326,7 +1326,7 @@ export function matchFixesForPersona(persona) {
 }
 
 /**
- * Summarize the 100 FI & Insurance Persona Audit snapshot + v3.2 remediation coverage.
+ * Summarize the 100 FI & Insurance Persona Audit snapshot + v3.3 remediation coverage.
  * Gracefully handles missing or older snapshots where `personaAudit` is null/absent.
  */
 export function summarizePersonaAudit(personaAudit) {

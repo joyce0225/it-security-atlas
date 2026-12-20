@@ -1106,3 +1106,61 @@
     margin-left: 0;
   }
 }
+
+/* Styled Executive Board Brief HTML & PDF Print View */
+.fih-exec-rendered {
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: var(--bg-solid);
+  border: 1px solid var(--surface-border);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  overflow-x: auto;
+}
+.fih-exec-rendered h2 { margin: 0 0 8px; font-size: 18px; color: var(--text-strong); }
+.fih-exec-rendered h3 { margin: 16px 0 8px; font-size: 14px; color: var(--accent-from); }
+.fih-exec-rendered h4 { margin: 12px 0 6px; font-size: 13px; color: var(--text-strong); }
+.fih-exec-rendered p { margin: 6px 0; }
+.fih-exec-rendered ul { margin: 6px 0; padding-left: 20px; }
+.fih-exec-rendered li { margin: 4px 0; }
+.fih-exec-quote {
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent-from);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 4px;
+}
+.fih-exec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+  font-size: 12px;
+}
+.fih-exec-table th,
+.fih-exec-table td {
+  border: 1px solid var(--surface-border);
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.fih-exec-table th {
+  background: var(--surface-2);
+  color: var(--text-strong);
+  font-weight: 700;
+}
+@media print {
+  .fih-hero, .fih-view-roles, .fih-view-regulators, .fih-view-personas { display: none !important; }
+  .fih-preview-card, .fih-exec-rendered {
+    border: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+  }
+  .fih-exec-table th, .fih-exec-table td {
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+  }
+}

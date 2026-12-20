@@ -1395,7 +1395,9 @@
       ],
       "frameworks": [
         "CWE-502 (Deserialization)",
-        "CWE-1321 (Prototype Pollution)"
+        "CWE-1321 (Prototype Pollution)",
+        "Spring Security 6 OAuth2 / JWT Hardening",
+        "OWASP ASVS v4 (Deserialization & Runtime)"
       ],
       "questionsForEngineers": [
         "Are we on an active LTS Node.js/JVM runtime with automated security patching?",
@@ -1406,11 +1408,14 @@
       "hardeningRules": [
         "Never deserialize untrusted Java objects (use JSON/Protobuf); in JS, use `Object.create(null)` or `Map` for untrusted keys",
         "Track LTS versions and leverage Node.js `--permission` flags to restrict filesystem/child-process access where applicable",
-        "Avoid catastrophic backtracking regexes and never pass untrusted input into `eval`, `new Function`, or shell strings"
+        "Avoid catastrophic backtracking regexes and never pass untrusted input into `eval`, `new Function`, or shell strings",
+        "On Java 21 / Spring Boot 3 core services, configure stateless `SecurityFilterChain` with explicit OAuth2 JWT validation (`issuer-uri`, `aud`, sender-constrained checks), `@EnableMethodSecurity`, and disabled unused deserialization gadgets",
+        "On Java services handling serialized payloads, enforce JEP 290 `ObjectInputFilter` allowlists (`maxdepth`/`maxrefs`/`maxarray`) to neutralize deserialization gadgets before class loading"
       ],
       "antiPattern": "Merging unvalidated JSON deeply into plain objects (`lodash.merge`) or calling `ObjectInputStream.readObject()` on HTTP input",
       "securePattern": "Strict schema validation (Zod/JSON Schema) + `execFile` without shell + current LTS runtime + automated SCA",
-      "snippet": "// Use execFile with explicit argument array (never shell interpolation)\nimport { execFile } from 'node:child_process';\nexecFile('/usr/bin/git', ['status', '--short'], { shell: false }, cb);"
+      "snippet": "// Java 21 + Spring Security 6 stateless FI API baseline\n@Bean SecurityFilterChain apiSecurity(HttpSecurity http) throws Exception {\n  return http.sessionManagement(s -> s.sessionCreationPolicy(STATELESS))\n    .authorizeHttpRequests(a -> a.requestMatchers(\"/actuator/health\").permitAll().anyRequest().authenticated())\n    .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()))\n    .csrf(c -> c.disable()) // Safe ONLY for header-borne JWT (never cookies!)\n    .build();\n}",
+      "snippetLang": "java"
     },
     "prerequisites": [
       "linux-kernel"
@@ -1448,6 +1453,11 @@
         "title": "OWASP Deserialization Cheat Sheet",
         "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
         "source": "OWASP"
+      },
+      {
+        "title": "Spring Security Reference: OAuth 2.0 Resource Server JWT",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html",
+        "source": "Spring"
       }
     ]
   },
@@ -2952,6 +2962,235 @@
       {
         "termId": "backup-airgap-ransomware-recovery",
         "distinction": "Cyber recovery vaults protect against destructive ransomware corruption via immutable out-of-band snapshots (Sheltered Harbor); Active-Active Multi-Region DR targets near-zero RTO/RPO regional outages via Raft/quorum fencing, and pairing both prevents instant replication of ransomware corruption across regions."
+      }
+    ]
+  },
+  {
+    "id": "mainframe-zos-ibmi-coexistence",
+    "name": "Mainframe (z/OS, RACF, CICS, IBM MQ) & IBM i Coexistence",
+    "aliases": [
+      "IBM z/OS",
+      "RACF",
+      "CICS",
+      "IBM MQ",
+      "IBM i",
+      "AS/400",
+      "Strangler Fig",
+      "Legacy Modernization",
+      "SMF 80"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "advanced",
+    "trendKeyword": "Mainframe modernization",
+    "trendTier": "mid",
+    "bridgeUrgency": 93,
+    "tags": [
+      "mainframe",
+      "zos",
+      "racf",
+      "cics",
+      "ibmi",
+      "as400",
+      "ibm-mq",
+      "core-banking",
+      "dora"
+    ],
+    "glossary": "Enterprise core-banking and insurance execution platforms (IBM z/OS with RACF/CICS/IBM MQ, and IBM i / AS/400) integrated alongside cloud APIs via the Strangler-Fig CDC coexistence pattern—requiring APF-library hygiene, SMF Type 80/119 SIEM streaming, and tested DORA exit resilience.",
+    "firstPrinciples": {
+      "whyItExists": "Tier-1 banks and life/general insurers still settle the majority of global ledger postings, policy renewals, and batch runs on z/OS and IBM i because of unmatched vertical throughput, ACID transaction integrity, and multi-decade reliability. Big-bang rewrites fail catastrophically; regulated institutions modernize incrementally via coexistence.",
+      "howItWorks": "Cloud API gateways front legacy CICS transactions and IBM MQ queues via Zowe/z/OS Connect or Change Data Capture (CDC) streaming into cloud read-models (the Strangler-Fig pattern). Identity and access remain enforced inside RACF/ACF2/Top Secret (z/OS) or IBM i object authorities (`*ALLOBJ`). Every security-relevant event writes System Management Facilities (SMF Type 80 access, Type 119 TCP/IP) streamed in real time to enterprise SIEM.",
+      "mentalModel": "[Cloud REST / Mobile API] --(z/OS Connect / CDC Strangler-Fig)--> [IBM MQ + CICS Region] --> [RACF / IBM i Authority + SMF 80/119 SIEM]",
+      "trustBoundary": "Exposing green-screen TN3270/TN5250 or mainframe REST APIs to cloud subnets without end-to-end identity propagation (trusted-context passthrough vs shared high-privilege MQ service accounts) collapses mainframe auditability and lets cloud compromises escalate to `SPECIAL` / `*ALLOBJ` privileges."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Over-privileged RACF `SPECIAL`/`OPERATIONS` and IBM i `*ALLOBJ`/`*SECADM` profiles, writable APF-authorized datasets/libraries, unencrypted TN3270/TN5250 sessions, shared IBM MQ service accounts hiding true end-user identity, and blind spots where SMF Type 80/119 logs never reach the SOC SIEM.",
+      "abuseModes": [
+        "Modifying an APF-authorized z/OS load library or IBM i exit program to execute arbitrary supervisor-state code across CICS ledger transactions",
+        "Lateral movement via compromised cloud API gateway credentials into an overly privileged shared IBM MQ channel lacking mTLS/AMS encryption",
+        "Unmonitored off-hours DB2/VSAM bulk exports due to missing SMF Type 80/119 forwarding into central SIEM/SOAR"
+      ],
+      "telemetry": [
+        "Real-time SIEM ingestion of z/OS SMF Type 80 (RACF auth/audit), Type 119 (FTP/TLS/TCP), Type 102 (Db2), and IBM i `QAUDJRN` security journal entries",
+        "Alerts on APF library changes, `SPECIAL`/`*ALLOBJ` privilege grants, CICS surrogate-user violations, and IBM MQ unauthorized `MCAUSER` channel binds"
+      ],
+      "frameworks": [
+        "EU DORA (ICT Operational Resilience & Legacy System Controls)",
+        "SOX Section 404 ITGC (Core Ledger Change & Access Segregation)",
+        "HKMA C-RAF 2.0 & MAS TRM (Core Systems Resilience)",
+        "PCI-DSS v4.0.1 (Cardholder Data on Mainframe/IBM i)",
+        "UK PRA SS1/21 (Important Business Services)"
+      ],
+      "questionsForEngineers": [
+        "Are z/OS SMF Type 80/119 and IBM i `QAUDJRN` logs streamed continuously to our SOC SIEM with tested alerts for APF/library and `*ALLOBJ` changes?",
+        "In our Strangler-Fig coexistence architecture, do cloud APIs propagate per-user/workload identity through IBM MQ / z/OS Connect—or share a single superuser service account?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Leaving mainframe modernization blind to the SOC, granting permanent RACF `SPECIAL` / IBM i `*ALLOBJ` to developers, or wrapping CICS transactions behind one unauthenticated shared MQ/REST service account.",
+      "securePattern": "Run cloud read-replicas fed by CDC while keeping authoritative ledger writes gated via mTLS + IBM MQ AMS (Advanced Message Security), strict APF-library change control (SOX SoD), quarterly UAR over privileged profiles, and live SMF/QAUDJRN SIEM forwarding.",
+      "hardeningRules": [
+        "Restrict APF-authorized datasets, `SYS1.PARMLIB`, and IBM i `*ALLOBJ` / `*SECADM` via PAM/break-glass workflows with automated SOX SoD verification",
+        "Enforce TLS 1.3 (AT-TLS on z/OS) on TN3270/TN5250, IBM MQ channels, and z/OS Connect APIs; replace shared MQ `MCAUSER` with per-service certs",
+        "Stream SMF Type 80/119 and `QAUDJRN` continuously to SIEM, and treat mainframe-to-cloud Strangler-Fig routes with dual-run shadow reconciliation before cutover",
+        "During Strangler-Fig modernization, run dual-write/shadow reconciliation comparing legacy vs cloud ledger balances continuously and rehearse deterministic phased cutover rollback runbooks before decommission"
+      ],
+      "snippetLang": "text",
+      "snippet": "/* z/OS RACF hardening check examples (TSO) */\nSETROPTS CLASSACT(APPL FACILITY MQQUEUE) RACLIST(FACILITY MQQUEUE)\nRDEFINE MQQUEUE PAY.PACS008.IN UACC(NONE)\nPERMIT PAY.PACS008.IN CLASS(MQQUEUE) ID(SVC_PAY_GW) ACCESS(UPDATE)\n/* Verify no unauthorized UID(0) or SPECIAL/OPERATIONS drift in SMF Type 80 */"
+    },
+    "repos": [
+      {
+        "name": "zowe/zowe-cli",
+        "url": "https://github.com/zowe/zowe-cli",
+        "why": "Open-source Linux Foundation CLI and API mediation layer modernizing z/OS CI/CD and DevSecOps"
+      },
+      {
+        "name": "IBM/mainframe-downloads",
+        "url": "https://github.com/IBM/mainframe-downloads",
+        "why": "Official IBM z/OS utilities, documentation, and mainframe operational tooling samples"
+      },
+      {
+        "name": "IBM/ibmi-oss-docs",
+        "url": "https://github.com/IBM/ibmi-oss-docs",
+        "why": "Official IBM i open-source modernization, package management, and coexistence documentation"
+      }
+    ],
+    "articles": [
+      {
+        "title": "IBM Documentation: z/OS Security Server (RACF) & Core Platform",
+        "url": "https://www.ibm.com/docs/en/zos",
+        "source": "IBM"
+      },
+      {
+        "title": "IBM Documentation: IBM i Security & System Administration",
+        "url": "https://www.ibm.com/docs/en/i",
+        "source": "IBM"
+      }
+    ],
+    "prerequisites": [
+      "iam-rbac-abac",
+      "sox-itgc-change-sod"
+    ],
+    "related": [
+      "cloud-privatelink-hybrid-segmentation",
+      "double-entry-core-ledger",
+      "eod-batch-settlement-resilience",
+      "cdc-data-pipelines"
+    ],
+    "confusedWith": [
+      {
+        "termId": "kubernetes",
+        "distinction": "Kubernetes orchestrates ephemeral stateless/cloud-native Linux containers; z/OS & IBM i are vertically scaled ACID transaction engines hosting decades-old core ledgers that typically coexist with Kubernetes via CDC and IBM MQ Strangler-Fig gateways."
+      }
+    ]
+  },
+  {
+    "id": "eod-batch-settlement-resilience",
+    "name": "EOD Batch Scheduler DAGs, Checkpoint/Restart & Settlement Replay",
+    "aliases": [
+      "EOD Batch",
+      "Control-M",
+      "Autosys",
+      "Batch DAG",
+      "Checkpoint Restart",
+      "Idempotent Replay",
+      "Cutoff SLA",
+      "JP1",
+      "Dead-Letter Queue",
+      "DLQ"
+    ],
+    "layer": "compute-execution",
+    "difficulty": "intermediate",
+    "trendKeyword": "Batch processing",
+    "trendTier": "high",
+    "bridgeUrgency": 89,
+    "tags": [
+      "sre",
+      "batch",
+      "eod",
+      "settlement",
+      "idempotency",
+      "control-m",
+      "resilience"
+    ],
+    "glossary": "Critical End-of-Day (EOD) banking/insurance batch orchestration DAGs (Control-M, Autosys, JP1, Airflow, Temporal) governing interest accrual, FX revaluation, claims payouts, and regulatory reporting—requiring idempotent steps, checkpoint/restart recovery, cutoff-window SLA alerting, and safe replay.",
+    "firstPrinciples": {
+      "whyItExists": "Financial institutions cannot rely solely on real-time APIs: overnight clearing files, general-ledger close, regulatory liquidity reports (LCR/NSFR), and insurance policy renewals execute inside strict cutoff windows (e.g., 06:00 local time before markets/branches open). A single non-idempotent rerun can double-credit accounts or miss regulatory filings.",
+      "howItWorks": "Jobs execute as directed acyclic graphs (DAGs) with strict upstream predecessor conditions (file arrival, SHA-256 checksum, control-total record count). Each stage persists immutable checkpoints keyed by `(businessDate, runId, batchSeq)`. If node 14/22 fails at 03:15 AM, operators fix the root cause and resume cleanly from checkpoint 14 with zero duplicate postings because every downstream write enforces an idempotency key.",
+      "mentalModel": "[Inbound Clearing File + Checksum] --> [DAG Stage 1..13 Checkpointed] --> [Stage 14 Fail → Fix → Idempotent Replay] --> [GL Close Before 06:00 Cutoff]",
+      "trustBoundary": "Unvalidated external batch files, mutable job definitions without SOX change approval, and ad-hoc manual reruns bypassing maker-checker controls can silently inject bogus ledger entries or trigger double-settlement payouts during sleepy 3 AM recovery incidents."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Unauthorized edits to Control-M/Autosys/Airflow DAG scripts executing privileged core-banking commands, unverified inbound settlement CSV/MT940 files (poisoned records / formula injection), missing idempotency enabling duplicate payouts on retry, and spoofed \"job complete\" exit codes masking skipped fraud/AML checks.",
+      "abuseModes": [
+        "Re-triggering a non-idempotent claims or payroll settlement batch job during recovery to cause double disbursement of funds",
+        "Tampering with batch scheduler definitions or parameter tables without SOX ITGC maker-checker review to bypass reconciliation gates",
+        "Suppressing critical path SLA alerts so regulatory capital/liquidity returns miss statutory morning deadlines"
+      ],
+      "telemetry": [
+        "Critical-path SLA burn-rate alerts (projected completion vs hard regulatory/market cutoff), job exit-code/duration z-score drift, and control-total hash mismatches",
+        "Audit logs of manual force-complete, rerun, bypass-dependency, and hold/release operator actions linked to change tickets"
+      ],
+      "frameworks": [
+        "UK PRA SS1/21 & APRA CPS 230 (Impact Tolerances & EOD Cutoffs)",
+        "SOX Section 404 ITGC (Batch Job Scheduling & Manual Intervention Audit)",
+        "EU DORA (ICT Operational Continuity & Recovery)",
+        "HKMA C-RAF 2.0 & MAS TRM (Batch Integrity Controls)"
+      ],
+      "questionsForEngineers": [
+        "If step 14 of our EOD settlement DAG fails at 03:00 AM and is replayed twice, do idempotency keys guarantee zero duplicate ledger postings or payouts?",
+        "Do force-complete, skip-dependency, and manual rerun actions in our scheduler require ticketed maker-checker approval logged for SOX 404 audit?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Non-idempotent shell scripts appending blindly to ledger tables, zero checksum/row-count verification on inbound files, and letting on-call operators manually edit production DAG commands at 3 AM.",
+      "securePattern": "Enforce deterministic `(businessDate, stepId, txId)` idempotency keys, immutable SHA-256 + control-total reconciliation gates between DAG stages, version-controlled GitOps DAG definitions with SOX approvals, and automated checkpoint/restart tested via DR chaos drills.",
+      "hardeningRules": [
+        "Make every financial mutation step idempotent (`ON CONFLICT (idempotency_key) DO NOTHING`) and persist stage checkpoints before advancing",
+        "Validate inbound clearing/bordereaux files for SHA-256 hash, schema, header/trailer control totals, and record-count bounds prior to posting",
+        "Alert proactively on critical-path SLA slip (before cutoff breach) and require logged ticket + four-eyes approval for manual `force-ok` / skip overrides",
+        "Route poison-pill clearing records to an audited Dead-Letter Queue (DLQ) with automated 3 AM cutoff-SLA escalation instead of blocking the entire settlement DAG or silently dropping items"
+      ],
+      "snippetLang": "sql",
+      "snippet": "-- Idempotent EOD batch posting guard (safe across 3 AM replays)\nINSERT INTO settlement_postings (idempotency_key, business_date, acct_id, amount_minor, ccy)\nVALUES ($1, $2, $3, $4, $5)\nON CONFLICT (idempotency_key) DO NOTHING;\n-- Pair with pre/post control-total reconciliation check before advancing DAG!"
+    },
+    "repos": [
+      {
+        "name": "apache/airflow",
+        "url": "https://github.com/apache/airflow",
+        "why": "Widely used Python DAG orchestrator supporting idempotent backfills, sensors, and SLA alerting"
+      },
+      {
+        "name": "temporalio/temporal",
+        "url": "https://github.com/temporalio/temporal",
+        "why": "Durable execution workflow engine providing deterministic checkpoint/restart semantics for critical settlements"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Temporal Docs: Durable Execution & Fault-Tolerant Workflows",
+        "url": "https://docs.temporal.io/",
+        "source": "Temporal"
+      },
+      {
+        "title": "Google SRE Book: Handling Overload & Graceful Recovery",
+        "url": "https://sre.google/sre-book/handling-overload/",
+        "source": "Google SRE"
+      }
+    ],
+    "prerequisites": [
+      "double-entry-core-ledger",
+      "chaos-resilience"
+    ],
+    "related": [
+      "active-active-dr-cyber-vault",
+      "mainframe-zos-ibmi-coexistence",
+      "sox-itgc-change-sod",
+      "data-contracts-actuarial-quality"
+    ],
+    "confusedWith": [
+      {
+        "termId": "event-streaming-kafka",
+        "distinction": "Kafka streams continuous low-latency events in real time; EOD batch DAGs execute finite, window-bounded reconciliation, interest, and regulatory close runs with strict morning cutoff SLAs and stage-level checkpoint/restart."
       }
     ]
   }

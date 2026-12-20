@@ -680,3 +680,41 @@ button, input, select, textarea { font-family: inherit; }
   color: var(--text);
 }
 .atlas-shortcut-row strong { color: var(--text-strong); }
+
+/* Executive Board Brief Print / Save-as-PDF Mode */
+@media print {
+  header.atlas-topbar,
+  nav.atlas-tabs,
+  footer,
+  .atlas-toast,
+  .atlas-hero-strip,
+  .atlas-modal-backdrop,
+  .exp-controls,
+  .es-dev-details,
+  .fih-subtabs,
+  .fih-hero-actions,
+  .fih-preview-actions,
+  .fih-toast-slot {
+    display: none !important;
+  }
+  body,
+  html,
+  .atlas-shell,
+  .atlas-plugin-stage {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .exp-preview,
+  .fih-pre {
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    font-size: 10pt !important;
+  }
+}

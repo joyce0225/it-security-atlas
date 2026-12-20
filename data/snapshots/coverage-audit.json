@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-19T11:48:30.825Z",
-  "durationMs": 72309,
+  "auditedAt": "2026-12-20T10:06:29.628Z",
+  "durationMs": 73843,
   "passed": true,
   "nodeCoverage": {
-    "linesPct": 89.54,
-    "statementsPct": 89.54,
-    "functionsPct": 90.17,
-    "branchesPct": 72.19
+    "linesPct": 88.6,
+    "statementsPct": 88.6,
+    "functionsPct": 89.02,
+    "branchesPct": 72.12
   },
   "browserCoverage": {
     "js": {
-      "totalBytes": 610676,
-      "usedBytes": 488608,
-      "bytePct": 80,
-      "totalFunctions": 1603,
-      "usedFunctions": 889,
-      "functionsPct": 55.5,
+      "totalBytes": 629165,
+      "usedBytes": 492343,
+      "bytePct": 78.3,
+      "totalFunctions": 1609,
+      "usedFunctions": 891,
+      "functionsPct": 55.4,
       "files": [
         {
           "file": "atlas.js",
-          "totalBytes": 610676,
-          "usedBytes": 488608,
-          "bytePct": 80,
-          "functionsPct": 55.5
+          "totalBytes": 629165,
+          "usedBytes": 492343,
+          "bytePct": 78.3,
+          "functionsPct": 55.4
         }
       ]
     },
     "css": {
-      "totalBytes": 228888,
-      "usedBytes": 92837,
-      "bytePct": 40.6
+      "totalBytes": 232836,
+      "usedBytes": 92723,
+      "bytePct": 39.8
     }
   },
   "playwright": {
@@ -43,12 +43,12 @@
     {
       "name": "static:initial_load_watchdog",
       "passed": true,
-      "detail": "STATIC SNAPSHOT · 227 terms · 0 mastered · GATE PASS"
+      "detail": "STATIC SNAPSHOT · 234 terms · 0 mastered · GATE PASS"
     },
     {
       "name": "static:mode_detection",
       "passed": true,
-      "detail": "Expected \"STATIC SNAPSHOT\", got \"STATIC SNAPSHOT · 227 terms · 0 mastered · GATE PASS\""
+      "detail": "Expected \"STATIC SNAPSHOT\", got \"STATIC SNAPSHOT · 234 terms · 0 mastered · GATE PASS\""
     },
     {
       "name": "static:plugins_tabs_loaded",
@@ -58,52 +58,52 @@
     {
       "name": "static:desktop_tab_heat_trends",
       "passed": true,
-      "detail": "textLen=72423, overflow=false"
+      "detail": "textLen=75334, overflow=false"
     },
     {
       "name": "static:desktop_tab_dictionary_glossary",
       "passed": true,
-      "detail": "textLen=22735, overflow=false"
+      "detail": "textLen=23303, overflow=false"
     },
     {
       "name": "static:desktop_tab_fi_insurance",
       "passed": true,
-      "detail": "textLen=6247, overflow=false"
+      "detail": "textLen=6390, overflow=false"
     },
     {
       "name": "static:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12560, overflow=false"
+      "detail": "textLen=12617, overflow=false"
     },
     {
       "name": "static:desktop_tab_sec_it_bridge",
       "passed": true,
-      "detail": "textLen=11372, overflow=false"
+      "detail": "textLen=11635, overflow=false"
     },
     {
       "name": "static:desktop_tab_7_layer_map",
       "passed": true,
-      "detail": "textLen=24602, overflow=false"
+      "detail": "textLen=25361, overflow=false"
     },
     {
       "name": "static:desktop_tab_export_sdk",
       "passed": true,
-      "detail": "textLen=8867, overflow=false"
+      "detail": "textLen=8955, overflow=false"
     },
     {
       "name": "static:desktop_tab_incident_drill",
       "passed": true,
-      "detail": "textLen=2887, overflow=false"
+      "detail": "textLen=3325, overflow=false"
     },
     {
       "name": "static:desktop_tab_system_health",
       "passed": true,
-      "detail": "textLen=12693, overflow=false"
+      "detail": "textLen=13111, overflow=false"
     },
     {
       "name": "static:desktop_tab_daily_quest",
       "passed": true,
-      "detail": "textLen=1496, overflow=false"
+      "detail": "textLen=1335, overflow=false"
     },
     {
       "name": "static:desktop_tab_sec_lab",
@@ -113,7 +113,7 @@
     {
       "name": "static:desktop_tab_socratic_dojo",
       "passed": true,
-      "detail": "textLen=2911, overflow=false"
+      "detail": "textLen=2863, overflow=false"
     },
     {
       "name": "static:a11y_landmarks_and_buttons",
@@ -128,7 +128,7 @@
     {
       "name": "static:trends_tier_filter",
       "passed": true,
-      "detail": "breakout rows=88"
+      "detail": "breakout rows=91"
     },
     {
       "name": "static:trends_compare_checkbox",
@@ -153,12 +153,12 @@
     {
       "name": "static:bookmark_and_deeplink_persistence",
       "passed": true,
-      "detail": "watchdog=\"STATIC SNAPSHOT · 227 terms · 1 mastered · GATE PASS\", note=\"Playwright audit note verified\""
+      "detail": "watchdog=\"STATIC SNAPSHOT · 234 terms · 1 mastered · GATE PASS\", note=\"Playwright audit note verified\""
     },
     {
       "name": "static:brief_glossary_mode",
       "passed": true,
-      "detail": "glossary rows=227"
+      "detail": "glossary rows=234"
     },
     {
       "name": "static:news_security_filter",
@@ -198,7 +198,7 @@
     {
       "name": "static:daily_quest_streak_and_xp",
       "passed": true,
-      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 105 XP\""
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 125 XP\""
     },
     {
       "name": "static:daily_quest_srs_review",
@@ -208,7 +208,7 @@
     {
       "name": "static:daily_quest_team_readiness_and_digest",
       "passed": true,
-      "detail": "rings=7, badges=8, digestLen=1580"
+      "detail": "rings=7, badges=8, digestLen=1388"
     },
     {
       "name": "static:export_studio_all_formats",
@@ -328,12 +328,12 @@
     {
       "name": "hub:initial_load_watchdog",
       "passed": true,
-      "detail": "LOCAL HUB (SQLite) · 227 terms · 0 mastered · GATE PASS"
+      "detail": "LOCAL HUB (SQLite) · 234 terms · 0 mastered · GATE PASS"
     },
     {
       "name": "hub:mode_detection",
       "passed": true,
-      "detail": "Expected \"LOCAL HUB (SQLite)\", got \"LOCAL HUB (SQLite) · 227 terms · 0 mastered · GATE PASS\""
+      "detail": "Expected \"LOCAL HUB (SQLite)\", got \"LOCAL HUB (SQLite) · 234 terms · 0 mastered · GATE PASS\""
     },
     {
       "name": "hub:plugins_tabs_loaded",
@@ -343,52 +343,52 @@
     {
       "name": "hub:desktop_tab_heat_trends",
       "passed": true,
-      "detail": "textLen=72423, overflow=false"
+      "detail": "textLen=75334, overflow=false"
     },
     {
       "name": "hub:desktop_tab_dictionary_glossary",
       "passed": true,
-      "detail": "textLen=22735, overflow=false"
+      "detail": "textLen=23303, overflow=false"
     },
     {
       "name": "hub:desktop_tab_fi_insurance",
       "passed": true,
-      "detail": "textLen=6237, overflow=false"
+      "detail": "textLen=6380, overflow=false"
     },
     {
       "name": "hub:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12558, overflow=false"
+      "detail": "textLen=12617, overflow=false"
     },
     {
       "name": "hub:desktop_tab_sec_it_bridge",
       "passed": true,
-      "detail": "textLen=11372, overflow=false"
+      "detail": "textLen=11635, overflow=false"
     },
     {
       "name": "hub:desktop_tab_7_layer_map",
       "passed": true,
-      "detail": "textLen=24602, overflow=false"
+      "detail": "textLen=25361, overflow=false"
     },
     {
       "name": "hub:desktop_tab_export_sdk",
       "passed": true,
-      "detail": "textLen=8867, overflow=false"
+      "detail": "textLen=8955, overflow=false"
     },
     {
       "name": "hub:desktop_tab_incident_drill",
       "passed": true,
-      "detail": "textLen=2887, overflow=false"
+      "detail": "textLen=3325, overflow=false"
     },
     {
       "name": "hub:desktop_tab_system_health",
       "passed": true,
-      "detail": "textLen=13000, overflow=false"
+      "detail": "textLen=13111, overflow=false"
     },
     {
       "name": "hub:desktop_tab_daily_quest",
       "passed": true,
-      "detail": "textLen=1496, overflow=false"
+      "detail": "textLen=1335, overflow=false"
     },
     {
       "name": "hub:desktop_tab_sec_lab",
@@ -398,7 +398,7 @@
     {
       "name": "hub:desktop_tab_socratic_dojo",
       "passed": true,
-      "detail": "textLen=2911, overflow=false"
+      "detail": "textLen=2863, overflow=false"
     },
     {
       "name": "hub:a11y_landmarks_and_buttons",
@@ -413,7 +413,7 @@
     {
       "name": "hub:trends_tier_filter",
       "passed": true,
-      "detail": "breakout rows=88"
+      "detail": "breakout rows=91"
     },
     {
       "name": "hub:trends_compare_checkbox",
@@ -438,12 +438,12 @@
     {
       "name": "hub:bookmark_and_deeplink_persistence",
       "passed": true,
-      "detail": "watchdog=\"LOCAL HUB (SQLite) · 227 terms · 1 mastered · GATE PASS\", note=\"Playwright audit note verified\""
+      "detail": "watchdog=\"LOCAL HUB (SQLite) · 234 terms · 1 mastered · GATE PASS\", note=\"Playwright audit note verified\""
     },
     {
       "name": "hub:brief_glossary_mode",
       "passed": true,
-      "detail": "glossary rows=227"
+      "detail": "glossary rows=234"
     },
     {
       "name": "hub:news_security_filter",
@@ -483,7 +483,7 @@
     {
       "name": "hub:daily_quest_streak_and_xp",
       "passed": true,
-      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 105 XP\""
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 125 XP\""
     },
     {
       "name": "hub:daily_quest_srs_review",
@@ -493,7 +493,7 @@
     {
       "name": "hub:daily_quest_team_readiness_and_digest",
       "passed": true,
-      "detail": "rings=7, badges=8, digestLen=1580"
+      "detail": "rings=7, badges=8, digestLen=1388"
     },
     {
       "name": "hub:export_studio_all_formats",

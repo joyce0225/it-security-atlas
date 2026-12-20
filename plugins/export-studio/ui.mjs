@@ -15,8 +15,10 @@ function esc(str) {
 }
 
 const EXPORT_FORMATS = [
-  ['audit-csv', '📋 Audit Workpaper Matrix (.csv)', 'enterprise'],
-  ['exec-brief-md', '🏛️ 90s Board / CISO Brief (.md)', 'enterprise'],
+  ['audit-csv', '📋 Audit Matrix (.csv)', 'enterprise'],
+  ['exec-brief-md', '🏛️ 90s Board Brief (.md)', 'enterprise'],
+  ['dora-roi-csv', '🇪🇺 DORA RoI (.csv)', 'enterprise'],
+  ['oscal-json', '🧱 OSCAL 1.1.2 (.json)', 'enterprise'],
   ['glossary-md', '📖 Brief Glossary (.md)', 'standard'],
   ['anki-tsv', '🧠 Anki Flashcards (.tsv)', 'standard'],
   ['llms-txt', '🤖 AI Context (llms.txt)', 'standard'],
@@ -66,7 +68,7 @@ export function activate() {
               <div class="exp-head">
                 <div>
                   <h3>Enterprise Audit &amp; Knowledge Export Studio</h3>
-                  <p class="exp-muted">Generate formula-safe Audit Workpaper CSV Control Matrices (with your ${masteredCount} mastery statuses &amp; ${notedCount} analyst notes), 90-second Board/CISO Executive Briefs, or portable glossaries &amp; flashcards across all ${ds.terms.length} mechanisms.</p>
+                  <p class="exp-muted">Generate formula-safe SOX 404 / IPE Audit Workpaper CSV Control Matrices (${masteredCount} mastery statuses &amp; ${notedCount} analyst notes), EU DORA Register of Information CSV, NIST OSCAL 1.1.2 JSON, printable PDF Board Briefs, or portable flashcards across all ${ds.terms.length} mechanisms.</p>
                 </div>
               </div>
 
@@ -86,6 +88,7 @@ export function activate() {
                     ${ds.layers.map(l => `<option value="${esc(l.id)}" ${state.layer === l.id ? 'selected' : ''}>${esc(l.shortName)}</option>`).join('')}
                   </select>
                   <button type="button" class="exp-btn" data-action="copy">${copyLabel}</button>
+                  <button type="button" class="exp-btn" data-action="print">🖨️ Print / Save PDF</button>
                   <button type="button" class="exp-btn primary" data-action="download">Download ${esc(output.filename)}</button>
                 </div>
               </div>
@@ -149,6 +152,12 @@ npm run package:plugin -- plugins/my-cve-radar</code></pre>
           } catch {
             state.copyStatus = 'error';
             render();
+          }
+        });
+
+        root.querySelector('[data-action="print"]')?.addEventListener('click', () => {
+          if (typeof window !== 'undefined' && typeof window.print === 'function') {
+            window.print();
           }
         });
 

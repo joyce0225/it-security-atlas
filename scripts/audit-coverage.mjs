@@ -335,7 +335,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.locator('button[data-mode="glossary"]').click();
   await page.waitForTimeout(150);
   const glossRows = await page.locator('.dic-glossary-table tbody tr').count();
-  assertCheck('brief_glossary_mode', glossRows >= 227, `glossary rows=${glossRows}`);
+  assertCheck('brief_glossary_mode', glossRows >= 234, `glossary rows=${glossRows}`);
   await page.locator('.dic-glossary-table tbody tr').first().click();
   await page.waitForTimeout(150);
 

@@ -734,7 +734,8 @@
       "hardeningRules": [
         "Switch mesh `PeerAuthentication` from `PERMISSIVE` to `STRICT` once migration completes",
         "Apply default-deny `AuthorizationPolicy` per namespace and explicitly allowlist caller SPIFFE principals + HTTP methods",
-        "Evaluate sidecarless modes (Istio Ambient / Cilium) to cut memory overhead while preserving mTLS"
+        "Evaluate sidecarless modes (Istio Ambient / Cilium) to cut memory overhead while preserving mTLS",
+        "Latency-budget caveat: do NOT inject L7 sidecar meshes (Envoy/Istio) into sub-10µs FIX/SBE/DPDK trading hot paths—use isolated switch ACLs + passive optical TAPs instead"
       ],
       "antiPattern": "Deploying Istio for dashboards while leaving mTLS in PERMISSIVE mode with zero AuthorizationPolicies",
       "securePattern": "STRICT mTLS + default-deny L7 AuthorizationPolicy scoped to exact SPIFFE service identities",
@@ -3197,7 +3198,8 @@
       "abuseModes": [
         "Exploiting an internet-facing MFT web/API zero-day to drop webshells and exfiltrate months of unpurged policyholder bordereaux staged on the DMZ server",
         "Delivering a weaponized Excel bordereau or PDF claims packet from a compromised broker containing VBA macros, CSV formula injection, or prompt-injection payloads targeting downstream claims-OCR copilots",
-        "Reusing shared static SFTP passwords across multiple reinsurance counterparties, preventing non-repudiation and enabling cross-partner data snooping"
+        "Reusing shared static SFTP passwords across multiple reinsurance counterparties, preventing non-repudiation and enabling cross-partner data snooping",
+        "Exploiting pre-authentication MFT web-portal zero-days (e.g., MOVEit Transfer / GoAnywhere SQLi & deserialization class) to mass-exfiltrate staged bordereaux files from shared DMZ storage"
       ],
       "telemetry": [
         "MFT file-ingress/egress audit logs (partner ID, SHA-256 hash, PGP/AS2 signature status, MDN receipt) and DMZ file-retention TTL alerts (>15 min unpurged)",
@@ -3222,7 +3224,8 @@
       "hardeningRules": [
         "Disable internet exposure of MFT web/admin portals; restrict partner ingress to SFTP (key-only + IP allowlist) or RFC 4130 AS2 (signed S/MIME + MDN)",
         "Enforce an internal pull-only pattern with zero outbound routes from the DMZ MFT host into internal subnets and strict <15 minute DMZ file TTL",
-        "Run every incoming PDF/Excel/Office bordereau through isolated CDR (re-rendering/rebuilding clean files) and neutralize spreadsheet formula prefixes (`=`, `+`, `-`, `@`)"
+        "Run every incoming PDF/Excel/Office bordereau through isolated CDR (re-rendering/rebuilding clean files) and neutralize spreadsheet formula prefixes (`=`, `+`, `-`, `@`)",
+        "Apply MOVEit/GoAnywhere lessons: disable internet-exposed admin consoles, place MFT in an ephemeral DMZ landing zone that auto-purges staged files within minutes, enforce outbound egress deny-all, and verify AS2 (RFC 4130) MDN signed receipts"
       ],
       "snippetLang": "yaml",
       "snippet": "# Hardened SFTPGo / MFT DMZ staging + asynchronous CDR pipeline policy\nsftpgo_dmz:\n  admin_bind_address: \"127.0.0.1:8080\" # Never expose admin UI to internet\n  auth_methods: [\"publickey\"]          # No static passwords\n  per_partner_chroot: true\n  max_file_ttl_seconds: 900            # Auto-purge after internal pull\ningestion_pipeline:\n  mode: internal_pull_only\n  require_pgp_signature: true\n  cdr_sanitize: [pdf, xlsx, docx]\n  neutralize_csv_formulas: true"
@@ -3276,6 +3279,350 @@
       {
         "termId": "api-gateway",
         "distinction": "API gateways broker synchronous request/response JSON/gRPC calls, whereas MFT gateways (SFTP/AS2) handle asynchronous high-volume batch exchanges like insurer bordereaux, payroll, and clearing files requiring DMZ staging, PGP/S-MIME signing, and Content Disarm & Reconstruction (CDR)."
+      }
+    ]
+  },
+  {
+    "id": "fix-protocol-low-latency-trading",
+    "name": "FIX Protocol, SBE & Low-Latency E-Trading (DPDK / PTP)",
+    "aliases": [
+      "FIX 4.4",
+      "FIX 5.0",
+      "Simple Binary Encoding",
+      "SBE",
+      "DPDK",
+      "Kernel Bypass",
+      "PTP IEEE 1588",
+      "E-Trading Network"
+    ],
+    "layer": "network-transport",
+    "difficulty": "advanced",
+    "trendKeyword": "FIX protocol",
+    "trendTier": "niche",
+    "bridgeUrgency": 88,
+    "tags": [
+      "capital-markets",
+      "fix",
+      "low-latency",
+      "fx",
+      "dpdk",
+      "ptp",
+      "trading"
+    ],
+    "glossary": "Ultra-low-latency electronic trading messaging (FIX 4.2/4.4/5.0, Simple Binary Encoding) over kernel-bypass NICs (DPDK, Solarflare EF_VI) and PTP (IEEE 1588) nanosecond clocks—where L7 service meshes break microsecond budgets, requiring hardware ACLs, drop-copy reconciliation, and exchange kill-switches.",
+    "firstPrinciples": {
+      "whyItExists": "In FX, equities, and derivatives matching engines, 100 microseconds of jitter decides execution fairness and regulatory MiFID II RTS 6 best-execution compliance. Standard OS TCP stacks, TLS termination proxies, and Kubernetes L7 sidecar meshes (Envoy/Istio) inject unpredictable tail latency, forcing capital-markets networks onto binary protocols and kernel bypass.",
+      "howItWorks": "Trading gateways exchange session-ordered messages over FIX (`Tag=Value` ASCII or FIXP/SBE compact binary over Aeron/UDP multicast). Solarflare OpenOnload/EF_VI or DPDK polls NIC ring buffers directly in user space, avoiding kernel interrupts and context switches. PTP (IEEE 1588v2) grandmasters synchronize server NIC hardware clocks to sub-microsecond accuracy for MiFID II RTS 25 / CAT audit timestamps, while out-of-band fiber taps feed independent drop-copy risk engines.",
+      "mentalModel": "[Algo Strategy] --(SBE/FIX + DPDK Kernel Bypass, <10µs)--> [Risk Pre-Trade Gate + Kill-Switch] --(PTP Timestamped NIC)--> [Exchange Matching Engine]",
+      "trustBoundary": "Because inline L7 DPI/mTLS proxies cannot sit inside the hot path without blowing latency SLAs, the trust boundary shifts to deterministic Layer-2/Layer-3 switch ACLs, exchange session credentials (CompID/SenderCompID), dedicated multicast VLANs, hardware-level pre-trade risk limits, and immutable passive TAP capture."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Cleartext FIX/SBE sessions on shared colocation switches, hijacked SenderCompID sessions, spoofed UDP market-data multicast packets, runaway fat-finger/rogue algorithms bypassing pre-trade risk checks, and PTP clock-spoofing corrupting MiFID II / SEC CAT regulatory timestamps.",
+      "abuseModes": [
+        "Spoofing or injecting unauthorized NewOrderSingle (`35=D`) orders into an unencrypted internal FIX drop-copy or order-routing VLAN",
+        "Exhausting or corrupting UDP multicast market-data feeds or abusing PTP grandmaster time sync to violate RTS 25 timestamp integrity",
+        "Compromising a strategy host to trigger runaway order bursts before an automated exchange kill-switch cancels open quotes"
+      ],
+      "telemetry": [
+        "Out-of-band optical TAP PCAPs capturing FIX/SBE order lifecycles with hardware PTP timestamps (`MsgType=D/8/F`, `OrderQty`, `Price`, `SenderCompID`)",
+        "Pre-trade risk-engine reject counters, drop-copy reconciliation mismatches, PTP clock offset alarms (>100µs), and NIC link/ARP anomaly alerts"
+      ],
+      "frameworks": [
+        "MiFID II RTS 6 (Algorithmic Trading Risk Controls)",
+        "MiFID II RTS 25 / SEC Rule 613 (CAT Clock Sync)",
+        "HKMA C-RAF 2.0 (Critical Trading Infrastructure)",
+        "EU DORA (Operational Resilience & ICT Continuity)",
+        "FIX Trading Community SBE / FIXS Standards"
+      ],
+      "questionsForEngineers": [
+        "Where do we enforce hardware pre-trade risk checks and exchange-level cancel-on-disconnect / kill-switches if an algo host is compromised?",
+        "How are FIX/SBE sessions isolated from corporate networks and authenticated when inline L7 service-mesh mTLS cannot meet our microsecond latency budget?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Placing an Envoy/Istio L7 sidecar or software TLS proxy directly in the matching-engine hot path, or allowing unauthenticated FIX sessions to share subnets with developer jump hosts.",
+      "securePattern": "Keep the hot path deterministic via isolated Layer-1/2 colocation VLANs, MACsec/IPsec only on cross-DC WAN links, FIXS/TLS on external counterparty links, hardware-enforced pre-trade fat-finger collars, and passive optical TAPs for security/regulatory audit.",
+      "hardeningRules": [
+        "Disable L7 service-mesh injection on kernel-bypass trading namespaces; enforce strict switch ACLs, MACsec, and dedicated CompID allowlists instead",
+        "Mandate independent inline or hardware FPGA pre-trade risk checks (max notional, message rate, price collars) plus exchange-side cancel-on-disconnect",
+        "Monitor PTP grandmaster holdover and offset continuously (IEEE 1588v2) to preserve legally defensible MiFID II RTS 25 / CAT microsecond ordering",
+        "For RDMA / RoCEv2 ultra-low-latency links, enforce isolated lossless PFC VLANs, IPsec/MACsec where supported, and strict queue-pair authorization to prevent cross-tenant memory snooping"
+      ],
+      "snippetLang": "text",
+      "snippet": "# Minimal FIX 4.4 NewOrderSingle (35=D) — delimiter | represents SOH (0x01)\n8=FIX.4.4|9=148|35=D|49=CLIENT_DESK|56=EXCH_GATE|34=42|52=20261220-04:55:12.123456|\n11=ORD-2026-0091|55=EUR/USD|54=1|38=1000000|40=2|44=1.08450|59=0|10=214|\n# Control: isolate hot-path VLAN + verify SenderCompID(49), ClOrdID(11) & risk collar"
+    },
+    "repos": [
+      {
+        "name": "real-logic/simple-binary-encoding",
+        "url": "https://github.com/real-logic/simple-binary-encoding",
+        "why": "Official FIX Trading Community SBE compiler for deterministic low-latency binary messaging"
+      },
+      {
+        "name": "quickfix/quickfix",
+        "url": "https://github.com/quickfix/quickfix",
+        "why": "Widely deployed open-source C++ FIX protocol engine for order routing and drop-copy gateways"
+      },
+      {
+        "name": "DPDK/dpdk",
+        "url": "https://github.com/DPDK/dpdk",
+        "why": "Data Plane Development Kit providing user-space kernel-bypass packet processing for trading NICs"
+      }
+    ],
+    "articles": [
+      {
+        "title": "FIX Trading Community: Simple Binary Encoding (SBE) Standard",
+        "url": "https://www.fixtrading.org/standards/sbe/",
+        "source": "FIX Trading Community"
+      },
+      {
+        "title": "DPDK Programmer Guide: Kernel-Bypass Architecture Overview",
+        "url": "https://doc.dpdk.org/guides/prog_guide/overview.html",
+        "source": "DPDK Project"
+      }
+    ],
+    "prerequisites": [
+      "ebpf-xdp-packet-filtering",
+      "network-segmentation-microseg"
+    ],
+    "related": [
+      "packet-capture-zeek-suricata",
+      "double-entry-core-ledger",
+      "dora-craf-tlpt-resilience"
+    ],
+    "confusedWith": [
+      {
+        "termId": "service-mesh",
+        "distinction": "L7 service meshes (Istio/Envoy) add identity-aware mTLS and retries ideal for REST/gRPC microservices (~0.5–5ms overhead), whereas FIX/SBE + DPDK targets deterministic sub-10µs execution where L7 proxies are intentionally bypassed and replaced with switch ACLs and passive TAPs."
+      }
+    ]
+  },
+  {
+    "id": "mqtt-iot-telematics-security",
+    "name": "MQTT / CoAP & Auto-Telematics IoT Security",
+    "aliases": [
+      "MQTT v5",
+      "CoAP",
+      "UBI Telematics",
+      "Connected Vehicle IoT",
+      "OBD-II Security",
+      "Device PKI",
+      "GPS Spoofing"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "trendKeyword": "MQTT security",
+    "trendTier": "mid",
+    "bridgeUrgency": 86,
+    "tags": [
+      "iot",
+      "telematics",
+      "mqtt",
+      "insurance",
+      "auto",
+      "device-pki",
+      "mtls"
+    ],
+    "glossary": "Lightweight publish-subscribe telemetry protocols (MQTT v5, CoAP) used in usage-based auto insurance (UBI) dongles, connected-vehicle fleets, and property sensors—requiring per-device X.509 mTLS, broker topic ACL isolation, and kinematic plausibility checks against GPS/CAN-bus spoofing.",
+    "firstPrinciples": {
+      "whyItExists": "Auto and property insurers ingest continuous driving behavior (acceleration, braking, GPS coordinates) and water/fire IoT alerts over constrained cellular links where verbose HTTP/REST wastes battery and bandwidth. MQTT keeps persistent low-overhead TCP/TLS sessions to a central broker for millions of field devices.",
+      "howItWorks": "Each telematics unit holds a unique X.509 client certificate (or hardware-backed TPM/SE key) and connects over MQTT v5/TLS 1.3 (port 8883) or DTLS-protected CoAP. The broker maps the client CN/SAN directly to a strict publish/subscribe topic ACL (`fleet/{deviceId}/telemetry`). Downstream fraud pipelines cross-check GPS jumps against cell-tower/IMU accelerometers to catch spoofed \"safe driving\" premiums.",
+      "mentalModel": "[OBD-II / Vehicle TPM + Device Cert] --(MQTT v5 over mTLS 8883)--> [Broker Topic ACL: fleet/{certCN}/#] --> [Kinematics & Spoofing Check] --> [Actuarial Pricing Engine]",
+      "trustBoundary": "Physical possession of the dongle or sensor belongs to the policyholder—not the insurer. Clients are untrusted endpoints: one extracted static credential must never allow subscribing to wildcard topics (`fleet/#`) or publishing forged telemetry under another driver’s ID."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Shared fleet passwords or hardcoded firmware certificates enabling mass impersonation, overly permissive MQTT wildcard ACLs (`#`, `+`) leaking real-time policyholder GPS locations, unencrypted port 1883 traffic, OTA firmware tampering, and GPS/CAN-bus spoofing for UBI premium fraud.",
+      "abuseModes": [
+        "Extracting a shared MQTT key from one OBD-II dongle to eavesdrop on all insured vehicles via wildcard subscription `telematics/#`",
+        "Replaying or spoofing synthetic GPS/accelerometer packets to manipulate usage-based insurance (UBI) risk scores or stage fake theft claims",
+        "Exploiting unauthenticated broker admin ports or weak TLS validation to push malicious remote commands to fleet sensors"
+      ],
+      "telemetry": [
+        "MQTT broker auth/ACL deny events, duplicate `clientId` takeover disconnects, wildcard subscription attempts, and certificate revocation hits",
+        "Impossible-travel / teleporting GPS velocity anomalies, mismatched cell-ID vs GNSS coordinates, and firmware signature check failures"
+      ],
+      "frameworks": [
+        "HKIA GL20 (Cybersecurity for Insurers & Digital Channels)",
+        "OWASP IoT Top 10",
+        "OASIS MQTT v5.0 Specification",
+        "EU Cyber Resilience Act (CRA) & UNECE R155",
+        "HK PDPO & EU GDPR (Geolocation Personal Data)",
+        "ISO/SAE 21434 (Automotive Cybersecurity Engineering)",
+        "Uptane / TUF (Secure OTA Firmware Signing)"
+      ],
+      "questionsForEngineers": [
+        "Is every vehicle/IoT device provisioned with a unique revocable X.509 client certificate bound to its exact MQTT topic (`telematics/{certCN}/up`)?",
+        "How do we detect and quarantine spoofed GPS/driving telemetry before it feeds automated UBI pricing or claims scoring?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Embedding a single static username/password across 100,000 OBD-II dongles, exposing plaintext MQTT port 1883, and permitting wildcard topic subscriptions (`+`/`#`).",
+      "securePattern": "Provision per-device hardware-backed X.509 certs (mTLS 1.3), enforce broker topic authorization tied directly to certificate identity, sign OTA firmware updates, and treat incoming sensor payloads as untrusted inputs validated for monotonic sequence and physical plausibility.",
+      "hardeningRules": [
+        "Disable anonymous access and plaintext port 1883; require TLS 1.3 mutual authentication (`8883`) with automated CRL/short-lived cert rotation",
+        "Enforce strict broker ACL rules tying MQTT topic namespaces strictly to the authenticated client certificate CN/SAN (zero cross-device `#` reads)",
+        "Attach monotonic nonces/timestamps and kinematic plausibility rules (max Δspeed/ΔGPS) before scoring actuarial/claims models",
+        "Sign every OTA telematics firmware bundle using Uptane / TUF multi-role metadata keys (root/targets/snapshot/timestamp) with rollback protection before flashing ECU/dongle devices"
+      ],
+      "snippetLang": "text",
+      "snippet": "# Mosquitto hardened per-device ACL (binds MQTT topic strictly to mTLS cert CN)\nlistener 8883\nrequire_certificate true\nuse_identity_as_username true\nallow_anonymous false\n# acl.conf — device can ONLY publish to its own telemetry topic:\npattern write fleet/%u/telemetry"
+    },
+    "repos": [
+      {
+        "name": "eclipse-mosquitto/mosquitto",
+        "url": "https://github.com/eclipse-mosquitto/mosquitto",
+        "why": "Lightweight open-source MQTT v5 broker supporting strict mTLS cert-identity topic ACLs"
+      },
+      {
+        "name": "emqx/emqx",
+        "url": "https://github.com/emqx/emqx",
+        "why": "Scalable distributed MQTT broker for high-volume connected-vehicle and IoT telematics fleets"
+      }
+    ],
+    "articles": [
+      {
+        "title": "OASIS Standard: MQTT Version 5.0 Protocol Specification",
+        "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
+        "source": "OASIS"
+      },
+      {
+        "title": "OWASP Internet of Things (IoT) Security Project",
+        "url": "https://owasp.org/www-project-internet-of-things/",
+        "source": "OWASP Foundation"
+      }
+    ],
+    "prerequisites": [
+      "mtls",
+      "pki-x509"
+    ],
+    "related": [
+      "insurance-pas-claims-api",
+      "data-contracts-actuarial-quality",
+      "ai-model-risk-management-mrm"
+    ],
+    "confusedWith": [
+      {
+        "termId": "websockets-sse",
+        "distinction": "WebSockets/SSE stream real-time events to browser/web apps over HTTP; MQTT/CoAP are compact binary pub-sub protocols engineered for battery- and bandwidth-constrained IoT/vehicle sensors behind unreliable cellular links."
+      }
+    ]
+  },
+  {
+    "id": "cloud-privatelink-hybrid-segmentation",
+    "name": "PrivateLink, Direct Connect & Hybrid VM/Cloud Microsegmentation",
+    "aliases": [
+      "AWS PrivateLink",
+      "Azure Private Endpoint",
+      "Direct Connect",
+      "ExpressRoute",
+      "Hybrid Microsegmentation",
+      "NSX",
+      "Illumio",
+      "MACsec",
+      "GCP Private Service Connect",
+      "PSC"
+    ],
+    "layer": "network-transport",
+    "difficulty": "intermediate",
+    "trendKeyword": "AWS PrivateLink",
+    "trendTier": "mid",
+    "bridgeUrgency": 92,
+    "tags": [
+      "cloud",
+      "privatelink",
+      "hybrid",
+      "microsegmentation",
+      "networking",
+      "vmware",
+      "bare-metal"
+    ],
+    "glossary": "Private cloud-service exposure (AWS PrivateLink, Azure Private Endpoint, GCP Private Service Connect) combined with encrypted private WAN links (Direct Connect/ExpressRoute + MACsec) and workload-level hybrid microsegmentation across VMs, bare-metal, mainframes, and Kubernetes pods—eliminating public internet hairpins and flat east-west blast radius.",
+    "firstPrinciples": {
+      "whyItExists": "Regulated banks and insurers cannot route core-ledger, claims, or HSM APIs over the public internet or trust flat RFC-1918 corporate LANs spanning data centers and cloud VPCs. PrivateLink decouples service exposure from CIDR peering while hybrid microsegmentation shrinks lateral movement even on legacy VMs that cannot run Kubernetes NetworkPolicies.",
+      "howItWorks": "PrivateLink/Private Endpoint projects a provider service into a consumer VPC as a private ENI with unidirectional initiation—avoiding overlapping-CIDR VPC peering traps. On-prem DCs connect via dedicated Direct Connect/ExpressRoute circuits protected with L2 MACsec or IPsec. Host-based agents (Illumio/Calico/NSX) enforce identity-labeled L3/L4 allowlists uniformly across bare-metal, ESXi VMs, and cloud pods.",
+      "mentalModel": "[On-Prem VM / Core] --(DX / ExpressRoute + MACsec)--> [Transit Hub + Host ACLs] --(PrivateLink ENI, One-Way)--> [Regulated SaaS / Cloud API]",
+      "trustBoundary": "An ENI or private circuit is NOT automatic authorization: overly broad VPC Endpoint policies (`Principal: *`), transitive routing across Transit Gateways, or flat \"allow-any inside 10.0.0.0/8\" firewall rules turn private links into high-speed lateral-movement highways."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Wildcard VPC Endpoint policies permitting data exfiltration to attacker-owned S3 buckets via PrivateLink, unencrypted private WAN circuits lacking MACsec/IPsec, transitive east-west routing bridging non-prod to prod, and unsegmented ESXi/VMware legacy estates outside Kubernetes.",
+      "abuseModes": [
+        "Exfiltrating regulated data through a legitimate AWS S3 Gateway/Interface Endpoint to an external attacker-controlled bucket when Endpoint Policies lack `aws:ResourceOrgID`",
+        "Pivoting laterally across flat 10.x hybrid subnets from a compromised UAT/dev VM into production payment or claims servers over ExpressRoute/Direct Connect",
+        "Abusing misconfigured overlapping-CIDR Transit Gateway route tables to bypass central inspection firewalls"
+      ],
+      "telemetry": [
+        "VPC Flow Logs + PrivateLink interface logs recording caller `vpce-id`, source/dest ENI, and rejected cross-zone connections",
+        "Hybrid microsegmentation agent flow maps (Illumio/Calico/NSX) flagging newly observed east-west port combinations and blocked policies"
+      ],
+      "frameworks": [
+        "PCI-DSS v4.0.1 (Req 1.2–1.3 CDE Network Isolation)",
+        "HKMA C-RAF 2.0 & MAS TRM (Network Zoning)",
+        "EU DORA (ICT Network Resilience & Segregation)",
+        "APRA CPS 234 (Information Asset Controls)",
+        "NIST SP 800-207 (Zero Trust Architecture)"
+      ],
+      "questionsForEngineers": [
+        "Do all AWS PrivateLink / S3 VPC Endpoint policies enforce `aws:PrincipalOrgID` and `aws:ResourceOrgID` so workloads cannot exfiltrate to external cloud tenants?",
+        "Is our east-west microsegmentation enforced uniformly on legacy VMs and bare-metal servers—not just inside Kubernetes clusters?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Using wide VPC peering meshes across dozens of accounts, routing cloud database traffic over NAT gateways on the public internet, and treating Kubernetes NetworkPolicy as a substitute for VM/bare-metal segmentation.",
+      "securePattern": "Publish cross-account/partner APIs via unidirectional PrivateLink/Private Endpoint with org-scoped endpoint policies, encrypt Direct Connect/ExpressRoute with MACsec/IPsec, and deploy workload-identity microsegmentation spanning VMs, bare-metal, and containers.",
+      "hardeningRules": [
+        "Attach explicit resource/org-ID condition policies to every VPC Endpoint / Private Endpoint (`aws:PrincipalOrgID`, `aws:ResourceOrgID`)",
+        "Mandate Layer-2 MACsec or IPsec encryption over Direct Connect / ExpressRoute circuits carrying regulated customer or payment traffic",
+        "Start hybrid microsegmentation in ring-fenced report-only mode on legacy VMs, map true dependencies, then enforce default-deny per environment tier (Prod vs UAT vs Corp)"
+      ],
+      "snippetLang": "json",
+      "snippet": "{\n  \"Statement\": [{\n    \"Sid\": \"RestrictPrivateLinkToOrg\",\n    \"Effect\": \"Allow\",\n    \"Principal\": \"*\",\n    \"Action\": \"s3:GetObject\",\n    \"Resource\": \"arn:aws:s3:::fi-claims-vault-*/*\",\n    \"Condition\": { \"StringEquals\": { \"aws:PrincipalOrgID\": \"o-bankorg123\" } }\n  }]\n}"
+    },
+    "repos": [
+      {
+        "name": "cilium/cilium",
+        "url": "https://github.com/cilium/cilium",
+        "why": "eBPF-based networking and L3–L7 microsegmentation supporting Kubernetes and ClusterMesh/VM workloads"
+      },
+      {
+        "name": "projectcalico/calico",
+        "url": "https://github.com/projectcalico/calico",
+        "why": "Hybrid workload microsegmentation spanning Kubernetes pods, Linux host endpoints, and bare-metal VMs"
+      },
+      {
+        "name": "illumio/illumio-py",
+        "url": "https://github.com/illumio/illumio-py",
+        "why": "API SDK for automating Zero Trust host-based microsegmentation across hybrid VM/data-center estates"
+      },
+      {
+        "name": "aws-samples/aws-transit-gateway-egress-vpc-pattern",
+        "url": "https://github.com/aws-samples/aws-transit-gateway-egress-vpc-pattern",
+        "why": "Reference architecture for centralized inspection and PrivateLink/egress zoning across multi-account VPCs"
+      }
+    ],
+    "articles": [
+      {
+        "title": "AWS Documentation: What Is AWS PrivateLink?",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+        "source": "AWS"
+      },
+      {
+        "title": "Microsoft Learn: Azure Private Endpoint Overview",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview",
+        "source": "Microsoft"
+      }
+    ],
+    "prerequisites": [
+      "network-segmentation-microseg",
+      "multi-cloud-landing-zone"
+    ],
+    "related": [
+      "cni-cilium",
+      "openziti-programmable-ztna",
+      "mainframe-zos-ibmi-coexistence"
+    ],
+    "confusedWith": [
+      {
+        "termId": "network-segmentation-microseg",
+        "distinction": "Microsegmentation enforces fine-grained east-west identity policies between individual workloads; PrivateLink/Private Endpoint solves private unidirectional cross-VPC/SaaS service exposure without overlapping CIDRs or public internet paths."
       }
     ]
   }

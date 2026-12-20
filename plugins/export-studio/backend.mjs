@@ -64,9 +64,11 @@ export function generateAuditMatrixCsv(ds, bookmarks = {}, { layer = 'all' } = {
     'Heat Rank',
     'FI Urgency',
     'Regulatory Frameworks',
+    'Control Objective',
     'Trust Boundary',
     'Key Audit Questions',
     'Telemetry Evidence',
+    'SOX 404 IPE & Population Test',
     'Mastery Status',
     'Analyst Notes',
     'Snapshot UTC',
@@ -78,6 +80,8 @@ export function generateAuditMatrixCsv(ds, bookmarks = {}, { layer = 'all' } = {
     const l = layerMap.get(t.layer);
     const bm = bmMap[t.id];
     const urgency = t.bridgeUrgency ?? r?.breakdown?.bridgeUrgency ?? '';
+    const controlObj = t.forEngineers?.securePattern || t.glossary || '';
+    const ipeGuidance = `Extract full population from source-of-record (${(t.forSecurityAnalysts?.telemetry?.[0] || 'system audit log').slice(0, 90)}); retain query criteria, run timestamp UTC, SHA-256 hash, and reconcile row count to control total.`;
     const cols = [
       t.id,
       t.name,
@@ -85,9 +89,11 @@ export function generateAuditMatrixCsv(ds, bookmarks = {}, { layer = 'all' } = {
       r?.rank ?? '',
       urgency,
       (t.forSecurityAnalysts?.frameworks || []).join('; '),
+      controlObj,
       t.firstPrinciples?.trustBoundary || '',
       (t.forSecurityAnalysts?.questionsForEngineers || []).join(' | '),
       (t.forSecurityAnalysts?.telemetry || []).join(' | '),
+      ipeGuidance,
       bm?.mastery || 'unread',
       bm?.note || '',
       ds.generatedAt || '',
@@ -99,6 +105,133 @@ export function generateAuditMatrixCsv(ds, bookmarks = {}, { layer = 'all' } = {
     filename: 'it-security-atlas-audit-matrix.csv',
     mime: 'text/csv;charset=utf-8',
     content: rows.join('\n') + '\n',
+  };
+}
+
+function deterministicUuid(seed, namespace = 'atlas') {
+  const str = `${namespace}:${seed}`;
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  let h3 = 0x85ebca6b;
+  let h4 = 0xc2b2ae35;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+    h3 = Math.imul(h3 ^ (c * 31 + i), 0xc2b2ae35) >>> 0;
+    h4 = Math.imul(h4 ^ (c * 17 + i), 0x27d4eb2f) >>> 0;
+  }
+  const hex = [h1, h2, h3, h4].map(n => n.toString(16).padStart(8, '0')).join('');
+  const variant = ((parseInt(hex[16], 16) & 0x3) | 0x8).toString(16);
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
+
+/**
+ * EU DORA Register of Information (RoI) starter CSV template aligned with ESA ITS B_01–B_07 fields.
+ */
+export function generateDoraRoiCsv(ds, { layer = 'all' } = {}) {
+  const rankMap = new Map((ds.rankings || []).map(r => [r.termId, r]));
+  const terms = (ds.terms || [])
+    .filter(t => layer === 'all' || t.layer === layer)
+    .filter(t => {
+      const txt = [t.name, t.glossary, ...(t.tags || []), ...(t.forSecurityAnalysts?.frameworks || [])].join(' ');
+      return /\b(dora|tlpt|hkma|mas|apra|pra|sox|swift|pci|mainframe|mft|reinsurance|bordereaux|mqtt|telematics|iot|fix|trading|batch|dfir|forensics|saas|cloud|kms|hsm|dr|backup|third-party)\b/i.test(txt);
+    })
+    .sort((a, b) => (b.bridgeUrgency ?? 0) - (a.bridgeUrgency ?? 0));
+
+  const headers = [
+    'B_01.01_ROI_REF',
+    'B_02.01_ICT_CONTROL_OR_SERVICE',
+    'B_02.02_ATLAS_LAYER',
+    'B_06.01_CRITICAL_OR_IMPORTANT_FUNCTION',
+    'FI_URGENCY_SCORE',
+    'B_07.01_REGULATORY_CLAUSES',
+    'B_05.01_SUBSTITUTABILITY_EXIT_PLAN',
+    'B_04.01_AUDIT_RIGHTS_CLAUSE',
+    'B_07.02_TLPT_IN_SCOPE',
+    'SNAPSHOT_UTC',
+  ];
+
+  const rows = [headers.map(escapeCsvCell).join(',')];
+  terms.forEach((t, idx) => {
+    const urgency = t.bridgeUrgency ?? rankMap.get(t.id)?.breakdown?.bridgeUrgency ?? 80;
+    const isCritical = urgency >= 90 ? 'CIF (YES)' : 'ASSESS';
+    const fws = (t.forSecurityAnalysts?.frameworks || []).join('; ');
+    const exitHint = t.layer === 'compute-execution' ? 'Strangler-Fig / Alternate Region' : t.layer === 'data-storage' ? 'Immutable WORM / PITR Restore' : 'Multi-Vendor Abstraction / Portability';
+    const cols = [
+      `ROI-${String(idx + 1).padStart(3, '0')}`,
+      t.name,
+      t.layer,
+      isCritical,
+      urgency,
+      fws || 'EU DORA General ICT Risk',
+      `Exit Pattern: ${exitHint}`,
+      'Art. 30 Mandatory — Confirm Contract Clause Y/N',
+      urgency >= 90 ? 'YES' : 'CONDITIONAL',
+      ds.generatedAt || '',
+    ];
+    rows.push(cols.map(escapeCsvCell).join(','));
+  });
+
+  return {
+    filename: 'eu-dora-register-of-information-template.csv',
+    mime: 'text/csv;charset=utf-8',
+    content: rows.join('\n') + '\n',
+  };
+}
+
+/**
+ * NIST OSCAL 1.1.2 Component Definition JSON with valid RFC 4122 hex UUIDs.
+ */
+export function generateOscalJson(ds, { layer = 'all' } = {}) {
+  const terms = (ds.terms || []).filter(t => layer === 'all' || t.layer === layer);
+  const byLayer = new Map();
+  for (const t of terms) {
+    if (!byLayer.has(t.layer)) byLayer.set(t.layer, []);
+    byLayer.get(t.layer).push(t);
+  }
+
+  const components = [...byLayer.entries()].map(([layerId, list]) => ({
+    uuid: deterministicUuid(layerId, 'component'),
+    type: 'software',
+    title: `IT & Security Atlas — Layer: ${layerId}`,
+    description: `${list.length} dual-lens security and engineering mechanisms mapped to FI/Insurance regulatory frameworks.`,
+    'control-implementations': [
+      {
+        uuid: deterministicUuid(layerId, 'control-impl'),
+        source: 'https://joyce0225.github.io/it-security-atlas/',
+        description: 'Mapped controls referencing HKMA C-RAF 2.0, MAS TRM, EU DORA, HKIA GL20, PCI-DSS v4.0.1, SOX ITGC, SR 11-7 & NIST CSF 2.0.',
+        'implemented-requirements': list.map(t => ({
+          uuid: deterministicUuid(t.id, 'impl-req'),
+          'control-id': t.id,
+          description: `${t.name} — ${t.forEngineers?.securePattern || t.glossary}`,
+          props: [
+            { name: 'fi-urgency', value: String(t.bridgeUrgency ?? 80) },
+            { name: 'frameworks', value: (t.forSecurityAnalysts?.frameworks || []).join('; ') },
+          ],
+          remarks: `Trust boundary: ${t.firstPrinciples?.trustBoundary || ''} | Telemetry: ${(t.forSecurityAnalysts?.telemetry || []).join('; ')}`,
+        })),
+      },
+    ],
+  }));
+
+  const doc = {
+    'component-definition': {
+      uuid: deterministicUuid('it-security-atlas-v3.3', 'component-def'),
+      metadata: {
+        title: 'IT & Security Atlas — FI & Insurance Control Component Definition',
+        'last-modified': ds.generatedAt || new Date().toISOString(),
+        version: '3.3.0',
+        'oscal-version': '1.1.2',
+      },
+      components,
+    },
+  };
+
+  return {
+    filename: 'it-security-atlas-oscal-component-def.json',
+    mime: 'application/json;charset=utf-8',
+    content: JSON.stringify(doc, null, 2) + '\n',
   };
 }
 
@@ -204,6 +337,12 @@ export function generateExport(ds, { format = 'glossary-md', layer = 'all', lens
   }
   if (format === 'exec-brief-md') {
     return generateExecutiveBriefMd(ds, bookmarks, { layer });
+  }
+  if (format === 'dora-roi-csv') {
+    return generateDoraRoiCsv(ds, { layer });
+  }
+  if (format === 'oscal-json') {
+    return generateOscalJson(ds, { layer });
   }
 
   const rankMap = new Map(ds.rankings.map(r => [r.termId, r]));
@@ -317,9 +456,11 @@ export async function activate({ host }) {
       if (method === 'generate') return generateExport(ds, args);
       if (method === 'auditMatrixCsv') return generateAuditMatrixCsv(ds, args.bookmarks, args);
       if (method === 'executiveBriefMd') return generateExecutiveBriefMd(ds, args.bookmarks, args);
+      if (method === 'doraRoiCsv') return generateDoraRoiCsv(ds, args);
+      if (method === 'oscalJson') return generateOscalJson(ds, args);
       if (method === 'formats') {
         if (args.includeEnterprise) {
-          return ['audit-csv', 'exec-brief-md', 'glossary-md', 'anki-tsv', 'llms-txt', 'obsidian-md', 'json'];
+          return ['audit-csv', 'exec-brief-md', 'dora-roi-csv', 'oscal-json', 'glossary-md', 'anki-tsv', 'llms-txt', 'obsidian-md', 'json'];
         }
         return ['glossary-md', 'anki-tsv', 'llms-txt', 'obsidian-md', 'json'];
       }

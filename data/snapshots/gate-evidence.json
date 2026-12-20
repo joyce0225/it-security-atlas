@@ -1,28 +1,28 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-20T04:57:37.945Z",
+  "evaluatedAt": "2026-12-20T10:10:20.787Z",
   "passed": true,
   "summary": {
-    "terms": 227,
+    "terms": 234,
     "layers": 7,
-    "edges": 1185,
-    "confusedPairs": 141,
-    "googleTrendsLive": 227,
-    "newsItems": 184,
+    "edges": 1224,
+    "confusedPairs": 149,
+    "googleTrendsLive": 234,
+    "newsItems": 237,
     "plugins": 12,
     "topRanked": [
       {
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 93.3,
+        "composite": 93.7,
         "tier": "BREAKOUT"
       },
       {
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 88.1,
+        "composite": 88.3,
         "tier": "BREAKOUT"
       },
       {
@@ -36,7 +36,7 @@
         "rank": 4,
         "id": "relational-sql",
         "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 83.9,
+        "composite": 84.1,
         "tier": "BREAKOUT"
       },
       {
@@ -57,17 +57,17 @@
     {
       "name": "term_count_minimum",
       "passed": true,
-      "detail": "227 terms (minimum 227)"
+      "detail": "234 terms (minimum 234)"
     },
     {
       "name": "term_schema_and_dual_lens",
       "passed": true,
-      "detail": "All 227 terms passed strict dual-lens schema"
+      "detail": "All 234 terms passed strict dual-lens schema"
     },
     {
       "name": "graph_referential_integrity",
       "passed": true,
-      "detail": "1185 edges, 0 broken refs"
+      "detail": "1224 edges, 0 broken refs"
     },
     {
       "name": "graph_acyclic_prerequisites",
@@ -77,17 +77,17 @@
     {
       "name": "google_trends_coverage",
       "passed": true,
-      "detail": "227/227 valid (100%, 227 live Google Trends)"
+      "detail": "234/234 valid (100%, 234 live Google Trends)"
     },
     {
       "name": "github_repos_verified",
       "passed": true,
-      "detail": "363/363 verified, 0 broken"
+      "detail": "378/378 verified, 0 broken"
     },
     {
       "name": "live_news_signals",
       "passed": true,
-      "detail": "184 live ranked tech & security news items"
+      "detail": "237 live ranked tech & security news items"
     },
     {
       "name": "plugin_manifests",

@@ -5,7 +5,7 @@
  *   - Hero + Quick Stats + 1-click 90-Second Board Brief (MD) & Audit Control Matrix (CSV)
  *   - Sub-view 1: 10 FI & Insurance Practitioner Role Workspaces
  *   - Sub-view 2: 10 Regulatory Frameworks & Mandatory Incident Notification Clocks
- *   - Sub-view 3: Live 100 FI & Insurance Persona Audit (`P001`–`P100`) with v3.2 Remediation Cards
+ *   - Sub-view 3: Live 100 FI & Insurance Persona Audit (`P001`–`P100`) with v3.3 Remediation Cards
  *
  * Zero `node:*` imports. Zero XSS via `esc()`. Persistent IME-safe filter inputs.
  */
@@ -180,26 +180,72 @@ export function activate(ctx) {
         });
       }
 
+      function mdToExecHtml(md) {
+        const lines = String(md || '').split('\n');
+        const out = [];
+        let inList = false;
+        let inTable = false;
+        const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+        const closeBlocks = () => {
+          if (inList) { out.push('</ul>'); inList = false; }
+          if (inTable) { out.push('</tbody></table></div>'); inTable = false; }
+        };
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (!line) { closeBlocks(); continue; }
+          if (line.startsWith('|') && line.endsWith('|')) {
+            if (/^\|[\s\-:|]+\|$/.test(line)) continue;
+            const cells = line.slice(1, -1).split('|').map(c => c.trim());
+            if (!inTable) {
+              closeBlocks();
+              out.push('<div class="fih-table-wrap"><table class="fih-exec-table"><thead><tr>' + cells.map(c => `<th>${fmt(c)}</th>`).join('') + '</tr></thead><tbody>');
+              inTable = true;
+            } else {
+              out.push('<tr>' + cells.map(c => `<td>${fmt(c)}</td>`).join('') + '</tr>');
+            }
+            continue;
+          }
+          if (inTable) { out.push('</tbody></table></div>'); inTable = false; }
+          if (line.startsWith('# ')) { closeBlocks(); out.push(`<h2>${fmt(line.slice(2))}</h2>`); continue; }
+          if (line.startsWith('## ')) { closeBlocks(); out.push(`<h3>${fmt(line.slice(3))}</h3>`); continue; }
+          if (line.startsWith('### ')) { closeBlocks(); out.push(`<h4>${fmt(line.slice(4))}</h4>`); continue; }
+          if (line.startsWith('> ')) { closeBlocks(); out.push(`<blockquote class="fih-exec-quote">${fmt(line.slice(2))}</blockquote>`); continue; }
+          if (/^[-*]\s+/.test(line)) {
+            if (!inList) { out.push('<ul>'); inList = true; }
+            out.push(`<li>${fmt(line.replace(/^[-*]\s+/, ''))}</li>`);
+            continue;
+          }
+          closeBlocks();
+          out.push(`<p>${fmt(line)}</p>`);
+        }
+        closeBlocks();
+        return out.join('\n');
+      }
+
       function renderBriefPreview() {
         if (!state.briefPreviewMd) {
           briefPreviewSlot.innerHTML = '';
           return;
         }
         briefPreviewSlot.innerHTML = `
-          <section class="fih-card fih-preview-card">
+          <section class="fih-card fih-preview-card exec-print-sheet">
             <div class="fih-preview-head">
               <div>
-                <strong>${esc(state.briefPreviewTitle || '90-Second Board Brief (Markdown)')}</strong>
-                <span class="fih-muted"> · Ready to paste into Board Risk papers, Confluence, or email</span>
+                <strong>${esc(state.briefPreviewTitle || '90-Second Board Brief')}</strong>
+                <span class="fih-muted"> · Formatted for Board Risk papers, PDF print &amp; Confluence</span>
               </div>
               <div class="fih-preview-actions">
+                <button type="button" class="fih-btn" data-print-preview>🖨️ Print / PDF</button>
                 <button type="button" class="fih-btn" data-download-preview>⬇ Download .md</button>
                 <button type="button" class="fih-btn" data-close-preview>Close Preview</button>
               </div>
             </div>
-            <pre class="fih-pre"><code>${esc(state.briefPreviewMd)}</code></pre>
+            <article class="fih-exec-rendered">${mdToExecHtml(state.briefPreviewMd)}</article>
           </section>
         `;
+        briefPreviewSlot.querySelector('[data-print-preview]')?.addEventListener('click', () => {
+          if (typeof window !== 'undefined' && typeof window.print === 'function') window.print();
+        });
         briefPreviewSlot.querySelector('[data-close-preview]')?.addEventListener('click', () => {
           state.briefPreviewMd = '';
           renderBriefPreview();
@@ -247,8 +293,8 @@ export function activate(ctx) {
         const learning = bmVals.filter(b => b?.mastery === 'learning').length;
 
         const auditBaseline = auditSummary.available
-          ? `${auditSummary.baselineAvgScore}/10 → ${auditSummary.remediationPct}% v3.2`
-          : '6.22/10 → v3.2 Ready';
+          ? `${auditSummary.baselineAvgScore}/10 → ${auditSummary.remediationPct}% v3.3`
+          : '6.22/10 → v3.3 Ready';
         const auditSub = auditSummary.available
           ? `${auditSummary.totalPersonas} FI/Ins personas (${auditSummary.remediatedCount}/${auditSummary.totalPersonas} addressed)`
           : 'Snapshot audit pack optional';
@@ -263,6 +309,7 @@ export function activate(ctx) {
               </div>
               <div class="fih-hero-actions">
                 <button type="button" class="fih-btn-primary" data-hero-copy-brief>📋 Copy 90-Second Board Brief (MD)</button>
+                <button type="button" class="fih-btn" data-hero-print-brief>🖨️ Print / Save PDF</button>
                 <button type="button" class="fih-btn" data-hero-download-csv>⬇ Download Audit Control Matrix (CSV)</button>
               </div>
             </div>
@@ -279,7 +326,7 @@ export function activate(ctx) {
                 <span class="fih-stat-sub">HKMA · MAS · DORA · GL20 · PCI · SWIFT · APRA · PRA · AI · SOX</span>
               </div>
               <div class="fih-stat-tile">
-                <span class="fih-stat-label">100-Persona Audit → v3.2</span>
+                <span class="fih-stat-label">100-Persona Audit → v3.3</span>
                 <strong class="fih-stat-val fih-stat-green">${esc(auditBaseline)}</strong>
                 <span class="fih-stat-sub">${esc(auditSub)}</span>
               </div>
@@ -294,6 +341,14 @@ export function activate(ctx) {
 
         heroSlot.querySelector('[data-hero-copy-brief]')?.addEventListener('click', () => {
           handleCopyBoardBrief({}, '90-Second Enterprise FI & Insurance Board Brief');
+        });
+        heroSlot.querySelector('[data-hero-print-brief]')?.addEventListener('click', () => {
+          state.briefPreviewMd = generateBoardBriefMarkdown(state.dataset, { bookmarks: state.bookmarks });
+          state.briefPreviewTitle = '90-Second Enterprise FI & Insurance Board Brief (Print / PDF)';
+          renderBriefPreview();
+          if (typeof window !== 'undefined' && typeof window.print === 'function') {
+            setTimeout(() => window.print(), 80);
+          }
         });
         heroSlot.querySelector('[data-hero-download-csv]')?.addEventListener('click', () => {
           handleDownloadAuditCsv({}, 'enterprise-all');
@@ -611,8 +666,8 @@ export function activate(ctx) {
             <div class="fih-detail-head">
               <div>
                 <div class="fih-eyebrow">INDEPENDENT 100-PRACTITIONER ADVERSARIAL AUDIT · P001–P100</div>
-                <h3>Baseline ${esc(summary.baselineAvgScore)}/10 (${esc(summary.baselineWouldEnjoy)}% Enjoyed · ${esc(summary.skepticsCount)} Skeptics) → ${esc(summary.remediationPct)}% Shipped Remediation in v3.2</h3>
-                <p class="fih-muted">Click any cohort bar below to filter all 100 real-world banking &amp; insurance practitioner reviews and inspect what shipped in v3.2 for each critique.</p>
+                <h3>Baseline ${esc(summary.baselineAvgScore)}/10 (${esc(summary.baselineWouldEnjoy)}% Enjoyed · ${esc(summary.skepticsCount)} Skeptics) → ${esc(summary.remediationPct)}% Shipped Remediation in v3.3</h3>
+                <p class="fih-muted">Click any cohort bar below to filter all 100 real-world banking &amp; insurance practitioner reviews and inspect what shipped in v3.3 for each critique.</p>
               </div>
               ${state.personaCohort !== 'all' ? '<button type="button" class="fih-btn" data-reset-cohort>↺ Show All 10 Cohorts</button>' : ''}
             </div>
@@ -739,7 +794,7 @@ export function activate(ctx) {
                   ` : ''}
 
                   <div class="fih-shipped-box">
-                    <div class="fih-shipped-head">✓ Shipped in v3.2 · ${esc(fixInfo.primaryFix?.category || 'Remediation')}</div>
+                    <div class="fih-shipped-head">✓ Shipped in v3.3 · ${esc(fixInfo.primaryFix?.category || 'Remediation')}</div>
                     <div class="fih-shipped-label">${esc(fixInfo.primaryFix?.label || '')}</div>
                     <p>${esc(fixInfo.primaryFix?.summary || '')}</p>
                     ${fixInfo.matchedFixes.length > 1 ? `

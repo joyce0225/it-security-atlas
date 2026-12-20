@@ -3012,5 +3012,121 @@
         "distinction": "Generic BOLA is a single-tenant object-ID authorization flaw; Insurance PAS & Claims STP security layers multi-party agency hierarchies (broker vs policyholder vs beneficiary vs adjuster), legacy ACORD SOAP-to-REST translation traps (XXE/mass assignment), and automated claims-payout anti-fraud gates."
       }
     ]
+  },
+  {
+    "id": "memory-forensics-volatility-dfir",
+    "name": "Memory Forensics, Volatility 3, LSASS & KAPE DFIR Triage",
+    "aliases": [
+      "Volatility 3",
+      "KAPE",
+      "LSASS Dump",
+      "AMSI Bypass",
+      "VSS Deletion",
+      "Chain of Custody",
+      "DFIR Memory",
+      "Velociraptor"
+    ],
+    "layer": "app-observability-secops",
+    "difficulty": "advanced",
+    "trendKeyword": "Volatility forensics",
+    "trendTier": "niche",
+    "bridgeUrgency": 91,
+    "tags": [
+      "dfir",
+      "forensics",
+      "volatility",
+      "lsass",
+      "kape",
+      "velociraptor",
+      "ransomware",
+      "soc"
+    ],
+    "glossary": "Volatile RAM acquisition and rapid host artifact triage (Volatility 3, Velociraptor, KAPE, Hayabusa) exposing fileless malware, reflective DLL/process injection, LSASS credential dumping, AMSI bypasses, and VSS shadow-copy deletion—preserved with SHA-256 + RFC-3161 chain-of-custody for legal/regulatory defensibility.",
+    "firstPrinciples": {
+      "whyItExists": "Modern ransomware and nation-state intrusions run filelessly in memory (Cobalt Strike beacons, BOFs, reflective PE injection) and wipe event logs or Volume Shadow Copies (VSS) before encrypting disks. Reimaging the host blindly destroys the only proof of root cause, attacker dwell time, and stolen credentials required by HKMA/MAS/DORA/insurers.",
+      "howItWorks": "Responders isolate the host on the network while preserving volatile power, acquire raw physical RAM (`winpmem`/`avml`/`lime`) and fast disk triage bundles (KAPE/Velociraptor `$MFT`, `$J`, EVTX, Registry hives, Prefetch), compute immutable SHA-256 hashes into WORM storage with custody logs, and inspect process trees, RWX injected memory (`windows.malfind`), unlinked sockets (`netscan`), and credential hooks (`lsadump`/PPL checks) using Volatility 3 and Hayabusa.",
+      "mentalModel": "[Network-Quarantined Host] --(Preserve RAM + KAPE/Velociraptor)--> [SHA-256 WORM Evidence Vault + Custody Log] --> [Volatility 3 malfind/netscan + EVTX Timeline]",
+      "trustBoundary": "On a compromised endpoint, user-space EDR telemetry can be blinded via AMSI patching, ETW unhooking, or BYOVD kernel drivers; offline RAM forensics and immutable off-host evidence hashing eliminate attacker tampering during incident reconstruction."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Memory-only beacons hiding inside legitimate signed processes (`svchost.exe`, `explorer.exe`), `lsass.exe` credential-handle reads (MiniDump/comsvcs.dll), AMSI/ETW in-memory patching, BYOVD signed driver killers disabling EDR, and `vssadmin delete shadows` pre-encryption sabotage.",
+      "abuseModes": [
+        "Dumping `lsass.exe` memory via `comsvcs.dll MiniDump` or direct syscalls to harvest Kerberos TGTs/NTLM hashes for Tier-0 lateral movement",
+        "Patching `amsi.dll!AmsiScanBuffer` or `ntdll.dll!EtwEventWrite` in RAM to run unlogged PowerShell/.NET post-exploitation tooling",
+        "Deleting Volume Shadow Copies (`vssadmin`/`wmic shadowcopy delete`) and clearing Windows Security Event Log 1102 prior to ransomware execution"
+      ],
+      "telemetry": [
+        "Volatility 3 indicators: RWX private memory regions with MZ headers (`windows.malfind`), hollowed parent-child trees (`pstree`), hidden network sockets (`netscan`), suspicious loaded drivers (`modules`)",
+        "Host triage artifacts: Event ID 4656/Sysmon 10 (LSASS access), Event ID 1102/104 (log cleared), 7045 (new kernel service), and `vssadmin` command-line telemetry",
+        "Windows execution artifacts: Amcache.hve, Shimcache, Prefetch, SRUM, and `$J` USN Journal correlated with EVTX + RAM timelines"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK T1003.001 (OS Credential Dumping: LSASS Memory)",
+        "NIST SP 800-86 (Forensic Techniques into Incident Response)",
+        "ISO/IEC 27037 (Digital Evidence Collection & Preservation)",
+        "HKMA C-RAF 2.0 & MAS TRM (Forensic Investigation & Root Cause)",
+        "EU DORA (Art. 19 Major Incident Root-Cause Reporting)"
+      ],
+      "questionsForEngineers": [
+        "When a critical server alerts on suspected compromise, does our runbook capture RAM + KAPE/Velociraptor artifacts with SHA-256 chain-of-custody BEFORE EDR isolation/reimaging?",
+        "Is LSASS protected via Credential Guard / RunAsPPL (`ProtectedProcessLight`), and do we alert on Event ID 1102 / `vssadmin` tampering outside the host?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Rebooting or immediately reimaging a suspect Tier-0 host during triage, storing forensic dumps on the same compromised SMB share, or running LSASS without RunAsPPL / Credential Guard.",
+      "securePattern": "Automate remote Velociraptor/KAPE triage into write-once encrypted evidence buckets with SHA-256 + investigator timestamps, harden Windows endpoints with Credential Guard + RunAsPPL + WDAC, and ship Sysmon/EVTX off-host in real time.",
+      "hardeningRules": [
+        "Enable Windows Defender Credential Guard and LSASS RunAsPPL (`RunAsPPL=1`) plus ASR rule blocking credential stealing from `lsass.exe`",
+        "Deploy remote artifact collection (Velociraptor / KAPE) pushing directly to WORM/Object-Lock buckets with SHA-256 manifest verification",
+        "Integrate automated Volatility 3 triage playbooks (`pslist`, `pstree`, `malfind`, `netscan`, `cmdline`) into IR bridges while keeping the suspect host powered until RAM capture finishes"
+      ],
+      "snippetLang": "bash",
+      "snippet": "# Rapid Volatility 3 forensic triage + SHA-256 custody hash (run offline!)\nsha256sum host-mem.raw > host-mem.raw.sha256\nvol -f host-mem.raw windows.pstree\nvol -f host-mem.raw windows.malfind --dump   # inspect RWX injected MZ headers\nvol -f host-mem.raw windows.netscan           # active/closed C2 sockets"
+    },
+    "repos": [
+      {
+        "name": "volatilityfoundation/volatility3",
+        "url": "https://github.com/volatilityfoundation/volatility3",
+        "why": "Industry-standard open-source volatile RAM forensics framework for Windows, Linux, and macOS"
+      },
+      {
+        "name": "Velocidex/velociraptor",
+        "url": "https://github.com/Velocidex/velociraptor",
+        "why": "Enterprise DFIR endpoint visibility, KAPE-style artifact collection, and live VQL hunting platform"
+      },
+      {
+        "name": "Yamato-Security/hayabusa",
+        "url": "https://github.com/Yamato-Security/hayabusa",
+        "why": "Fast Sigma-based Windows EVTX forensic timeline generator and threat-hunting triage tool"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Volatility 3 Official Documentation & Plugin Guide",
+        "url": "https://volatility3.readthedocs.io/en/latest/",
+        "source": "Volatility Foundation"
+      },
+      {
+        "title": "MITRE ATT&CK T1003.001: OS Credential Dumping — LSASS Memory",
+        "url": "https://attack.mitre.org/techniques/T1003/001/",
+        "source": "MITRE ATT&CK"
+      }
+    ],
+    "prerequisites": [
+      "incident-response-forensics",
+      "osquery-wazuh-host-telemetry"
+    ],
+    "related": [
+      "edr-xdr",
+      "sigma-yara-detection-rules",
+      "entra-id-active-directory",
+      "backup-airgap-ransomware-recovery"
+    ],
+    "confusedWith": [
+      {
+        "termId": "edr-xdr",
+        "distinction": "EDR/XDR continuously prevents and detects live endpoint behavior; memory forensics (Volatility 3 / KAPE) preserves and analyzes raw RAM and disk artifacts offline with chain-of-custody to prove root cause when EDR was bypassed or tampered with."
+      }
+    ]
   }
 ]

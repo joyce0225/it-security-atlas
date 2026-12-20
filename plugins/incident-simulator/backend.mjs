@@ -653,6 +653,140 @@ FATAL: requested timeline 5 does not contain minimum recovery point 0/A40012F8 o
     engineerFix: 'Remove ESXi/vCenter and backup appliances from corporate AD (use dedicated isolated identity planes + hardware FIDO2/PAM), audit and harden ADCS templates, maintain an air-gapped WORM Sheltered Harbor cyber vault with automated cryptographic integrity attestation, and pre-stage HKMA 2-hour / MAS 1-hour preliminary notice playbooks.',
     relatedTerms: ['backup-airgap-ransomware-recovery', 'entra-id-active-directory', 'adcs-certificate-abuse', 'incident-response-forensics'],
   },
+  {
+    id: 'icast-cbest-tlpt-chain',
+    title: 'Multi-Stage iCAST / CBEST / TLPT Red-Team Chain: Device Code → ADCS ESC1 → Payment HSM Bastion Pivot',
+    mode: 'soc',
+    difficulty: 'L3',
+    layer: 'identity-crypto',
+    tracks: ['fi-insurance', 'security-ir'],
+    tags: ['tlpt', 'red-team', 'icast', 'cbest', 'chain'],
+    alertHeader: 'TLPT Purple-Team Exercise · 3-Stage Kill Chain Crossing Corp SaaS → Tier-0 AD → Payment HSM Zone · Severity: CRITICAL',
+    artifact: `STAGE 1 (Initial Access — 09:12 HKT):
+  Phishing lure triggers OAuth Device Code flow -> attacker mints primary refresh token (PRT)
+  for Treasury analyst (MFA satisfied by victim; Conditional Access lacks compliant-device check).
+
+STAGE 2 (Privilege Escalation — 11:44 HKT):
+  From analyst VDI, BloodHound finds ADCS template "Corp-User-Auth-V2" with ENROLLEE_SUPPLIES_SUBJECT
+  (ESC1) -> attacker requests X.509 cert for SAN=da_payment_admin@bank.local -> Kerberos PKINIT TGT.
+
+STAGE 3 (Lateral Pivot — 14:08 HKT):
+  Using Tier-0 Kerberos TGT, attacker attempts jump-host RDP to Payment HSM bastion (shared corp AD!).`,
+    question: 'Which SINGLE architectural failure allowed a Stage 1 phishing token to threaten a Stage 3 Payment HSM bastion, and which layered kill-chain breaks stop each stage independently?',
+    options: [
+      {
+        id: 'a',
+        text: 'Increasing password rotation frequency from 90 days to 30 days blocks all three stages.',
+      },
+      {
+        id: 'b',
+        text: 'Shared identity fate (corporate AD authenticating both analyst VDIs and the Payment HSM bastion) let Stage 2 escalate into Stage 3; breaking the chain requires (1) blocking Device Code / requiring FIDO2 + compliant device in Stage 1, (2) removing ESC1 `ENROLLEE_SUPPLIES_SUBJECT` + enabling manager approval in Stage 2, and (3) isolating the Payment HSM bastion onto a dedicated identity forest with PKCS#11 dual-custody in Stage 3.',
+      },
+      {
+        id: 'c',
+        text: 'Switching the phishing email gateway vendor stops ADCS certificate escalation.',
+      },
+      {
+        id: 'd',
+        text: 'Enabling verbose TLS 1.3 cipher suites prevents Kerberos PKINIT certificate abuse.',
+      },
+    ],
+    correctId: 'b',
+    firstPrinciples: 'Red-team / TLPT exercises (HKMA iCAST, UK CBEST, EU DORA TIBER-EU) prove that single-control thinking fails when attackers chain identity trust paths across zones. True defense-in-depth breaks the attack graph at every stage: phishing-resistant FIDO2/device-bound tokens stop Stage 1, hardened PKI/ADCS templates remove Stage 2 privilege graphs, and strict zone/identity separation prevents any corporate compromise from touching Payment HSM / Tier-0 infrastructure.',
+    securityDetection: 'Correlate multi-stage signals across identity planes: OAuth Device Code grant from anomalous ASN → ADCS Event ID 4886/4887 with SAN mismatch → Kerberos Event ID 4768 (PKINIT) from non-privileged host → jump-host access attempts toward SWIFT/HSM Secure Zones.',
+    engineerFix: 'Disable legacy OAuth Device Code flow via Conditional Access (require FIDO2 + compliant device), remediate all ADCS ESC1–ESC8 paths continuously with BloodHound/Certipy audits, and enforce a separate AD/IAM forest + hardware MFA + PrivateLink/firewall deny-all protecting Payment HSM and SWIFT bastions.',
+    relatedTerms: ['oauth-device-code-phishing', 'adcs-certificate-abuse', 'bloodhound-attack-path-mgmt', 'payment-hsm-tr31-key-ceremony'],
+  },
+  {
+    id: 'dfir-lsass-vss-ransomware-timeline',
+    title: 'DFIR Memory Forensics & Chain-of-Custody Timeline: LSASS Dump, AMSI Patch & VSS Sabotage',
+    mode: 'soc',
+    difficulty: 'L3',
+    layer: 'app-observability-secops',
+    tracks: ['security-ir', 'sre-dr'],
+    tags: ['dfir', 'forensics', 'volatility', 'lsass', 'timeline'],
+    alertHeader: 'IR Bridge Call · Finance File Server Suspected Fileless Beacon + Pre-Encryption Sabotage · Severity: CRITICAL',
+    artifact: `TIMELINE EXTRACT (UTC) — Server FIN-FS04:
+  02:14:03  Sysmon EID 10: rundll32.exe (comsvcs.dll MiniDump) -> PROCESS_ALL_ACCESS on lsass.exe
+  02:14:19  AMSI Patch: RWX private page (0x7ff941a20000) detected in powershell.exe (no file on disk!)
+  02:15:02  vssadmin.exe delete shadows /all /quiet  &&  wevtutil cl Security (Event ID 1102)
+  02:15:40  On-call admin asks: "Should I reboot and reimage FIN-FS04 right now to stop it?"`,
+    question: 'What is the CORRECT DFIR containment & forensic sequence before reimaging FIN-FS04, and which Volatility 3 plugins expose the fileless beacon?',
+    options: [
+      {
+        id: 'a',
+        text: 'Immediately power off and reimage FIN-FS04 so the attacker cannot leave memory behind.',
+      },
+      {
+        id: 'b',
+        text: 'Quarantine FIN-FS04 at the network layer (keeping power ON), capture full volatile RAM + KAPE/Velociraptor triage (`$MFT`, EVTX, hives) straight to WORM storage with SHA-256 chain-of-custody hashes, then run offline Volatility 3 (`windows.pstree`, `windows.malfind`, `windows.netscan`) to recover the injected beacon/C2 IOCs before rebuilding from clean gold image.',
+      },
+      {
+        id: 'c',
+        text: 'Run `chkdsk /f` and delete the corrupted Security Event Log so the disk runs faster.',
+      },
+      {
+        id: 'd',
+        text: 'Wait until morning to reboot so Windows Defender clears the RWX page automatically.',
+      },
+    ],
+    correctId: 'b',
+    firstPrinciples: 'Fileless malware leaves zero payload on disk and actively wipes EVTX (`1102`) and Volume Shadow Copies (`vssadmin`) before encryption. Pulling the power cord or reimaging immediately destroys the only forensic copy of the attacker’s injected DLL, C2 config, and credential-dumping artifacts—making HKMA/MAS/DORA root-cause reporting and full scoping impossible. Preserve volatile RAM first while network-isolated, hash immutably for custody, then analyze offline.',
+    securityDetection: 'Alert on Sysmon Event ID 10 targeting `lsass.exe` (`comsvcs.dll`), Windows Event ID 1102/104 (log clear), `vssadmin delete shadows`, and correlate off-host Velociraptor/Hayabusa EVTX timelines with Volatility 3 `malfind` dumps.',
+    engineerFix: 'Enable Credential Guard + LSASS `RunAsPPL=1` across Windows servers, block credential-dumping via ASR rules, ship Sysmon/EVTX off-host in real time to WORM storage, and codify a "Network-Quarantine → RAM + KAPE → SHA-256 Custody → Reimage" IR playbook.',
+    relatedTerms: ['memory-forensics-volatility-dfir', 'incident-response-forensics', 'osquery-wazuh-host-telemetry', 'backup-airgap-ransomware-recovery'],
+  },
+  {
+    id: 'mft-bordereaux-zero-day-exfil',
+    title: 'Reinsurance MFT Zero-Day (MOVEit-Class) Bordereaux Staging Breach & HKIA GL20 24h Notice',
+    mode: 'soc',
+    difficulty: 'L3',
+    layer: 'network-transport',
+    tracks: ['fi-insurance', 'security-ir'],
+    tags: ['insurance', 'mft', 'bordereaux', 'gl20', 'third-party'],
+    alertHeader: 'DMZ MFT Alert · Pre-Auth Web Portal SQLi + 4.2GB Policyholder Bordereaux CSV Exfiltrated · Severity: CRITICAL',
+    artifact: `03:04 HKT  WAF logs unexpected POST to /human.aspx followed by webshell creation (lemurloot.aspx)
+03:09 HKT  Outbound HTTPS spike from MFT DMZ node to unknown IP (4.2GB ZIP of Q4 reinsurance bordereaux)
+03:11 HKT  Discovery: Staged CSV files retained 30 days in plaintext on DMZ + contain "=HYPERLINK(...)" formulas`,
+    question: 'Which architectural controls would have prevented BOTH mass data theft and downstream actuarial spreadsheet compromise?',
+    options: [
+      { id: 'a', text: 'Renaming the MFT login page from /human.aspx to /secret-login.aspx.' },
+      { id: 'b', text: 'Disable internet-exposed MFT admin UI, enforce outbound egress deny-all from the DMZ, auto-purge/re-encrypt staged bordereaux inside an isolated vault within minutes (AS2/SFTP + PGP), sanitize CSV formula prefixes before Excel import, and trigger the HKIA GL20 24h/72h insurer incident-notification clock immediately.' },
+      { id: 'c', text: 'Emailing reinsurance bordereaux as password-protected Excel attachments instead.' },
+      { id: 'd', text: 'Increasing the MFT server RAM to handle larger ZIP downloads.' },
+    ],
+    correctId: 'b',
+    firstPrinciples: 'MOVEit/GoAnywhere breaches showed that public MFT portals become single-point high-value honey pots whenever they store historical unencrypted partner files with unrestricted outbound internet egress. Treating DMZ staging as ephemeral, strictly egress-blocked, and PGP-encrypted—plus neutralizing CSV formula injection—contains the blast radius even under a zero-day.',
+    securityDetection: 'Alert on unexpected `.aspx`/webshell writes in MFT web roots, outbound DMZ egress to non-allowlisted IPs, bulk file reads outside partner pickup windows, and unpurged bordereaux age > SLA.',
+    engineerFix: 'Place MFT admin behind VPN/PAM only, enforce strict DMZ egress deny-all, encrypt partner payloads end-to-end with PGP + signed AS2 MDN receipts, auto-purge staged files after delivery, and run CDR + CSV formula-injection neutralization before actuarial ingestion.',
+    relatedTerms: ['reinsurance-mft-bordereaux', 'insurance-pas-claims-api', 'dora-craf-tlpt-resilience', 'data-contracts-actuarial-quality'],
+  },
+  {
+    id: 'eod-batch-dlq-double-settlement',
+    title: '3 AM EOD Settlement Batch Cutoff Failure, Poison-Pill Record & Non-Idempotent Replay Double-Credit',
+    mode: 'pr',
+    difficulty: 'L2',
+    layer: 'compute-execution',
+    tracks: ['sre-dr', 'fi-insurance'],
+    tags: ['sre', 'batch', 'eod', 'dlq', 'idempotency'],
+    alertHeader: 'EOD Batch Ops · Job PAY-SETTLE-14 Failed at 03:20 HKT (Branch Open Cutoff 06:00 HKT) · Severity: HIGH',
+    artifact: `# Job PAY-SETTLE-14 (Control-M / JP1) aborted on row 48,112 of 92,000 (invalid FX currency code "XZZ")
+# On-call operator re-ran PAY-SETTLE-14 from line 1 without idempotency keys:
+SQL: INSERT INTO customer_credits (acct_id, amount_minor) VALUES ($1, $2);
+# Result: Rows 1..48,111 credited TWICE (+HKD 42M accidental overdraft) and cutoff SLA breached!`,
+    question: 'What combination of batch-engineering controls lets on-call safely clear the 06:00 HKT cutoff with ZERO duplicate credits?',
+    options: [
+      { id: 'a', text: 'Delete the error handler so invalid currency codes default to HKD.' },
+      { id: 'b', text: 'Enforce deterministic `(businessDate, stepId, txId)` idempotency keys (`ON CONFLICT DO NOTHING`), isolate the single malformed row to an audited Dead-Letter Queue (DLQ) instead of aborting valid rows, persist stage checkpoints for safe resume, and gate manual `force-ok` / replay overrides with ticketed four-eyes approval.' },
+      { id: 'c', text: 'Run two copies of the batch job in parallel to finish before 06:00 HKT.' },
+      { id: 'd', text: 'Store batch job logs only in memory so reruns start faster.' },
+    ],
+    correctId: 'b',
+    firstPrinciples: 'Operational resilience during 3 AM batch windows depends on making retries boring and mathematically safe. Without unique idempotency keys and checkpoint/restart state, every human recovery retry multiplies financial errors; without a DLQ for poison-pill rows, one malformed external record halts an entire clearing window.',
+    securityDetection: 'Monitor critical-path SLA burn rate against morning cutoff, duplicate `(businessDate, txId)` conflict counters, sudden DLQ growth spikes, and manual Control-M/JP1 `force-ok` or parameter overrides lacking linked SOX tickets.',
+    engineerFix: 'Write every settlement posting with `ON CONFLICT (idempotency_key) DO NOTHING`, route schema/domain failures via data contracts into a monitored DLQ, persist stage checkpoints + SHA-256 file totals, and enforce SOX four-eyes approval for manual reruns.',
+    relatedTerms: ['eod-batch-settlement-resilience', 'double-entry-core-ledger', 'data-contracts-actuarial-quality', 'sox-itgc-change-sod'],
+  },
 ];
 
 export async function activate({ host }) {

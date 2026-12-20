@@ -3033,7 +3033,8 @@
         "HKMA GenAI & Consumer Protection Principles",
         "NIST AI RMF 1.0 (AI 100-1)",
         "EU AI Act (High-Risk Credit & Insurance AI)",
-        "HKIA GL20 / Actuarial Governance"
+        "HKIA GL20 / Actuarial Governance",
+        "UK PRA SS1/23 (Model Risk Management Principles for Banks)"
       ],
       "questionsForEngineers": [
         "Is every production ML/LLM model (including vendor APIs and RAG prompt pipelines) registered in the Model Inventory with a pinned checkpoint/prompt version and an independent 2nd-line validation sign-off?",
@@ -3046,7 +3047,8 @@
       "hardeningRules": [
         "Pin exact model weights, container digests, RAG embedding versions, and system-prompt SHAs; treat any prompt or model change as a controlled MRM release",
         "Generate automated validation evidence (accuracy, calibration, SHAP adverse-action reason codes, demographic parity / equalized odds, Garak/PyRIT red-team ASR) before promotion",
-        "Maintain a deterministic non-AI fallback path and rehearse the production model kill-switch at least semi-annually"
+        "Maintain a deterministic non-AI fallback path and rehearse the production model kill-switch at least semi-annually",
+        "Execute the 5-stage Independent Model Validation checklist prior to production promotion: (1) Conceptual Soundness & Materiality Tiering, (2) Data Contract & Feature Lineage Verification, (3) Out-of-Sample Accuracy / Fairness / Adversarial Stress Testing, (4) Ongoing PSI/Drift Monitoring & Kill-Switch SLA, (5) Documented Decommission & Fallback Criteria (SR 11-7 / PRA SS1/23)"
       ],
       "snippetLang": "yaml",
       "snippet": "# Financial AI Model Risk Management (SR 11-7 / MAS FEAT) release gate\nmodel_id: \"INS-CLM-TRIAGE-2026-04\"\nrisk_tier: \"TIER_1_HIGH_IMPACT\"\ncheckpoint_digest: \"sha256:8f434346648f6b96df89dda901c5176b\"\nsecond_line_signoff: \"MRM-VAL-2026-118\"\nmonitoring_slos:\n  max_psi_drift: 0.20\n  min_disparate_impact_ratio: 0.80\n  max_redteam_asr_pct: 1.0\nfallback_mode: \"deterministic_rules_v4_killswitch\""
@@ -3083,6 +3085,11 @@
         "title": "MAS Principles to Promote Fairness, Ethics, Accountability and Transparency (FEAT)",
         "url": "https://www.mas.gov.sg/publications/monographs-or-information-paper/2018/feat",
         "source": "Monetary Authority of Singapore"
+      },
+      {
+        "title": "BIS FSI Insights No. 44: Supervising AI/ML Model Risk in Banking",
+        "url": "https://www.bis.org/fsi/publ/insights44.htm",
+        "source": "Bank for International Settlements"
       }
     ],
     "prerequisites": [

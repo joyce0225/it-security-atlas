@@ -1,18 +1,27 @@
 {
-  "version": "3.2.0",
-  "method": "20 lowest-scoring baseline personas (2 per cohort) re-scored against shipped v3.2 code via static inspection",
-  "avgBaseline": 4.2,
-  "avgNew": 6.25,
-  "enjoyBaseline": 0,
-  "enjoyNew": 10,
+  "version": "3.3.0",
+  "method": "Independent read-only audit of the 20 lowest-scoring baseline FI/Insurance personas (2 per cohort)",
   "total": 20,
-  "remainingGapsTop": [
-    "MQTT/IoT telematics",
-    "FIX protocol / low-latency",
-    "IBM i / z/OS / CICS",
-    "PrivateLink / hybrid segmentation",
-    "Volatility memory forensics",
-    "Payment HSM PKCS#11 CKA_* depth",
-    "Board brief PDF"
+  "avgBaseline": 4.2,
+  "avgV32": 6.25,
+  "avgV33": 7.25,
+  "enjoyBaseline": 0,
+  "enjoyV32": 10,
+  "enjoyV33": 17,
+  "hitEightOrAbove": 8,
+  "highlights": [
+    "OSCAL 1.1.2 valid RFC 4122 hex UUIDs (0/249 invalid)",
+    "EU DORA Register of Information CSV (ESA ITS B_01.01-B_07.02, 136 rows incl. MQTT & MFT)",
+    "Styled HTML Board Brief + tables with @media print PDF support",
+    "20 incident drills (added TLPT chain, DFIR LSASS/VSS timeline, MFT breach, EOD batch DLQ)",
+    "234/234 live Google Trends, 378/378 verified GitHub repos, 13 live news feeds (incl. HKCERT, UK NCSC, SANS ISC, BIS/FSI)",
+    "7 new FI/domain terms + 15 targeted enrichments (FIX/SBE/DPDK/RDMA, MQTT/Uptane/ISO 21434, z/OS/IBM i, PrivateLink/PSC, Volatility 3/Amcache, Data Contracts/PDPA/PBAC, EOD Batch/JP1/DLQ)"
+  ],
+  "remainingFor8Plus": [
+    "Remove verbatim boilerplate on 44/234 terms (incl. aibom-cyclonedx-ml, adcs-certificate-abuse, apache-iceberg-table-format)",
+    "Add Java/Spring/Go/Python snippet language selector + Jackson safe typing in deserialization-prototype-pollution",
+    "Add BOLA/GraphQL/PKCE/IAM labs to Security Playground + branching multi-step DFIR/IR drills",
+    "Add configurable FS-ISAC/STIX/custom RSS feed support & dedicated MRM Validator checklist export",
+    "Add Guided Tutor tone toggle in Socratic Dojo + collapsible Trends strip / Role Onboarding landing"
   ]
 }
