@@ -2009,7 +2009,7 @@
       "attackSurface": "Delayed KEV/EPSS feed ingestion, or ignoring reachability/internet-exposure context.",
       "abuseModes": [
         "Edge VPN/gateway CVE added to CISA KEV exploited within hours while engineering queue is clogged with low-EPSS internal library tickets",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing EPSS & CISA KEV enforcement boundaries"
+        "Delaying patching of actively exploited CISA KEV vulnerabilities on internet-facing gateways because raw CVSS scores look moderate, or ignoring asset exposure context during alert triage"
       ],
       "telemetry": [
         "Mean Time to Remediate (MTTR) specifically tracked for KEV and EPSS >= 0.2 CVEs",
@@ -2101,7 +2101,7 @@
       "attackSurface": "Stale OSCAL manifests disconnected from real infrastructure state (\"compliance theater in JSON\").",
       "abuseModes": [
         "Passing an automated compliance audit using mock/stale evidence files while production encryption was disabled via console",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing NIST OSCAL enforcement boundaries"
+        "Treating stale, hand-edited OSCAL JSON files as live assurance without automated CI evidence checks—creating a false compliance green light while production drift breaks controls"
       ],
       "telemetry": [
         "Continuous control-drift failure rates and signed CI evidence attestations",
@@ -2117,7 +2117,7 @@
       ],
       "questionsForEngineers": [
         "Can our CI deterministic gate emit machine-readable evidence mapped directly to SOC 2 / NIST controls?",
-        "Does NIST OSCAL fail closed or fail open during partial control-plane outages, and how is drift detected in CI?"
+        "Does NIST OSCAL enforce explicit compliance gates or fail open during partial control-plane outages, and how is drift detected in CI?"
       ]
     },
     "forEngineers": {
@@ -2193,7 +2193,7 @@
       "attackSurface": "Brittle literal command-line regexes trivially bypassed by argument quoting/obfuscation, or untested rules flooding SOC queues.",
       "abuseModes": [
         "Evading naive Sigma command-line matches via environment variable substitution or base64 encoding",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Sigma & YARA enforcement boundaries"
+        "Deploying community Sigma/YARA rules straight to production without tuning field mappings (e.g., Windows Sysmon vs Security EVTX), causing silent zero-hit blind spots or analyst-fatiguing alert storms"
       ],
       "telemetry": [
         "Rule hit rate, true-positive/false-positive ratio, and MITRE ATT&CK coverage matrix",
@@ -2286,7 +2286,7 @@
       "attackSurface": "Unauthenticated agent enrollment endpoints, or attackers with root stopping user-space osquery/Wazuh services.",
       "abuseModes": [
         "Malware killing the user-space Wazuh/osquery daemon right before deploying ransomware—caught by agent heartbeat silence alerts",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing osquery & Wazuh enforcement boundaries"
+        "Allowing privileged local root/SYSTEM attackers to disable the osquery/Wazuh daemon silently without off-host heartbeat alerts, or running expensive unscheduled queries causing endpoint CPU starvation"
       ],
       "telemetry": [
         "Agent heartbeat loss alerts, FIM hashes on /etc/ssh & /etc/sudoers, unexpected listening sockets",
@@ -2378,7 +2378,7 @@
       "attackSurface": "Sequential numeric IDs, GraphQL node(id) resolvers, bulk export endpoints, and trusting `user_id`/`org_id` from JSON payloads.",
       "abuseModes": [
         "Iterating `/api/v1/receipts/1..50000` with a valid free-tier JWT to scrape every customer’s billing records",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing BOLA / IDOR enforcement boundaries"
+        "Trusting caller-supplied `accountId`, `policyId`, or `claimId` parameters in REST/GraphQL mutations without enforcing server-side ownership predicates tied to the authenticated session subject"
       ],
       "telemetry": [
         "High-rate 403/404 enumeration bursts across distinct object IDs from a single authenticated account",
@@ -2470,7 +2470,7 @@
       "attackSurface": "`unsafe-inline` or overly broad CDN allowlists (`*.googleapis.com`) in CSP, unvalidated `href=\"javascript:...\"` links, or stale static nonces.",
       "abuseModes": [
         "Injecting `<img src=x onerror=...>` via LLM Markdown output or SVG uploads to steal session tokens or perform actions as the victim",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing DOM XSS, Trusted Types & Strict Nonce-Based CSP enforcement boundaries"
+        "Passing untrusted HTML strings to `innerHTML` or `document.write` sinks in SPAs without Trusted Types policies, or shipping CSP with `unsafe-inline` / wildcard script CDNs enabling token theft"
       ],
       "telemetry": [
         "CSP `report-to` violation endpoints alerting on blocked inline script / Trusted Types violations in production",
@@ -2561,7 +2561,7 @@
       "attackSurface": "State-changing GET endpoints (bypassing `SameSite=Lax`!), subdomain takeovers (same-site is NOT same-origin!), or CORS `Access-Control-Allow-Origin` reflecting arbitrary origins with credentials.",
       "abuseModes": [
         "Triggering a state-changing action via top-level navigation to a misdesigned GET endpoint, or cross-subdomain cookie tossing",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing CSRF, SameSite Cookies & Sec-Fetch-Site Metadata enforcement boundaries"
+        "Accepting cross-site state-changing form/POST requests on cookie-authenticated portals without verifying `Sec-Fetch-Site`, anti-CSRF tokens, or `SameSite=Lax/Strict` cookie attributes"
       ],
       "telemetry": [
         "Server-side 403 logs for `Sec-Fetch-Site: cross-site` rejections and invalid CSRF tokens",
@@ -2673,7 +2673,8 @@
       "securePattern": "Use strict schema validation (Zod/JSON Schema) on data-only formats (JSON/Protobuf/Safetensors) and use `Object.create(null)` or `Map` for untrusted dynamic keys.",
       "hardeningRules": [
         "Use `Map` or `Object.create(null)` instead of plain objects for untrusted key dictionaries",
-        "Replace Pickle/Java serialization with JSON, Protobuf, or Safetensors"
+        "Replace Pickle/Java serialization with JSON, Protobuf, or Safetensors",
+        "In Java core banking services, enforce JEP 290 `ObjectInputFilter` allowlists (`maxdepth`/`maxrefs`/`maxarray`) and disable Jackson `enableDefaultTyping()` (use explicit `@JsonSubTypes` polymorphic allowlists instead)"
       ],
       "snippetLang": "javascript",
       "snippet": "// Safe key validation blocking prototype pollution\nconst FORBIDDEN = new Set([\"__proto__\", \"prototype\", \"constructor\"]);\nif (FORBIDDEN.has(key)) throw new Error(\"Forbidden property key\");"
@@ -2742,7 +2743,7 @@
       "attackSurface": "Chained WriteDACL/GenericAll ACLs, Entra ID application ownership paths, and Tier-0 admin sessions lingering on Tier-2 workstations.",
       "abuseModes": [
         "Discovering a 4-hop AD/Entra permission chain from a standard contractor account to Global Administrator",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing BloodHound & Identity Attack Path Management enforcement boundaries"
+        "Leaving collected BloodHound JSON graph dumps unprotected (mapping the entire Tier-0 AD crown-jewel path for any attacker) or failing to remediate recurring `WriteDacl` / `GenericAll` edges"
       ],
       "telemetry": [
         "Continuous attack-path count trending toward zero choke points, Tier-0 ACL change alerts",
@@ -2834,7 +2835,7 @@
       "attackSurface": "Broken SIEM queries after upstream app engineers rename JSON log fields, or untested rules generating alert storms.",
       "abuseModes": [
         "Upstream schema change silently breaks a critical credential-theft detection for 3 months because no CI replay tests existed",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Detection-as-Code enforcement boundaries"
+        "Merging untested SIEM detection rules directly to production without synthetic atomic red-team replay tests, accidentally dropping critical alert coverage during query syntax refactors"
       ],
       "telemetry": [
         "Detection test coverage %, rule execution errors, and alert true-positive rate per rule",

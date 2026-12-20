@@ -1308,6 +1308,183 @@ export function analyzePromptInjection(rawText) {
   };
 }
 
+/**
+ * Lab 5: BOLA / IDOR & GraphQL Query Depth / Alias-Batching Analyzer.
+ */
+export function analyzeBolaGraphql(snippet = '') {
+  const src = String(snippet || '');
+  const findings = [];
+  let score = 100;
+
+  if (!src.trim()) {
+    return { ok: true, grade: 'N/A', score: 0, findings: [{ severity: 'info', title: 'Paste an API Controller, SQL Query, or GraphQL Document', detail: 'Tests object-level ownership checks, tenant scoping, GraphQL alias/batching amplification, and introspection exposure.', fix: '' }], linkedTerms: ['bola-idor-object-authorization', 'graphql'] };
+  }
+
+  const isSqlOrRest = /\b(app\.(get|post|put|patch|delete)|db\.query|req\.(body|params|query)|SELECT\s+.+\s+FROM|UPDATE\s+\w+\s+SET|DELETE\s+FROM|INSERT\s+INTO)\b/i.test(src);
+  const isGraphql = !isSqlOrRest && (/\b(query|mutation)\s*[({\w]/i.test(src) || /__schema|__type/i.test(src) || /\{\s*\w+\s*:\s*\w+\s*\(/.test(src));
+  if (isGraphql) {
+    const aliasCount = (src.match(/\b[a-zA-Z_]\w*\s*:\s*[a-zA-Z_]\w*\s*\(/g) || []).length;
+    if (aliasCount >= 3) {
+      score -= 35;
+      findings.push({
+        severity: 'critical',
+        title: `GraphQL Alias Batching Amplification (${aliasCount} aliased calls)`,
+        detail: 'Attackers pack dozens of login/OTP/lookup mutations into ONE HTTP request using GraphQL aliases to bypass per-IP rate limiting.',
+        fix: 'Enforce query cost/complexity scoring per operation and limit alias count + max query depth (e.g., depth <= 6).',
+      });
+    }
+    if (/__schema|__type/i.test(src)) {
+      score -= 25;
+      findings.push({
+        severity: 'high',
+        title: 'GraphQL Introspection Query Exposed',
+        detail: 'Unrestricted introspection leaks internal schema types, admin mutations, and undocumented fields.',
+        fix: 'Disable introspection in production and enforce persisted queries (APQ) allowlists.',
+      });
+    }
+    const maxBraceDepth = (() => {
+      let d = 0; let m = 0;
+      for (const ch of src) { if (ch === '{') { d++; m = Math.max(m, d); } else if (ch === '}') d = Math.max(0, d - 1); }
+      return m;
+    })();
+    if (maxBraceDepth >= 6) {
+      score -= 25;
+      findings.push({
+        severity: 'high',
+        title: `Excessive GraphQL Nesting Depth (${maxBraceDepth})`,
+        detail: 'Deep circular entity traversals (policy → holder → claims → policy) trigger quadratic DB load and DoS.',
+        fix: 'Cap query depth at <= 5 and pair resolvers with DataLoader batching + timeouts.',
+      });
+    }
+  } else {
+    const readsCallerId = /req\.(body|params|query)\.(accountId|policyId|claimId|userId|customerId|tenantId)/i.test(src)
+      || /\{[^}]*\b(accountId|policyId|claimId|userId|customerId|tenantId)\b[^}]*\}\s*=\s*req\.(body|params|query)/i.test(src);
+    const hasOwnerCheck = /(auth\.sub|req\.user\.id|session\.userId|policyholder_id\s*=\s*\$|tenant_id\s*=\s*\$|owner_id\s*=)/i.test(src);
+    if (readsCallerId && !hasOwnerCheck) {
+      score -= 55;
+      findings.push({
+        severity: 'critical',
+        title: 'Missing Object-Level Ownership Check (OWASP API1:2023 BOLA)',
+        detail: 'Endpoint reads caller-supplied identifier (`policyId`/`claimId`/`accountId`) without verifying ownership against the authenticated session subject (`auth.sub`).',
+        fix: 'Always scope reads/writes server-side: `WHERE id = $1 AND tenant_id = $2 AND policyholder_id = $3` using verified JWT claims.',
+      });
+    }
+    if (/SELECT\s+\*\s+FROM/i.test(src) && !/LIMIT\s+\d+/i.test(src)) {
+      score -= 15;
+      findings.push({
+        severity: 'medium',
+        title: 'Unbounded SELECT * Without Field Allowlist / LIMIT',
+        detail: 'Risks excessive data exposure (leaking internal PII/tokens) and bulk scraping.',
+        fix: 'Project explicit DTO columns and enforce pagination limits.',
+      });
+    }
+    if (/(\b(?:SELECT|UPDATE|DELETE|INSERT)\b[\s\S]*?\$\{)/i.test(src) || /`[^`]*\$\{req\./i.test(src) || /\+\s*req\./i.test(src)) {
+      score -= 40;
+      findings.push({
+        severity: 'critical',
+        title: 'String-Concatenated SQL Injection Sink',
+        detail: 'Interpolating untrusted variables directly into SQL text breaks query/data separation.',
+        fix: 'Use parameterized prepared statements (`$1, $2`) exclusively.',
+      });
+    }
+  }
+
+  score = Math.max(0, Math.min(100, score));
+  const grade = score >= 95 ? 'A+' : score >= 85 ? 'A' : score >= 70 ? 'B' : score >= 50 ? 'C' : score >= 30 ? 'D' : 'F';
+  if (findings.length === 0) {
+    findings.push({
+      severity: 'pass',
+      title: 'Ownership / Query Bounds Look Solid',
+      detail: 'Always pair static checks with automated BOLA integration tests (User A token attempting User B resource IDs must return 403/404).',
+      fix: 'Keep server-side tenant/subject scoping enforced in both API handlers and PostgreSQL RLS.',
+    });
+  }
+  return {
+    ok: true,
+    grade,
+    score,
+    findings,
+    hardenedTemplate: isGraphql
+      ? '# Hardened GraphQL Operation (Persisted Query, depth <= 4, zero aliases)\nquery GetOwnClaim($id: ID!) {\n  myClaim(id: $id) { status submittedAt }\n}'
+      : '// Hardened BOLA-safe SQL Handler\nconst row = await db.query(\n  "SELECT id, status, payout_minor FROM claims WHERE claim_id = $1 AND policyholder_id = $2",\n  [req.params.claimId, req.auth.sub]\n);\nif (!row) return res.status(404).json({ error: "Not found" });',
+    linkedTerms: ['bola-idor-object-authorization', 'graphql', 'insurance-pas-claims-api', 'postgresql-wal-pitr'],
+  };
+}
+
+/**
+ * Lab 6: Cloud IAM Trust-Policy & OAuth PKCE / FAPI 2.0 Config Auditor.
+ */
+export function analyzeIamPkcePolicy(input = '') {
+  const src = String(input || '').trim();
+  const findings = [];
+  let score = 100;
+
+  if (!src) {
+    return { ok: true, grade: 'N/A', score: 0, findings: [{ severity: 'info', title: 'Paste an AWS IAM Trust/Resource Policy JSON or OAuth Authorize URL', detail: 'Detects wildcard principals/actions, missing ExternalId/OrgID, disabled PKCE/S256, and implicit flow downgrades.', fix: '' }], linkedTerms: ['cloud-iam-permission-boundaries', 'oauth-pkce-par-hardening', 'fapi-open-banking'] };
+  }
+
+  const isOauth = /response_type=|code_challenge|redirect_uri=|authorize\?/i.test(src);
+  if (isOauth) {
+    if (/response_type=token/i.test(src)) {
+      score -= 50;
+      findings.push({ severity: 'critical', title: 'Deprecated OAuth Implicit Flow (`response_type=token`)', detail: 'Exposes bearer access tokens directly inside browser URL fragments and Referer headers.', fix: 'Use Authorization Code flow + PKCE (`S256`) + PAR.' });
+    }
+    if (!/code_challenge=/i.test(src)) {
+      score -= 30;
+      findings.push({ severity: 'high', title: 'Missing PKCE `code_challenge`', detail: 'Allows authorization-code interception attacks on mobile/SPA clients.', fix: 'Require `code_challenge` with `code_challenge_method=S256` (mandatory in OAuth 2.1 / FAPI 2.0).' });
+    } else if (/code_challenge_method=plain/i.test(src)) {
+      score -= 30;
+      findings.push({ severity: 'high', title: 'Weak PKCE `plain` Method', detail: 'Provides zero protection if authorization requests are logged or intercepted.', fix: 'Reject `plain` and enforce `code_challenge_method=S256`.' });
+    }
+    if (!/state=/i.test(src)) {
+      score -= 15;
+      findings.push({ severity: 'medium', title: 'Missing OAuth `state` CSRF Binding', detail: 'Permits login CSRF / session fixation attacks.', fix: 'Generate a cryptographic per-session `state` nonce and verify on callback.' });
+    }
+    if (/redirect_uri=http:\/\//i.test(src) && !/127\.0\.0\.1|localhost/i.test(src)) {
+      score -= 35;
+      findings.push({ severity: 'critical', title: 'Plaintext HTTP `redirect_uri`', detail: 'Exposes authorization codes in transit.', fix: 'Require exact-match HTTPS `redirect_uri` registration.' });
+    }
+  } else {
+    if (/"Principal"\s*:\s*"\*"/i.test(src) && !/aws:PrincipalOrgID/i.test(src)) {
+      score -= 50;
+      findings.push({ severity: 'critical', title: 'Wildcard `Principal: "*"` Without `aws:PrincipalOrgID`', detail: 'Allows any external AWS account on the internet to invoke or exfiltrate via this resource/VPC Endpoint.', fix: 'Scope `Principal` to exact role ARNs or require `"aws:PrincipalOrgID": "o-..."`.' });
+    }
+    if (/"Action"\s*:\s*"\*"/i.test(src) || /"Action"\s*:\s*\[\s*"\*"\s*\]/i.test(src)) {
+      score -= 40;
+      findings.push({ severity: 'critical', title: 'Over-Privileged Wildcard `Action: "*"`', detail: 'Grants unrestricted admin actions including IAM escalation and audit-log deletion.', fix: 'Enumerate minimal least-privilege actions and attach a Permission Boundary.' });
+    }
+    if (/sts:AssumeRole/i.test(src) && !/sts:ExternalId|aws:SourceArn|token\.actions\.githubusercontent\.com:sub/i.test(src)) {
+      score -= 25;
+      findings.push({ severity: 'high', title: 'Cross-Account AssumeRole Missing Confused-Deputy Guard', detail: 'Lacks `sts:ExternalId`, `aws:SourceArn`, or exact GitHub OIDC `sub` repo/branch claim.', fix: 'Pin `"sts:ExternalId"` or exact OIDC `sub` (`repo:org/repo:ref:refs/heads/main`).' });
+    }
+    if (/iam:DeleteRolePermissionsBoundary/i.test(src) && /"Effect"\s*:\s*"Allow"/i.test(src)) {
+      score -= 45;
+      findings.push({ severity: 'critical', title: 'Allowed `iam:DeleteRolePermissionsBoundary` Escape Hatch', detail: 'Compromised role can strip its own permission boundary and escalate to full account admin.', fix: 'Add explicit `Deny` for `iam:DeleteRolePermissionsBoundary` and `iam:PutRolePermissionsBoundary`.' });
+    }
+  }
+
+  score = Math.max(0, Math.min(100, score));
+  const grade = score >= 95 ? 'A+' : score >= 85 ? 'A' : score >= 70 ? 'B' : score >= 50 ? 'C' : score >= 30 ? 'D' : 'F';
+  if (findings.length === 0) {
+    findings.push({
+      severity: 'pass',
+      title: 'Least-Privilege / PKCE Baseline Passed',
+      detail: 'No wildcard principals, boundary escape hatches, or OAuth implicit downgrades detected.',
+      fix: 'Validate continuously in CI via IAM Access Analyzer / OPA policy-as-code.',
+    });
+  }
+  return {
+    ok: true,
+    grade,
+    score,
+    findings,
+    hardenedTemplate: isOauth
+      ? 'https://auth.bank.example/oauth2/authorize?response_type=code&client_id=fi-web&redirect_uri=https%3A%2F%2Fapp.bank.example%2Fcb&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256&state=9f3a2c1b'
+      : '{\n  "Version": "2012-10-17",\n  "Statement": [{\n    "Effect": "Allow",\n    "Principal": { "AWS": "arn:aws:iam::111122223333:role/ci-deploy" },\n    "Action": "sts:AssumeRole",\n    "Condition": { "StringEquals": { "sts:ExternalId": "unique-partner-secret", "aws:PrincipalOrgID": "o-bankorg123" } }\n  }]\n}',
+    linkedTerms: ['cloud-iam-permission-boundaries', 'cloud-privatelink-hybrid-segmentation', 'oauth-pkce-par-hardening', 'fapi-open-banking'],
+  };
+}
+
 export function activate() {
   return {
     async call(method, args = {}) {
@@ -1315,6 +1492,8 @@ export function activate() {
       if (method === 'analyzeSsrf') return analyzeSsrfUrl(args.url);
       if (method === 'analyzeHeaders') return analyzeSecurityHeaders(args.headers);
       if (method === 'analyzePrompt') return analyzePromptInjection(args.text);
+      if (method === 'analyzeBolaGraphql') return analyzeBolaGraphql(args.snippet);
+      if (method === 'analyzeIamPkce') return analyzeIamPkcePolicy(args.input);
       throw new Error(`Unknown method on security-playground: ${method}`);
     },
     dispose() {},

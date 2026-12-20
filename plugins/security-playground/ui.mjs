@@ -10,6 +10,8 @@ import {
   analyzeSsrfUrl,
   analyzeSecurityHeaders,
   analyzePromptInjection,
+  analyzeBolaGraphql,
+  analyzeIamPkcePolicy,
 } from './backend.mjs';
 
 function esc(str) {
@@ -185,11 +187,23 @@ export function activate(ctx) {
     mount(container, initialContext) {
       let ds = initialContext.dataset;
       let activeLab = 'jwt';
+      const BOLA_PRESETS = {
+        vulnClaim: 'app.put("/api/v1/claims/:claimId/payout", requireJwt, async (req, res) => {\n  const { policyId, iban } = req.body;\n  return db.query(`UPDATE claims SET iban = \'${iban}\' WHERE policy_id = ${policyId}`);\n});',
+        gqlAlias: 'query {\n  a1: login(user: "admin", pass: "1111") { token }\n  a2: login(user: "admin", pass: "2222") { token }\n  a3: login(user: "admin", pass: "3333") { token }\n  __schema { types { name } }\n}',
+        safeSql: 'const row = await db.query(\n  "SELECT id, status FROM claims WHERE claim_id = $1 AND policyholder_id = $2 LIMIT 1",\n  [req.params.claimId, req.auth.sub]\n);',
+      };
+      const IAM_PRESETS = {
+        vulnIam: '{\n  "Version": "2012-10-17",\n  "Statement": [{\n    "Effect": "Allow",\n    "Principal": "*",\n    "Action": "*",\n    "Resource": "*"\n  }, {\n    "Effect": "Allow",\n    "Action": "iam:DeleteRolePermissionsBoundary",\n    "Resource": "*"\n  }]\n}',
+        vulnOauth: 'https://auth.bank.example/authorize?response_type=token&client_id=spa&redirect_uri=http://evil.example/cb',
+        safeIam: '{\n  "Version": "2012-10-17",\n  "Statement": [{\n    "Effect": "Allow",\n    "Principal": { "AWS": "arn:aws:iam::111122223333:role/ci-deploy" },\n    "Action": "sts:AssumeRole",\n    "Condition": { "StringEquals": { "sts:ExternalId": "unique-partner-secret", "aws:PrincipalOrgID": "o-bankorg123" } }\n  }]\n}',
+      };
       const inputs = {
         jwt: getJwtPreset('algNone'),
         ssrf: SSRF_PRESETS.decimalLoopback,
         headers: HEADER_PRESETS.vulnerable,
         prompt: PROMPT_PRESETS.zhClaimsBypass,
+        bola: BOLA_PRESETS.vulnClaim,
+        iam: IAM_PRESETS.vulnIam,
       };
       let lastCopyPayloads = {};
 
@@ -203,14 +217,16 @@ export function activate(ctx) {
           <div>
             <div class="sl-eyebrow">INTERACTIVE SECURITY WORKBENCH · 100% LOCAL &amp; ZERO TELEMETRY</div>
             <h2>Test Real-World Attack Mechanisms &amp; Hardened Fixes Live</h2>
-            <p>Inspect how broken assumptions in JWT/JWE verification, URL/IPv6 parsers, browser CSP/Cookie/CORS headers, and bilingual EN/ZH MCP/RAG prompts turn into production breaches.</p>
+            <p>Inspect how broken assumptions in JWT/JWE, URL/IPv6 parsers, CSP/Cookie/CORS headers, EN/ZH MCP prompts, BOLA/GraphQL APIs, and IAM/OAuth PKCE policies turn into breaches.</p>
           </div>
         </section>
         <div class="sl-tabs" role="tablist" aria-label="Security Lab Tools">
-          <button type="button" role="tab" aria-selected="true" class="is-active" data-lab="jwt">🔑 JWT / JWE Analyzer</button>
-          <button type="button" role="tab" aria-selected="false" data-lab="ssrf">🌐 SSRF IP Normalizer</button>
-          <button type="button" role="tab" aria-selected="false" data-lab="headers">🛡️ CSP &amp; Header Grader</button>
-          <button type="button" role="tab" aria-selected="false" data-lab="prompt">🤖 MCP / Prompt Scanner</button>
+          <button type="button" role="tab" aria-selected="true" class="is-active" data-lab="jwt">🔑 JWT / JWE</button>
+          <button type="button" role="tab" aria-selected="false" data-lab="ssrf">🌐 SSRF IP</button>
+          <button type="button" role="tab" aria-selected="false" data-lab="headers">🛡️ CSP &amp; Headers</button>
+          <button type="button" role="tab" aria-selected="false" data-lab="prompt">🤖 MCP / Prompt</button>
+          <button type="button" role="tab" aria-selected="false" data-lab="bola">🔓 BOLA / GraphQL</button>
+          <button type="button" role="tab" aria-selected="false" data-lab="iam">🏛️ IAM / PKCE</button>
         </div>
         <section class="sl-card"></section>
       `;
@@ -301,7 +317,7 @@ export function activate(ctx) {
             </details>
             ${renderLinkedTerms(res.linkedTerms, ds)}
           `;
-        } else {
+        } else if (activeLab === 'prompt') {
           const res = analyzePromptInjection(inputs.prompt);
           html = `
             <div class="sl-result-bar">
@@ -309,6 +325,30 @@ export function activate(ctx) {
               <span class="sl-muted">${res.findings.length} signal(s)</span>
             </div>
             ${renderFindings(res.findings)}
+            ${renderLinkedTerms(res.linkedTerms, ds)}
+          `;
+        } else if (activeLab === 'bola') {
+          const res = analyzeBolaGraphql(inputs.bola);
+          lastCopyPayloads['bola-blueprint'] = res.hardenedTemplate || '';
+          html = `
+            <div class="sl-result-bar">
+              <div class="sl-grade ${res.score >= 85 ? 'grade-a' : res.score >= 60 ? 'grade-c' : 'grade-f'}">Grade: <strong>${esc(res.grade)}</strong> (${res.score}/100)</div>
+              <button type="button" class="sl-copy-btn" data-copy-payload="bola-blueprint">📋 Copy Hardened Blueprint</button>
+            </div>
+            ${renderFindings(res.findings)}
+            <pre class="sl-pre"><code>${esc(res.hardenedTemplate)}</code></pre>
+            ${renderLinkedTerms(res.linkedTerms, ds)}
+          `;
+        } else if (activeLab === 'iam') {
+          const res = analyzeIamPkcePolicy(inputs.iam);
+          lastCopyPayloads['iam-blueprint'] = res.hardenedTemplate || '';
+          html = `
+            <div class="sl-result-bar">
+              <div class="sl-grade ${res.score >= 85 ? 'grade-a' : res.score >= 60 ? 'grade-c' : 'grade-f'}">Grade: <strong>${esc(res.grade)}</strong> (${res.score}/100)</div>
+              <button type="button" class="sl-copy-btn" data-copy-payload="iam-blueprint">📋 Copy Least-Privilege Blueprint</button>
+            </div>
+            ${renderFindings(res.findings)}
+            <pre class="sl-pre"><code>${esc(res.hardenedTemplate)}</code></pre>
             ${renderLinkedTerms(res.linkedTerms, ds)}
           `;
         }
@@ -373,6 +413,28 @@ export function activate(ctx) {
             <label class="sl-label" for="sl-headers-input">Paste HTTP Response Security Headers (one per line)</label>
             <textarea id="sl-headers-input" class="sl-textarea" rows="6" data-lab-input="headers"></textarea>
           `;
+        } else if (activeLab === 'bola') {
+          controlsHtml = `
+            <div class="sl-presets">
+              <span>Try Presets:</span>
+              <button type="button" data-preset="bola:vulnClaim">🚨 BOLA + SQLi Payout Handler</button>
+              <button type="button" data-preset="bola:gqlAlias">🚨 GraphQL Alias Batch + Schema</button>
+              <button type="button" data-preset="bola:safeSql">✅ Owner-Scoped Parameterized SQL</button>
+            </div>
+            <label class="sl-label" for="sl-bola-input">Paste REST/SQL Handler or GraphQL Query</label>
+            <textarea id="sl-bola-input" class="sl-textarea" rows="5" data-lab-input="bola"></textarea>
+          `;
+        } else if (activeLab === 'iam') {
+          controlsHtml = `
+            <div class="sl-presets">
+              <span>Try Presets:</span>
+              <button type="button" data-preset="iam:vulnIam">🚨 Wildcard IAM + Boundary Bypass</button>
+              <button type="button" data-preset="iam:vulnOauth">🚨 Implicit Flow + HTTP Redirect</button>
+              <button type="button" data-preset="iam:safeIam">✅ Scoped ExternalId + OrgID</button>
+            </div>
+            <label class="sl-label" for="sl-iam-input">Paste AWS IAM Policy JSON or OAuth Authorize URL</label>
+            <textarea id="sl-iam-input" class="sl-textarea" rows="6" data-lab-input="iam"></textarea>
+          `;
         } else {
           controlsHtml = `
             <div class="sl-presets">
@@ -407,6 +469,8 @@ export function activate(ctx) {
             if (lab === 'ssrf') inputs.ssrf = SSRF_PRESETS[key];
             if (lab === 'headers') inputs.headers = HEADER_PRESETS[key];
             if (lab === 'prompt') inputs.prompt = PROMPT_PRESETS[key];
+            if (lab === 'bola') inputs.bola = BOLA_PRESETS[key];
+            if (lab === 'iam') inputs.iam = IAM_PRESETS[key];
             if (inputEl) inputEl.value = inputs[lab] || '';
             renderResult();
           });

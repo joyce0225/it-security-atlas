@@ -1422,7 +1422,8 @@
       "hardeningRules": [
         "Apply a baseline default-deny ingress + egress `NetworkPolicy` (or `CiliumNetworkPolicy`) in every production namespace",
         "Use FQDN-aware egress rules (e.g., `toFQDNs`) so pods can only reach explicitly approved external APIs",
-        "Enable transparent CNI WireGuard encryption for cross-node pod traffic"
+        "Enable transparent CNI WireGuard encryption for cross-node pod traffic",
+        "Latency-budget caveat: avoid L7 proxy/sidecar interception on sub-10µs FIX/SBE/DPDK trading hot paths—isolate with switch ACLs and passive optical TAPs"
       ],
       "antiPattern": "Deploying Kubernetes workloads with zero NetworkPolicies so every pod can connect anywhere",
       "securePattern": "Default-deny CiliumNetworkPolicy + identity-based ingress + FQDN-allowlisted egress + WireGuard encryption",
@@ -1985,7 +1986,7 @@
       "attackSurface": "Compromise of shared node ztunnel affects co-located pods; misconfigured L4-only vs L7 waypoint policies.",
       "abuseModes": [
         "Assuming L7 HTTP path restrictions apply when a namespace has no Waypoint proxy deployed",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Istio Ambient Mesh enforcement boundaries"
+        "Bypassing waypoint L7 AuthorizationPolicies via direct pod-IP spoofing, misconfigured ztunnel HBONE trust domains, or injecting sidecar/ambient proxies onto sub-10µs FIX/SBE trading namespaces causing tail-latency breaches"
       ],
       "telemetry": [
         "ztunnel HBONE mTLS connection logs",
@@ -2258,7 +2259,7 @@
       "attackSurface": "Missing ROAs leaving corporate IP ranges hijackable, or overly broad maxLength allowing sub-prefix hijacks.",
       "abuseModes": [
         "BGP sub-prefix hijack redirecting TLS ACME validation or crypto/banking traffic to an attacker ASN",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing RPKI & ROA enforcement boundaries"
+        "Originating rogue sub-prefix BGP announcements (/24 overriding a /23) when upstream peers run RPKI Route Origin Validation in warn-only mode or skip dropping Invalid ROAs"
       ],
       "telemetry": [
         "BGP route monitor alerts (RIPEstat / Cloudflare Radar)",
@@ -2620,7 +2621,7 @@
       "attackSurface": "TURN servers allowed to relay traffic to 127.0.0.1, 169.254.169.254, or private RFC1918 cloud subnets.",
       "abuseModes": [
         "Abusing misconfigured coturn relays to reach internal cloud metadata or private VPC databases (TURN SSRF)",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing NAT Traversal, STUN & TURN Relay Trust Boundaries enforcement boundaries"
+        "Abusing open unauthenticated TURN relay servers for internal SSRF/lateral pivoting, bandwidth amplification, or leaking real internal RFC-1918 peer IP addresses via ICE candidates"
       ],
       "telemetry": [
         "TURN allocation logs flagging denied peer IPs in RFC1918/loopback ranges",
@@ -2801,7 +2802,7 @@
       "attackSurface": "TLS 1.3 encryption hiding payload signatures, asymmetric routing dropping half of TCP streams, or unmonitored cloud egress.",
       "abuseModes": [
         "C2 beacons blending into TLS 1.3 traffic—detected via Zeek JA4 client fingerprints and periodic beaconing intervals",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Zeek & Suricata enforcement boundaries"
+        "Blinding NDR sensors via asymmetric ECMP routing, TLS 1.3 encrypted C2 traffic lacking JA4/behavioral rules, or dropping packets silently at high NIC rates (capture loss > 1%)"
       ],
       "telemetry": [
         "Zeek conn.log, dns.log, ssl.log, x509.log",
@@ -3044,7 +3045,10 @@
       "ebpf-xdp-packet-filtering"
     ],
     "confusedWith": [
-      "packet-capture-zeek-suricata"
+      {
+        "termId": "packet-capture-zeek-suricata",
+        "distinction": "Sniffnet provides fast visual desktop packet/traffic monitoring for rapid human triage, whereas Zeek/Suricata are headless enterprise NDR engines emitting structured logs and IDS alerts to a SIEM."
+      }
     ]
   },
   {

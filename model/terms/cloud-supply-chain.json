@@ -2001,7 +2001,7 @@
       "attackSurface": "Overly broad ClusterAdmin IAM on Crossplane providers, or letting developers create raw Managed Resources bypassing golden Compositions.",
       "abuseModes": [
         "Privilege escalation by creating a raw AWS IAMRole Managed Resource when RBAC fails to restrict developers to golden Claims",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Crossplane enforcement boundaries"
+        "Granting the Crossplane controller pod overly broad cloud `AdministratorAccess` so a low-privilege developer submitting a YAML CompositeResource can provision rogue VPCs or IAM admins"
       ],
       "telemetry": [
         "Kubernetes API audit logs for Crossplane Claims/Compositions and CloudTrail events from Crossplane Provider roles",
@@ -2092,7 +2092,7 @@
       "attackSurface": "Trusting unverified third-party binary caches (Cachix/substituters), or disabling the Nix build sandbox.",
       "abuseModes": [
         "Supply-chain poisoning via a compromised third-party binary substituter cache when trusted-public-keys is misconfigured",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Nix & NixOS enforcement boundaries"
+        "Pinning unverified binary caches or mutable Git branch flake inputs (`github:org/repo/main`) instead of immutable content hashes, allowing upstream cache poisoning during fleet rebuilds"
       ],
       "telemetry": [
         "flake.lock diff audits in CI and binary-cache signature verification checks",
@@ -2182,7 +2182,7 @@
       "attackSurface": "Unconstrained iam:PassRole allowing Karpenter to launch instances with admin roles, or unpinned AMI selectors pulling arbitrary images.",
       "abuseModes": [
         "Cloud privilege escalation if an attacker with K8s CRD write access modifies EC2NodeClass userData or instanceProfile",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Karpenter enforcement boundaries"
+        "Running unconstrained EC2NodeClasses without instance-type/quota ceilings or IMDSv2 enforcement, enabling cryptomining spend explosions or SSRF credential theft on freshly launched nodes"
       ],
       "telemetry": [
         "Karpenter node launch/expiration events and CloudTrail RunInstances audit logs",
@@ -2273,7 +2273,7 @@
       "attackSurface": "failurePolicy: Ignore letting attackers bypass policies during webhook outage, or namespace exclusions left too broad.",
       "abuseModes": [
         "Deploying a hostPID privileged container into an excluded namespace or while an admission webhook is degraded",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Kyverno & ValidatingAdmissionPolicy enforcement boundaries"
+        "Operating Kyverno policies in `Audit` mode rather than `Enforce`, exempting `kube-system` or wide namespaces indiscriminately, or failing open when the admission webhook experiences timeouts"
       ],
       "telemetry": [
         "PolicyReport CRDs, AdmissionReview denial metrics, and webhook latency alerts",
@@ -2366,7 +2366,7 @@
       "attackSurface": "Alert fatigue from blocking builds on unexploitable OS CVEs, or stale offline vulnerability databases missing zero-days.",
       "abuseModes": [
         "Developers bypassing noisy CI vulnerability gates by adding blanket `.trivyignore` wildcards",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Trivy, Syft & Grype enforcement boundaries"
+        "Ignoring unpatched runtime dependencies inside distroless/multi-stage builds, suppressing CVEs blindly without VEX justification, or running stale offline vulnerability databases in air-gapped CI"
       ],
       "telemetry": [
         "SARIF findings trends, `.trivyignore` expiration reviews, and registry continuous rescan alerts",
@@ -2456,7 +2456,7 @@
       "attackSurface": "Passing untrusted PR arguments into shell exec steps inside containers, or sharing mutable cache volumes across PR/main trust boundaries.",
       "abuseModes": [
         "Injecting malicious commands via unescaped PR title/branch parameters—prevented by typed API args instead of bash string interpolation",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Dagger enforcement boundaries"
+        "Leaking host environment secrets into shared Dagger/BuildKit cache mounts or allowing untrusted PR code to execute with privileged container daemon sockets during CI builds"
       ],
       "telemetry": [
         "OpenTelemetry traces automatically emitted for every Dagger pipeline step",
@@ -2547,7 +2547,7 @@
       "attackSurface": "Overprivileged Scaffolder GitHub App tokens or outdated catalog ownership metadata pointing to disbanded teams.",
       "abuseModes": [
         "Abusing overly permissive Scaffolder templates to create repos with elevated org CI secrets",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Backstage enforcement boundaries"
+        "Exposing internal service-catalog tokens, unauthenticated scaffolding templates executing arbitrary shell scripts, or overly permissive GitOps RBAC via Backstage software templates"
       ],
       "telemetry": [
         "Catalog ownership coverage %, TechInsights security scorecard compliance per team",
@@ -2638,7 +2638,7 @@
       "attackSurface": "Exceptions carved out too broadly in SCPs, or forgetting that SCPs do not apply to the AWS Management Account itself.",
       "abuseModes": [
         "Compromised account admin attempting to disable GuardDuty/CloudTrail or spin up GPUs in unmonitored regions—blocked hard by SCP",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Cloud Guardrails: AWS SCPs, Permission Boundaries & Org Policies enforcement boundaries"
+        "Omitting `iam:DeleteRolePermissionsBoundary` deny guards—allowing a compromised CI role to strip its own permission boundary and escalate immediately to full account administrator"
       ],
       "telemetry": [
         "CloudTrail AccessDenied events citing \"explicit deny in a service control policy\"",
@@ -2822,7 +2822,7 @@
       "attackSurface": "Cryptojacking pods consuming unbounded GPUs/CPUs, or missing PriorityClass letting batch jobs evict security/ingress controllers.",
       "abuseModes": [
         "Attacker scaling compromised deployment replicas to 100 to mine crypto or trigger denial-of-wallet autoscaling",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Kubernetes Multi-Tenant Quotas & Blast-Radius Controls enforcement boundaries"
+        "Exposing unauthenticated Kubecost allocation APIs leaking internal cluster topology, namespace names, and cloud billing tags to lateral attackers or noisy multi-tenant neighbors"
       ],
       "telemetry": [
         "OpenCost/Prometheus namespace CPU/GPU spend anomaly alerts and QuotaExceeded admission events",

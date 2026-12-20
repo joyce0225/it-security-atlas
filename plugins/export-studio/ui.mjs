@@ -19,6 +19,7 @@ const EXPORT_FORMATS = [
   ['exec-brief-md', '🏛️ 90s Board Brief (.md)', 'enterprise'],
   ['dora-roi-csv', '🇪🇺 DORA RoI (.csv)', 'enterprise'],
   ['oscal-json', '🧱 OSCAL 1.1.2 (.json)', 'enterprise'],
+  ['mrm-checklist-md', '🧠 MRM Validation (.md)', 'enterprise'],
   ['glossary-md', '📖 Brief Glossary (.md)', 'standard'],
   ['anki-tsv', '🧠 Anki Flashcards (.tsv)', 'standard'],
   ['llms-txt', '🤖 AI Context (llms.txt)', 'standard'],

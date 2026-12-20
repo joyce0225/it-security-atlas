@@ -236,6 +236,53 @@ export function generateOscalJson(ds, { layer = 'all' } = {}) {
 }
 
 /**
+ * Independent Model Risk Management (MRM) Validation Checklist (SR 11-7 / UK PRA SS1/23 / MAS FEAT).
+ */
+export function generateMrmChecklistMd(ds, bookmarks = {}) {
+  const bmMap = normalizeBookmarks(bookmarks);
+  const aiTerms = (ds.terms || [])
+    .filter(t => t.layer === 'ai-agents' || /sr\s*11-7|model\s+risk|\bmrm\b|ifrs\s*17|solvency/i.test(JSON.stringify(t)))
+    .sort((a, b) => (b.bridgeUrgency ?? 0) - (a.bridgeUrgency ?? 0))
+    .slice(0, 12);
+
+  const lines = [
+    '# Independent Model Risk Validation Checklist (SR 11-7 · UK PRA SS1/23 · MAS FEAT)',
+    '',
+    `> **Snapshot UTC:** ${ds.generatedAt || 'N/A'} | **Controls in Scope:** ${aiTerms.length} High-Urgency AI / Actuarial / MRM Mechanisms`,
+    '',
+    '## Stage 1 — Model Inventory, Tiering & Conceptual Soundness',
+    '- [ ] Model registered in Enterprise Model Inventory with owner, materiality tier (High/Medium/Low), and regulatory scope (SR 11-7 / PRA SS1/23 / EU AI Act).',
+    '- [ ] Alternative challenger model / non-AI fallback documented with clear business assumptions and known limitations.',
+    '',
+    '## Stage 2 — Data Contracts, Lineage & Privacy (IFRS 17 / Solvency II / PDPO / PDPA)',
+    '- [ ] Versioned data contracts (schema, range, freshness SLAs) pass CI/CD and quarantine anomalies to DLQ.',
+    '- [ ] Training / RAG data verified free of unauthorized PII leakage (k-anonymity / dynamic masking / document-ACL filtering BEFORE LLM context).',
+    '',
+    '## Stage 3 — Independent Testing, Fairness & Adversarial Red-Teaming',
+    '- [ ] Out-of-sample accuracy, calibration, and MAS FEAT bias/fairness tests pass independent 2nd-line validation.',
+    '- [ ] Bilingual EN/ZH prompt-injection, indirect tool-poisoning, and quantization regression evals passed (zero unguarded write tools).',
+    '',
+    '## Stage 4 — Ongoing Monitoring, Drift & Kill-Switch SLA',
+    '- [ ] Automated PSI/drift, hallucination, and latency alerts route to on-call + 2nd-line MRM with documented kill-switch authority.',
+    '- [ ] Signed AIBOM (model weight SHA-256 + dataset provenance) archived with immutable SOX 404 IPE evidence.',
+    '',
+    '## Mapped Atlas Control Evidence Queue',
+    '| Mechanism | FI Urgency | Status | Validation Question |',
+    '| --- | ---: | --- | --- |',
+  ];
+  for (const t of aiTerms) {
+    const q = (t.forSecurityAnalysts?.questionsForEngineers?.[0] || t.firstPrinciples?.trustBoundary || '').replaceAll('|', '\\|').slice(0, 140);
+    const st = bmMap[t.id]?.mastery || 'unread';
+    lines.push(`| **${t.name.split('(')[0].trim()}** | ${t.bridgeUrgency ?? '-'}/100 | ${st} | ${q} |`);
+  }
+  return {
+    filename: 'MRM-INDEPENDENT-VALIDATION-CHECKLIST.md',
+    mime: 'text/markdown;charset=utf-8',
+    content: lines.join('\n') + '\n',
+  };
+}
+
+/**
  * 90-Second Board / CISO Executive Brief (Markdown).
  */
 export function generateExecutiveBriefMd(ds, bookmarks = {}, { layer = 'all' } = {}) {
@@ -343,6 +390,9 @@ export function generateExport(ds, { format = 'glossary-md', layer = 'all', lens
   }
   if (format === 'oscal-json') {
     return generateOscalJson(ds, { layer });
+  }
+  if (format === 'mrm-checklist-md') {
+    return generateMrmChecklistMd(ds, bookmarks);
   }
 
   const rankMap = new Map(ds.rankings.map(r => [r.termId, r]));
@@ -458,9 +508,10 @@ export async function activate({ host }) {
       if (method === 'executiveBriefMd') return generateExecutiveBriefMd(ds, args.bookmarks, args);
       if (method === 'doraRoiCsv') return generateDoraRoiCsv(ds, args);
       if (method === 'oscalJson') return generateOscalJson(ds, args);
+      if (method === 'mrmChecklistMd') return generateMrmChecklistMd(ds, args.bookmarks);
       if (method === 'formats') {
         if (args.includeEnterprise) {
-          return ['audit-csv', 'exec-brief-md', 'dora-roi-csv', 'oscal-json', 'glossary-md', 'anki-tsv', 'llms-txt', 'obsidian-md', 'json'];
+          return ['audit-csv', 'exec-brief-md', 'dora-roi-csv', 'oscal-json', 'mrm-checklist-md', 'glossary-md', 'anki-tsv', 'llms-txt', 'obsidian-md', 'json'];
         }
         return ['glossary-md', 'anki-tsv', 'llms-txt', 'obsidian-md', 'json'];
       }

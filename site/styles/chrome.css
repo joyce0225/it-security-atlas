@@ -718,3 +718,39 @@ button, input, select, textarea { font-family: inherit; }
     font-size: 10pt !important;
   }
 }
+
+/* Quick Role Start onboarding strip */
+.atlas-role-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  font-size: 12px;
+}
+.atlas-role-label {
+  color: var(--muted);
+  font-weight: 700;
+  margin-right: 2px;
+}
+.atlas-role-chip {
+  border: 1px solid var(--surface-border);
+  background: var(--bg-solid);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.atlas-role-chip:hover {
+  border-color: var(--accent);
+  color: var(--text-strong);
+  transform: translateY(-1px);
+}
+@media print { .atlas-role-strip { display: none !important; } }

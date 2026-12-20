@@ -1,6 +1,6 @@
 {
   "name": "it-security-atlas",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "First-principles IT & Security Knowledge Atlas with live Google Trends heat rankings, dual-lens Security↔Engineer explanations, verified repos, layered model artifacts, and a modular mono-plugin harness.",
   "type": "module",
   "private": false,

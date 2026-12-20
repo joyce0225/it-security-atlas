@@ -2012,7 +2012,7 @@
       "attackSurface": "Stale tuple deletion (revoked team members retaining indirect access), missing Check() on secondary API endpoints, or inconsistent caches.",
       "abuseModes": [
         "Accessing another tenant’s document when an endpoint skips Check() or forgets to delete parent-group tuples on offboarding",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing OpenFGA & Google Zanzibar enforcement boundaries"
+        "Stale or inconsistent relation tuples granting revoked users continued access to shared documents/accounts when write-syncs lag behind authorization checks (the \"new enemy\" problem)"
       ],
       "telemetry": [
         "Authorization denial spikes by user/object type",
@@ -2103,7 +2103,7 @@
       "attackSurface": "Overly broad Kubernetes auth roles allowing any namespace to read prod paths, or unencrypted etcd backing K8s Secrets.",
       "abuseModes": [
         "Lateral secret harvesting when a dev pod’s ServiceAccount binds to a wildcard OpenBao policy",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing OpenBao & External Secrets Operator enforcement boundaries"
+        "Over-scoped Kubernetes ServiceAccount roles pulling sibling namespaces’ secrets via ExternalSecretsOperator, or unsealed Shamir threshold shares stored on the same host disk"
       ],
       "telemetry": [
         "OpenBao audit device logs (every secret read, lease creation, and auth failure)",
@@ -2195,7 +2195,7 @@
       "attackSurface": "Allowing PKCE downgrade (accepting requests without code_challenge or with plain method), or unvalidated redirect_uri wildcards.",
       "abuseModes": [
         "Malicious mobile app registering a custom URI scheme to intercept an authorization code—neutralized by mandatory S256 PKCE",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing OAuth 2.1 PKCE & Pushed Authorization Requests enforcement boundaries"
+        "Downgrading OAuth flows by allowing omitted `code_challenge`, accepting `plain` instead of `S256`, or letting attackers tamper with browser-visible authorization query parameters when PAR is disabled"
       ],
       "telemetry": [
         "IdP authorization failures for missing PKCE, S256 mismatch, or invalid redirect_uri",
@@ -2286,7 +2286,7 @@
       "attackSurface": "Long-lived static SCIM bearer tokens leaked in logs, or SaaS apps marking active=false without revoking active JWTs/PATs.",
       "abuseModes": [
         "Ex-employee continuing to access production SaaS via personal API token because SCIM deactivation only blocked web login",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing SCIM 2.0 enforcement boundaries"
+        "Delayed or failed SCIM `DELETE`/deprovision webhooks leaving terminated employees’ SaaS accounts active (failing SOX JML revocation SLAs), or unauthenticated SCIM endpoints permitting privilege elevation"
       ],
       "telemetry": [
         "SCIM provisioning audit events and reconciliation mismatch reports between HR/IdP and SaaS apps",
@@ -2379,7 +2379,7 @@
       "attackSurface": "ESC1 (enrollee-supplies-subject), ESC4 (writable templates), ESC8 (unprotected HTTP NTLM relay to /certsrv).",
       "abuseModes": [
         "Instant Domain Admin escalation in < 30 seconds via Certipy ESC1 or NTLM relay to HTTP Web Enrollment (ESC8)",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Active Directory Certificate Services enforcement boundaries"
+        "Exploiting misconfigured certificate templates (`ENROLLEE_SUPPLIES_SUBJECT` ESC1, weak ACLs ESC4, or NTLM HTTP relay ESC8) to mint Domain Admin X.509 certs for persistent Kerberos PKINIT takeover"
       ],
       "telemetry": [
         "Windows Event IDs 4886, 4887 (cert issued), 4898/4899 (template modified), and PKINIT Event 4768",
@@ -2535,7 +2535,16 @@
       "sigstore",
       "payment-hsm-tr31-key-ceremony"
     ],
-    "confusedWith": []
+    "confusedWith": [
+      {
+        "termId": "payment-hsm-tr31-key-ceremony",
+        "distinction": "General-Purpose HSMs (FIPS 140-3) protect TLS private keys, CA roots, and cloud KMS BYOK keys; Payment HSMs (PCI-PTS) add specialized payment commands (PIN translation, EMV ARQC, CVV, TR-31/TR-34 key blocks)."
+      },
+      {
+        "termId": "kms-secrets-vault",
+        "distinction": "Cloud KMS / Vault software manages API secrets and envelope encryption orchestration; an HSM provides tamper-responsive physical hardware custody ensuring root key material never leaves the chip in plaintext."
+      }
+    ]
   },
   {
     "id": "keycloak-dex-idp-federation",
@@ -2659,7 +2668,7 @@
       "attackSurface": "Overly broad principals (root), long certificate TTLs (>24h), or leaving static authorized_keys enabled alongside CA auth.",
       "abuseModes": [
         "Attacker pivoting using forgotten static ~/.ssh/authorized_keys left behind after migrating to SSH certificates",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Short-Lived SSH Certificates enforcement boundaries"
+        "Compromising the SSH Certificate Authority signing key without HSM backing or issuing certificates lacking explicit `principals` and `valid-after/before` bounds, allowing fleet-wide root logins"
       ],
       "telemetry": [
         "SSH CA certificate issuance logs (cert serial, OIDC identity, principals) + full terminal session recordings",
@@ -2751,7 +2760,7 @@
       "attackSurface": "Unchecked issuer trust lists, replay of credentials without holder binding nonce, or correlation across presentations.",
       "abuseModes": [
         "Replaying a stolen Verifiable Credential when the verifier fails to check holder key-binding (kb-jwt) and fresh nonce",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Decentralized Identifiers enforcement boundaries"
+        "Accepting presented Verifiable Credentials without checking live issuer revocation lists (StatusList2021) or DID key rotation, enabling replay of suspended identities"
       ],
       "telemetry": [
         "Verifier signature validation failures, expired status-list checks, and untrusted issuer rejections",

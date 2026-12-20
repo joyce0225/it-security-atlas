@@ -811,8 +811,8 @@ function AtlasApp() {
           </h1>
           {!execMode && (
             <p>
-              {dataset?.terms?.length || 227} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
-              Real-time Security &amp; Hacker News buzz · Multi-lens translator for Security Analysts, Engineers &amp; GRC.
+              {dataset?.terms?.length || 234} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
+              Real-time Security &amp; Regulatory buzz · Multi-lens translator for Security Analysts, Engineers, GRC &amp; Product.
             </p>
           )}
         </div>
@@ -825,6 +825,16 @@ function AtlasApp() {
           </span>
         </div>
       </section>
+
+      <div className="atlas-role-strip" aria-label="Quick role navigation">
+        <span className="atlas-role-label">Start by role:</span>
+        <button type="button" className="atlas-role-chip" onClick={() => { setLens('security'); navigate('incident-drill'); }}>🛡️ SOC / DFIR</button>
+        <button type="button" className="atlas-role-chip" onClick={() => { setLens('engineer'); navigate('security-lab'); }}>🔐 AppSec / Dev</button>
+        <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); navigate('fi-insurance-hub'); }}>⚖️ GRC / Audit</button>
+        <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); navigate('export'); }}>🧠 MRM / DORA</button>
+        <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); setExecMode(true); navigate('fi-insurance-hub'); }}>🏢 Exec / Board</button>
+        <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); navigate('dictionary'); }}>📋 PM / Business</button>
+      </div>
 
       <main className="atlas-main">
         {error ? (

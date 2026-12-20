@@ -5,7 +5,7 @@
  *   - Hero + Quick Stats + 1-click 90-Second Board Brief (MD) & Audit Control Matrix (CSV)
  *   - Sub-view 1: 10 FI & Insurance Practitioner Role Workspaces
  *   - Sub-view 2: 10 Regulatory Frameworks & Mandatory Incident Notification Clocks
- *   - Sub-view 3: Live 100 FI & Insurance Persona Audit (`P001`–`P100`) with v3.3 Remediation Cards
+ *   - Sub-view 3: Live 100 FI & Insurance Persona Audit (`P001`–`P100`) with v3.4 Remediation Cards
  *
  * Zero `node:*` imports. Zero XSS via `esc()`. Persistent IME-safe filter inputs.
  */
@@ -293,8 +293,8 @@ export function activate(ctx) {
         const learning = bmVals.filter(b => b?.mastery === 'learning').length;
 
         const auditBaseline = auditSummary.available
-          ? `${auditSummary.baselineAvgScore}/10 → ${auditSummary.remediationPct}% v3.3`
-          : '6.22/10 → v3.3 Ready';
+          ? `${auditSummary.baselineAvgScore}/10 → ${auditSummary.remediationPct}% v3.4`
+          : '6.22/10 → v3.4 Ready';
         const auditSub = auditSummary.available
           ? `${auditSummary.totalPersonas} FI/Ins personas (${auditSummary.remediatedCount}/${auditSummary.totalPersonas} addressed)`
           : 'Snapshot audit pack optional';
@@ -326,7 +326,7 @@ export function activate(ctx) {
                 <span class="fih-stat-sub">HKMA · MAS · DORA · GL20 · PCI · SWIFT · APRA · PRA · AI · SOX</span>
               </div>
               <div class="fih-stat-tile">
-                <span class="fih-stat-label">100-Persona Audit → v3.3</span>
+                <span class="fih-stat-label">100-Persona Audit → v3.4</span>
                 <strong class="fih-stat-val fih-stat-green">${esc(auditBaseline)}</strong>
                 <span class="fih-stat-sub">${esc(auditSub)}</span>
               </div>
@@ -666,8 +666,8 @@ export function activate(ctx) {
             <div class="fih-detail-head">
               <div>
                 <div class="fih-eyebrow">INDEPENDENT 100-PRACTITIONER ADVERSARIAL AUDIT · P001–P100</div>
-                <h3>Baseline ${esc(summary.baselineAvgScore)}/10 (${esc(summary.baselineWouldEnjoy)}% Enjoyed · ${esc(summary.skepticsCount)} Skeptics) → ${esc(summary.remediationPct)}% Shipped Remediation in v3.3</h3>
-                <p class="fih-muted">Click any cohort bar below to filter all 100 real-world banking &amp; insurance practitioner reviews and inspect what shipped in v3.3 for each critique.</p>
+                <h3>Baseline ${esc(summary.baselineAvgScore)}/10 (${esc(summary.baselineWouldEnjoy)}% Enjoyed · ${esc(summary.skepticsCount)} Skeptics) → ${esc(summary.remediationPct)}% Shipped Remediation in v3.4</h3>
+                <p class="fih-muted">Click any cohort bar below to filter all 100 real-world banking &amp; insurance practitioner reviews and inspect what shipped in v3.4 for each critique.</p>
               </div>
               ${state.personaCohort !== 'all' ? '<button type="button" class="fih-btn" data-reset-cohort>↺ Show All 10 Cohorts</button>' : ''}
             </div>
@@ -794,7 +794,7 @@ export function activate(ctx) {
                   ` : ''}
 
                   <div class="fih-shipped-box">
-                    <div class="fih-shipped-head">✓ Shipped in v3.3 · ${esc(fixInfo.primaryFix?.category || 'Remediation')}</div>
+                    <div class="fih-shipped-head">✓ Shipped in v3.4 · ${esc(fixInfo.primaryFix?.category || 'Remediation')}</div>
                     <div class="fih-shipped-label">${esc(fixInfo.primaryFix?.label || '')}</div>
                     <p>${esc(fixInfo.primaryFix?.summary || '')}</p>
                     ${fixInfo.matchedFixes.length > 1 ? `

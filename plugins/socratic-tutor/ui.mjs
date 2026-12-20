@@ -77,6 +77,7 @@ export function activate(ctx) {
       let currentProgress = initialContext.progress || null;
       let session = loadSavedSession(ds) || createSocraticSession(ds, { trackId: 'cross-layer-sprint', targetLevel: 4 });
       let showAsciiMap = (typeof window !== 'undefined' && window.innerWidth < 640) ? false : true;
+      let guidedMode = false;
       let statusToast = '';
       let resumeDraft = '';
 
@@ -128,9 +129,11 @@ export function activate(ctx) {
               <div class="soc-toolbar-group">
                 <button type="button" class="soc-btn" data-cmd="easier">Easier</button>
                 <button type="button" class="soc-btn" data-cmd="harder">Harder (${esc(session.difficultyBias)})</button>
+                <button type="button" class="soc-btn ${guidedMode ? 'is-active' : ''}" data-toggle-guided aria-pressed="${guidedMode}">${guidedMode ? '🎓 Guided ✓' : '🔥 Hardcore'}</button>
                 <button type="button" class="soc-btn" data-cmd="toggle-map">${showAsciiMap ? 'Hide' : 'Show'} Progress</button>
               </div>
             </div>
+            ${guidedMode ? `<div class="soc-guided-banner">🎓 <strong>Guided Tutor Mode Active:</strong> Take your time — think about <em>which trust boundary</em> breaks before answering. Toggle back to <strong>Hardcore</strong> anytime for strict Jane Street pressure testing.</div>` : ''}
           </section>
 
           ${showAsciiMap ? `
@@ -262,6 +265,11 @@ export function activate(ctx) {
           });
           statusToast = 'Track reset — starting Diagnostic Placement from scratch.';
           persistSession(session);
+          render();
+        });
+
+        root.querySelector('[data-toggle-guided]')?.addEventListener('click', () => {
+          guidedMode = !guidedMode;
           render();
         });
 

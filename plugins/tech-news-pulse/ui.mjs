@@ -82,6 +82,16 @@ export function activate(ctx) {
         query: '',
       };
 
+      const CUSTOM_FEEDS_KEY = 'it-security-atlas:custom-rss-feeds:v1';
+      let customFeeds = [];
+      try {
+        const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(CUSTOM_FEEDS_KEY) : null;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) customFeeds = parsed.filter(u => typeof u === 'string' && /^https:\/\//i.test(u));
+        }
+      } catch { customFeeds = []; }
+
       const root = document.createElement('div');
       root.className = 'tnp-root';
       root.innerHTML = `
@@ -95,6 +105,16 @@ export function activate(ctx) {
                 <span class="tnp-cve-slot"></span>
                 <span class="tnp-term-clear"></span>
               </div>
+              <details class="tnp-custom-rss">
+                <summary>➕ Custom FS-ISAC / Regulatory / STIX-RSS Feeds (${customFeeds.length})</summary>
+                <div class="tnp-custom-rss-body">
+                  <div class="tnp-custom-rss-row">
+                    <input type="url" class="tnp-search" data-rss-input placeholder="https://example.org/advisories/rss.xml (saved locally in browser)" aria-label="Custom HTTPS RSS feed URL" />
+                    <button type="button" class="tnp-pill" data-rss-add>Add Feed</button>
+                  </div>
+                  <div class="tnp-custom-rss-list" data-rss-list></div>
+                </div>
+              </details>
             </div>
             <div class="tnp-feed"></div>
           </div>
@@ -110,6 +130,33 @@ export function activate(ctx) {
       const clearEl = root.querySelector('.tnp-term-clear');
       const feedEl = root.querySelector('.tnp-feed');
       const asideEl = root.querySelector('.tnp-aside');
+      const rssInputEl = root.querySelector('[data-rss-input]');
+      const rssListEl = root.querySelector('[data-rss-list]');
+      const rssSummaryEl = root.querySelector('.tnp-custom-rss summary');
+
+      function renderCustomFeeds() {
+        if (rssSummaryEl) rssSummaryEl.textContent = `➕ Custom FS-ISAC / Regulatory / STIX-RSS Feeds (${customFeeds.length})`;
+        if (!rssListEl) return;
+        rssListEl.innerHTML = customFeeds.length
+          ? customFeeds.map((u, idx) => `<div class="tnp-custom-rss-item"><span>${esc(u)}</span><button type="button" class="tnp-pill" data-rss-del="${idx}">Remove</button></div>`).join('')
+          : '<span class="tnp-muted" style="font-size:12px;">Built-in live sources include HKCERT, BIS/FSI Supervision, UK NCSC, CISA, SANS ISC, Krebs, Trail of Bits &amp; AWS Security. Add your internal/ISAC HTTPS feed URLs here for local sync config.</span>';
+        rssListEl.querySelectorAll('[data-rss-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            customFeeds.splice(Number(btn.dataset.rssDel), 1);
+            try { localStorage.setItem(CUSTOM_FEEDS_KEY, JSON.stringify(customFeeds)); } catch { /* ignore */ }
+            renderCustomFeeds();
+          });
+        });
+      }
+      root.querySelector('[data-rss-add]')?.addEventListener('click', () => {
+        const val = String(rssInputEl?.value || '').trim();
+        if (!/^https:\/\/[^\s]+$/i.test(val)) return;
+        if (!customFeeds.includes(val)) customFeeds.push(val);
+        try { localStorage.setItem(CUSTOM_FEEDS_KEY, JSON.stringify(customFeeds)); } catch { /* ignore */ }
+        if (rssInputEl) rssInputEl.value = '';
+        renderCustomFeeds();
+      });
+      renderCustomFeeds();
 
       searchEl.addEventListener('input', e => {
         state.query = e.target.value;
@@ -124,6 +171,7 @@ export function activate(ctx) {
 
         pillsEl.innerHTML = [
           ['all', `All News (${ds.news?.length || 0})`],
+          ['reg-cert', '🏛️ Reg / CERT Only'],
           ['security', '🛡️ Security Advisories & Breaches'],
           ['hn', '🔥 Hacker News Discussions'],
           ['engineering', '⚙️ Cloud & Infra Engineering'],
@@ -175,7 +223,19 @@ export function activate(ctx) {
         const cutoffMs = getRecencyCutoffMs(ds, state.recency);
         const q = state.query.toLowerCase().trim();
         const items = (ds.news || []).filter(n => {
-          if (state.category !== 'all' && n.category !== state.category) return false;
+          if (state.category === 'reg-cert') {
+            const src = String(n.source || '');
+            if (/(hkcert|ncsc|cisa|sans isc)/i.test(src)) {
+              // always include CERT advisories
+            } else if (/(bis|fsi)/i.test(src)) {
+              const txt = `${n.title || ''} ${n.summary || ''}`;
+              if (!/\b(cyber|resilience|cloud|crypto|quantum|payment|swift|iso\s*20022|fraud|api|ict|privacy|security|third[- ]party|dora|ransomware|malware|ai\s+governance|model\s+risk)\b/i.test(txt)) return false;
+            } else {
+              return false;
+            }
+          } else if (state.category !== 'all' && n.category !== state.category) {
+            return false;
+          }
           if (state.termFilter !== 'all' && !(n.linkedTerms || []).includes(state.termFilter)) return false;
           if (state.cveOnly && !isCveOrKev(n)) return false;
           if (cutoffMs !== null) {

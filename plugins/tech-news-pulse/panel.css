@@ -185,3 +185,18 @@
   .tnp-search { width: 100%; }
   .tnp-card { padding: 12px; }
 }
+
+.tnp-custom-rss {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px dashed var(--surface-border);
+  background: var(--bg-solid);
+  font-size: 12px;
+}
+.tnp-custom-rss summary { cursor: pointer; font-weight: 700; color: var(--text-strong); }
+.tnp-custom-rss-body { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.tnp-custom-rss-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.tnp-custom-rss-row .tnp-search { flex: 1 1 220px; }
+.tnp-custom-rss-list { display: flex; flex-direction: column; gap: 4px; }
+.tnp-custom-rss-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; word-break: break-all; }

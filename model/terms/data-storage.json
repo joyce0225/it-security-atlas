@@ -2003,7 +2003,7 @@
       "attackSurface": "Exposing DuckDB SQL execution to untrusted users without enable_external_access=false allows reading /etc/passwd or calling 169.254.169.254 via httpfs.",
       "abuseModes": [
         "SQL injection into a DuckDB-backed analytics API reading local host files or cloud IMDS via read_blob/httpfs",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing DuckDB enforcement boundaries"
+        "Running untrusted SQL queries over local CSV/Parquet files with `enable_external_access=true`, enabling arbitrary host file reads, SSRF via `httpfs`, or malicious unsigned extension loading"
       ],
       "telemetry": [
         "S3 access logs for forensic queries and extension installation audit checks",
@@ -2094,7 +2094,7 @@
       "attackSurface": "Unencrypted WAL archives leaking deleted rows, or writable archive buckets deleted by ransomware before encrypting the DB.",
       "abuseModes": [
         "Attacker purging pgBackRest S3 WAL repository right before issuing DROP DATABASE to prevent recovery",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing PostgreSQL WAL & Point-in-Time Recovery enforcement boundaries"
+        "Leaving unencrypted WAL archive buckets writable by compromised database credentials (enabling ransomware deletion of point-in-time backups) or discovering unmonitored broken archive chains only during a real disaster"
       ],
       "telemetry": [
         "WAL archiving lag alerts, pgBackRest stanza verification tests, and S3 Object Lock audit logs",
@@ -2185,7 +2185,7 @@
       "attackSurface": "Direct S3 IAM permissions letting users bypass Iceberg catalog policies, or GDPR-deleted PII lingering in old time-travel snapshots.",
       "abuseModes": [
         "Reading PII rows deleted weeks ago by querying an old Iceberg snapshot_id before expire_snapshots ran",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Apache Iceberg & Open ACID Table Formats enforcement boundaries"
+        "Exposing Iceberg catalog metadata credentials allowing unauthorized reads of historical time-travel snapshots that still hold GDPR/PDPO-erased PII prior to `expire_snapshots` vacuuming"
       ],
       "telemetry": [
         "Iceberg REST Catalog audit logs and S3 access logs flagging non-catalog direct reads",
@@ -2275,7 +2275,7 @@
       "attackSurface": "Overly broad wildcard subscriptions (> or *), unencrypted client ports, or leaked Operator/Account signing NKeys.",
       "abuseModes": [
         "Compromised microservice subscribing to > wildcard and eavesdropping on cross-service sensitive events",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing NATS JetStream enforcement boundaries"
+        "Wildcard pub/sub subject subscriptions (`>`) without NKey/JWT account isolation letting multi-tenant consumers eavesdrop on peer streams or poison persistent JetStream work queues"
       ],
       "telemetry": [
         "NATS $SYS.ACCOUNT.*.EVENT.* auth errors, slow consumers, and subject permission violations",
@@ -2462,7 +2462,7 @@
       "attackSurface": "CKKS precision/noise leakage attacks if decrypted outputs are returned carelessly to attackers, or massive compute amplification DoS.",
       "abuseModes": [
         "Submitting adversarial ciphertexts to trigger CPU exhaustion DoS on expensive FHE bootstrapping endpoints",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Homomorphic Encryption & Encrypted Compute enforcement boundaries"
+        "Inferring private attributes via repeated aggregate differential queries when query budgets are missing, or misconfiguring enclave attestation so ciphertext is decrypted inside an untrusted host"
       ],
       "telemetry": [
         "FHE job latency, memory ceilings, and per-tenant compute quotas",
@@ -2641,7 +2641,7 @@
       "attackSurface": "Leaving plaintext PII in unencrypted Parquet footer statistics (min/max values!) or granting one role access to all column KMS keys.",
       "abuseModes": [
         "Inferring sensitive names/salaries from unencrypted Parquet column min/max statistics when footer encryption is disabled",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Apache Parquet Modular Encryption & Column Security enforcement boundaries"
+        "Leaving sensitive PII columns unmasked inside shared object-store Parquet files where analysts read raw files directly bypassing SQL-engine row/column access control"
       ],
       "telemetry": [
         "KMS decrypt audit logs per restricted column key ARN",
@@ -2825,7 +2825,7 @@
       "attackSurface": "False negatives on custom internal IDs/PII formats, or logging raw HTTP bodies before redaction middleware runs.",
       "abuseModes": [
         "Accidental PII leakage into Splunk/Datadog logs, public Sentry issues, or shared RAG vector indexes",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Automated PII Classification & Schema Governance enforcement boundaries"
+        "Relying solely on regex SSN/PAN scanners that miss unstructured HKID/medical notes, non-Latin scripts, or newly added schema columns—creating blind spots in DLP and DSPM posture"
       ],
       "telemetry": [
         "Unclassified sensitive column alerts in CI PR diffs and log-redaction hit counts",

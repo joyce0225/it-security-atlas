@@ -331,3 +331,14 @@
   .soc-state-actions { width: 100%; }
   .soc-resume-input { width: 100%; }
 }
+
+.soc-guided-banner {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.45;
+}

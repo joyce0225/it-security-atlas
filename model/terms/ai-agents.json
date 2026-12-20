@@ -2004,7 +2004,7 @@
       "attackSurface": "Unpinned Hugging Face revision tags (`main`), malicious Pickle files disguised inside model repos, or undocumented training data.",
       "abuseModes": [
         "Deploying a shadow fine-tuned checkpoint with hidden backdoor triggers because no AIBOM traced its upstream lineage",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing AI Bill of Materials enforcement boundaries"
+        "Shipping shadow/untracked ML weights or third-party datasets with missing SHA-256 provenance digests, leaving MRM teams unable to locate vulnerable pickle/safetensors models during an incident"
       ],
       "telemetry": [
         "Model registry AIBOM completeness checks and Cosign model-signing verification logs",
@@ -2095,7 +2095,7 @@
       "attackSurface": "Cross-tenant leakage inside pre-computed global community summaries, or indirect prompt injection stored inside graph node attributes.",
       "abuseModes": [
         "User without access to confidential HR doc learns its contents via a shared pre-computed GraphRAG community summary",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing GraphRAG enforcement boundaries"
+        "Traversing multi-hop knowledge-graph edges during RAG retrieval without re-checking per-node ACL permissions, causing an LLM to leak confidential executive relationships across entities"
       ],
       "telemetry": [
         "Graph traversal node-ACL audit logs and prompt-injection scanner hits on retrieved node properties",
@@ -2366,7 +2366,7 @@
       "attackSurface": "Treating OWASP LLM as a paper checklist without automated adversarial evals or least-privilege tool scoping.",
       "abuseModes": [
         "LLM06 Excessive Agency: granting a customer-support chatbot write access to refund or database-delete APIs",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing OWASP Top 10 for LLM & Agentic Applications enforcement boundaries"
+        "Granting autonomous LLM agents unbounded write/payment/shell tools without human-in-the-loop approval or strict scope isolation, turning indirect prompt injection into irreversible side effects"
       ],
       "telemetry": [
         "AI Gateway guardrail trigger rates mapped to OWASP LLM01–LLM10 categories",
@@ -2459,7 +2459,7 @@
       "attackSurface": "Quantization-activated backdoors (benign in FP16, malicious in INT4!), degraded jailbreak resistance, and unverified community GGUF uploads.",
       "abuseModes": [
         "Publishing a community INT4 GGUF model that behaves safely in FP16 evaluations but activates a hidden backdoor once quantized",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Model Quantization enforcement boundaries"
+        "Deploying aggressively quantized (INT4/FP8) draft/target models without re-running adversarial safety & MRM fairness evaluations—silently degrading refusal rates and calibration accuracy"
       ],
       "telemetry": [
         "Post-quantization safety eval score diffs compared against the full-precision base model",
@@ -2550,7 +2550,7 @@
       "attackSurface": "Token passthrough (MCP server forwarding caller’s raw token to unrelated APIs), SSRF in Dynamic Client Registration, or overly broad OAuth scopes.",
       "abuseModes": [
         "Confused-deputy attack where an MCP client sends a broad GitHub/Slack token to a third-party MCP server that reuses it outside user intent",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Remote MCP over Streamable HTTP & OAuth 2.1 Auth enforcement boundaries"
+        "Accepting bearer tokens lacking MCP `resource` audience binding (RFC 8707) or reusing long-lived static API keys inside MCP client configs, allowing token passthrough across untrusted servers"
       ],
       "telemetry": [
         "MCP server OAuth `aud` mismatch rejections, tool invocation audit logs per user `sub`",
@@ -2642,7 +2642,7 @@
       "attackSurface": "Overfitting to a tiny static jailbreak list, or forgetting to test multi-turn tool-calling and indirect RAG injection paths.",
       "abuseModes": [
         "Silent guardrail regression after a routine model upgrade suddenly allows customer-support bots to leak system prompts or invoke internal tools",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Automated AI Security Evals & Prompt-Injection CI Gates enforcement boundaries"
+        "Testing models only on static public benchmarks vulnerable to training-data contamination while omitting domain-specific EN/ZH banking, PII leakage, and indirect injection red-team suites"
       ],
       "telemetry": [
         "Historical Attack Success Rate (ASR) per release, guardrail false-positive vs false-negative curves",
@@ -2734,7 +2734,7 @@
       "attackSurface": "Stale permission sync (user removed from confidential folder still hits cached vector ACLs), or post-filtering after LLM generation.",
       "abuseModes": [
         "Employee querying internal AI assistant to summarize M&A or payroll docs indexed by an overprivileged service account",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Permission-Aware RAG enforcement boundaries"
+        "Fetching vector embeddings across a shared index and filtering tenant ACLs post-generation (inside the LLM prompt) instead of enforcing caller ACL predicates inside the vector query before context assembly"
       ],
       "telemetry": [
         "ACL sync lag metrics, denied-chunk filter counts, and periodic canary-document unauthorized-access probes",
@@ -2826,7 +2826,7 @@
       "attackSurface": "Visual prompt injections (white-on-white text, CSS-hidden instructions), authenticated cookie reuse, or local file upload exfiltration.",
       "abuseModes": [
         "Hidden webpage text instructing a browser agent logged into corporate Gmail to forward MFA codes or sensitive emails to an attacker",
-        "Control-plane misconfiguration or unmonitored fallback path bypassing Computer-Use & Browser-Driving AI Agent Sandboxing enforcement boundaries"
+        "Letting a computer-use/browser agent follow hidden DOM/CSS prompt injections on external web pages while holding an authenticated SSO session or unrestricted local file/clipboard access"
       ],
       "telemetry": [
         "Agent browser navigation origin logs, blocked cross-domain form submissions, and screenshot audit trails",

@@ -1,35 +1,35 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-20T10:06:29.628Z",
-  "durationMs": 73843,
+  "auditedAt": "2026-12-20T10:30:21.197Z",
+  "durationMs": 75062,
   "passed": true,
   "nodeCoverage": {
-    "linesPct": 88.6,
-    "statementsPct": 88.6,
-    "functionsPct": 89.02,
-    "branchesPct": 72.12
+    "linesPct": 86.84,
+    "statementsPct": 86.84,
+    "functionsPct": 87.91,
+    "branchesPct": 72.08
   },
   "browserCoverage": {
     "js": {
-      "totalBytes": 629165,
-      "usedBytes": 492343,
-      "bytePct": 78.3,
-      "totalFunctions": 1609,
+      "totalBytes": 647753,
+      "usedBytes": 500326,
+      "bytePct": 77.2,
+      "totalFunctions": 1625,
       "usedFunctions": 891,
-      "functionsPct": 55.4,
+      "functionsPct": 54.8,
       "files": [
         {
           "file": "atlas.js",
-          "totalBytes": 629165,
-          "usedBytes": 492343,
-          "bytePct": 78.3,
-          "functionsPct": 55.4
+          "totalBytes": 647753,
+          "usedBytes": 500326,
+          "bytePct": 77.2,
+          "functionsPct": 54.8
         }
       ]
     },
     "css": {
-      "totalBytes": 232836,
-      "usedBytes": 92723,
+      "totalBytes": 235758,
+      "usedBytes": 93823,
       "bytePct": 39.8
     }
   },
@@ -73,7 +73,7 @@
     {
       "name": "static:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12617, overflow=false"
+      "detail": "textLen=12686, overflow=false"
     },
     {
       "name": "static:desktop_tab_sec_it_bridge",
@@ -88,7 +88,7 @@
     {
       "name": "static:desktop_tab_export_sdk",
       "passed": true,
-      "detail": "textLen=8955, overflow=false"
+      "detail": "textLen=8979, overflow=false"
     },
     {
       "name": "static:desktop_tab_incident_drill",
@@ -108,12 +108,12 @@
     {
       "name": "static:desktop_tab_sec_lab",
       "passed": true,
-      "detail": "textLen=3118, overflow=false"
+      "detail": "textLen=3115, overflow=false"
     },
     {
       "name": "static:desktop_tab_socratic_dojo",
       "passed": true,
-      "detail": "textLen=2863, overflow=false"
+      "detail": "textLen=3035, overflow=false"
     },
     {
       "name": "static:a11y_landmarks_and_buttons",
@@ -358,7 +358,7 @@
     {
       "name": "hub:desktop_tab_news_buzz",
       "passed": true,
-      "detail": "textLen=12617, overflow=false"
+      "detail": "textLen=12686, overflow=false"
     },
     {
       "name": "hub:desktop_tab_sec_it_bridge",
@@ -373,7 +373,7 @@
     {
       "name": "hub:desktop_tab_export_sdk",
       "passed": true,
-      "detail": "textLen=8955, overflow=false"
+      "detail": "textLen=8979, overflow=false"
     },
     {
       "name": "hub:desktop_tab_incident_drill",
@@ -393,12 +393,12 @@
     {
       "name": "hub:desktop_tab_sec_lab",
       "passed": true,
-      "detail": "textLen=3118, overflow=false"
+      "detail": "textLen=3115, overflow=false"
     },
     {
       "name": "hub:desktop_tab_socratic_dojo",
       "passed": true,
-      "detail": "textLen=2863, overflow=false"
+      "detail": "textLen=3035, overflow=false"
     },
     {
       "name": "hub:a11y_landmarks_and_buttons",

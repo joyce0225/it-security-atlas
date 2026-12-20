@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-20T10:10:20.787Z",
+  "evaluatedAt": "2026-12-20T10:34:17.973Z",
   "passed": true,
   "summary": {
     "terms": 234,
     "layers": 7,
     "edges": 1224,
-    "confusedPairs": 149,
+    "confusedPairs": 151,
     "googleTrendsLive": 234,
     "newsItems": 237,
     "plugins": 12,

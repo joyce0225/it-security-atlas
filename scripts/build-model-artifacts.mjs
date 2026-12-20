@@ -133,7 +133,7 @@ function renderArchitectureSvg(termCount = 234) {
   <rect width="1200" height="572" rx="18" fill="#07080b"/>
   <rect x="1" y="1" width="1198" height="570" rx="17" fill="none" stroke="rgba(255,255,255,0.12)"/>
 
-  <text x="40" y="46" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700" fill="#22d3ee">MONO-PLUGIN HARNESS ARCHITECTURE (atlasApi: 1 · v3.3)</text>
+  <text x="40" y="46" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700" fill="#22d3ee">MONO-PLUGIN HARNESS ARCHITECTURE (atlasApi: 1 · v3.4)</text>
   <text x="40" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-size="24" font-weight="800" fill="#f4f8ff">Single-Source Model + Zero-Dep Kernel + 12 Swappable Plugins + Socratic Mind</text>
 
   <!-- Column 1: Single Source & Live Sources -->
