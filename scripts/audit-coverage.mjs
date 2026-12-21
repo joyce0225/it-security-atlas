@@ -213,10 +213,18 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   const expectedModeText = modeName === 'hub' ? 'LOCAL HUB (SQLite)' : 'STATIC SNAPSHOT';
   assertCheck('mode_detection', watchdog.includes(expectedModeText), `Expected "${expectedModeText}", got "${watchdog.trim()}"`);
 
-  // 2. Click EVERY plugin tab at desktop 1280px and verify non-empty render + zero horizontal overflow
-  const tabLabels = await page.locator('.atlas-tab').allTextContents();
-  assertCheck('plugins_tabs_loaded', tabLabels.length >= 12, `${tabLabels.length} tabs: ${tabLabels.join(', ')}`);
-
+  // 2. Verify 4 primary C-suite Grid Tabs (offensive-ai-intel DashboardTabs pattern) + zero overflow
+  const tabLabels = ['Command Brief', 'Feed Intelligence', 'Controls & Atlas', 'Labs & Drills'];
+  const actualTabCount = await page.locator('.atlas-tab').count();
+  assertCheck('plugins_tabs_loaded', actualTabCount === 4, `${actualTabCount} primary grid tabs`);
+  async function openView(groupText, subText) {
+    await page.locator('.atlas-tab', { hasText: groupText }).click();
+    await page.waitForTimeout(160);
+    if (subText) {
+      await page.locator('.atlas-subtab', { hasText: subText }).click();
+      await page.waitForTimeout(180);
+    }
+  }
   for (const label of tabLabels) {
     await page.locator('.atlas-tab', { hasText: label }).click();
     await page.waitForTimeout(180);
@@ -245,7 +253,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   );
 
   // 3. Heat & Trends deep interaction test (search without losing focus, sort, tier filter, checkbox, chart hover)
-  await page.locator('.atlas-tab', { hasText: 'Heat & Trends' }).click();
+  await openView('Command Brief', 'Heat & Trends');
   await page.waitForTimeout(200);
   const gtrSearch = page.locator('.gtr-search');
   await gtrSearch.click();
@@ -339,16 +347,18 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   await page.locator('.dic-glossary-table tbody tr').first().click();
   await page.waitForTimeout(150);
 
-  // Test News & Buzz filter
-  await page.locator('.atlas-tab', { hasText: 'News & Buzz' }).click();
-  await page.waitForTimeout(180);
+  // Test Feed Intelligence live 18-source health ledger + News & Advisories subtab
+  await openView('Feed Intelligence');
+  const feedRows = await page.locator('tr[data-feed-health]').count();
+  await page.locator('[role="tab"]', { hasText: 'News' }).first().click();
+  await page.waitForTimeout(160);
   await page.locator('.tnp-pill', { hasText: 'Security' }).click();
   await page.waitForTimeout(120);
   const secNewsCount = await page.locator('.tnp-card').count();
-  assertCheck('news_security_filter', secNewsCount >= 1, `security news cards=${secNewsCount}`);
+  assertCheck('news_security_filter', secNewsCount >= 1 && feedRows === 18, `security news cards=${secNewsCount}, health ledger rows=${feedRows}`);
 
   // Test Sec <-> IT Bridge confused pairs search
-  await page.locator('.atlas-tab', { hasText: 'Bridge' }).click();
+  await openView('Controls & Atlas', 'Bridge');
   await page.waitForTimeout(180);
   await page.locator('.sib-search').fill('OAuth');
   await page.waitForTimeout(120);
@@ -356,7 +366,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   assertCheck('bridge_confused_pairs_search', pairCount >= 1, `OAuth pairs=${pairCount}`);
 
   // Test 7-Layer Map pathfinder
-  await page.locator('.atlas-tab', { hasText: '7-Layer Map' }).click();
+  await openView('Controls & Atlas', '7-Layer Map');
   await page.waitForTimeout(180);
   await page.locator('.kgr-select').selectOption('service-mesh');
   await page.waitForTimeout(120);
@@ -364,8 +374,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   assertCheck('knowledge_graph_pathfinder', chainSteps >= 3, `service-mesh prereq steps=${chainSteps}`);
 
   // Test Incident Simulator plugin (SOC & PR drill + feedback + deep link)
-  const simTab = page.locator('.atlas-tab', { hasText: 'Incident Drill' });
-  await simTab.click();
+  await openView('Labs & Drills', 'Incident Drill');
   await page.waitForTimeout(180);
   await page.locator('.sim-option').nth(1).click();
   await page.waitForTimeout(150);
@@ -373,7 +382,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   assertCheck('incident_simulator_drill', hasFeedback, `feedback rendered=${hasFeedback}`);
 
   // Test Sec Lab plugin #10 (all 4 interactive security tools)
-  await page.locator('.atlas-tab', { hasText: 'Sec Lab' }).click();
+  await openView('Labs & Drills', 'Sec Lab');
   await page.waitForTimeout(180);
   const jwtText = await page.locator('.sl-card').innerText();
   const jwtOk = jwtText.includes('alg: none') && jwtText.includes('Grade: F');
@@ -394,7 +403,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   assertCheck('sec_lab_all_4_tools', jwtOk && ssrfOk && hdrOk && promptOk, `jwt=${jwtOk}, ssrf=${ssrfOk}, hdr=${hdrOk}, prompt=${promptOk}`);
 
   // Test Socratic Dojo plugin #11 (Jane Street Diagnostic Placement -> 0-5 ASCII Skill Map -> Save/Resume State)
-  await page.locator('.atlas-tab', { hasText: 'Socratic Dojo' }).click();
+  await openView('Labs & Drills', 'Socratic Dojo');
   await page.waitForTimeout(180);
   const asciiBefore = await page.locator('.soc-ascii').innerText();
   for (let i = 0; i < 4; i++) {
@@ -412,8 +421,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   );
 
   // Test Health & Audit watchdog plugin (coverage telemetry + candidate radar + filter pills)
-  const healthTab = page.locator('.atlas-tab', { hasText: 'System Health' });
-  await healthTab.click();
+  await page.locator('.atlas-watchdog').click();
   await page.waitForTimeout(180);
   const kpiCards = await page.locator('.cw-kpi').count();
   const candCards = await page.locator('.cw-cand-card').count();
@@ -462,7 +470,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   );
 
   // Test Export Studio all 5 formats
-  await page.locator('.atlas-tab', { hasText: 'Export' }).click();
+  await openView('Controls & Atlas', 'Export');
   await page.waitForTimeout(180);
   for (const fmt of ['anki-tsv', 'llms-txt', 'obsidian-md', 'json', 'glossary-md']) {
     await page.locator(`button[data-format="${fmt}"]`).click();
@@ -524,7 +532,7 @@ async function auditSiteWithPlaywright({ baseUrl, modeName, browser, collectCove
   }
 
   // Dedicated mobile bounding-box overlap guard on Daily Quest hero (`.dq-week-strip` vs `.dq-rank-box` / `.dq-streak-pill`)
-  await page.locator('.atlas-tab', { hasText: 'Daily Quest' }).click();
+  await openView('Labs & Drills', 'Daily Quest');
   await page.waitForTimeout(180);
   const overlapCheck = await page.evaluate(() => {
     const rects = ['.dq-streak-pill', '.dq-rank-box', '.dq-week-strip']

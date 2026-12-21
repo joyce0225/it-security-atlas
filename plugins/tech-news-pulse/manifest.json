@@ -3,7 +3,7 @@
   "id": "tech-news-pulse",
   "name": "Tech & Security News Pulse",
   "version": "1.0.0",
-  "description": "Live Hacker News Algolia, Security & Cloud RSS aggregator, and GitHub buzz scorer automatically linked to underlying IT & Security Atlas mechanisms.",
+  "description": "C-suite Feed Intelligence console with 18 live structured threat & regulatory RSS sources, collection health ledger, ETag 304 caching telemetry, and Atlas-linked news & advisories.",
   "kind": "hybrid",
   "author": "joyce0225",
   "icon": "radio",
@@ -29,7 +29,7 @@
   "views": [
     {
       "id": "news-pulse",
-      "title": "News & Buzz",
+      "title": "Feed Intelligence",
       "surfaces": ["page", "home"],
       "defaultSurfaces": ["page"]
     }

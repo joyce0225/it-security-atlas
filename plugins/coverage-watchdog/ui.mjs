@@ -93,7 +93,7 @@ export function activate() {
           : allPwChecks.filter(c => c.name.startsWith(`${checkFilter}:`));
 
         const trendsSloHealthy = summary.terms.liveTrendsPct >= 95;
-        const rssSloHealthy = summary.sources.rssTotal === 0 || (summary.sources.rssHealthy / summary.sources.rssTotal) >= 0.75;
+        const rssSloHealthy = summary.sources.rssTotal > 0 && (summary.sources.rssHealthy / summary.sources.rssTotal) >= 0.85;
 
         container.innerHTML = `
           <div class="cw-root">

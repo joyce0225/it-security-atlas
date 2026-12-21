@@ -93,21 +93,29 @@ async function main() {
   await fs.writeFile(path.join(outRoot, '404.html'), html, 'utf8');
   await fs.writeFile(path.join(outRoot, '.nojekyll'), '', 'utf8');
 
-  // 6. Emit enriched live dataset snapshot (`_site/data/atlas.json`)
+  // 6. Emit enriched live dataset snapshot (`_site/data/atlas.json`) + standalone `feeds-snapshot.json`
   const dataset = await loadAtlasDataset(REPO_ROOT);
   const personaAudit = await fs
     .readFile(path.join(REPO_ROOT, 'data', 'snapshots', 'persona-audit-100.json'), 'utf8')
     .then(raw => JSON.parse(raw))
     .catch(() => null);
-  const bundledDataset = { ...dataset, personaAudit };
+  const feedIntel = await fs
+    .readFile(path.join(REPO_ROOT, 'data', 'snapshots', 'feeds-snapshot.json'), 'utf8')
+    .then(raw => JSON.parse(raw))
+    .catch(() => null);
+  const bundledDataset = { ...dataset, personaAudit, feedIntel };
   await fs.writeFile(path.join(outRoot, 'data', 'atlas.json'), JSON.stringify(bundledDataset), 'utf8');
+  if (feedIntel) {
+    await fs.writeFile(path.join(outRoot, 'data', 'feeds-snapshot.json'), JSON.stringify(feedIntel, null, 2), 'utf8');
+  }
 
   const jsStat = await fs.stat(path.join(outRoot, 'atlas.js'));
   const dataStat = await fs.stat(path.join(outRoot, 'data', 'atlas.json'));
   const auditTag = personaAudit ? `${personaAudit.totalPersonas ?? personaAudit.personas?.length ?? 0}p` : 'none';
+  const feedsTag = feedIntel ? `${feedIntel.summary?.okCount ?? 0}/${feedIntel.summary?.totalSources ?? 0}` : 'none';
   console.log(
     `[build:site] Built _site/ with ${uiPlugins.length} plugins in ${Date.now() - t0}ms ` +
-    `(atlas.js=${(jsStat.size / 1024).toFixed(1)}KB, atlas.json=${(dataStat.size / 1024).toFixed(1)}KB, personaAudit=${auditTag})`
+    `(atlas.js=${(jsStat.size / 1024).toFixed(1)}KB, atlas.json=${(dataStat.size / 1024).toFixed(1)}KB, personaAudit=${auditTag}, feeds=${feedsTag})`
   );
 }
 

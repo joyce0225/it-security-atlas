@@ -76,6 +76,24 @@ async function main() {
   const { plugins, invalid } = await discoverPlugins(path.join(REPO_ROOT, 'plugins'));
   record('plugin_manifests', invalid.length === 0 && plugins.length >= 12, `${plugins.length} valid plugins, ${invalid.length} invalid`);
 
+  // 7. Live Feed Intelligence snapshot integrity (ETag-cached 18-source collector)
+  let feedsSummary;
+  try {
+    const rawFeeds = await (await import('node:fs/promises')).readFile(path.join(REPO_ROOT, 'data', 'snapshots', 'feeds-snapshot.json'), 'utf8');
+    feedsSummary = JSON.parse(rawFeeds)?.summary || null;
+  } catch {
+    feedsSummary = null;
+  }
+  const feedsOk = Number(feedsSummary?.okCount ?? 0);
+  const feedsTotal = Number(feedsSummary?.totalSources ?? 0);
+  record(
+    'live_feeds_snapshot',
+    feedsTotal >= 18 && feedsOk >= 15,
+    feedsSummary
+      ? `${feedsOk}/${feedsTotal} live feeds OK (304 cached=${feedsSummary.cached304 ?? 0}, structured items=${feedsSummary.structuredTotalItems ?? 0})`
+      : 'feeds-snapshot.json missing'
+  );
+
   const evidence = {
     version: 1,
     evaluatedAt: new Date().toISOString(),

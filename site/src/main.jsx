@@ -11,6 +11,48 @@ const STORAGE_EXEC_MODE = 'it-security-atlas:exec-mode:v1';
 const VALID_LENSES = ['both', 'security', 'engineer', 'grc'];
 const VALID_MASTERIES = new Set(['unread', 'learning', 'mastered']);
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const DEFAULT_VIEW = 'fi-insurance-hub';
+const VIEW_ALIASES = { 'socratic-tutor': 'socratic-dojo' };
+
+const NAV_GROUPS = [
+  {
+    id: 'brief',
+    label: 'Command Brief',
+    icon: '⚡',
+    defaultView: 'fi-insurance-hub',
+    views: ['fi-insurance-hub', 'trends-radar'],
+    fallbackSub: 'FI Brief & Heat',
+  },
+  {
+    id: 'feeds',
+    label: 'Feed Intelligence',
+    icon: '📡',
+    defaultView: 'news-pulse',
+    views: ['news-pulse'],
+    fallbackSub: '18 Live Sources',
+  },
+  {
+    id: 'atlas',
+    label: 'Controls & Atlas',
+    icon: '📚',
+    defaultView: 'dictionary',
+    views: ['dictionary', 'bridge', 'stack-map', 'export'],
+    fallbackSub: '234 Terms & Audit',
+  },
+  {
+    id: 'labs',
+    label: 'Labs & Drills',
+    icon: '🧪',
+    defaultView: 'security-lab',
+    views: ['security-lab', 'incident-drill', 'socratic-dojo', 'daily-quest'],
+    fallbackSub: 'Sec Lab & Dojo',
+  },
+];
+
+function normalizeViewId(viewId) {
+  if (!viewId) return DEFAULT_VIEW;
+  return VIEW_ALIASES[viewId] || viewId;
+}
 
 function readJsonLocal(key, fallback) {
   try {
@@ -103,15 +145,15 @@ function sanitizeWorkspaceImport(rawText, validPluginIds) {
 function parseHashState() {
   try {
     const raw = window.location.hash.replace(/^#/, '');
-    if (!raw) return { view: 'trends-radar', termId: null, lens: null };
+    if (!raw) return { view: DEFAULT_VIEW, termId: null, lens: null };
     const sp = new URLSearchParams(raw);
     return {
-      view: sp.get('view') || 'trends-radar',
+      view: normalizeViewId(sp.get('view')),
       termId: sp.get('term') || null,
       lens: VALID_LENSES.includes(sp.get('lens')) ? sp.get('lens') : null,
     };
   } catch {
-    return { view: 'trends-radar', termId: null, lens: null };
+    return { view: DEFAULT_VIEW, termId: null, lens: null };
   }
 }
 
@@ -174,7 +216,7 @@ function AtlasApp() {
   const [disabledPlugins, setDisabledPlugins] = useState(() => readJsonLocal(STORAGE_PLUGINS, []));
   const [bookmarks, setBookmarks] = useState(() => readJsonLocal(STORAGE_BOOKMARKS, {}));
   const [progress, setProgress] = useState(() => readJsonLocal(STORAGE_PROGRESS, { xp: 0, streak: 0 }));
-  const [activeView, setActiveView] = useState(() => initialHash.view || 'trends-radar');
+  const [activeView, setActiveView] = useState(() => initialHash.view || DEFAULT_VIEW);
   const [viewParams, setViewParams] = useState(() => (initialHash.termId ? { termId: initialHash.termId } : {}));
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
@@ -184,7 +226,6 @@ function AtlasApp() {
   const [vdiPasteText, setVdiPasteText] = useState('');
   const [helpOpen, setHelpOpen] = useState(false);
   const [toast, setToast] = useState(null);
-  const [tabsScroll, setTabsScroll] = useState({ left: false, right: false });
   const toastTimerRef = useRef(null);
   const tabsRef = useRef(null);
   const cmdActiveRowRef = useRef(null);
@@ -292,7 +333,7 @@ function AtlasApp() {
   latestRef.current = { hubMode, bookmarks, lens, progress, dataset, execMode };
 
   const navigate = (viewId, params = {}, { scrollTop = true } = {}) => {
-    setActiveView(viewId);
+    setActiveView(normalizeViewId(viewId));
     setViewParams(params);
     setCmdOpen(false);
     setHelpOpen(false);
@@ -350,7 +391,7 @@ function AtlasApp() {
           }
         }
         const totalMastered = Object.values(next).filter(b => b.mastery === 'mastered').length;
-        const totalTerms = latestRef.current.dataset?.terms?.length || 227;
+        const totalTerms = latestRef.current.dataset?.terms?.length || 234;
         const label = args.termName ? args.termName.split('(')[0].trim() : args.termId;
         const xpSuffix = xpDelta && !latestRef.current.execMode ? ` (+${xpDelta} XP)` : '';
         if (nextMastery === 'mastered') {
@@ -647,47 +688,73 @@ function AtlasApp() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Measure horizontal scrollability of .atlas-tabs so 1280px/1366px/tablet/mobile show subtle fade + scroll cue
-  useEffect(() => {
-    const el = tabsRef.current;
-    if (!el) return undefined;
-    const updateScrollCue = () => {
-      const left = el.scrollLeft > 4;
-      const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
-      setTabsScroll(prev => (prev.left === left && prev.right === right ? prev : { left, right }));
-    };
-    updateScrollCue();
-    el.addEventListener('scroll', updateScrollCue, { passive: true });
-    window.addEventListener('resize', updateScrollCue);
-    let ro = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(updateScrollCue);
-      ro.observe(el);
+  const viewRegistry = useMemo(() => {
+    const map = new Map();
+    for (const plugin of enabledPlugins) {
+      for (const view of plugin.manifest.views || []) {
+        if (view?.id && !map.has(view.id)) {
+          map.set(view.id, { plugin, view });
+        }
+      }
     }
-    return () => {
-      el.removeEventListener('scroll', updateScrollCue);
-      window.removeEventListener('resize', updateScrollCue);
-      ro?.disconnect();
-    };
-  }, [enabledPlugins.length]);
+    return map;
+  }, [enabledPlugins]);
 
-  // Keep active tab comfortably visible inside the horizontal scroll strip without shifting page scrollY
-  useEffect(() => {
-    const el = tabsRef.current;
-    if (!el) return;
-    const activeBtn = el.querySelector('.atlas-tab.is-active');
-    if (!activeBtn) return;
-    const leftEdge = activeBtn.offsetLeft;
-    const rightEdge = leftEdge + activeBtn.offsetWidth;
-    if (leftEdge < el.scrollLeft + 12) {
-      el.scrollTo({ left: Math.max(0, leftEdge - 16), behavior: 'smooth' });
-    } else if (rightEdge > el.scrollLeft + el.clientWidth - 12) {
-      el.scrollTo({ left: rightEdge - el.clientWidth + 16, behavior: 'smooth' });
-    }
-  }, [activePlugin?.id]);
+  const feedSourceSummary = dataset?.feedIntel?.summary;
+  const termsCount = dataset?.terms?.length || 234;
 
-  const scrollTabs = delta => {
-    tabsRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  const visibleGroups = useMemo(() => {
+    return NAV_GROUPS.map(group => {
+      const resolvedViews = group.views
+        .map(id => viewRegistry.get(id))
+        .filter(Boolean);
+      if (resolvedViews.length === 0) return null;
+      const targetView = viewRegistry.has(group.defaultView)
+        ? group.defaultView
+        : resolvedViews[0].view.id;
+      let subtitle = group.fallbackSub;
+      if (group.id === 'feeds' && Number(feedSourceSummary?.totalSources) > 0) {
+        const total = Number(feedSourceSummary.totalSources);
+        const ok = feedSourceSummary.okCount;
+        subtitle = typeof ok === 'number' && ok < total
+          ? `${ok}/${total} Live Sources`
+          : `${total} Live Sources`;
+      } else if (group.id === 'atlas') {
+        subtitle = `${termsCount} Terms & Audit`;
+      }
+      return { ...group, resolvedViews, targetView, subtitle };
+    }).filter(Boolean);
+  }, [viewRegistry, feedSourceSummary, termsCount]);
+
+  const normalizedActiveView = normalizeViewId(activeView);
+  const isHealthView = normalizedActiveView === 'system-health' && viewRegistry.has('system-health');
+
+  const activeGroup = useMemo(() => {
+    if (isHealthView) return null;
+    return (
+      visibleGroups.find(g => g.resolvedViews.some(rv => rv.view.id === normalizedActiveView)) ||
+      visibleGroups[0] ||
+      null
+    );
+  }, [visibleGroups, normalizedActiveView, isHealthView]);
+
+  const handleRovingKeyDown = e => {
+    const container = e.currentTarget;
+    const buttons = Array.from(container.querySelectorAll('button:not(:disabled)'));
+    const index = buttons.indexOf(document.activeElement);
+    if (index < 0 || buttons.length === 0) return;
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    const target =
+      e.key === 'Home'
+        ? buttons[0]
+        : e.key === 'End'
+          ? buttons[buttons.length - 1]
+          : step
+            ? buttons[(index + step + buttons.length) % buttons.length]
+            : null;
+    if (!target) return;
+    e.preventDefault();
+    target.focus();
   };
 
   const masteredCount = useMemo(
@@ -695,13 +762,16 @@ function AtlasApp() {
     [bookmarks]
   );
 
-  const gateOk = dataset?.gate?.passed !== false;
+  // Strictly fail-closed: only green GATE PASS when dataset.gate.passed === true
+  const gateOk = dataset?.gate?.passed === true;
+  const gateLabel = !dataset ? 'CHECKING...' : gateOk ? 'GATE PASS' : 'GATE WARN';
+  const healthAvailable = viewRegistry.has('system-health');
 
   return (
     <div className={`atlas-shell ${execMode ? 'is-exec-mode' : ''}`}>
       <header className="atlas-topbar">
         <div className="atlas-topbar-inner">
-          <button className="atlas-brand" onClick={() => navigate('trends-radar')}>
+          <button type="button" className="atlas-brand" onClick={() => navigate(DEFAULT_VIEW)}>
             <span className="atlas-logo">A1</span>
             <span className="atlas-brand-text">
               <strong>IT &amp; Security Atlas</strong>
@@ -709,52 +779,10 @@ function AtlasApp() {
             </span>
           </button>
 
-          <div
-            className={`atlas-tabs-wrap ${tabsScroll.left ? 'can-scroll-left' : ''} ${tabsScroll.right ? 'can-scroll-right' : ''}`}
-          >
-            {tabsScroll.left && (
-              <button
-                type="button"
-                className="atlas-tabs-nudge is-left"
-                onClick={() => scrollTabs(-220)}
-                aria-label="Scroll tabs left"
-                title="Scroll tabs left"
-              >
-                ‹
-              </button>
-            )}
-            <nav ref={tabsRef} className="atlas-tabs" aria-label="Plugins">
-              {enabledPlugins.map(p => {
-                const view = p.manifest.views?.[0];
-                if (!view) return null;
-                const isActive = activePlugin?.id === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    className={`atlas-tab ${isActive ? 'is-active' : ''}`}
-                    onClick={() => navigate(view.id)}
-                  >
-                    {view.title}
-                  </button>
-                );
-              })}
-            </nav>
-            {tabsScroll.right && (
-              <button
-                type="button"
-                className="atlas-tabs-nudge is-right"
-                onClick={() => scrollTabs(220)}
-                aria-label="Scroll more tabs right"
-                title="Scroll more tabs right"
-              >
-                ›
-              </button>
-            )}
-          </div>
-
           <div className="atlas-actions">
             {!execMode && (
               <button
+                type="button"
                 className={`atlas-streak-btn ${(progress?.streak || 0) > 0 ? 'is-lit' : ''}`}
                 onClick={() => navigate('daily-quest')}
                 title="Open Daily 3-Min Security & IT Quest"
@@ -763,12 +791,13 @@ function AtlasApp() {
               </button>
             )}
             <div className="atlas-lens-switch" title="Switch primary explanation perspective" role="group" aria-label="Explanation lens">
-              <button className={lens === 'both' ? 'is-active' : ''} onClick={() => setLens('both')}>Dual</button>
-              <button className={lens === 'security' ? 'is-active' : ''} onClick={() => setLens('security')}>🛡️ Sec</button>
-              <button className={lens === 'engineer' ? 'is-active' : ''} onClick={() => setLens('engineer')}>🔧 Eng</button>
-              <button className={lens === 'grc' ? 'is-active' : ''} onClick={() => setLens('grc')}>⚖️ GRC</button>
+              <button type="button" className={lens === 'both' ? 'is-active' : ''} onClick={() => setLens('both')}>Dual</button>
+              <button type="button" className={lens === 'security' ? 'is-active' : ''} onClick={() => setLens('security')}>🛡️ Sec</button>
+              <button type="button" className={lens === 'engineer' ? 'is-active' : ''} onClick={() => setLens('engineer')}>🔧 Eng</button>
+              <button type="button" className={lens === 'grc' ? 'is-active' : ''} onClick={() => setLens('grc')}>⚖️ GRC</button>
             </div>
             <button
+              type="button"
               className={`atlas-icon-btn atlas-exec-btn ${execMode ? 'is-active' : ''}`}
               onClick={toggleExecMode}
               aria-pressed={execMode}
@@ -776,13 +805,14 @@ function AtlasApp() {
             >
               {execMode ? '🏢 Exec ✓' : '🏢 Exec'}
             </button>
-            <button className="atlas-icon-btn" onClick={() => { setCmdOpen(true); setCmdQuery(''); setCmdActiveIdx(0); }}>
+            <button type="button" className="atlas-icon-btn" onClick={() => { setCmdOpen(true); setCmdQuery(''); setCmdActiveIdx(0); }}>
               Search <span className="atlas-kbd">⌘K</span>
             </button>
-            <button className="atlas-icon-btn" onClick={() => setPluginsOpen(true)}>
+            <button type="button" className="atlas-icon-btn" onClick={() => setPluginsOpen(true)}>
               Plugins ({enabledPlugins.length}/{PLUGINS.length})
             </button>
             <button
+              type="button"
               className="atlas-icon-btn"
               onClick={() => setHelpOpen(true)}
               title="Keyboard Shortcuts (?)"
@@ -791,6 +821,7 @@ function AtlasApp() {
               ?
             </button>
             <button
+              type="button"
               className="atlas-icon-btn"
               onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
               title="Toggle Dark/Light Theme"
@@ -811,32 +842,109 @@ function AtlasApp() {
           </h1>
           {!execMode && (
             <p>
-              {dataset?.terms?.length || 234} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
+              {termsCount} first-principles mechanisms across 7 layers · Live 3-tier anchored Google Trends heat ·
               Real-time Security &amp; Regulatory buzz · Multi-lens translator for Security Analysts, Engineers, GRC &amp; Product.
             </p>
           )}
         </div>
-        <div className="atlas-watchdog" title="Deterministic Quality Gate & Runtime Mode">
-          <span className={`atlas-status-dot ${gateOk ? '' : 'warn'}`} />
+        <button
+          type="button"
+          className={`atlas-watchdog ${isHealthView ? 'is-active' : ''}`}
+          aria-current={isHealthView ? 'page' : undefined}
+          disabled={!healthAvailable}
+          onClick={() => navigate('system-health')}
+          title={healthAvailable ? 'Open System Health & Deterministic Quality Gate' : 'System Health plugin disabled'}
+        >
+          <span className={`atlas-status-dot ${!dataset ? 'loading' : gateOk ? '' : 'warn'}`} aria-hidden="true" />
           <span>
             {hubMode === 'hub' ? 'LOCAL HUB (SQLite)' : 'STATIC SNAPSHOT'} ·{' '}
-            {dataset ? `${dataset.terms.length} terms · ${masteredCount} mastered` : 'Loading...'} ·{' '}
-            {gateOk ? 'GATE PASS' : 'GATE WARN'}
+            {dataset
+              ? execMode
+                ? `${dataset.terms.length} terms`
+                : `${dataset.terms.length} terms · ${masteredCount} mastered`
+              : 'Loading...'}{' '}
+            · {gateLabel}
           </span>
-        </div>
+        </button>
       </section>
 
-      <div className="atlas-role-strip" aria-label="Quick role navigation">
-        <span className="atlas-role-label">Start by role:</span>
-        <button type="button" className="atlas-role-chip" onClick={() => { setLens('security'); navigate('incident-drill'); }}>🛡️ SOC / DFIR</button>
-        <button type="button" className="atlas-role-chip" onClick={() => { setLens('engineer'); navigate('security-lab'); }}>🔐 AppSec / Dev</button>
-        <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); navigate('fi-insurance-hub'); }}>⚖️ GRC / Audit</button>
-        <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); navigate('export'); }}>🧠 MRM / DORA</button>
-        <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); setExecMode(true); navigate('fi-insurance-hub'); }}>🏢 Exec / Board</button>
-        <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); navigate('dictionary'); }}>📋 PM / Business</button>
-      </div>
+      {!execMode && (
+        <div className="atlas-role-strip" aria-label="Quick role navigation">
+          <span className="atlas-role-label">Start by role:</span>
+          <button type="button" className="atlas-role-chip" onClick={() => { setLens('security'); navigate('incident-drill'); }}>🛡️ SOC / DFIR</button>
+          <button type="button" className="atlas-role-chip" onClick={() => { setLens('engineer'); navigate('security-lab'); }}>🔐 AppSec / Dev</button>
+          <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); navigate('fi-insurance-hub'); }}>⚖️ GRC / Audit</button>
+          <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); navigate('export'); }}>🧠 MRM / DORA</button>
+          <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); setExecMode(true); navigate('fi-insurance-hub'); }}>🏢 Exec / Board</button>
+          <button type="button" className="atlas-role-chip" onClick={() => { setLens('grc'); navigate('dictionary'); }}>📋 PM / Business</button>
+        </div>
+      )}
+
+      {visibleGroups.length > 0 && (
+        <nav
+          ref={tabsRef}
+          className={`atlas-tabs cols-${Math.min(visibleGroups.length, 4)}`}
+          aria-label="Dashboard workspaces"
+          onKeyDown={handleRovingKeyDown}
+        >
+          {visibleGroups.map(group => {
+            const isActive = activeGroup?.id === group.id;
+            return (
+              <button
+                key={group.id}
+                type="button"
+                className={`atlas-tab ${isActive ? 'is-active' : ''}`}
+                data-group={group.id}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => navigate(group.targetView)}
+              >
+                <span className="atlas-tab-icon" aria-hidden="true">{group.icon}</span>
+                <span className="atlas-tab-copy">
+                  <span className="atlas-tab-label">{group.label}</span>
+                  <span className="atlas-tab-sub">{group.subtitle}</span>
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
 
       <main className="atlas-main">
+        {isHealthView ? (
+          <nav className="atlas-subtabs" aria-label="System Health navigation">
+            <span className="atlas-subtabs-crumb">🛡️ System Health &amp; Deterministic Quality Gate</span>
+            <button
+              type="button"
+              className="atlas-subtab atlas-subtabs-back"
+              onClick={() => navigate(DEFAULT_VIEW)}
+            >
+              ← Back to Command Brief
+            </button>
+          </nav>
+        ) : activeGroup && activeGroup.resolvedViews.length >= 2 ? (
+          <nav
+            className="atlas-subtabs"
+            aria-label={`${activeGroup.label} views`}
+            onKeyDown={handleRovingKeyDown}
+          >
+            {activeGroup.resolvedViews.map(({ view }) => {
+              const isSubActive = normalizedActiveView === view.id;
+              return (
+                <button
+                  key={view.id}
+                  type="button"
+                  className={`atlas-subtab ${isSubActive ? 'is-active' : ''}`}
+                  data-view={view.id}
+                  aria-current={isSubActive ? 'page' : undefined}
+                  onClick={() => navigate(view.id)}
+                >
+                  {view.title}
+                </button>
+              );
+            })}
+          </nav>
+        ) : null}
+
         {error ? (
           <div className="gtr-empty">Error loading Atlas data: {error}</div>
         ) : !dataset ? (
@@ -939,18 +1047,21 @@ function AtlasApp() {
               <button className="atlas-icon-btn" onClick={() => setHelpOpen(false)}>ESC</button>
             </div>
             <div className="atlas-modal-body">
-              <div className="atlas-shortcut-row"><strong>Quick-jump any of {dataset?.terms?.length || 227} terms, frameworks &amp; RFCs</strong><span className="atlas-kbd">⌘K / Ctrl+K</span></div>
+              <div className="atlas-shortcut-row"><strong>Quick-jump any of {termsCount} terms, frameworks &amp; RFCs</strong><span className="atlas-kbd">⌘K / Ctrl+K</span></div>
               <div className="atlas-shortcut-row"><strong>Navigate &amp; jump directly inside Command Palette</strong><span className="atlas-kbd">↑ ↓ · ↵</span></div>
+              <div className="atlas-shortcut-row"><strong>Navigate across the 4 workspace tabs &amp; sub-tabs</strong><span className="atlas-kbd">← → · Home / End</span></div>
               <div className="atlas-shortcut-row"><strong>Open or close this shortcuts cheat-sheet</strong><span className="atlas-kbd">?</span></div>
               <div className="atlas-shortcut-row"><strong>Close active modal / search overlay</strong><span className="atlas-kbd">ESC</span></div>
-              <div className="atlas-shortcut-row"><strong>FI &amp; Insurance Hub (10 Roles, Regulators &amp; 100-Persona Audit)</strong><span>FI &amp; Insurance tab</span></div>
+              <div className="atlas-shortcut-row"><strong>Command Brief (FI &amp; Insurance Hub + Heat &amp; Trends)</strong><span>Command Brief tab</span></div>
+              <div className="atlas-shortcut-row"><strong>Feed Intelligence (Live threat &amp; regulatory feeds)</strong><span>Feed Intelligence tab</span></div>
+              <div className="atlas-shortcut-row"><strong>System Health &amp; Deterministic Quality Gate</strong><span>Header → GATE PASS / WARN</span></div>
               <div className="atlas-shortcut-row"><strong>⚖️ GRC Lens (Regulatory risk, frameworks &amp; audit evidence)</strong><span>Topbar → ⚖️ GRC</span></div>
-              <div className="atlas-shortcut-row"><strong>🏢 Exec Mode (Hide XP gamification &amp; compact executive bar)</strong><span>Topbar → 🏢 Exec</span></div>
+              <div className="atlas-shortcut-row"><strong>🏢 Exec Mode (Hide XP gamification, role strip &amp; compact hero)</strong><span>Topbar → 🏢 Exec</span></div>
               <div className="atlas-shortcut-row"><strong>VDI Workspace Backup &amp; Restore (Export / Import JSON)</strong><span>Plugins modal</span></div>
-              <div className="atlas-shortcut-row"><strong>Mark term Learning (+5 XP) or Mastered (+25 XP)</strong><span>Dictionary → Mastery pills</span></div>
-              <div className="atlas-shortcut-row"><strong>Test JWT/JWE, SSRF, CSP &amp; Prompt Injection payloads</strong><span>Sec Lab tab (100% client-side)</span></div>
-              <div className="atlas-shortcut-row"><strong>Jane Street Socratic mastery + Devil&apos;s Advocate</strong><span>Socratic Dojo tab</span></div>
-              <div className="atlas-shortcut-row"><strong>Keep streak alive &amp; practice flashcards</strong><span>Daily Quest tab</span></div>
+              <div className="atlas-shortcut-row"><strong>Mark term Learning (+5 XP) or Mastered (+25 XP)</strong><span>Controls &amp; Atlas → Dictionary</span></div>
+              <div className="atlas-shortcut-row"><strong>Test JWT/JWE, SSRF, CSP &amp; Prompt Injection payloads</strong><span>Labs &amp; Drills → Sec Lab</span></div>
+              <div className="atlas-shortcut-row"><strong>Jane Street Socratic mastery + Devil&apos;s Advocate</strong><span>Labs &amp; Drills → Socratic Dojo</span></div>
+              <div className="atlas-shortcut-row"><strong>Keep streak alive &amp; practice flashcards</strong><span>Labs &amp; Drills → Daily Quest</span></div>
             </div>
           </div>
         </div>

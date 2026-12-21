@@ -1,0 +1,1038 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T16:10:39.081Z",
+  "summary": {
+    "totalSources": 18,
+    "structuredSources": 6,
+    "rssSources": 12,
+    "okCount": 18,
+    "cached304": 7,
+    "errorCount": 0,
+    "structuredTotalItems": 442002
+  },
+  "sources": [
+    {
+      "id": "cisa-kev",
+      "name": "CISA KEV Catalog",
+      "kind": "structured",
+      "category": "regulatory",
+      "format": "json",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "endpoint": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "lineage": "U.S. CISA",
+      "classification": "Confirmed actively exploited CVEs",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1861
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-18T19:46:51.561Z",
+        "itemCount": 1861,
+        "summary": {
+          "catalogVersion": "2026.12.18",
+          "totalKev": 1861,
+          "ransomwareKev": 366,
+          "topVendors": [
+            {
+              "label": "Microsoft",
+              "count": 396
+            },
+            {
+              "label": "Cisco",
+              "count": 106
+            },
+            {
+              "label": "Apple",
+              "count": 98
+            },
+            {
+              "label": "Adobe",
+              "count": 84
+            },
+            {
+              "label": "Google",
+              "count": 78
+            },
+            {
+              "label": "Oracle",
+              "count": 46
+            }
+          ],
+          "latestCves": [
+            {
+              "cve": "CVE-2026-152070",
+              "vendor": "Acronis",
+              "product": "Acronis Backup",
+              "dateAdded": "2026-12-18",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-152079",
+              "vendor": "Acronis",
+              "product": "Acronis Backup",
+              "dateAdded": "2026-12-18",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-146888",
+              "vendor": "Mitel",
+              "product": "MiCollab",
+              "dateAdded": "2026-12-18",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-146879",
+              "vendor": "Mitel",
+              "product": "MiCollab",
+              "dateAdded": "2026-12-18",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-146868",
+              "vendor": "Mitel",
+              "product": "MiCollab and MiVoice",
+              "dateAdded": "2026-12-18",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-146859",
+              "vendor": "Mitel",
+              "product": "MiCollab",
+              "dateAdded": "2026-12-18",
+              "ransomware": false
+            }
+          ]
+        }
+      },
+      "etag": "\"1e895d-662edc5024740\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 185,
+      "bytes": 2001245,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "epss-top",
+      "name": "FIRST EPSS Top 25",
+      "kind": "structured",
+      "category": "threat-intel",
+      "format": "json",
+      "url": "https://www.first.org/epss/",
+      "endpoint": "https://api.first.org/data/v1/epss?order=!epss&limit=25",
+      "lineage": "FIRST.org EPSS",
+      "classification": "Highest 30-day exploitation probability CVEs",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 431519
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-21T00:00:00.000Z",
+        "itemCount": 431519,
+        "summary": {
+          "totalScored": 431519,
+          "top25AvgEpss": 0.4,
+          "topCves": [
+            {
+              "cve": "CVE-2027-20601",
+              "epss": 0.0043,
+              "percentile": 0.38963
+            },
+            {
+              "cve": "CVE-2027-20600",
+              "epss": 0.0043,
+              "percentile": 0.38962
+            },
+            {
+              "cve": "CVE-2027-20599",
+              "epss": 0.00426,
+              "percentile": 0.38589
+            },
+            {
+              "cve": "CVE-2027-20598",
+              "epss": 0.00426,
+              "percentile": 0.38588
+            },
+            {
+              "cve": "CVE-2027-20597",
+              "epss": 0.0043,
+              "percentile": 0.38963
+            },
+            {
+              "cve": "CVE-2027-20596",
+              "epss": 0.00426,
+              "percentile": 0.38588
+            },
+            {
+              "cve": "CVE-2027-20595",
+              "epss": 0.00426,
+              "percentile": 0.38589
+            },
+            {
+              "cve": "CVE-2027-20594",
+              "epss": 0.0043,
+              "percentile": 0.38963
+            }
+          ]
+        }
+      },
+      "etag": null,
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 130,
+      "bytes": 2438,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "feodo-tracker",
+      "name": "abuse.ch Feodo C2",
+      "kind": "structured",
+      "category": "threat-intel",
+      "format": "json",
+      "url": "https://feodotracker.abuse.ch/",
+      "endpoint": "https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.json",
+      "lineage": "abuse.ch Feodo Tracker",
+      "classification": "Active banking/botnet C2 IP blocklist",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 1
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:09:53.940Z",
+        "publishedAt": "2026-03-12T00:00:00.000Z",
+        "itemCount": 1,
+        "summary": {
+          "activeC2Ips": 1,
+          "families": [
+            {
+              "label": "QakBot",
+              "count": 1
+            }
+          ],
+          "sampleIps": [
+            {
+              "ip": "50.16.16.211",
+              "port": 443,
+              "malware": "QakBot",
+              "status": "online"
+            }
+          ]
+        }
+      },
+      "etag": "\"16a-6557159bdca67\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 304,
+      "latencyMs": 91,
+      "bytes": 0,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "wiz-agentic-iocs",
+      "name": "Wiz Agentic AI IOCs",
+      "kind": "structured",
+      "category": "ai-threat",
+      "format": "csv",
+      "url": "https://github.com/wiz-sec-public/wiz-research-iocs",
+      "endpoint": "https://raw.githubusercontent.com/wiz-sec-public/wiz-research-iocs/main/reports/agentic_attacks_in_the_wild_iocs.csv",
+      "lineage": "Wiz Research",
+      "classification": "Observed agentic AI attack indicators",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 74
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:09:53.940Z",
+        "publishedAt": "2026-12-21T16:09:53.940Z",
+        "itemCount": 74,
+        "summary": {
+          "indicators": 74,
+          "types": [
+            {
+              "label": "IP Address",
+              "count": 74
+            }
+          ]
+        }
+      },
+      "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 304,
+      "latencyMs": 93,
+      "bytes": 0,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "offensive-ai-intel",
+      "name": "offensive-ai-intel",
+      "kind": "structured",
+      "category": "ai-threat",
+      "format": "json",
+      "url": "https://fareedfauzi.github.io/offensive-ai-intel/dashboard/feeds/",
+      "endpoint": "https://raw.githubusercontent.com/fareedfauzi/offensive-ai-intel/main/data/external-intelligence/snapshot.json",
+      "lineage": "fareedfauzi/offensive-ai-intel (6 upstream feeds)",
+      "classification": "Cross-source offensive AI infrastructure summary",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 4655
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:09:53.940Z",
+        "publishedAt": "2026-12-20T00:00:00.000Z",
+        "itemCount": 4655,
+        "summary": {
+          "upstreamSources": 6,
+          "upstreamOk": 6,
+          "exposedDomains": 2475,
+          "c2Hosts": 37,
+          "topC2": [
+            {
+              "label": "Vshell",
+              "count": 20
+            },
+            {
+              "label": "Sliver",
+              "count": 7
+            },
+            {
+              "label": "Cobalt Strike",
+              "count": 5
+            },
+            {
+              "label": "AdaptixC2",
+              "count": 2
+            },
+            {
+              "label": "Supershell",
+              "count": 1
+            },
+            {
+              "label": "Hak5 Cloud",
+              "count": 1
+            }
+          ],
+          "topAsns": [
+            {
+              "label": "Alibaba (US) Technology Co., Ltd.",
+              "count": 1336
+            },
+            {
+              "label": "Shenzhen Tencent Computer Systems Company Limited",
+              "count": 369
+            },
+            {
+              "label": "Hangzhou Alibaba Advertising Co.,Ltd.",
+              "count": 331
+            },
+            {
+              "label": "CTG Server Limited",
+              "count": 269
+            },
+            {
+              "label": "SonderCloud Limited",
+              "count": 257
+            }
+          ],
+          "detectionLibraryUnique": 2143
+        }
+      },
+      "etag": "W/\"0adf14923d99caa9dfeb13742ffe93c0667651a6938c1ec8a11138c4ba8521ea\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 304,
+      "latencyMs": 89,
+      "bytes": 0,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "artex-and-friends",
+      "name": "artex-and-friends",
+      "kind": "structured",
+      "category": "ai-threat",
+      "format": "json",
+      "url": "https://github.com/brunomarx/artex-and-friends",
+      "endpoint": "https://raw.githubusercontent.com/brunomarx/artex-and-friends/main/data/stats.json",
+      "lineage": "brunomarx & Shodan",
+      "classification": "Exposed offensive AI framework sightings",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 3892
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:09:53.940Z",
+        "publishedAt": "2026-12-15T04:09:25.000Z",
+        "itemCount": 3892,
+        "summary": {
+          "reportedHosts": 3892,
+          "liveServices": 5759,
+          "frameworks": [
+            {
+              "id": "artex",
+              "label": "ARTEX",
+              "count": 3483,
+              "liveServices": 5239,
+              "newIps": 246
+            },
+            {
+              "id": "cyberstrikeai",
+              "label": "CyberStrikeAI",
+              "count": 429,
+              "liveServices": 483,
+              "newIps": 12
+            },
+            {
+              "id": "cairn",
+              "label": "Cairn",
+              "count": 35,
+              "liveServices": 37,
+              "newIps": 0
+            }
+          ],
+          "topCountries": [
+            {
+              "code": "US",
+              "count": 803
+            },
+            {
+              "code": "HK",
+              "count": 649
+            },
+            {
+              "code": "CN",
+              "count": 357
+            },
+            {
+              "code": "ES",
+              "count": 326
+            },
+            {
+              "code": "DE",
+              "count": 186
+            },
+            {
+              "code": "KR",
+              "count": 177
+            }
+          ]
+        }
+      },
+      "etag": "W/\"76b224d9536f13dfd743984c415ec85b272014e45edc859c9b018a00a4942b0d\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 304,
+      "latencyMs": 92,
+      "bytes": 0,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-bleeping",
+      "name": "BleepingComputer",
+      "kind": "rss",
+      "category": "security",
+      "format": "xml",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "endpoint": "https://www.bleepingcomputer.com/feed/",
+      "lineage": "BleepingComputer",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 15
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:09:53.940Z",
+        "publishedAt": "2026-12-21T16:01:21.000Z",
+        "itemCount": 15,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "LastPass warns of new phishing attacks targeting master passwords",
+              "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+              "publishedAt": "2026-12-21T16:01:21.000Z"
+            },
+            {
+              "title": "Coinbase data breach exposes customer KYC verification information",
+              "url": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
+              "publishedAt": "2026-12-21T15:26:55.000Z"
+            },
+            {
+              "title": "Why Infostealer-Stolen Passwords Outlive the Infection",
+              "url": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
+              "publishedAt": "2026-12-21T15:01:11.000Z"
+            }
+          ]
+        }
+      },
+      "etag": "c7dfd64224e800b0f445c9989bb4deeb",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 304,
+      "latencyMs": 117,
+      "bytes": 0,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-thn",
+      "name": "The Hacker News",
+      "kind": "rss",
+      "category": "security",
+      "format": "xml",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "endpoint": "https://feeds.feedburner.com/TheHackersNews",
+      "lineage": "The Hacker News",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 15
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-21T15:10:41.000Z",
+        "itemCount": 15,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
+              "url": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
+              "publishedAt": "2026-12-21T15:10:41.000Z"
+            },
+            {
+              "title": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+              "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+              "publishedAt": "2026-12-21T12:29:54.000Z"
+            },
+            {
+              "title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
+              "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+              "publishedAt": "2026-12-21T12:21:36.000Z"
+            }
+          ]
+        }
+      },
+      "etag": null,
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 132,
+      "bytes": 59693,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-krebs",
+      "name": "Krebs on Security",
+      "kind": "rss",
+      "category": "security",
+      "format": "xml",
+      "url": "https://krebsonsecurity.com/feed/",
+      "endpoint": "https://krebsonsecurity.com/feed/",
+      "lineage": "Krebs on Security",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 10
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-16T03:00:29.000Z",
+        "itemCount": 10,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+              "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+              "publishedAt": "2026-12-16T03:00:29.000Z"
+            },
+            {
+              "title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+              "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+              "publishedAt": "2026-12-11T13:07:34.000Z"
+            },
+            {
+              "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+              "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+              "publishedAt": "2026-12-09T00:42:14.000Z"
+            }
+          ]
+        }
+      },
+      "etag": null,
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 25,
+      "bytes": 131693,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-cisa",
+      "name": "CISA Advisories",
+      "kind": "rss",
+      "category": "regulatory",
+      "format": "xml",
+      "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+      "endpoint": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+      "lineage": "CISA Advisories",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 15
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-18T12:00:00.000Z",
+        "itemCount": 15,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+              "publishedAt": "2026-12-18T12:00:00.000Z"
+            },
+            {
+              "title": "Inductive Automation Ignition",
+              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+              "publishedAt": "2026-12-17T12:00:00.000Z"
+            },
+            {
+              "title": "Lantronix Inc. EDS5000",
+              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+              "publishedAt": "2026-12-17T12:00:00.000Z"
+            }
+          ]
+        }
+      },
+      "etag": null,
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 26,
+      "bytes": 3082773,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-hkcert",
+      "name": "HKCERT Bulletins",
+      "kind": "rss",
+      "category": "regulatory",
+      "format": "xml",
+      "url": "https://www.hkcert.org/getrss/security-bulletin",
+      "endpoint": "https://www.hkcert.org/getrss/security-bulletin",
+      "lineage": "HKCERT Bulletins",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 15
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-21T03:00:00.000Z",
+        "itemCount": 15,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "ChromeOS Multiple Vulnerabilities",
+              "url": "https://www.hkcert.org/security-bulletin/chromeos-multiple-vulnerabilities_20261221",
+              "publishedAt": "2026-12-21T03:00:00.000Z"
+            },
+            {
+              "title": "SonicWall SMA1000 Series Products Security Restriction Bypass Vulnerability",
+              "url": "https://www.hkcert.org/security-bulletin/sonicwall-sma1000-series-products-security-restriction-bypass-vulnerability_20261221",
+              "publishedAt": "2026-12-21T03:00:00.000Z"
+            },
+            {
+              "title": "Ruckus Products Multiple Vulnerabilities",
+              "url": "https://www.hkcert.org/security-bulletin/ruckus-products-multiple-vulnerabilities_20261221",
+              "publishedAt": "2026-12-21T02:30:00.000Z"
+            }
+          ]
+        }
+      },
+      "etag": null,
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 880,
+      "bytes": 45602,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-ncsc-uk",
+      "name": "UK NCSC Advisories",
+      "kind": "rss",
+      "category": "regulatory",
+      "format": "xml",
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "endpoint": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "lineage": "UK NCSC Advisories",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 15
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:09:53.940Z",
+        "publishedAt": "2026-12-16T12:00:00.000Z",
+        "itemCount": 15,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "Supporting the UK through the migration to post-quantum cryptography",
+              "url": "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
+              "publishedAt": "2026-12-16T12:00:00.000Z"
+            },
+            {
+              "title": "Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
+              "url": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet",
+              "publishedAt": "2026-12-09T12:00:00.000Z"
+            },
+            {
+              "title": "SIM swap fraud: how criminals use phone numbers to access your online accounts",
+              "url": "https://www.ncsc.gov.uk/blogs/sim-swap-fraud-how-criminals-use-phone-numbers-to-access-your-online-accounts",
+              "publishedAt": "2026-12-08T12:00:00.000Z"
+            }
+          ]
+        }
+      },
+      "etag": "W/\"1797848047\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 304,
+      "latencyMs": 139,
+      "bytes": 0,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-sans-isc",
+      "name": "SANS ISC Diary",
+      "kind": "rss",
+      "category": "regulatory",
+      "format": "xml",
+      "url": "https://isc.sans.edu/rssfeed_full.xml",
+      "endpoint": "https://isc.sans.edu/rssfeed_full.xml",
+      "lineage": "SANS ISC Diary",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 10
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-21T12:07:47.000Z",
+        "itemCount": 10,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
+              "url": "https://isc.sans.edu/diary/rss/33644",
+              "publishedAt": "2026-12-21T12:07:47.000Z"
+            },
+            {
+              "title": "ISC Stormcast For Monday, December 21st, 2026 https://isc.sans.edu/podcastdetail/10226, (Mon, Dec 21st)",
+              "url": "https://isc.sans.edu/diary/rss/33642",
+              "publishedAt": "2026-12-21T02:05:17.000Z"
+            },
+            {
+              "title": "ISC Stormcast For Friday, December 18th, 2026 https://isc.sans.edu/podcastdetail/10224, (Fri, Dec 18th)",
+              "url": "https://isc.sans.edu/diary/rss/33640",
+              "publishedAt": "2026-12-18T03:05:10.000Z"
+            }
+          ]
+        }
+      },
+      "etag": "W/\"301bd-6632713058d60\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 101,
+      "bytes": 197053,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-bis",
+      "name": "BIS / FSI Supervision",
+      "kind": "rss",
+      "category": "regulatory",
+      "format": "xml",
+      "url": "https://www.bis.org/doclist/bis_fsi_publs.rss",
+      "endpoint": "https://www.bis.org/doclist/bis_fsi_publs.rss",
+      "lineage": "BIS / FSI Supervision",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 15
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-21T00:00:00.000Z",
+        "itemCount": 15,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "Stablecoin 101: a sectoral analysis across regulatory regimes",
+              "url": "https://www.bis.org/publications/paper-179-stablecoin-101-a-sectoral-analysis-across-regulatory-regimes",
+              "publishedAt": "2026-12-21T00:00:00.000Z"
+            },
+            {
+              "title": "Exchange rates in a changing global landscape",
+              "url": "https://www.bis.org/publications/bulletin-145-exchange-rates-changing-global-landscape",
+              "publishedAt": "2026-12-18T00:00:00.000Z"
+            },
+            {
+              "title": "What's in a name? Defining private credit",
+              "url": "https://www.bis.org/publications/bulletin-144-whats-name-defining-private-credit",
+              "publishedAt": "2026-12-17T00:00:00.000Z"
+            }
+          ]
+        }
+      },
+      "etag": "\"1797865713-gzip\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 441,
+      "bytes": 45849,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-cloudflare",
+      "name": "Cloudflare Blog",
+      "kind": "rss",
+      "category": "engineering",
+      "format": "xml",
+      "url": "https://blog.cloudflare.com/rss/",
+      "endpoint": "https://blog.cloudflare.com/rss/",
+      "lineage": "Cloudflare Blog",
+      "classification": "Cloud & engineering research feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 15
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-21T14:00:00.000Z",
+        "itemCount": 15,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "Introducing global rate limiting",
+              "url": "https://blog.cloudflare.com/global-rate-limiting/",
+              "publishedAt": "2026-12-21T14:00:00.000Z"
+            },
+            {
+              "title": "Observing BGP during an RPKI outage",
+              "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+              "publishedAt": "2026-12-18T16:45:08.000Z"
+            },
+            {
+              "title": "A year in milliseconds: 2026 Radar Year in Review",
+              "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+              "publishedAt": "2026-12-16T14:01:07.000Z"
+            }
+          ]
+        }
+      },
+      "etag": null,
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 100,
+      "bytes": 325496,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-cncf",
+      "name": "CNCF Blog",
+      "kind": "rss",
+      "category": "engineering",
+      "format": "xml",
+      "url": "https://www.cncf.io/feed/",
+      "endpoint": "https://www.cncf.io/feed/",
+      "lineage": "CNCF Blog",
+      "classification": "Cloud & engineering research feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 10
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-21T12:00:00.000Z",
+        "itemCount": 10,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "Fluid-Sinapis: Intelligent cloud native cache management",
+              "url": "https://www.cncf.io/blog/2026/12/21/fluid-sinapis-intelligent-cloud-native-cache-management/",
+              "publishedAt": "2026-12-21T12:00:00.000Z"
+            },
+            {
+              "title": "Istio PQC Update",
+              "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/",
+              "publishedAt": "2026-12-18T12:30:00.000Z"
+            },
+            {
+              "title": "Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer",
+              "url": "https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/",
+              "publishedAt": "2026-12-17T12:30:00.000Z"
+            }
+          ]
+        }
+      },
+      "etag": "\"0db024f77310690ac8cd7935ecf33428\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 149,
+      "bytes": 209716,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-trailofbits",
+      "name": "Trail of Bits",
+      "kind": "rss",
+      "category": "security",
+      "format": "xml",
+      "url": "https://blog.trailofbits.com/index.xml",
+      "endpoint": "https://blog.trailofbits.com/index.xml",
+      "lineage": "Trail of Bits",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 15
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:09:53.940Z",
+        "publishedAt": "2026-12-10T12:00:00.000Z",
+        "itemCount": 15,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "Unpatched critical vulnerabilities in orjson",
+              "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+              "publishedAt": "2026-12-10T12:00:00.000Z"
+            },
+            {
+              "title": "A patching playbook built from 500+ merged fixes",
+              "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+              "publishedAt": "2026-12-08T12:00:00.000Z"
+            },
+            {
+              "title": "Answering your questions about Anthropic's lattice cryptography results",
+              "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
+              "publishedAt": "2026-12-01T18:30:00.000Z"
+            }
+          ]
+        }
+      },
+      "etag": "W/\"61b0e222a02768486e12f3d08a346a05-ssl\"",
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 304,
+      "latencyMs": 390,
+      "bytes": 0,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    },
+    {
+      "id": "rss-aws-sec",
+      "name": "AWS Security Blog",
+      "kind": "rss",
+      "category": "security",
+      "format": "xml",
+      "url": "https://aws.amazon.com/blogs/security/feed/",
+      "endpoint": "https://aws.amazon.com/blogs/security/feed/",
+      "lineage": "AWS Security Blog",
+      "classification": "Security & regulatory advisory feed",
+      "history": [
+        {
+          "date": "2026-12-21",
+          "count": 15
+        }
+      ],
+      "lastGood": {
+        "collectedAt": "2026-12-21T16:10:39.081Z",
+        "publishedAt": "2026-12-19T00:58:28.000Z",
+        "itemCount": 15,
+        "summary": {
+          "sampleTitles": [
+            {
+              "title": "How to detect and defend against ARTEX AI agent activity in your AWS environment",
+              "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/",
+              "publishedAt": "2026-12-19T00:58:28.000Z"
+            },
+            {
+              "title": "Managing vulnerabilities across the software lifecycle on AWS",
+              "url": "https://aws.amazon.com/blogs/security/managing-vulnerabilities-across-the-software-lifecycle-on-aws/",
+              "publishedAt": "2026-12-19T00:55:40.000Z"
+            },
+            {
+              "title": "Build a data-residency-compliant AI assistant with Amazon Bedrock AgentCore",
+              "url": "https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/",
+              "publishedAt": "2026-12-17T20:05:31.000Z"
+            }
+          ]
+        }
+      },
+      "etag": null,
+      "checkedAt": "2026-12-21T16:10:39.081Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "latencyMs": 177,
+      "bytes": 712216,
+      "attemptedAt": "2026-12-21T16:10:39.081Z",
+      "error": null
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-21T15:15:51.003Z",
+  "evaluatedAt": "2026-12-21T16:17:47.439Z",
   "passed": true,
   "summary": {
     "terms": 234,
@@ -93,6 +93,11 @@
       "name": "plugin_manifests",
       "passed": true,
       "detail": "12 valid plugins, 0 invalid"
+    },
+    {
+      "name": "live_feeds_snapshot",
+      "passed": true,
+      "detail": "18/18 live feeds OK (304 cached=7, structured items=442002)"
     }
   ]
 }

@@ -52,6 +52,8 @@ jobs:
           else
             node scripts/sync-intelligence.mjs --budget="$BUDGET" --stale-hours=24 --repo-ttl-hours=48 --hn-ttl-hours=12 --delay-ms=2200
           fi
+      - name: Run live ETag-cached threat & RSS feed collector (18 sources)
+        run: npm run sync:feeds
       - name: Regenerate layered READMEs, posters & deterministic quality gate
         run: |
           npm run build:model

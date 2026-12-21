@@ -1,41 +1,41 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-20T10:30:21.197Z",
-  "durationMs": 75062,
+  "auditedAt": "2026-12-21T16:15:50.471Z",
+  "durationMs": 67074,
   "passed": true,
   "nodeCoverage": {
-    "linesPct": 86.84,
-    "statementsPct": 86.84,
-    "functionsPct": 87.91,
-    "branchesPct": 72.08
+    "linesPct": 86.82,
+    "statementsPct": 86.82,
+    "functionsPct": 87.96,
+    "branchesPct": 72.11
   },
   "browserCoverage": {
     "js": {
-      "totalBytes": 647753,
-      "usedBytes": 500326,
-      "bytePct": 77.2,
-      "totalFunctions": 1625,
-      "usedFunctions": 891,
-      "functionsPct": 54.8,
+      "totalBytes": 675014,
+      "usedBytes": 508030,
+      "bytePct": 75.3,
+      "totalFunctions": 1618,
+      "usedFunctions": 879,
+      "functionsPct": 54.3,
       "files": [
         {
           "file": "atlas.js",
-          "totalBytes": 647753,
-          "usedBytes": 500326,
-          "bytePct": 77.2,
-          "functionsPct": 54.8
+          "totalBytes": 675014,
+          "usedBytes": 508030,
+          "bytePct": 75.3,
+          "functionsPct": 54.3
         }
       ]
     },
     "css": {
-      "totalBytes": 235758,
-      "usedBytes": 93823,
-      "bytePct": 39.8
+      "totalBytes": 264074,
+      "usedBytes": 98209,
+      "bytePct": 37.2
     }
   },
   "playwright": {
-    "totalChecks": 114,
-    "passedChecks": 114,
+    "totalChecks": 82,
+    "passedChecks": 82,
     "failedChecks": 0,
     "failures": []
   },
@@ -53,67 +53,27 @@
     {
       "name": "static:plugins_tabs_loaded",
       "passed": true,
-      "detail": "12 tabs: Heat & Trends, Dictionary & Glossary, FI & Insurance, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, System Health, Daily Quest, Sec Lab, Socratic Dojo"
+      "detail": "4 primary grid tabs"
     },
     {
-      "name": "static:desktop_tab_heat_trends",
-      "passed": true,
-      "detail": "textLen=75334, overflow=false"
-    },
-    {
-      "name": "static:desktop_tab_dictionary_glossary",
-      "passed": true,
-      "detail": "textLen=23303, overflow=false"
-    },
-    {
-      "name": "static:desktop_tab_fi_insurance",
+      "name": "static:desktop_tab_command_brief",
       "passed": true,
       "detail": "textLen=6390, overflow=false"
     },
     {
-      "name": "static:desktop_tab_news_buzz",
+      "name": "static:desktop_tab_feed_intelligence",
       "passed": true,
-      "detail": "textLen=12686, overflow=false"
+      "detail": "textLen=4696, overflow=false"
     },
     {
-      "name": "static:desktop_tab_sec_it_bridge",
+      "name": "static:desktop_tab_controls_atlas",
       "passed": true,
-      "detail": "textLen=11635, overflow=false"
+      "detail": "textLen=23303, overflow=false"
     },
     {
-      "name": "static:desktop_tab_7_layer_map",
-      "passed": true,
-      "detail": "textLen=25361, overflow=false"
-    },
-    {
-      "name": "static:desktop_tab_export_sdk",
-      "passed": true,
-      "detail": "textLen=8979, overflow=false"
-    },
-    {
-      "name": "static:desktop_tab_incident_drill",
-      "passed": true,
-      "detail": "textLen=3325, overflow=false"
-    },
-    {
-      "name": "static:desktop_tab_system_health",
-      "passed": true,
-      "detail": "textLen=13111, overflow=false"
-    },
-    {
-      "name": "static:desktop_tab_daily_quest",
-      "passed": true,
-      "detail": "textLen=1335, overflow=false"
-    },
-    {
-      "name": "static:desktop_tab_sec_lab",
+      "name": "static:desktop_tab_labs_drills",
       "passed": true,
       "detail": "textLen=3115, overflow=false"
-    },
-    {
-      "name": "static:desktop_tab_socratic_dojo",
-      "passed": true,
-      "detail": "textLen=3035, overflow=false"
     },
     {
       "name": "static:a11y_landmarks_and_buttons",
@@ -163,7 +123,7 @@
     {
       "name": "static:news_security_filter",
       "passed": true,
-      "detail": "security news cards=60"
+      "detail": "security news cards=60, health ledger rows=18"
     },
     {
       "name": "static:bridge_confused_pairs_search",
@@ -198,7 +158,7 @@
     {
       "name": "static:daily_quest_streak_and_xp",
       "passed": true,
-      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 125 XP\""
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 105 XP\""
     },
     {
       "name": "static:daily_quest_srs_review",
@@ -208,7 +168,7 @@
     {
       "name": "static:daily_quest_team_readiness_and_digest",
       "passed": true,
-      "detail": "rings=7, badges=8, digestLen=1388"
+      "detail": "rings=7, badges=8, digestLen=1626"
     },
     {
       "name": "static:export_studio_all_formats",
@@ -246,62 +206,22 @@
       "detail": "scrollW=768, clientW=768"
     },
     {
-      "name": "static:mobile_390_no_overflow_heat_trends",
+      "name": "static:mobile_390_no_overflow_command_brief",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
     },
     {
-      "name": "static:mobile_390_no_overflow_dictionary_glossary",
+      "name": "static:mobile_390_no_overflow_feed_intelligence",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
     },
     {
-      "name": "static:mobile_390_no_overflow_fi_insurance",
+      "name": "static:mobile_390_no_overflow_controls_atlas",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
     },
     {
-      "name": "static:mobile_390_no_overflow_news_buzz",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "static:mobile_390_no_overflow_sec_it_bridge",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "static:mobile_390_no_overflow_7_layer_map",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "static:mobile_390_no_overflow_export_sdk",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "static:mobile_390_no_overflow_incident_drill",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "static:mobile_390_no_overflow_system_health",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "static:mobile_390_no_overflow_daily_quest",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "static:mobile_390_no_overflow_sec_lab",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "static:mobile_390_no_overflow_socratic_dojo",
+      "name": "static:mobile_390_no_overflow_labs_drills",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
     },
@@ -338,67 +258,27 @@
     {
       "name": "hub:plugins_tabs_loaded",
       "passed": true,
-      "detail": "12 tabs: Heat & Trends, Dictionary & Glossary, FI & Insurance, News & Buzz, Sec ↔ IT Bridge, 7-Layer Map, Export & SDK, Incident Drill, System Health, Daily Quest, Sec Lab, Socratic Dojo"
+      "detail": "4 primary grid tabs"
     },
     {
-      "name": "hub:desktop_tab_heat_trends",
-      "passed": true,
-      "detail": "textLen=75334, overflow=false"
-    },
-    {
-      "name": "hub:desktop_tab_dictionary_glossary",
-      "passed": true,
-      "detail": "textLen=23303, overflow=false"
-    },
-    {
-      "name": "hub:desktop_tab_fi_insurance",
+      "name": "hub:desktop_tab_command_brief",
       "passed": true,
       "detail": "textLen=6380, overflow=false"
     },
     {
-      "name": "hub:desktop_tab_news_buzz",
+      "name": "hub:desktop_tab_feed_intelligence",
       "passed": true,
-      "detail": "textLen=12686, overflow=false"
+      "detail": "textLen=4696, overflow=false"
     },
     {
-      "name": "hub:desktop_tab_sec_it_bridge",
+      "name": "hub:desktop_tab_controls_atlas",
       "passed": true,
-      "detail": "textLen=11635, overflow=false"
+      "detail": "textLen=23303, overflow=false"
     },
     {
-      "name": "hub:desktop_tab_7_layer_map",
-      "passed": true,
-      "detail": "textLen=25361, overflow=false"
-    },
-    {
-      "name": "hub:desktop_tab_export_sdk",
-      "passed": true,
-      "detail": "textLen=8979, overflow=false"
-    },
-    {
-      "name": "hub:desktop_tab_incident_drill",
-      "passed": true,
-      "detail": "textLen=3325, overflow=false"
-    },
-    {
-      "name": "hub:desktop_tab_system_health",
-      "passed": true,
-      "detail": "textLen=13111, overflow=false"
-    },
-    {
-      "name": "hub:desktop_tab_daily_quest",
-      "passed": true,
-      "detail": "textLen=1335, overflow=false"
-    },
-    {
-      "name": "hub:desktop_tab_sec_lab",
+      "name": "hub:desktop_tab_labs_drills",
       "passed": true,
       "detail": "textLen=3115, overflow=false"
-    },
-    {
-      "name": "hub:desktop_tab_socratic_dojo",
-      "passed": true,
-      "detail": "textLen=3035, overflow=false"
     },
     {
       "name": "hub:a11y_landmarks_and_buttons",
@@ -448,7 +328,7 @@
     {
       "name": "hub:news_security_filter",
       "passed": true,
-      "detail": "security news cards=60"
+      "detail": "security news cards=60, health ledger rows=18"
     },
     {
       "name": "hub:bridge_confused_pairs_search",
@@ -483,7 +363,7 @@
     {
       "name": "hub:daily_quest_streak_and_xp",
       "passed": true,
-      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 125 XP\""
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 105 XP\""
     },
     {
       "name": "hub:daily_quest_srs_review",
@@ -493,7 +373,7 @@
     {
       "name": "hub:daily_quest_team_readiness_and_digest",
       "passed": true,
-      "detail": "rings=7, badges=8, digestLen=1388"
+      "detail": "rings=7, badges=8, digestLen=1626"
     },
     {
       "name": "hub:export_studio_all_formats",
@@ -531,62 +411,22 @@
       "detail": "scrollW=768, clientW=768"
     },
     {
-      "name": "hub:mobile_390_no_overflow_heat_trends",
+      "name": "hub:mobile_390_no_overflow_command_brief",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
     },
     {
-      "name": "hub:mobile_390_no_overflow_dictionary_glossary",
+      "name": "hub:mobile_390_no_overflow_feed_intelligence",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
     },
     {
-      "name": "hub:mobile_390_no_overflow_fi_insurance",
+      "name": "hub:mobile_390_no_overflow_controls_atlas",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
     },
     {
-      "name": "hub:mobile_390_no_overflow_news_buzz",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "hub:mobile_390_no_overflow_sec_it_bridge",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "hub:mobile_390_no_overflow_7_layer_map",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "hub:mobile_390_no_overflow_export_sdk",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "hub:mobile_390_no_overflow_incident_drill",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "hub:mobile_390_no_overflow_system_health",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "hub:mobile_390_no_overflow_daily_quest",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "hub:mobile_390_no_overflow_sec_lab",
-      "passed": true,
-      "detail": "scrollW=390, clientW=390"
-    },
-    {
-      "name": "hub:mobile_390_no_overflow_socratic_dojo",
+      "name": "hub:mobile_390_no_overflow_labs_drills",
       "passed": true,
       "detail": "scrollW=390, clientW=390"
     },

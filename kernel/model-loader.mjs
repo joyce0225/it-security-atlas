@@ -91,6 +91,15 @@ export async function loadBenchmarkScorecard(repoRoot = REPO_ROOT) {
   }
 }
 
+export async function loadFeedIntel(repoRoot = REPO_ROOT) {
+  const feedsPath = path.join(repoRoot, 'data', 'snapshots', 'feeds-snapshot.json');
+  try {
+    return JSON.parse(await fs.readFile(feedsPath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Assemble a complete, enriched Atlas dataset combining `model/` and `data/snapshots/v1.json`.
  */
@@ -102,6 +111,7 @@ export async function loadAtlasDataset(repoRoot = REPO_ROOT) {
   const autoloop = await loadAutoloopReport(repoRoot);
   const candidates = await loadCandidates(repoRoot);
   const scorecard = await loadBenchmarkScorecard(repoRoot);
+  const feedIntel = await loadFeedIntel(repoRoot);
 
   const trends = detrendTrendsAgainstBenchmark(snapshot?.trends || {});
   const buzz = snapshot?.buzz || {};
@@ -140,6 +150,7 @@ export async function loadAtlasDataset(repoRoot = REPO_ROOT) {
     autoloop,
     candidates,
     scorecard,
+    feedIntel,
   };
 }
 

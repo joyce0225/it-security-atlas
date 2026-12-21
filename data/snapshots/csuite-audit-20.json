@@ -1,0 +1,208 @@
+{
+  "version": "4.0.0",
+  "generatedAt": "2026-12-21T16:00:30.154Z",
+  "totalPersonas": 20,
+  "avgBaselineScore": 4.05,
+  "personas": [
+    {
+      "id": "C01",
+      "title": "Group CISO",
+      "institution": "Tier-1 Global Bank (HK / UK)",
+      "currentScore": 5,
+      "verdict": "Good security depth buried inside a noisy learning toy—get to the point before my morning stand-up ends.",
+      "tabFatigueComment": "Twelve horizontally scrolling tabs with ‹/› nudge arrows (site/src/main.jsx:712-753) plus a 6-chip role bar, a 4-way lens switch, and 3 FI subtabs nested over 10 role pills is absurd; copy offensive-ai-intel-ref DashboardTabs.astro (4 clean grid tabs, ArrowLeft/ArrowRight nav, one view at a time) and collapse learning tabs (Daily Quest, Socratic Dojo, Sec Lab) out of my primary bar.",
+      "liveIngestionAsk": "Stop silently anchoring the 24h/7d recency filter to a stale snapshot date (plugins/tech-news-pulse/ui.mjs:64-71)—if the feed is >24h old, scream STALE in red, show the feeds.astro Collection Health table (status, last success, last attempt, data day, error) using the real sources.rss data already sitting in v1.json, and separate the 10 real CVE/KEV items from 72 Hacker News opinion threads.",
+      "topPriority": "Make an Exec Threat & Incident-Clock landing view the default for Exec Mode instead of Heat & Trends (main.jsx:106,177), leading with active KEVs mapped to our stack and 1h/2h/4h regulatory notification clocks."
+    },
+    {
+      "id": "C02",
+      "title": "CIO",
+      "institution": "Pan-APAC Life & Health Insurer (HK / SG)",
+      "currentScore": 4,
+      "verdict": "Too many tabs, three stacked header bars, and zero executive triage—I closed this in 20 seconds.",
+      "tabFatigueComment": "Before I read a single insight I hit a packed topbar (12 tabs + XP streak + Dual/Sec/Eng/GRC + Exec + Search + Plugins + ? + Theme), a hero banner with a watchdog pill, AND a \"Start by role\" chip strip (main.jsx:702-837). DashboardTabs.astro proves four equal-width tiles beat twelve clipped scrolling buttons every day of the week.",
+      "liveIngestionAsk": "Replace the static bullet list under \"Live Intelligence Sources\" (tech-news-pulse/ui.mjs:332-340—which doesn’t even list HKCERT, BIS/FSI, UK NCSC, SANS ISC, or CNCF that are actually in v1.json) with a live per-source KPI and health table mirroring feeds.astro (sources tracked, last success UTC, snapshots, failures).",
+      "topPriority": "Ship a 4-tab executive shell (Brief & Clocks, Stack & Risk Map, Live Feed Health, Reference & Export) where toggling Exec Mode actually hides study/gamification plugins instead of just hiding the XP badge."
+    },
+    {
+      "id": "C03",
+      "title": "CTO",
+      "institution": "Digital & Retail Bank (SG / ASEAN)",
+      "currentScore": 4,
+      "verdict": "Your data hygiene and honesty lag behind your ambition—don’t ship decorative inputs or inflated \"live\" badges to engineers.",
+      "tabFatigueComment": "Nesting 12 top-level plugin tabs × 3 FI subtabs × 10 role/regulator cards creates 30+ click targets for content that belongs in 4 crisp views like DashboardTabs.astro, and leaving stale hardcoded \"227\" term counts in main.jsx:353,942 while the hero claims 234 erodes trust immediately.",
+      "liveIngestionAsk": "Two red flags: (1) \"Custom FS-ISAC / Regulatory / STIX-RSS Feeds\" (tech-news-pulse/ui.mjs:108-117,137-159) only saves URLs to localStorage and never fetches them—either wire real backend ingestion or label it clearly as backlog config; (2) gate-evidence.json boasts \"234 live Google Trends\" when v1.json shows newlyFetched: 7 and cacheReused: 227 (missingOnly: true). Show fresh vs cached counts honestly like feeds.astro.",
+      "topPriority": "Render live per-collector telemetry (status, HTTP errors, newlyFetched vs cacheReused, consecutive-snapshot deltas) straight from v1.json/gate-evidence.json and eliminate hardcoded static fallbacks."
+    },
+    {
+      "id": "C04",
+      "title": "CRO",
+      "institution": "Cross-Border Corporate & Commercial Bank (UK / HK / SG)",
+      "currentScore": 4,
+      "verdict": "Board risk committees don’t grade dashboards on XP, 1,224 graph edges, or internal persona scores—give me exposure and drift.",
+      "tabFatigueComment": "Exposing an internal \"100-Persona Audit (P001–P100)\" tab right next to HKMA/MAS/DORA clocks (fi-insurance-hub/ui.mjs:107-117) wastes prime real estate and blurs product QA with enterprise risk oversight; consolidate down to the 4-tab discipline in DashboardTabs.astro.",
+      "liveIngestionAsk": "Borrow feeds.astro’s cross-source coverage matrix (Source × Framework/Regulator) and daily coverage change chart. Right now tech-news-pulse shows an unexplained \"Score\" (line 266) and mixes 4-month-old stories (2026-08-26 through 2026-12-20 in v1.json) into a \"live\" feed without corroboration or delta tracking.",
+      "topPriority": "Surface a one-screen Board Risk Snapshot linking top breakout threats (e.g., Agentic AI #1) directly to affected banking domains, regulatory deadlines, and week-over-week trend deltas."
+    },
+    {
+      "id": "C05",
+      "title": "CFO",
+      "institution": "Global Wealth & Life Insurer (APAC Region)",
+      "currentScore": 3,
+      "verdict": "Too many clicks to extract a single board-ready number, and the gamified clutter makes this look unsellable to our Audit Committee.",
+      "tabFatigueComment": "Why is \"🔥 0d · ⚡ 0 XP\" in the default topbar (main.jsx:756-764) and \"Control Mastery Readiness (0 mastered)\" sitting in the FI & Insurance executive hero (fi-insurance-hub/ui.mjs:333-337)? I need 4 clean tabs like DashboardTabs.astro and a 1-click board PDF/CSV—not a scavenger hunt across 12 scrolling tabs.",
+      "liveIngestionAsk": "If we’re going to rely on this for cyber-insurance underwriting narratives or board spend defense, prove data currency: show exact snapshot timestamp, collector failure count, and stale-source % right next to the Export button—not a vague green \"GATE PASS\" pill (main.jsx:819-826) covering a 97% cache-reused Trends run.",
+      "topPriority": "Promote the 90-Second Board Brief + Audit CSV export to a crisp default Executive Summary view stripped of XP, streaks, and developer QA tabs."
+    },
+    {
+      "id": "C06",
+      "title": "COO",
+      "institution": "Regional General & Commercial Insurer (APAC)",
+      "currentScore": 4,
+      "verdict": "Unusable on a boardroom iPad when I have to swipe sideways through 12 tabs just to reach operational resilience.",
+      "tabFatigueComment": "Horizontal tab overflow with scroll nudges (main.jsx:712-753) fails under pressure; offensive-ai-intel-ref DashboardTabs.astro wraps cleanly into a 2×2 grid on tablets/mobile so nothing is hidden off-screen. And put the most important operational tab first, not \"Heat & Trends\".",
+      "liveIngestionAsk": "Show me feeds.astro-style Collection Health with explicit statuses (Available, Collection failed, Awaiting collection, Source only) and Data Day per feed. I can’t run incident readiness or DORA/MAS operational resilience reviews on a single aggregate \"237 live ranked news items\" line in gate-evidence.json.",
+      "topPriority": "Replace the horizontally scrolling 12-tab strip with a 4-tab responsive grid prioritizing Operational Resilience, Regulatory Clocks, and Live Source Status."
+    },
+    {
+      "id": "C07",
+      "title": "Chief Compliance Officer",
+      "institution": "D-SIB Retail & Commercial Bank (HK)",
+      "currentScore": 5,
+      "verdict": "The regulatory clock matrix is genuinely useful, so stop hiding it 3 clicks deep behind trends, XP, and persona audit noise.",
+      "tabFatigueComment": "To reach HKMA 2h / MAS 1h / DORA 4h/72h / HKIA GL20 obligations, I must find \"FI & Insurance\" in a scrolling 12-tab strip, switch to subtab #2 (fi-insurance-hub/ui.mjs:111-113), then click 1 of 10 regulator cards. Cut the bloat to 4 primary tabs like DashboardTabs.astro and deep-link straight to each regulator.",
+      "liveIngestionAsk": "You pull BIS/FSI, HKCERT, UK NCSC, and CISA—good—but there’s no live feed proof for HKMA, MAS, HKIA, APRA, or PRA circulars, and tech-news-pulse’s \"Reg / CERT Only\" filter (ui.mjs:226-235) hides feed freshness and silently re-anchors stale 24h/7d filters. Match feeds.astro with per-regulator last-checked dates and snapshot counts.",
+      "topPriority": "Add official HKMA, MAS, HKIA, and APRA circular RSS tracking with verified per-feed timestamps and make the Regulatory Matrix & Clocks table visible on first load."
+    },
+    {
+      "id": "C08",
+      "title": "Chief Audit Executive",
+      "institution": "Dual-Listed Life Insurer (UK / HK)",
+      "currentScore": 3,
+      "verdict": "I cannot sign off an audit opinion on a green \"GATE PASS\" pill that hides cache reuse, hardcoded fallbacks, and self-graded remediation.",
+      "tabFatigueComment": "Twelve scrolling plugins plus 3 FI subtabs and a self-congratulatory \"✓ Shipped in v3.4\" badge inside persona cards (fi-insurance-hub/ui.mjs:797) and a hardcoded \"6.22/10 → v3.4 Ready\" fallback (line 297) mix marketing claims with control evidence. Follow DashboardTabs.astro’s restrained, auditable 4-view IA.",
+      "liveIngestionAsk": "gate-evidence.json fails audit traceability: \"234/234 live Google Trends\" conceals newlyFetched: 7 / cacheReused: 227, and it omits per-source last success, last attempt, data day, snapshot count, HTTP error, and raw artifact hash. Adopt feeds.astro’s Collection Health and multi-snapshot history tables—and admit honestly when two consecutive snapshots aren’t available yet.",
+      "topPriority": "Publish verifiable, per-source ingestion evidence (fresh vs cached, error log, immutable snapshot UTC, sha256) in a dedicated Feed & Assurance Health view with zero silent fallbacks."
+    },
+    {
+      "id": "C09",
+      "title": "Data Protection Officer (DPO)",
+      "institution": "Regional Health, Life & Retail Insurer (HK / GBA)",
+      "currentScore": 4,
+      "verdict": "Privacy breach clocks are solid, but misleading local-storage feed controls and unstated outbound permissions worry me.",
+      "tabFatigueComment": "Privacy teams shouldn’t wade through 12 plugin tabs and 6 role chips to check PDPO/GDPR breach clocks and FHIR controls. Mirror DashboardTabs.astro’s 4 focused tabs so Legal/Privacy gets a direct URL route instead of guessing which tab hides what.",
+      "liveIngestionAsk": "Clarify data flow and provenance: 3 plugins declare \"network:outbound\" permissions, yet the UI has no live collector audit log showing what endpoints were polled, when, and with what result—and the \"Custom FS-ISAC / STIX-RSS\" box writes URLs to browser localStorage without ingesting them (tech-news-pulse/ui.mjs:85-93,108-117). Implement a feeds.astro-style Collection Health & source inventory table.",
+      "topPriority": "Disclose exact outbound feed endpoints, timestamps, and failure states (plus warn users before exporting/pasting sensitive notes via the VDI JSON box in main.jsx:967-1024)."
+    },
+    {
+      "id": "C10",
+      "title": "Chief AI Officer",
+      "institution": "Global Multi-Line Insurer (APAC AI Hub)",
+      "currentScore": 5,
+      "verdict": "Ranking Agentic AI #1 BREAKOUT (93.7) gets my attention—now show me the live signal math, daily drift, and drop the tab sprawl.",
+      "tabFatigueComment": "Having 12 scrolling tabs forces me to hop between Heat & Trends, News & Buzz, 7-Layer Map, Dictionary, and FI & Insurance just to connect one AI risk trend to SR 11-7 / MAS FEAT controls. DashboardTabs.astro’s 4-tab layout gives executives one coherent journey.",
+      "liveIngestionAsk": "Don’t just print \"composite: 93.7\" in gate-evidence.json or \"Score\" on news cards (tech-news-pulse/ui.mjs:266). Give me feeds.astro’s Historical Coverage & Daily Coverage Changes charts (across consecutive snapshots), separate AI/MRM regulatory advisories from HN hype, and show real refresh dates instead of 97% cache-reused Google Trends.",
+      "topPriority": "Launch a daily-delta AI & Emerging Tech Risk view linking model-risk/agentic CVEs and regulatory circulars (SR 11-7, MAS FEAT, EU AI Act) directly to actionable governance controls."
+    },
+    {
+      "id": "C11",
+      "title": "Board Risk Committee Chair",
+      "institution": "Tier-1 Hong Kong Retail & Commercial Bank",
+      "currentScore": 4,
+      "verdict": "Give me a one-page risk posture in 30 seconds, not a 12-tab glossary wrapped in XP streaks and Google Trends.",
+      "tabFatigueComment": "Twelve horizontally scrolling tabs with left/right arrows on my laptop, a 4-way lens bar, 6 role chips, and a Duolingo streak button—even Exec Mode only hides the XP pill and collapses the hero tagline while dropping me on 'Heat & Trends' instead of top exposures.",
+      "liveIngestionAsk": "Show a board-verifiable Collection Health panel like `feeds.astro` (`Last success`, `Last attempt`, `Data day`, `Snapshots`), because `STATIC SNAPSHOT · GATE PASS` hides a 30-hour-old snapshot (`2026-12-20T10:00Z`) even though `trends-intelligence.yml` claims a 6-hour cron.",
+      "topPriority": "Make Exec Mode a true 1-screen Board Brief landing view (active alerts, regulatory clock, live feed SLA, and top 5 risks) and fail closed when `dataset.gate` is missing instead of defaulting `gateOk` to true."
+    },
+    {
+      "id": "C12",
+      "title": "Deputy CISO",
+      "institution": "Pan-Asian Life & Health Insurer",
+      "currentScore": 5,
+      "verdict": "The underlying engineering content is strong, but your live telemetry posture wouldn't survive a two-minute challenge from Internal Audit.",
+      "tabFatigueComment": "Splitting security leadership across `FI & Insurance`, `System Health`, `News & Buzz`, `Heat & Trends`, `Sec ↔ IT Bridge`, and `Export & SDK` means I have to click four tabs just to triangulate whether a regulatory threat is real, relevant, and fresh—and my laptop still scrolls past hidden tabs.",
+      "liveIngestionAsk": "Adopt `sync.ts`'s `attemptedAt` vs `checkedAt` vs `publishedAt` separation, per-source `lastGood` preservation, HTTP status codes, and `--require-success` CI failure; right now `sync-intelligence.mjs` exits `0` even if all 12 RSS feeds and HN die.",
+      "topPriority": "Collapse the 12 tabs into 4 role-scoped workspaces (Executive Pulse, Live Threat Intel, Control & Mechanism Reference, Readiness Drills) and add a strict non-zero exit gate in `sync-intelligence.mjs`."
+    },
+    {
+      "id": "C13",
+      "title": "Head of Cyber Resilience",
+      "institution": "Global Systemically Important Bank (HK/SG Hub)",
+      "currentScore": 4,
+      "verdict": "A resilience dashboard that fabricates timestamps on BIS/FSI supervision papers and silently tolerates 25% dead feeds is a credibility liability.",
+      "tabFatigueComment": "Too many training and discovery tabs (`Socratic Dojo`, `Daily Quest`, `Sec Lab`, `7-Layer Map`) compete equally with operational views; when HKMA calls on a Sunday, I shouldn't scroll a tab strip to find `Incident Drill` or `System Health`.",
+      "liveIngestionAsk": "Kill the `new Date().toISOString()` fallback in `fetcher.mjs:94`—all 15 BIS/FSI items in `v1.json` got stamped `2026-12-20T09:59:47Z`, falsely passing the `24h` filter—and expose per-feed `history[]` depth and `refDay` regression checks like `sync.ts`.",
+      "topPriority": "Parse real dates (including `dc:date`), label missing dates as `unknown` instead of fabricating 'now', and tighten `coverage-watchdog` so 0 feeds or 3 dead critical feeds (CISA/HKCERT/BIS) never read as healthy."
+    },
+    {
+      "id": "C14",
+      "title": "Head of SOC / CSIRT",
+      "institution": "Regional Universal Bank (APAC)",
+      "currentScore": 3,
+      "verdict": "Get to the point: regexing RSS headlines for `CVE-` is not threat intelligence, and your 'Live Intelligence Sources' sidebar is static fiction.",
+      "tabFatigueComment": "Half the top nav is learning gamification (`Daily Quest`, `Socratic Dojo`, `Heat & Trends`) while `News & Buzz` truncates the rendered list at 60 items without telling my shift lead what got dropped or how many stories failed to link.",
+      "liveIngestionAsk": "Replace static RSS-only scraping with structured IOC/actor/C2/ASN telemetry and daily deltas modeled on `feeds.astro` (`offensive-agency`, `threatbook-*`, `wiz`, Hunt API hit counts, indicator type breakdown)—and fix `v1.json` where 90/237 news items (38%) are unlinked and `trendScore` is missing on 237/237 items.",
+      "topPriority": "Add real structured threat feeds (CISA KEV JSON, EPSS, STIX/TAXII or Abuse.ch/threat-intel APIs), render live per-source `ok/httpStatus/count/lastGood` directly in `News & Buzz` instead of the stale hardcoded 8-source list, and wire real `dc:date` + `24h` recency sorting before the 240-item slice."
+    },
+    {
+      "id": "C15",
+      "title": "VP Security Engineering",
+      "institution": "Digital-First Retail Bank (HK Virtual Bank)",
+      "currentScore": 5,
+      "verdict": "Your reference `sync.ts` actually understands defensive ingestion engineering; your Atlas `fetcher.mjs` ignores half of it.",
+      "tabFatigueComment": "Good technical depth inside `Sec Lab`, `Dictionary`, and `7-Layer Map`, but jamming 12 mono-plugins into one horizontal scroll strip plus 6 role chips and a 4-mode lens switcher creates needless chrome before I see a single signal or schema check.",
+      "liveIngestionAsk": "Port `sync.ts`'s hard ingestion invariants into `fetcher.mjs` and `sync-intelligence.mjs`: URL allowlist, `redirect: 'error'`, 2 MiB streaming byte cap, fatal UTF-8 decode, `If-None-Match`/`ETag` `304` handling, `429`/`5xx` retry with backoff, `zod` schema validation, and dropping brittle regex XML parsing.",
+      "topPriority": "Unify `sync-intelligence.mjs` around a strict typed collector contract with ETag/`304`, streaming size caps, retry/backoff, and atomic per-source `lastGood` snapshots—plus fix the stale hardcoded `|| 227` fallback counts in `main.jsx`."
+    },
+    {
+      "id": "C16",
+      "title": "Head of TPRM / Vendor Risk",
+      "institution": "Multinational General & Commercial Insurer",
+      "currentScore": 3,
+      "verdict": "If a vendor pitched me a 'live feed' box that only saves URLs to browser `localStorage` and never fetches them, I'd fail them at due diligence.",
+      "tabFatigueComment": "As a risk buyer I bounce blindly between `FI & Insurance`, `System Health`, `News & Buzz`, and `Export & SDK` trying to verify supplier advisories and ingestion provenance—there is no single vendor/supply-chain view, and the tab overflow hides half the navigation.",
+      "liveIngestionAsk": "Show auditable ingestion proof: signed/validated collection timestamps, `httpStatus`, `etag`, `lastGood`, retry error logs, and real server-side custom feed ingestion (not the dead `localStorage`-only FS-ISAC input in `tech-news-pulse/ui.mjs`). Also fix HN polling which silently caps at 100/234 terms per run.",
+      "topPriority": "Ship a transparent `Collection Health` audit table (matching `feeds.astro`) with downloadable provenance metadata, remove or clearly label the non-fetching `Custom RSS` box, and track vendor/cloud advisory outage & SLA metrics across snapshots."
+    },
+    {
+      "id": "C17",
+      "title": "Head of Fraud & Payment Security",
+      "institution": "Cross-Border Card & Instant-Payment Bank",
+      "currentScore": 4,
+      "verdict": "Google Trends hype doesn't stop an instant-payment account takeover—give me real-time payment fraud signals and proven feed freshness.",
+      "tabFatigueComment": "Defaulting the entire app to `Heat & Trends` and making me hunt past 12 tabs for `FI & Insurance` or `Incident Drill` wastes critical minutes; the `🔥 0d · ⚡ 0 XP` pill and 6 duplicated role chips just add visual clutter.",
+      "liveIngestionAsk": "Show live payment/ISO-20022/SWIFT/card-fraud indicator ingestion with cross-source corroboration like `feeds.astro`'s matrix (`2+ sources reporting`) and daily deltas (`changes`), rather than 174/234 terms sitting at `newsMentions: 0` and unsorted `mergedNews.slice(0, 240)` dropping older alerts silently.",
+      "topPriority": "Pin high-urgency payment/fraud/KEV advisories as the default actionable queue with real timestamps, sort `mergedNews` chronologically before capping, and add a real-time indicator-type breakdown instead of keyword-matched blog posts."
+    },
+    {
+      "id": "C18",
+      "title": "General Counsel / Privacy Officer",
+      "institution": "Cross-Border Wealth Manager & Private Bank",
+      "currentScore": 4,
+      "verdict": "I cannot sign off on regulatory reporting readiness using a tool whose 'GATE PASS' badge turns green even when gate evidence is absent.",
+      "tabFatigueComment": "I need defensible regulatory citations and timestamps in two clicks, not a 12-tab developer playground where `Plugins (12/12)`, `Sec Lab`, `Socratic Dojo`, and `Daily Quest` dominate my viewport alongside regulatory clocks.",
+      "liveIngestionAsk": "Provide immutable per-source collection logs (`attemptedAt`, `checkedAt`, `publishedAt`, `httpStatus`, `error`) and reject macro-economics noise from regulatory filters—right now fabricated BIS timestamps push 'Africa's domestic debt markets' and 'Exchange rates' into the 24h regulatory stream.",
+      "topPriority": "Make `GATE PASS` strictly fail-closed (`dataset?.gate?.passed === true`), filter BIS/FSI feeds at ingestion for cyber/privacy/operational-resilience relevance with accurate publication dates, and emit an auditable ingestion manifest for counsel review."
+    },
+    {
+      "id": "C19",
+      "title": "Regional Head of InfoSec APAC",
+      "institution": "Tier-1 International Bank (HK / SG / JP / AU)",
+      "currentScore": 5,
+      "verdict": "HKCERT and BIS/FSI are good starts, but zero APAC central-bank feeds (MAS, APRA, FSA, HKMA) and unverified freshness won't fly with regional ExCo.",
+      "tabFatigueComment": "On a 1366px corporate laptop the 12-tab strip forces horizontal arrow scrolling (`‹` / `›`), and every ExCo demo gets bogged down explaining why there's a streak counter, 4 explanation lenses, and 2 different 'Start by role' / tab navigation paths.",
+      "liveIngestionAsk": "Match `feeds.astro`'s multi-source coverage matrix and historical trendlines across APAC regulators/CERTs (HKCERT, HKMA circulars, MAS TRM, JPCERT/CC, ACSC/APRA, UK NCSC, CISA) with visible per-feed uptime, `lastGood` fallback, and real daily snapshot history (not a single overwritten `v1.json`).",
+      "topPriority": "Add APAC regulatory/CERT structured collectors (JPCERT, ACSC, MAS, HKMA), retain rolling 30-day per-source snapshot history so ExCo sees real ingestion continuity, and default `Exec Mode` to a crisp single-view APAC posture summary."
+    },
+    {
+      "id": "C20",
+      "title": "Insurer Chief Underwriting Risk Officer",
+      "institution": "Global Reinsurer & Cyber-Line Underwriter",
+      "currentScore": 3,
+      "verdict": "I price systemic cyber aggregation risk on longitudinal, corroborated telemetry—not a single overwritten snapshot padded with blog headlines.",
+      "tabFatigueComment": "Eleven of the twelve tabs look built for junior analysts studying flashcards rather than portfolio risk executives; forcing me to click through `Heat & Trends` → `News & Buzz` → `System Health` without a unified trend delta view guarantees I close the browser.",
+      "liveIngestionAsk": "Deliver what `feeds.astro` + `sync.ts` already prove works: multi-source `history[]` time-series, daily delta bars (`Daily coverage changes`), cross-source corroboration matrix (`frameworks reported by 2+ sources`), and verifiable `detections.history` / active infrastructure exposure trends—with zero fabricated dates or silent RSS `.slice(0, 15)` truncation.",
+      "topPriority": "Persist rolling daily snapshot history (stop overwriting `v1.json` with zero trend series), report truncation/coverage completeness per source, and build an Executive Aggregation & Exposure Delta panel showing what actually changed in the last 24h / 7d / 30d."
+    }
+  ]
+}

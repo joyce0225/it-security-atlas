@@ -86,12 +86,12 @@ export function parseRssOrAtom(xmlText, sourceMeta) {
     const body = match[1];
     const title = extractTag(body, 'title');
     const url = rssBlocks.length ? extractTag(body, 'link') : extractAtomLink(body);
-    const pubRaw = extractTag(body, 'pubDate') || extractTag(body, 'published') || extractTag(body, 'updated');
+    const pubRaw = extractTag(body, 'pubDate') || extractTag(body, 'published') || extractTag(body, 'updated') || extractTag(body, 'dc:date');
     const desc = extractTag(body, 'description') || extractTag(body, 'summary');
     if (!title || !url || !/^https?:\/\//i.test(url)) continue;
 
     const parsedDate = Date.parse(pubRaw);
-    const publishedAt = Number.isFinite(parsedDate) ? new Date(parsedDate).toISOString() : new Date().toISOString();
+    const publishedAt = Number.isFinite(parsedDate) ? new Date(parsedDate).toISOString() : null;
 
     items.push({
       id: `${sourceMeta.id}:${Buffer.from(url).toString('base64url').slice(0, 16)}`,

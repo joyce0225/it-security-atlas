@@ -1,6 +1,6 @@
 {
   "name": "it-security-atlas",
-  "version": "3.4.0",
+  "version": "4.0.0",
   "description": "First-principles IT & Security Knowledge Atlas with live Google Trends heat rankings, dual-lens Security↔Engineer explanations, verified repos, layered model artifacts, and a modular mono-plugin harness.",
   "type": "module",
   "private": false,
@@ -24,6 +24,7 @@
     "build:model": "node scripts/build-model-artifacts.mjs",
     "sync:intel": "node scripts/sync-intelligence.mjs",
     "sync:missing": "node scripts/sync-intelligence.mjs --missing-only",
+    "sync:feeds": "node scripts/collect-live-feeds.mjs --require-success",
     "sync:links": "node scripts/verify-links.mjs",
     "ingest:discover": "node scripts/ingest-terms.mjs --discover",
     "ingest:promote": "node scripts/ingest-terms.mjs --promote",
