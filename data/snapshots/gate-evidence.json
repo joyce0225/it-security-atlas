@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-20T21:36:01.762Z",
+  "evaluatedAt": "2026-12-21T05:37:24.625Z",
   "passed": true,
   "summary": {
     "terms": 234,
@@ -22,7 +22,7 @@
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 88.6,
+        "composite": 88.5,
         "tier": "BREAKOUT"
       },
       {
