@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-21T16:15:50.471Z",
-  "durationMs": 67074,
+  "auditedAt": "2026-12-22T05:35:24.177Z",
+  "durationMs": 73026,
   "passed": true,
   "nodeCoverage": {
     "linesPct": 86.82,
     "statementsPct": 86.82,
-    "functionsPct": 87.96,
-    "branchesPct": 72.11
+    "functionsPct": 88.3,
+    "branchesPct": 71.56
   },
   "browserCoverage": {
     "js": {
-      "totalBytes": 675014,
-      "usedBytes": 508030,
-      "bytePct": 75.3,
-      "totalFunctions": 1618,
-      "usedFunctions": 879,
-      "functionsPct": 54.3,
+      "totalBytes": 679874,
+      "usedBytes": 512890,
+      "bytePct": 75.4,
+      "totalFunctions": 1622,
+      "usedFunctions": 883,
+      "functionsPct": 54.4,
       "files": [
         {
           "file": "atlas.js",
-          "totalBytes": 675014,
-          "usedBytes": 508030,
-          "bytePct": 75.3,
-          "functionsPct": 54.3
+          "totalBytes": 679874,
+          "usedBytes": 512890,
+          "bytePct": 75.4,
+          "functionsPct": 54.4
         }
       ]
     },
     "css": {
       "totalBytes": 264074,
-      "usedBytes": 98209,
-      "bytePct": 37.2
+      "usedBytes": 97855,
+      "bytePct": 37.1
     }
   },
   "playwright": {
@@ -63,12 +63,12 @@
     {
       "name": "static:desktop_tab_feed_intelligence",
       "passed": true,
-      "detail": "textLen=4696, overflow=false"
+      "detail": "textLen=4698, overflow=false"
     },
     {
       "name": "static:desktop_tab_controls_atlas",
       "passed": true,
-      "detail": "textLen=23303, overflow=false"
+      "detail": "textLen=23276, overflow=false"
     },
     {
       "name": "static:desktop_tab_labs_drills",
@@ -88,7 +88,7 @@
     {
       "name": "static:trends_tier_filter",
       "passed": true,
-      "detail": "breakout rows=91"
+      "detail": "breakout rows=94"
     },
     {
       "name": "static:trends_compare_checkbox",
@@ -98,7 +98,7 @@
     {
       "name": "static:row_click_navigation_and_scroll_top",
       "passed": true,
-      "detail": "scrollY=0, hash=#view=dictionary&term=hardware-security-keys-piv"
+      "detail": "scrollY=0, hash=#view=dictionary&term=tailscale-headscale-overlay"
     },
     {
       "name": "static:dual_lens_toggle",
@@ -158,7 +158,7 @@
     {
       "name": "static:daily_quest_streak_and_xp",
       "passed": true,
-      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 105 XP\""
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 85 XP\""
     },
     {
       "name": "static:daily_quest_srs_review",
@@ -168,7 +168,7 @@
     {
       "name": "static:daily_quest_team_readiness_and_digest",
       "passed": true,
-      "detail": "rings=7, badges=8, digestLen=1626"
+      "detail": "rings=7, badges=8, digestLen=1472"
     },
     {
       "name": "static:export_studio_all_formats",
@@ -268,12 +268,12 @@
     {
       "name": "hub:desktop_tab_feed_intelligence",
       "passed": true,
-      "detail": "textLen=4696, overflow=false"
+      "detail": "textLen=4698, overflow=false"
     },
     {
       "name": "hub:desktop_tab_controls_atlas",
       "passed": true,
-      "detail": "textLen=23303, overflow=false"
+      "detail": "textLen=23276, overflow=false"
     },
     {
       "name": "hub:desktop_tab_labs_drills",
@@ -293,7 +293,7 @@
     {
       "name": "hub:trends_tier_filter",
       "passed": true,
-      "detail": "breakout rows=91"
+      "detail": "breakout rows=94"
     },
     {
       "name": "hub:trends_compare_checkbox",
@@ -303,7 +303,7 @@
     {
       "name": "hub:row_click_navigation_and_scroll_top",
       "passed": true,
-      "detail": "scrollY=0, hash=#view=dictionary&term=hardware-security-keys-piv"
+      "detail": "scrollY=0, hash=#view=dictionary&term=tailscale-headscale-overlay"
     },
     {
       "name": "hub:dual_lens_toggle",
@@ -363,7 +363,7 @@
     {
       "name": "hub:daily_quest_streak_and_xp",
       "passed": true,
-      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 105 XP\""
+      "detail": "celebrate=true, topbar=\"🔥 1d · ⚡ 85 XP\""
     },
     {
       "name": "hub:daily_quest_srs_review",
@@ -373,7 +373,7 @@
     {
       "name": "hub:daily_quest_team_readiness_and_digest",
       "passed": true,
-      "detail": "rings=7, badges=8, digestLen=1626"
+      "detail": "rings=7, badges=8, digestLen=1472"
     },
     {
       "name": "hub:export_studio_all_formats",

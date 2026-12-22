@@ -34,3 +34,6 @@ This repository combines three proven open-source patterns into one cohesive, lo
    - Every term MUST belong to one of the 7 canonical layers and provide: concise `glossary`, `firstPrinciples` (`whyItExists`, `howItWorks`, `mentalModel`, `trustBoundary`), `forSecurityAnalysts`, `forEngineers`, >= 2 verified GitHub repos, and >= 2 authoritative articles.
 6. **Anchored Google Trends Normalization**:
    - Always normalize cross-term volume via the 3-tier anchor bridge (`Kubernetes` -> `Zero Trust` -> `eBPF`) while preserving each term's full-precision 52-week shape for velocity calculations (excluding the partial current week).
+7. **AI For Security Compounding Loop (Externalized State, No-RAG Memory & Fresh Re-Verification)**:
+   - Durable run history lives outside chat in `data/state/RUN-LEDGER.jsonl`; verified false positives and root causes live in compact Markdown `memory/LESSONS.md` (deduplicated via `npm run memory:compact`).
+   - Proactive patrols (`npm run patrol`, rules in `kernel/patrol-rules.mjs`) read `LESSONS.md` first to suppress known noise, carry forward **only incremental facts**, and **re-verify prior conclusions fresh** on every cycle — subtracting heavy orchestration in favor of deterministic replay-tested rules.

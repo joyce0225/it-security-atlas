@@ -100,6 +100,41 @@ export async function loadFeedIntel(repoRoot = REPO_ROOT) {
   }
 }
 
+export async function loadPatrolState(repoRoot = REPO_ROOT) {
+  const patrolPath = path.join(repoRoot, 'data', 'snapshots', 'patrol-report.json');
+  const ledgerPath = path.join(repoRoot, 'data', 'state', 'RUN-LEDGER.jsonl');
+  const lessonsPath = path.join(repoRoot, 'memory', 'LESSONS.md');
+  let patrol;
+  let runLedger;
+  let lessons;
+  try {
+    patrol = JSON.parse(await fs.readFile(patrolPath, 'utf8'));
+  } catch {
+    patrol = null;
+  }
+  try {
+    const raw = await fs.readFile(ledgerPath, 'utf8');
+    runLedger = raw
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .slice(-12)
+      .map(line => {
+        try { return JSON.parse(line); } catch { return null; }
+      })
+      .filter(Boolean)
+      .reverse();
+  } catch {
+    runLedger = [];
+  }
+  try {
+    const { parseLessonsMarkdown } = await import('./patrol-rules.mjs');
+    lessons = parseLessonsMarkdown(await fs.readFile(lessonsPath, 'utf8'));
+  } catch {
+    lessons = [];
+  }
+  return { patrol, runLedger, lessons };
+}
+
 /**
  * Assemble a complete, enriched Atlas dataset combining `model/` and `data/snapshots/v1.json`.
  */
@@ -112,6 +147,7 @@ export async function loadAtlasDataset(repoRoot = REPO_ROOT) {
   const candidates = await loadCandidates(repoRoot);
   const scorecard = await loadBenchmarkScorecard(repoRoot);
   const feedIntel = await loadFeedIntel(repoRoot);
+  const { patrol, runLedger, lessons } = await loadPatrolState(repoRoot);
 
   const trends = detrendTrendsAgainstBenchmark(snapshot?.trends || {});
   const buzz = snapshot?.buzz || {};
@@ -151,6 +187,9 @@ export async function loadAtlasDataset(repoRoot = REPO_ROOT) {
     candidates,
     scorecard,
     feedIntel,
+    patrol,
+    runLedger,
+    lessons,
   };
 }
 

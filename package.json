@@ -25,6 +25,8 @@
     "sync:intel": "node scripts/sync-intelligence.mjs",
     "sync:missing": "node scripts/sync-intelligence.mjs --missing-only",
     "sync:feeds": "node scripts/collect-live-feeds.mjs --require-success",
+    "patrol": "node scripts/patrol.mjs",
+    "memory:compact": "node scripts/compact-memory.mjs",
     "sync:links": "node scripts/verify-links.mjs",
     "ingest:discover": "node scripts/ingest-terms.mjs --discover",
     "ingest:promote": "node scripts/ingest-terms.mjs --promote",

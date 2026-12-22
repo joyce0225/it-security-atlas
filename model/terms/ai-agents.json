@@ -1620,11 +1620,14 @@
       ],
       "telemetry": [
         "Audit sampling of AI-closed \"Benign\" alerts (regular blind human QA checks + adversarial canary alert injection!)",
-        "Full query/evidence citations attached to every single AI SOC conclusion"
+        "Full query/evidence citations attached to every single AI SOC conclusion",
+        "Patrol compounding ratio: raw findings vs lesson-suppressed benign noise vs `@human` escalations across durable `RUN-LEDGER.jsonl` runs"
       ],
       "frameworks": [
         "MITRE ATLAS",
-        "OWASP Agentic Security — Human Oversight"
+        "OWASP Agentic Security — Human Oversight",
+        "NIST SP 800-61 Rev 3 (Human-in-the-Loop Incident Response)",
+        "HKMA C-RAF 2.0 & EU DORA (Continuous ICT Monitoring)"
       ],
       "questionsForEngineers": [
         "Are AI SOC triage agents strictly READ-ONLY (requiring human click-to-contain on host isolation/account lockouts)?",
@@ -1635,7 +1638,10 @@
       "hardeningRules": [
         "Keep AI SOC triage agents strictly read-only for investigation; require explicit human approval for host isolation, firewall blocks, or auto-closing high-severity alerts",
         "Force every AI verdict to cite raw deterministic log IDs & queries executed—never trust uncited prose summaries",
-        "Red-team the triage pipeline with attacker-controlled log fields containing prompt injections (`User-Agent`, filenames, email bodies)"
+        "Red-team the triage pipeline with attacker-controlled log fields containing prompt injections (`User-Agent`, filenames, email bodies)",
+        "Apply Forced External Loops for probabilistic AI investigations: carry forward ONLY incremental facts/clues between rounds and re-verify prior conclusions fresh (switching models when feasible)",
+        "Distill recurring AI triage findings into deterministic replay-tested patrol/Sigma rules so alert noise compounds downward over scheduled batch patrols",
+        "Externalize task state into durable Issue/Run ledgers (`RUN-LEDGER.jsonl`) and record verified false positives in compact Markdown memory (`LESSONS.md`, periodically compacted) rather than heavy vector RAG"
       ],
       "antiPattern": "Letting an autonomous LLM auto-close Critical SIEM alerts and run EDR host-isolation commands with zero human verification",
       "securePattern": "Read-only evidence gathering + deterministic citations + adversarial log-injection evals + HITL approval for containment & high-sev close",
@@ -1679,6 +1685,11 @@
         "title": "NIST SP 800-61 Rev 3 Incident Response & Automation",
         "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
         "source": "NIST"
+      },
+      {
+        "title": "聊聊我们在探索的 AI For Security (FI AI-SOC, Externalized State, No-RAG Lessons & Forced Loops)",
+        "url": "https://www.yuque.com/0cat/wclcea/wik5rnd33ilkcdse",
+        "source": "Yuque · 0cat"
       }
     ]
   },

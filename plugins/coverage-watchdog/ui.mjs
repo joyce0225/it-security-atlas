@@ -303,6 +303,85 @@ export function activate() {
                 </div>
               </section>
             </section>
+
+            <!-- ================================================================ -->
+            <!-- SECTION 3: PROACTIVE PATROL, LESSONS MEMORY & RUN LEDGER         -->
+            <!-- ================================================================ -->
+            ${ds.patrol ? `
+              <section class="cw-section-group" aria-label="Proactive Patrol and Lessons Memory">
+                <div class="cw-section-banner">
+                  <div>
+                    <span class="cw-section-num">03</span>
+                    <h3>Proactive Patrol, Markdown Memory &amp; Run Ledger</h3>
+                  </div>
+                  <span class="cw-pill-badge ${ds.patrol.status === 'STEADY_CLEAN' ? 'pass' : 'warn'}">${esc(ds.patrol.status)} · ${ds.patrol.escalatedCount ?? 0} escalated · ${ds.patrol.suppressedCount ?? 0} suppressed by LESSONS.md</span>
+                </div>
+                <div class="cw-grid-2">
+                  <section class="cw-card">
+                    <div class="cw-table-head">
+                      <h3>Actionable Escalations &amp; Suppressed Noise</h3>
+                      <span class="cw-mono cw-muted"><code>npm run patrol</code></span>
+                    </div>
+                    <div class="cw-check-list">
+                      ${(ds.patrol.escalated || []).map(e => `
+                        <div class="cw-check-row warn">
+                          <span class="cw-icon">⚠</span>
+                          <span class="cw-check-name">${esc(e.rule)} (${esc(e.scope)})</span>
+                          <span class="cw-check-detail">${esc(e.title)}</span>
+                        </div>
+                      `).join('')}
+                      ${(ds.patrol.suppressed || []).map(s => `
+                        <div class="cw-check-row ok">
+                          <span class="cw-icon">·</span>
+                          <span class="cw-check-name">Suppressed (${esc(s.suppressedByLesson)})</span>
+                          <span class="cw-check-detail">${esc(s.title)}</span>
+                        </div>
+                      `).join('')}
+                      ${!(ds.patrol.escalated || []).length && !(ds.patrol.suppressed || []).length ? '<div class="cw-check-row ok"><span class="cw-icon">✓</span><span class="cw-check-name">Steady &amp; Clean</span><span class="cw-check-detail">All 6 deterministic patrol rules passed with zero drift.</span></div>' : ''}
+                    </div>
+                  </section>
+
+                  <section class="cw-card">
+                    <div class="cw-table-head">
+                      <h3>Active Lessons Memory (${(ds.lessons || []).length})</h3>
+                      <span class="cw-mono cw-muted"><code>memory/LESSONS.md</code></span>
+                    </div>
+                    <div class="cw-check-list">
+                      ${(ds.lessons || []).slice(0, 8).map(l => `
+                        <div class="cw-check-row ok">
+                          <span class="cw-icon" style="white-space:nowrap;width:auto;min-width:48px;">${esc(l.id)}</span>
+                          <span class="cw-check-name">${esc(l.rule)}</span>
+                          <span class="cw-check-detail">${esc(l.verdict)} · ${esc(l.scope)} — ${esc(String(l.pattern || '').replaceAll('`', ''))}</span>
+                        </div>
+                      `).join('') || '<div class="cw-muted">No lessons recorded yet.</div>'}
+                    </div>
+                  </section>
+                </div>
+
+                <section class="cw-card">
+                  <div class="cw-table-head">
+                    <h3>Externalized Run Ledger (${(ds.runLedger || []).length} recent)</h3>
+                    <span class="cw-mono cw-muted"><code>data/state/RUN-LEDGER.jsonl</code></span>
+                  </div>
+                  <div class="cw-table-wrap">
+                    <table class="cw-table">
+                      <thead><tr><th>Run ID</th><th>Status</th><th>Lessons</th><th>Raw / Suppressed / Escalated</th><th>Timestamp UTC</th></tr></thead>
+                      <tbody>
+                        ${(ds.runLedger || []).slice(0, 6).map(r => `
+                          <tr>
+                            <td class="cw-mono">${esc(r.runId)}</td>
+                            <td><span class="cw-status ${r.status === 'STEADY_CLEAN' ? 'ok' : 'warn'}">${esc(r.status)}</span></td>
+                            <td>${esc(r.lessonsLoaded ?? '—')}</td>
+                            <td class="cw-mono">${esc(r.rawFindings ?? 0)} / ${esc(r.suppressed ?? 0)} / ${esc(r.escalated ?? 0)}</td>
+                            <td class="cw-detail">${esc(r.at || '')}</td>
+                          </tr>
+                        `).join('') || '<tr><td colspan="5" class="cw-muted">Run <code>npm run patrol</code> to append durable run records.</td></tr>'}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </section>
+            ` : ''}
           </div>
         `;
 

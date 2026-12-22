@@ -85,6 +85,9 @@ async function main() {
 
     const pipeline = [
       ['sync:intel', 'node', intelArgs],
+      ['sync:feeds', 'node', ['scripts/collect-live-feeds.mjs', '--require-success']],
+      ['memory:compact', 'node', ['scripts/compact-memory.mjs']],
+      ['patrol', 'node', ['scripts/patrol.mjs']],
       ...(opts.skipLinks ? [] : [['sync:links', 'node', ['scripts/verify-links.mjs']]]),
       ['build:model', 'node', ['scripts/build-model-artifacts.mjs']],
       ['build:site', 'node', ['site/build.mjs']],
