@@ -1,13 +1,20 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-22T05:32:46.942Z",
-  "status": "REVIEW",
+  "patrolledAt": "2026-12-22T13:59:11.768Z",
+  "status": "ESCALATE",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
-  "rawFindingsCount": 2,
+  "rawFindingsCount": 3,
   "suppressedCount": 1,
-  "escalatedCount": 1,
+  "escalatedCount": 2,
   "escalated": [
+    {
+      "rule": "ARTEX_HK_EXPOSURE",
+      "scope": "artex-and-friends",
+      "severity": "high",
+      "title": "HK offensive-AI exposed IPs rose (649 → 989)",
+      "detail": "Source: brunomarx/artex-and-friends & Shodan (+340 IPs)."
+    },
     {
       "rule": "UNLINKED_CVE_NEWS",
       "scope": "term-matcher",
@@ -21,7 +28,7 @@
       "rule": "FEED_STALE_48H",
       "scope": "feodo-tracker",
       "severity": "low",
-      "title": "Structured feed data day is 285d old: abuse.ch Feodo C2",
+      "title": "Structured feed data day is 286d old: abuse.ch Feodo C2",
       "detail": "Latest publishedAt=2026-03-12 (HTTP 304)",
       "suppressedByLesson": "L-002",
       "lessonPattern": "abuse.ch Feodo Tracker recommended blocklist legitimately holds 1 active IP with older `last_online` date when botnet infrastructure is quiet (HTTP 304 verified)."
@@ -30,7 +37,7 @@
   "incrementalFacts": {
     "cisaKevTotal": 1861,
     "cisaRansomwareTotal": 366,
-    "artexHkIps": 649,
+    "artexHkIps": 989,
     "feodoActiveC2": 1,
     "feedsOk": 18,
     "feedsTotal": 18,
