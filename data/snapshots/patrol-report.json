@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-22T13:59:11.768Z",
+  "patrolledAt": "2026-12-22T23:06:18.579Z",
   "status": "ESCALATE",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
@@ -9,18 +9,18 @@
   "escalatedCount": 2,
   "escalated": [
     {
-      "rule": "ARTEX_HK_EXPOSURE",
-      "scope": "artex-and-friends",
+      "rule": "KEV_DELTA",
+      "scope": "cisa-kev",
       "severity": "high",
-      "title": "HK offensive-AI exposed IPs rose (649 → 989)",
-      "detail": "Source: brunomarx/artex-and-friends & Shodan (+340 IPs)."
+      "title": "+2 new CISA KEV vulnerabilit(ies) added",
+      "detail": "Catalog grew 1861 → 1863 (ransomware: 366)"
     },
     {
       "rule": "UNLINKED_CVE_NEWS",
       "scope": "term-matcher",
       "severity": "low",
-      "title": "3 CVE news items unlinked to Atlas mechanisms",
-      "detail": "Sample: CISA Adds Three Known Exploited Vulnerabilities to Catalog | CISA Adds 22 Known Exploited Vulnerabilities to Catalog"
+      "title": "4 CVE news items unlinked to Atlas mechanisms",
+      "detail": "Sample: CISA Adds Two Known Exploited Vulnerabilities to Catalog | CISA Adds Three Known Exploited Vulnerabilities to Catalog"
     }
   ],
   "suppressed": [
@@ -35,7 +35,7 @@
     }
   ],
   "incrementalFacts": {
-    "cisaKevTotal": 1861,
+    "cisaKevTotal": 1863,
     "cisaRansomwareTotal": 366,
     "artexHkIps": 989,
     "feodoActiveC2": 1,
@@ -43,6 +43,6 @@
     "feedsTotal": 18,
     "trendsLive": 234,
     "termsTotal": 234,
-    "unlinkedCveCount": 3
+    "unlinkedCveCount": 4
   }
 }
