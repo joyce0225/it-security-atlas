@@ -1,19 +1,26 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-23T13:46:04.077Z",
-  "status": "REVIEW",
+  "patrolledAt": "2026-12-23T22:56:12.371Z",
+  "status": "ESCALATE",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
-  "rawFindingsCount": 2,
+  "rawFindingsCount": 3,
   "suppressedCount": 1,
-  "escalatedCount": 1,
+  "escalatedCount": 2,
   "escalated": [
+    {
+      "rule": "KEV_DELTA",
+      "scope": "cisa-kev",
+      "severity": "high",
+      "title": "+4 new CISA KEV vulnerabilit(ies) added",
+      "detail": "Catalog grew 1863 → 1867 (ransomware: 366)"
+    },
     {
       "rule": "UNLINKED_CVE_NEWS",
       "scope": "term-matcher",
       "severity": "low",
       "title": "4 CVE news items unlinked to Atlas mechanisms",
-      "detail": "Sample: CISA Adds Two Known Exploited Vulnerabilities to Catalog | CISA Adds Three Known Exploited Vulnerabilities to Catalog"
+      "detail": "Sample: CISA Adds Four Known Exploited Vulnerabilities to Catalog | CISA Adds Two Known Exploited Vulnerabilities to Catalog"
     }
   ],
   "suppressed": [
@@ -28,7 +35,7 @@
     }
   ],
   "incrementalFacts": {
-    "cisaKevTotal": 1863,
+    "cisaKevTotal": 1867,
     "cisaRansomwareTotal": 366,
     "artexHkIps": 619,
     "feodoActiveC2": 1,

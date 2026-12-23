@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T13:46:02.432Z",
+  "generatedAt": "2026-12-23T22:56:10.651Z",
   "summary": {
     "totalSources": 18,
     "structuredSources": 6,
@@ -8,7 +8,7 @@
     "okCount": 18,
     "cached304": 5,
     "errorCount": 0,
-    "structuredTotalItems": 442951
+    "structuredTotalItems": 442758
   },
   "sources": [
     {
@@ -32,16 +32,16 @@
         },
         {
           "date": "2026-12-23",
-          "count": 1863
+          "count": 1867
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
-        "publishedAt": "2026-12-22T17:44:22.387Z",
-        "itemCount": 1863,
+        "collectedAt": "2026-12-23T22:56:10.651Z",
+        "publishedAt": "2026-12-23T17:48:01.474Z",
+        "itemCount": 1867,
         "summary": {
-          "catalogVersion": "2026.12.22",
-          "totalKev": 1863,
+          "catalogVersion": "2026.12.23",
+          "totalKev": 1867,
           "ransomwareKev": 366,
           "topVendors": [
             {
@@ -71,6 +71,34 @@
           ],
           "latestCves": [
             {
+              "cve": "CVE-2026-156442",
+              "vendor": "Quantum",
+              "product": "CatDV",
+              "dateAdded": "2026-12-23",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-156441",
+              "vendor": "Quantum",
+              "product": "CatDV",
+              "dateAdded": "2026-12-23",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-125615",
+              "vendor": "Six Apart",
+              "product": "Movable Type",
+              "dateAdded": "2026-12-23",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-144980",
+              "vendor": "Six Apart",
+              "product": "Movable Type",
+              "dateAdded": "2026-12-23",
+              "ransomware": false
+            },
+            {
               "cve": "CVE-2026-138442",
               "vendor": "ServiceNow",
               "product": "ServiceNow AI Platform",
@@ -83,45 +111,17 @@
               "product": "iOS and iPadOS",
               "dateAdded": "2026-12-22",
               "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-152070",
-              "vendor": "Acronis",
-              "product": "Acronis Backup",
-              "dateAdded": "2026-12-18",
-              "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-152079",
-              "vendor": "Acronis",
-              "product": "Acronis Backup",
-              "dateAdded": "2026-12-18",
-              "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-146888",
-              "vendor": "Mitel",
-              "product": "MiCollab",
-              "dateAdded": "2026-12-18",
-              "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-146879",
-              "vendor": "Mitel",
-              "product": "MiCollab",
-              "dateAdded": "2026-12-18",
-              "ransomware": false
             }
           ]
         }
       },
-      "etag": "\"1e9a3b-6633c864bbcd0\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "etag": "\"1eb564-66350b15a7588\"",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 161,
-      "bytes": 2005563,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "latencyMs": 149,
+      "bytes": 2012516,
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -145,67 +145,67 @@
         },
         {
           "date": "2026-12-23",
-          "count": 432111
+          "count": 433425
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
-        "publishedAt": "2026-12-22T00:00:00.000Z",
-        "itemCount": 432111,
+        "collectedAt": "2026-12-23T22:56:10.651Z",
+        "publishedAt": "2026-12-23T00:00:00.000Z",
+        "itemCount": 433425,
         "summary": {
-          "totalScored": 432111,
+          "totalScored": 433425,
           "top25AvgEpss": 0.4,
           "topCves": [
             {
               "cve": "CVE-2027-20601",
               "epss": 0.0043,
-              "percentile": 0.38932
+              "percentile": 0.3901
             },
             {
               "cve": "CVE-2027-20600",
               "epss": 0.0043,
-              "percentile": 0.38932
+              "percentile": 0.3901
             },
             {
               "cve": "CVE-2027-20599",
               "epss": 0.00426,
-              "percentile": 0.38559
+              "percentile": 0.38637
             },
             {
               "cve": "CVE-2027-20598",
               "epss": 0.00426,
-              "percentile": 0.38558
+              "percentile": 0.38636
             },
             {
               "cve": "CVE-2027-20597",
               "epss": 0.0043,
-              "percentile": 0.38933
+              "percentile": 0.39009
             },
             {
               "cve": "CVE-2027-20596",
               "epss": 0.00426,
-              "percentile": 0.38559
+              "percentile": 0.38636
             },
             {
               "cve": "CVE-2027-20595",
               "epss": 0.00426,
-              "percentile": 0.38559
+              "percentile": 0.38637
             },
             {
               "cve": "CVE-2027-20594",
               "epss": 0.0043,
-              "percentile": 0.38933
+              "percentile": 0.3901
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 110,
+      "latencyMs": 146,
       "bytes": 2438,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -255,12 +255,12 @@
         }
       },
       "etag": "\"16a-6557159bdca67\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 384,
+      "latencyMs": 71,
       "bytes": 0,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -302,12 +302,12 @@
         }
       },
       "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 143,
+      "latencyMs": 192,
       "bytes": 0,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -331,22 +331,22 @@
         },
         {
           "date": "2026-12-23",
-          "count": 4746
+          "count": 3235
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
-        "publishedAt": "2026-12-22T00:00:00.000Z",
-        "itemCount": 4746,
+        "collectedAt": "2026-12-23T22:56:10.651Z",
+        "publishedAt": "2026-12-23T00:00:00.000Z",
+        "itemCount": 3235,
         "summary": {
           "upstreamSources": 6,
           "upstreamOk": 6,
-          "exposedDomains": 2564,
+          "exposedDomains": 1053,
           "c2Hosts": 39,
           "topC2": [
             {
               "label": "Vshell",
-              "count": 19
+              "count": 17
             },
             {
               "label": "Sliver",
@@ -361,46 +361,46 @@
               "count": 3
             },
             {
-              "label": "Supershell",
-              "count": 1
+              "label": "Mythic",
+              "count": 2
             },
             {
-              "label": "Hak5 Cloud",
+              "label": "Supershell",
               "count": 1
             }
           ],
           "topAsns": [
             {
               "label": "Alibaba (US) Technology Co., Ltd.",
-              "count": 1591
+              "count": 1621
             },
             {
               "label": "Shenzhen Tencent Computer Systems Company Limited",
-              "count": 338
+              "count": 323
             },
             {
               "label": "Hangzhou Alibaba Advertising Co.,Ltd.",
-              "count": 317
+              "count": 318
             },
             {
               "label": "CTG Server Limited",
-              "count": 298
+              "count": 303
             },
             {
               "label": "SonderCloud Limited",
-              "count": 256
+              "count": 257
             }
           ],
           "detectionLibraryUnique": 2143
         }
       },
-      "etag": "W/\"b006b2f9d6e869112a2be06e99884778b201249b05164735851cacc12d39f234\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "etag": "W/\"24c668fa98e1ea3fa018f6ce13af4a8af8ca0b2dc746437e8545878a8bdcc5c6\"",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 358,
-      "bytes": 0,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "httpStatus": 200,
+      "latencyMs": 179,
+      "bytes": 151117,
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -486,12 +486,12 @@
         }
       },
       "etag": "W/\"4cdfdeaaec2eeb7c1ab62b7525ca51b70dc63d87fac6a0fb99204c3f28ae7d75\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 196,
+      "latencyMs": 165,
       "bytes": 0,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -519,36 +519,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
-        "publishedAt": "2026-12-23T10:40:05.000Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
+        "publishedAt": "2026-12-23T20:56:29.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "Financial services giant Voya discloses data breach affecting advisors",
-              "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
-              "publishedAt": "2026-12-23T10:40:05.000Z"
+              "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+              "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+              "publishedAt": "2026-12-23T20:56:29.000Z"
             },
             {
-              "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
-              "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
-              "publishedAt": "2026-12-23T09:34:17.000Z"
+              "title": "Australian agencies pause online services over holidays to thwart hackers",
+              "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+              "publishedAt": "2026-12-23T20:19:22.000Z"
             },
             {
-              "title": "Man pleads guilty to laundering crypto stolen in $190 million heist",
-              "url": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
-              "publishedAt": "2026-12-23T08:30:49.000Z"
+              "title": "W3C resets all account passwords after hackers breach its systems",
+              "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+              "publishedAt": "2026-12-23T18:33:14.000Z"
             }
           ]
         }
       },
-      "etag": "e226415548c1f01f89ff6dbcc0ac3061",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "etag": "e211da30f0a1112d41b1add7063c1b14",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 91,
-      "bytes": 12907,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "latencyMs": 44,
+      "bytes": 12891,
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -576,36 +576,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
-        "publishedAt": "2026-12-23T12:56:04.000Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
+        "publishedAt": "2026-12-23T19:36:16.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
-              "url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html",
-              "publishedAt": "2026-12-23T12:56:04.000Z"
+              "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+              "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+              "publishedAt": "2026-12-23T19:36:16.000Z"
             },
             {
-              "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
-              "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
-              "publishedAt": "2026-12-23T12:16:48.000Z"
+              "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+              "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+              "publishedAt": "2026-12-23T16:50:51.000Z"
             },
             {
-              "title": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
-              "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
-              "publishedAt": "2026-12-23T12:09:21.000Z"
+              "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+              "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+              "publishedAt": "2026-12-23T16:09:00.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 275,
-      "bytes": 59740,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "latencyMs": 138,
+      "bytes": 59703,
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -633,7 +633,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
         "publishedAt": "2026-12-21T23:05:56.000Z",
         "itemCount": 10,
         "summary": {
@@ -657,12 +657,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 77,
+      "latencyMs": 57,
       "bytes": 138920,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -690,11 +690,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
-        "publishedAt": "2026-12-22T12:00:00.000Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
+        "publishedAt": "2026-12-23T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+              "publishedAt": "2026-12-23T12:00:00.000Z"
+            },
             {
               "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
               "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
@@ -704,22 +709,17 @@
               "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
               "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
               "publishedAt": "2026-12-18T12:00:00.000Z"
-            },
-            {
-              "title": "Inductive Automation Ignition",
-              "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
-              "publishedAt": "2026-12-17T12:00:00.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 42,
-      "bytes": 3015000,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "latencyMs": 57,
+      "bytes": 3007272,
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -747,7 +747,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
         "publishedAt": "2026-12-23T02:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -771,12 +771,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 481,
+      "latencyMs": 644,
       "bytes": 37040,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -828,12 +828,12 @@
         }
       },
       "etag": "W/\"1797848047\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 86,
+      "latencyMs": 221,
       "bytes": 0,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -861,7 +861,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
         "publishedAt": "2026-12-23T08:24:03.000Z",
         "itemCount": 10,
         "summary": {
@@ -884,13 +884,13 @@
           ]
         }
       },
-      "etag": "W/\"13c4a-6634d48288685\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "etag": "W/\"13c4a-66354f71f0c3b\"",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 152,
+      "latencyMs": 192,
       "bytes": 80970,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -918,7 +918,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
         "publishedAt": "2026-12-21T00:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -934,20 +934,20 @@
               "publishedAt": "2026-12-18T00:00:00.000Z"
             },
             {
-              "title": "Africa’s domestic debt markets: costs, maturities and responses to shocks",
-              "url": "https://www.bis.org/publications/paper-178-africas-domestic-debt-markets-costs-maturities-and-responses-shocks",
+              "title": "What's in a name? Defining private credit",
+              "url": "https://www.bis.org/publications/bulletin-144-whats-name-defining-private-credit",
               "publishedAt": "2026-12-17T00:00:00.000Z"
             }
           ]
         }
       },
-      "etag": "\"1798022106-gzip\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "etag": "\"1798048795-gzip\"",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 464,
+      "latencyMs": 520,
       "bytes": 45849,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -975,11 +975,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
-        "publishedAt": "2026-12-22T20:50:57.000Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
+        "publishedAt": "2026-12-23T20:11:04.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+              "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+              "publishedAt": "2026-12-23T20:11:04.000Z"
+            },
             {
               "title": "Introducing Autonomous WAF: The attack is in the pattern",
               "url": "https://blog.cloudflare.com/autonomous-waf/",
@@ -989,22 +994,17 @@
               "title": "How we built UDP flood protection for Cloudflare Realtime",
               "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
               "publishedAt": "2026-12-22T18:28:16.000Z"
-            },
-            {
-              "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
-              "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
-              "publishedAt": "2026-12-22T17:10:18.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 77,
-      "bytes": 357696,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "latencyMs": 47,
+      "bytes": 366862,
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -1032,11 +1032,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
-        "publishedAt": "2026-12-23T12:00:00.000Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
+        "publishedAt": "2026-12-23T15:11:51.000Z",
         "itemCount": 10,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "Fighting maintainer fatigue in Kyverno: Automation first, AI second, and an OpenShell sandbox around it all",
+              "url": "https://www.cncf.io/blog/2026/12/23/fighting-maintainer-fatigue-in-kyverno-automation-first-ai-second-and-an-openshell-sandbox-around-it-all/",
+              "publishedAt": "2026-12-23T15:11:51.000Z"
+            },
             {
               "title": "Remediating CVEs across the stack",
               "url": "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/",
@@ -1046,22 +1051,17 @@
               "title": "KubeCon + CloudNativeCon North America 2026: Observability notes from a 13,000-Kilometer journey to Salt Lake City",
               "url": "https://www.cncf.io/blog/2026/12/22/kubecon-cloudnativecon-north-america-2026-observability-notes-from-a-13000-kilometer-journey-to-salt-lake-city/",
               "publishedAt": "2026-12-22T12:00:00.000Z"
-            },
-            {
-              "title": "CNCF Celebrates Successful Mentees from LFX Mentorship 2026 Term 3",
-              "url": "https://www.cncf.io/blog/2026/12/21/cncf-celebrates-successful-mentees-from-lfx-mentorship-2026-term-3/",
-              "publishedAt": "2026-12-21T22:26:26.000Z"
             }
           ]
         }
       },
-      "etag": "\"9ca75b13a7249337df416855eb129752\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "etag": "\"7db869ab614651bc98827fcc9bf500f1\"",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 71,
-      "bytes": 238743,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "latencyMs": 125,
+      "bytes": 240794,
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -1113,12 +1113,12 @@
         }
       },
       "etag": "W/\"aeb9eb5faac86aaaf807c47dea547da0-ssl\"",
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
-      "httpStatus": 200,
-      "latencyMs": 229,
-      "bytes": 971246,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "httpStatus": 304,
+      "latencyMs": 71,
+      "bytes": 0,
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     },
     {
@@ -1146,7 +1146,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "collectedAt": "2026-12-23T22:56:10.651Z",
         "publishedAt": "2026-12-22T21:01:44.000Z",
         "itemCount": 15,
         "summary": {
@@ -1170,12 +1170,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T13:46:02.432Z",
+      "checkedAt": "2026-12-23T22:56:10.651Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 104,
-      "bytes": 701265,
-      "attemptedAt": "2026-12-23T13:46:02.432Z",
+      "latencyMs": 60,
+      "bytes": 701522,
+      "attemptedAt": "2026-12-23T22:56:10.651Z",
       "error": null
     }
   ]
