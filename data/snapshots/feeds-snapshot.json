@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T05:59:38.529Z",
+  "generatedAt": "2026-12-23T13:46:02.432Z",
   "summary": {
     "totalSources": 18,
     "structuredSources": 6,
@@ -36,7 +36,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
         "publishedAt": "2026-12-22T17:44:22.387Z",
         "itemCount": 1863,
         "summary": {
@@ -116,12 +116,12 @@
         }
       },
       "etag": "\"1e9a3b-6633c864bbcd0\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 250,
+      "latencyMs": 161,
       "bytes": 2005563,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -149,7 +149,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
         "publishedAt": "2026-12-22T00:00:00.000Z",
         "itemCount": 432111,
         "summary": {
@@ -200,12 +200,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 209,
+      "latencyMs": 110,
       "bytes": 2438,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -255,12 +255,12 @@
         }
       },
       "etag": "\"16a-6557159bdca67\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 133,
+      "latencyMs": 384,
       "bytes": 0,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -302,12 +302,12 @@
         }
       },
       "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 254,
+      "latencyMs": 143,
       "bytes": 0,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -395,12 +395,12 @@
         }
       },
       "etag": "W/\"b006b2f9d6e869112a2be06e99884778b201249b05164735851cacc12d39f234\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
-      "httpStatus": 200,
-      "latencyMs": 275,
-      "bytes": 147776,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "httpStatus": 304,
+      "latencyMs": 358,
+      "bytes": 0,
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -486,12 +486,12 @@
         }
       },
       "etag": "W/\"4cdfdeaaec2eeb7c1ab62b7525ca51b70dc63d87fac6a0fb99204c3f28ae7d75\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
-      "httpStatus": 200,
-      "latencyMs": 244,
-      "bytes": 9381,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "httpStatus": 304,
+      "latencyMs": 196,
+      "bytes": 0,
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -519,36 +519,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
-        "publishedAt": "2026-12-22T22:32:06.000Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "publishedAt": "2026-12-23T10:40:05.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
-              "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-              "publishedAt": "2026-12-22T22:32:06.000Z"
+              "title": "Financial services giant Voya discloses data breach affecting advisors",
+              "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
+              "publishedAt": "2026-12-23T10:40:05.000Z"
             },
             {
-              "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
-              "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-              "publishedAt": "2026-12-22T21:25:12.000Z"
+              "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+              "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+              "publishedAt": "2026-12-23T09:34:17.000Z"
             },
             {
-              "title": "German police investigate teen behind AI-built Prime Market drug platform",
-              "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
-              "publishedAt": "2026-12-22T18:50:58.000Z"
+              "title": "Man pleads guilty to laundering crypto stolen in $190 million heist",
+              "url": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
+              "publishedAt": "2026-12-23T08:30:49.000Z"
             }
           ]
         }
       },
-      "etag": "a2a9d1acfb73b847d497b7f94fdd3331",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "etag": "e226415548c1f01f89ff6dbcc0ac3061",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 41,
-      "bytes": 12951,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "latencyMs": 91,
+      "bytes": 12907,
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -576,36 +576,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
-        "publishedAt": "2026-12-22T17:42:41.000Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "publishedAt": "2026-12-23T12:56:04.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
-              "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
-              "publishedAt": "2026-12-22T17:42:41.000Z"
+              "title": "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
+              "url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html",
+              "publishedAt": "2026-12-23T12:56:04.000Z"
             },
             {
-              "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
-              "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
-              "publishedAt": "2026-12-22T17:31:20.000Z"
+              "title": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+              "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
+              "publishedAt": "2026-12-23T12:16:48.000Z"
             },
             {
-              "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
-              "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
-              "publishedAt": "2026-12-22T14:53:38.000Z"
+              "title": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
+              "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
+              "publishedAt": "2026-12-23T12:09:21.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 135,
-      "bytes": 59784,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "latencyMs": 275,
+      "bytes": 59740,
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -633,7 +633,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
         "publishedAt": "2026-12-21T23:05:56.000Z",
         "itemCount": 10,
         "summary": {
@@ -657,12 +657,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 80,
-      "bytes": 138894,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "latencyMs": 77,
+      "bytes": 138920,
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -690,7 +690,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
         "publishedAt": "2026-12-22T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -714,12 +714,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 23,
+      "latencyMs": 42,
       "bytes": 3015000,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -747,7 +747,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
         "publishedAt": "2026-12-23T02:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -771,12 +771,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 313,
+      "latencyMs": 481,
       "bytes": 37040,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -828,12 +828,12 @@
         }
       },
       "etag": "W/\"1797848047\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 44,
+      "latencyMs": 86,
       "bytes": 0,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -861,11 +861,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
-        "publishedAt": "2026-12-23T02:00:02.000Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "publishedAt": "2026-12-23T08:24:03.000Z",
         "itemCount": 10,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "Wireshark's Process Metadata Capture, (Wed, Dec 23rd)",
+              "url": "https://isc.sans.edu/diary/rss/33650",
+              "publishedAt": "2026-12-23T08:24:03.000Z"
+            },
             {
               "title": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/podcastdetail/10230, (Wed, Dec 23rd)",
               "url": "https://isc.sans.edu/diary/rss/33652",
@@ -875,22 +880,17 @@
               "title": "1.1.1.1 Leaves Belgium: What About Your IoT Devices?, (Tue, Dec 22nd)",
               "url": "https://isc.sans.edu/diary/rss/33648",
               "publishedAt": "2026-12-22T06:48:16.000Z"
-            },
-            {
-              "title": "ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)",
-              "url": "https://isc.sans.edu/diary/rss/33646",
-              "publishedAt": "2026-12-22T02:00:02.000Z"
             }
           ]
         }
       },
-      "etag": "W/\"146b0-66346b74eb04d\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "etag": "W/\"13c4a-6634d48288685\"",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 125,
-      "bytes": 83632,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "latencyMs": 152,
+      "bytes": 80970,
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -918,7 +918,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-22T23:06:16.632Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
         "publishedAt": "2026-12-21T00:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -941,13 +941,13 @@
           ]
         }
       },
-      "etag": "\"1797934617-gzip\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "etag": "\"1798022106-gzip\"",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 429,
-      "bytes": 0,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "httpStatus": 200,
+      "latencyMs": 464,
+      "bytes": 45849,
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -975,7 +975,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
         "publishedAt": "2026-12-22T20:50:57.000Z",
         "itemCount": 15,
         "summary": {
@@ -999,12 +999,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 49,
+      "latencyMs": 77,
       "bytes": 357696,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -1032,11 +1032,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
-        "publishedAt": "2026-12-22T12:00:00.000Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "publishedAt": "2026-12-23T12:00:00.000Z",
         "itemCount": 10,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "Remediating CVEs across the stack",
+              "url": "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/",
+              "publishedAt": "2026-12-23T12:00:00.000Z"
+            },
             {
               "title": "KubeCon + CloudNativeCon North America 2026: Observability notes from a 13,000-Kilometer journey to Salt Lake City",
               "url": "https://www.cncf.io/blog/2026/12/22/kubecon-cloudnativecon-north-america-2026-observability-notes-from-a-13000-kilometer-journey-to-salt-lake-city/",
@@ -1046,22 +1051,17 @@
               "title": "CNCF Celebrates Successful Mentees from LFX Mentorship 2026 Term 3",
               "url": "https://www.cncf.io/blog/2026/12/21/cncf-celebrates-successful-mentees-from-lfx-mentorship-2026-term-3/",
               "publishedAt": "2026-12-21T22:26:26.000Z"
-            },
-            {
-              "title": "Beyond one Pod per Agent: Inside Agent Substrate on Kubernetes",
-              "url": "https://www.cncf.io/blog/2026/12/21/beyond-one-pod-per-agent-inside-agent-substrate-on-kubernetes/",
-              "publishedAt": "2026-12-21T17:59:47.000Z"
             }
           ]
         }
       },
-      "etag": "\"9315c377d5317e29a661bbc16ea99c01\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "etag": "\"9ca75b13a7249337df416855eb129752\"",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 63,
-      "bytes": 254471,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "latencyMs": 71,
+      "bytes": 238743,
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -1089,11 +1089,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-22T13:59:09.281Z",
-        "publishedAt": "2026-12-22T12:00:00.000Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
+        "publishedAt": "2026-12-23T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "It’s 10 p.m. Do you know what your crypto is doing?",
+              "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
+              "publishedAt": "2026-12-23T12:00:00.000Z"
+            },
             {
               "title": "Escaping the Lean web editor's sandbox",
               "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
@@ -1103,22 +1108,17 @@
               "title": "Unpatched critical vulnerabilities in orjson",
               "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
               "publishedAt": "2026-12-10T12:00:00.000Z"
-            },
-            {
-              "title": "A patching playbook built from 500+ merged fixes",
-              "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
-              "publishedAt": "2026-12-08T12:00:00.000Z"
             }
           ]
         }
       },
-      "etag": "W/\"d39e7c0883aa1cc4c4b674545d56b803-ssl\"",
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "etag": "W/\"aeb9eb5faac86aaaf807c47dea547da0-ssl\"",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 185,
-      "bytes": 0,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "httpStatus": 200,
+      "latencyMs": 229,
+      "bytes": 971246,
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     },
     {
@@ -1146,7 +1146,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-23T05:59:38.529Z",
+        "collectedAt": "2026-12-23T13:46:02.432Z",
         "publishedAt": "2026-12-22T21:01:44.000Z",
         "itemCount": 15,
         "summary": {
@@ -1170,12 +1170,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-23T05:59:38.529Z",
+      "checkedAt": "2026-12-23T13:46:02.432Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 69,
+      "latencyMs": 104,
       "bytes": 701265,
-      "attemptedAt": "2026-12-23T05:59:38.529Z",
+      "attemptedAt": "2026-12-23T13:46:02.432Z",
       "error": null
     }
   ]

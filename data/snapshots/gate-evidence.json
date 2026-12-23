@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-23T05:59:40.214Z",
+  "evaluatedAt": "2026-12-23T13:46:04.405Z",
   "passed": true,
   "summary": {
     "terms": 234,
@@ -22,7 +22,7 @@
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 89,
+        "composite": 88.2,
         "tier": "BREAKOUT"
       },
       {
@@ -43,7 +43,7 @@
         "rank": 5,
         "id": "iac-terraform",
         "name": "Infrastructure as Code (Terraform / OpenTofu)",
-        "composite": 83.3,
+        "composite": 83.4,
         "tier": "BREAKOUT"
       }
     ]
