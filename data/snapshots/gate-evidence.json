@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-22T23:06:18.875Z",
+  "evaluatedAt": "2026-12-23T05:59:40.214Z",
   "passed": true,
   "summary": {
     "terms": 234,
@@ -15,35 +15,35 @@
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 94.2,
+        "composite": 94.3,
         "tier": "BREAKOUT"
       },
       {
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 88.9,
+        "composite": 89,
         "tier": "BREAKOUT"
       },
       {
         "rank": 3,
         "id": "kubernetes",
         "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 85.2,
+        "composite": 85.3,
         "tier": "BREAKOUT"
       },
       {
         "rank": 4,
         "id": "relational-sql",
         "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 83.9,
+        "composite": 84,
         "tier": "BREAKOUT"
       },
       {
         "rank": 5,
         "id": "iac-terraform",
         "name": "Infrastructure as Code (Terraform / OpenTofu)",
-        "composite": 83.2,
+        "composite": 83.3,
         "tier": "BREAKOUT"
       }
     ]
@@ -97,7 +97,7 @@
     {
       "name": "live_feeds_snapshot",
       "passed": true,
-      "detail": "18/18 live feeds OK (304 cached=6, structured items=444326)"
+      "detail": "18/18 live feeds OK (304 cached=5, structured items=442951)"
     }
   ]
 }
