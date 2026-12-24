@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-24T13:52:25.165Z",
+  "evaluatedAt": "2026-12-24T22:52:13.865Z",
   "passed": true,
   "summary": {
     "terms": 234,
@@ -22,7 +22,7 @@
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 87.9,
+        "composite": 87.8,
         "tier": "BREAKOUT"
       },
       {
@@ -97,7 +97,7 @@
     {
       "name": "live_feeds_snapshot",
       "passed": true,
-      "detail": "18/18 live feeds OK (304 cached=6, structured items=442639)"
+      "detail": "16/18 live feeds OK (304 cached=4, structured items=443239)"
     }
   ]
 }
