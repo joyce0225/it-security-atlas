@@ -1,26 +1,19 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-24T22:52:13.529Z",
+  "patrolledAt": "2026-12-25T05:58:37.583Z",
   "status": "ESCALATE",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
-  "rawFindingsCount": 4,
+  "rawFindingsCount": 3,
   "suppressedCount": 1,
-  "escalatedCount": 3,
+  "escalatedCount": 2,
   "escalated": [
     {
-      "rule": "FEED_DOWN",
-      "scope": "offensive-ai-intel",
-      "severity": "high",
-      "title": "Feed failed: offensive-ai-intel",
-      "detail": "HTTP=503 error=HTTP 503; preserving lastGood=2026-12-24T06:03:56.533Z"
-    },
-    {
-      "rule": "FEED_DOWN",
+      "rule": "ARTEX_HK_EXPOSURE",
       "scope": "artex-and-friends",
       "severity": "high",
-      "title": "Feed failed: artex-and-friends",
-      "detail": "HTTP=503 error=HTTP 503; preserving lastGood=2026-12-24T06:03:56.533Z"
+      "title": "HK offensive-AI exposed IPs rose (631 → 664)",
+      "detail": "Source: brunomarx/artex-and-friends & Shodan (+33 IPs)."
     },
     {
       "rule": "UNLINKED_CVE_NEWS",
@@ -44,9 +37,9 @@
   "incrementalFacts": {
     "cisaKevTotal": 1867,
     "cisaRansomwareTotal": 366,
-    "artexHkIps": 631,
+    "artexHkIps": 664,
     "feodoActiveC2": 1,
-    "feedsOk": 16,
+    "feedsOk": 18,
     "feedsTotal": 18,
     "trendsLive": 234,
     "termsTotal": 234,
