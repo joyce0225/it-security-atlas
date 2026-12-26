@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-25T22:53:20.422Z",
+  "evaluatedAt": "2026-12-26T05:50:59.127Z",
   "passed": true,
   "summary": {
     "terms": 234,
@@ -97,7 +97,7 @@
     {
       "name": "live_feeds_snapshot",
       "passed": true,
-      "detail": "18/18 live feeds OK (304 cached=5, structured items=443918)"
+      "detail": "18/18 live feeds OK (304 cached=5, structured items=445350)"
     }
   ]
 }

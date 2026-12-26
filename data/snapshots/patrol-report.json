@@ -1,13 +1,20 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-25T22:53:20.010Z",
-  "status": "REVIEW",
+  "patrolledAt": "2026-12-26T05:50:58.747Z",
+  "status": "ESCALATE",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
-  "rawFindingsCount": 2,
+  "rawFindingsCount": 3,
   "suppressedCount": 1,
-  "escalatedCount": 1,
+  "escalatedCount": 2,
   "escalated": [
+    {
+      "rule": "ARTEX_HK_EXPOSURE",
+      "scope": "artex-and-friends",
+      "severity": "high",
+      "title": "HK offensive-AI exposed IPs rose (664 → 686)",
+      "detail": "Source: brunomarx/artex-and-friends & Shodan (+22 IPs)."
+    },
     {
       "rule": "UNLINKED_CVE_NEWS",
       "scope": "term-matcher",
@@ -30,7 +37,7 @@
   "incrementalFacts": {
     "cisaKevTotal": 1867,
     "cisaRansomwareTotal": 366,
-    "artexHkIps": 664,
+    "artexHkIps": 686,
     "feodoActiveC2": 1,
     "feedsOk": 18,
     "feedsTotal": 18,
