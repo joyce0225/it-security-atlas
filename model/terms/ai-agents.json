@@ -3120,5 +3120,85 @@
         "distinction": "AI security evals are automated CI test suites catching jailbreaks and regressions; Financial AI Model Risk Management (MRM) is a formal three-lines-of-defense regulatory lifecycle requiring model inventory tiering, independent conceptual-soundness validation (SR 11-7), adverse-action explainability, fairness audits (MAS FEAT), and kill-switch governance."
       }
     ]
+  },
+  {
+    "id": "strix-ai",
+    "name": "Strix (Open-source AI penetration testing tool to)",
+    "aliases": [
+      "Strix",
+      "usestrix/strix"
+    ],
+    "layer": "ai-agents",
+    "difficulty": "intermediate",
+    "glossary": "Strix (Open-source AI penetration testing tool to): Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
+    "trendKeyword": "Strix",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "ai-agents",
+      "auto-ingested",
+      "strix",
+      "usestrix/strix"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Solves operational and security bottlenecks in ai-agents by enforcing tighter isolation, observability, or cryptographic verification than legacy defaults.",
+      "howItWorks": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.",
+      "mentalModel": "[Client / Control Plane] --(Verified Policy / Identity)--> [Strix (Open-source AI penetration testing tool to)] --(Isolated Execution)--> [Protected Resource]",
+      "trustBoundary": "The boundary between untrusted workload/user inputs and the Strix (Open-source AI penetration testing tool to) control or data plane enforcement layer."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Misconfigured control-plane permissions, unauthenticated management APIs, stale policies, or unmonitored runtime exceptions in Strix (Open-source AI penetration testing tool to).",
+      "abuseModes": [
+        "Privilege escalation via overly broad policy/role bindings inside Strix (Open-source AI penetration testing tool to)",
+        "Telemetry blind spots or policy bypass when workloads fall back to legacy unmanaged paths"
+      ],
+      "telemetry": [
+        "Strix (Open-source AI penetration testing tool to) audit logs (control-plane mutations, policy denials, authentication events)",
+        "OpenTelemetry traces and runtime alerts correlated with workload identity"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "How are configuration changes to Strix (Open-source AI penetration testing tool to) peer-reviewed and pinned in GitOps/IaC?",
+        "What fails closed versus fails open if Strix (Open-source AI penetration testing tool to) experiences latency or partial outage?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Deploying Strix (Open-source AI penetration testing tool to) with default permissive policies, unpinned versions, or direct exposure of its admin endpoint.",
+      "securePattern": "Manage Strix (Open-source AI penetration testing tool to) declaratively via GitOps with least-privilege RBAC, pinned releases, mTLS/OIDC auth, and automated drift checks.",
+      "hardeningRules": [
+        "Bind administrative endpoints to private networks with mTLS/OIDC authentication",
+        "Pin releases, verify checksums/signatures, and export audit logs to central SIEM"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Baseline hardening checklist for strix-ai\npolicy:\n  mode: enforce\n  auditLog: enabled\n  adminAccess: private-mtls-only"
+    },
+    "repos": [
+      {
+        "name": "usestrix/strix",
+        "url": "https://github.com/usestrix/strix",
+        "why": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities."
+      },
+      {
+        "name": "modelcontextprotocol/specification",
+        "url": "https://github.com/modelcontextprotocol/specification",
+        "why": "Open standard protocol connecting LLM agents to external tools and data"
+      }
+    ],
+    "articles": [
+      {
+        "title": "Strix Official Documentation",
+        "url": "https://strix.ai"
+      },
+      {
+        "title": "usestrix/strix Architecture & Security Guide (README)",
+        "url": "https://github.com/usestrix/strix#readme"
+      }
+    ],
+    "prerequisites": [],
+    "related": [],
+    "confusedWith": []
   }
 ]

@@ -3203,5 +3203,85 @@
         "distinction": "OSCAL is a machine-readable JSON/YAML data format for representing security controls and assessment results; SOX ITGC defines the financial-reporting governance controls themselves (Program Changes, Logical Access/UAR, Segregation of Duties, Computer Operations) whose evidence can be serialized in OSCAL."
       }
     ]
+  },
+  {
+    "id": "imhex-cloud",
+    "name": "ImHex (A Hex Editor for Reverse Engineers,)",
+    "aliases": [
+      "ImHex",
+      "WerWolv/ImHex"
+    ],
+    "layer": "cloud-supply-chain",
+    "difficulty": "intermediate",
+    "glossary": "ImHex (A Hex Editor for Reverse Engineers,): 🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM.",
+    "trendKeyword": "ImHex",
+    "trendTier": "mid",
+    "bridgeUrgency": 82,
+    "tags": [
+      "cloud-supply-chain",
+      "auto-ingested",
+      "imhex",
+      "werwolv/imhex"
+    ],
+    "firstPrinciples": {
+      "whyItExists": "Solves operational and security bottlenecks in cloud-supply-chain by enforcing tighter isolation, observability, or cryptographic verification than legacy defaults.",
+      "howItWorks": "🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM.",
+      "mentalModel": "[Client / Control Plane] --(Verified Policy / Identity)--> [ImHex (A Hex Editor for Reverse Engineers,)] --(Isolated Execution)--> [Protected Resource]",
+      "trustBoundary": "The boundary between untrusted workload/user inputs and the ImHex (A Hex Editor for Reverse Engineers,) control or data plane enforcement layer."
+    },
+    "forSecurityAnalysts": {
+      "attackSurface": "Misconfigured control-plane permissions, unauthenticated management APIs, stale policies, or unmonitored runtime exceptions in ImHex (A Hex Editor for Reverse Engineers,).",
+      "abuseModes": [
+        "Privilege escalation via overly broad policy/role bindings inside ImHex (A Hex Editor for Reverse Engineers,)",
+        "Telemetry blind spots or policy bypass when workloads fall back to legacy unmanaged paths"
+      ],
+      "telemetry": [
+        "ImHex (A Hex Editor for Reverse Engineers,) audit logs (control-plane mutations, policy denials, authentication events)",
+        "OpenTelemetry traces and runtime alerts correlated with workload identity"
+      ],
+      "frameworks": [
+        "MITRE ATT&CK",
+        "OWASP Top 10"
+      ],
+      "questionsForEngineers": [
+        "How are configuration changes to ImHex (A Hex Editor for Reverse Engineers,) peer-reviewed and pinned in GitOps/IaC?",
+        "What fails closed versus fails open if ImHex (A Hex Editor for Reverse Engineers,) experiences latency or partial outage?"
+      ]
+    },
+    "forEngineers": {
+      "antiPattern": "Deploying ImHex (A Hex Editor for Reverse Engineers,) with default permissive policies, unpinned versions, or direct exposure of its admin endpoint.",
+      "securePattern": "Manage ImHex (A Hex Editor for Reverse Engineers,) declaratively via GitOps with least-privilege RBAC, pinned releases, mTLS/OIDC auth, and automated drift checks.",
+      "hardeningRules": [
+        "Bind administrative endpoints to private networks with mTLS/OIDC authentication",
+        "Pin releases, verify checksums/signatures, and export audit logs to central SIEM"
+      ],
+      "snippetLang": "yaml",
+      "snippet": "# Baseline hardening checklist for imhex-cloud\npolicy:\n  mode: enforce\n  auditLog: enabled\n  adminAccess: private-mtls-only"
+    },
+    "repos": [
+      {
+        "name": "WerWolv/ImHex",
+        "url": "https://github.com/WerWolv/ImHex",
+        "why": "🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM."
+      },
+      {
+        "name": "sigstore/cosign",
+        "url": "https://github.com/sigstore/cosign",
+        "why": "Keyless cryptographic signing and verification for software artifacts"
+      }
+    ],
+    "articles": [
+      {
+        "title": "ImHex Official Documentation",
+        "url": "https://imhex.werwolv.net/"
+      },
+      {
+        "title": "WerWolv/ImHex Architecture & Security Guide (README)",
+        "url": "https://github.com/WerWolv/ImHex#readme"
+      }
+    ],
+    "prerequisites": [],
+    "related": [],
+    "confusedWith": []
   }
 ]

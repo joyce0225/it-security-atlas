@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-27T05:43:45.797Z",
+  "evaluatedAt": "2026-12-27T10:46:05.645Z",
   "passed": true,
   "summary": {
-    "terms": 234,
+    "terms": 236,
     "layers": 7,
     "edges": 1224,
     "confusedPairs": 151,
-    "googleTrendsLive": 234,
+    "googleTrendsLive": 236,
     "newsItems": 240,
     "plugins": 12,
     "topRanked": [
@@ -57,12 +57,12 @@
     {
       "name": "term_count_minimum",
       "passed": true,
-      "detail": "234 terms (minimum 234)"
+      "detail": "236 terms (minimum 234)"
     },
     {
       "name": "term_schema_and_dual_lens",
       "passed": true,
-      "detail": "All 234 terms passed strict dual-lens schema"
+      "detail": "All 236 terms passed strict dual-lens schema"
     },
     {
       "name": "graph_referential_integrity",
@@ -77,12 +77,12 @@
     {
       "name": "google_trends_coverage",
       "passed": true,
-      "detail": "234/234 valid (100%, 234 live Google Trends)"
+      "detail": "236/236 valid (100%, 236 live Google Trends)"
     },
     {
       "name": "github_repos_verified",
       "passed": true,
-      "detail": "378/378 verified, 0 broken"
+      "detail": "380/380 verified, 0 broken"
     },
     {
       "name": "live_news_signals",
