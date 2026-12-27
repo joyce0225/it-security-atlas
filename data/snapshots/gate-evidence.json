@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-27T10:46:05.645Z",
+  "evaluatedAt": "2026-12-27T13:14:18.156Z",
   "passed": true,
   "summary": {
     "terms": 236,
@@ -15,7 +15,7 @@
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 94,
+        "composite": 93.9,
         "tier": "BREAKOUT"
       },
       {
@@ -29,7 +29,7 @@
         "rank": 3,
         "id": "kubernetes",
         "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 85.1,
+        "composite": 85,
         "tier": "BREAKOUT"
       },
       {
@@ -43,7 +43,7 @@
         "rank": 5,
         "id": "iac-terraform",
         "name": "Infrastructure as Code (Terraform / OpenTofu)",
-        "composite": 82.6,
+        "composite": 82.5,
         "tier": "BREAKOUT"
       }
     ]
@@ -97,7 +97,7 @@
     {
       "name": "live_feeds_snapshot",
       "passed": true,
-      "detail": "18/18 live feeds OK (304 cached=5, structured items=445830)"
+      "detail": "18/18 live feeds OK (304 cached=7, structured items=445830)"
     }
   ]
 }
