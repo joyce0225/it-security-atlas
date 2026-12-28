@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-28T06:27:23.222Z",
+  "patrolledAt": "2026-12-28T22:27:33.313Z",
   "status": "ESCALATE",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
@@ -9,18 +9,18 @@
   "escalatedCount": 2,
   "escalated": [
     {
-      "rule": "ARTEX_HK_EXPOSURE",
-      "scope": "artex-and-friends",
+      "rule": "KEV_DELTA",
+      "scope": "cisa-kev",
       "severity": "high",
-      "title": "HK offensive-AI exposed IPs rose (731 → 775)",
-      "detail": "Source: brunomarx/artex-and-friends & Shodan (+44 IPs)."
+      "title": "+3 new CISA KEV vulnerabilit(ies) added",
+      "detail": "Catalog grew 1867 → 1870 (ransomware: 366)"
     },
     {
       "rule": "UNLINKED_CVE_NEWS",
       "scope": "term-matcher",
       "severity": "low",
-      "title": "4 CVE news items unlinked to Atlas mechanisms",
-      "detail": "Sample: CISA Adds Four Known Exploited Vulnerabilities to Catalog | CISA Adds Two Known Exploited Vulnerabilities to Catalog"
+      "title": "5 CVE news items unlinked to Atlas mechanisms",
+      "detail": "Sample: CISA Adds Three Known Exploited Vulnerabilities to Catalog | CISA Adds Four Known Exploited Vulnerabilities to Catalog"
     }
   ],
   "suppressed": [
@@ -28,14 +28,14 @@
       "rule": "FEED_STALE_48H",
       "scope": "feodo-tracker",
       "severity": "low",
-      "title": "Structured feed data day is 291d old: abuse.ch Feodo C2",
+      "title": "Structured feed data day is 292d old: abuse.ch Feodo C2",
       "detail": "Latest publishedAt=2026-03-12 (HTTP 304)",
       "suppressedByLesson": "L-002",
       "lessonPattern": "abuse.ch Feodo Tracker recommended blocklist legitimately holds 1 active IP with older `last_online` date when botnet infrastructure is quiet (HTTP 304 verified)."
     }
   ],
   "incrementalFacts": {
-    "cisaKevTotal": 1867,
+    "cisaKevTotal": 1870,
     "cisaRansomwareTotal": 366,
     "artexHkIps": 775,
     "feodoActiveC2": 1,
@@ -43,6 +43,6 @@
     "feedsTotal": 18,
     "trendsLive": 236,
     "termsTotal": 236,
-    "unlinkedCveCount": 4
+    "unlinkedCveCount": 5
   }
 }

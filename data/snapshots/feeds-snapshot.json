@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T06:27:21.178Z",
+  "generatedAt": "2026-12-28T22:27:31.407Z",
   "summary": {
     "totalSources": 18,
     "structuredSources": 6,
@@ -8,7 +8,7 @@
     "okCount": 18,
     "cached304": 5,
     "errorCount": 0,
-    "structuredTotalItems": 446511
+    "structuredTotalItems": 446899
   },
   "sources": [
     {
@@ -52,16 +52,16 @@
         },
         {
           "date": "2026-12-28",
-          "count": 1867
+          "count": 1870
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
-        "publishedAt": "2026-12-23T17:48:01.474Z",
-        "itemCount": 1867,
+        "collectedAt": "2026-12-28T22:27:31.407Z",
+        "publishedAt": "2026-12-28T18:50:03.386Z",
+        "itemCount": 1870,
         "summary": {
-          "catalogVersion": "2026.12.23",
-          "totalKev": 1867,
+          "catalogVersion": "2026.12.28",
+          "totalKev": 1870,
           "ransomwareKev": 366,
           "topVendors": [
             {
@@ -91,6 +91,27 @@
           ],
           "latestCves": [
             {
+              "cve": "CVE-2026-152654",
+              "vendor": "SonicWall",
+              "product": "SMA1000 Appliances",
+              "dateAdded": "2026-12-28",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-139968",
+              "vendor": "Six Apart",
+              "product": "Movable Type",
+              "dateAdded": "2026-12-28",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-155261",
+              "vendor": "Rocket Software",
+              "product": "Rocket Terminal Emulator",
+              "dateAdded": "2026-12-28",
+              "ransomware": false
+            },
+            {
               "cve": "CVE-2026-156442",
               "vendor": "Quantum",
               "product": "CatDV",
@@ -110,38 +131,17 @@
               "product": "Movable Type",
               "dateAdded": "2026-12-23",
               "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-144980",
-              "vendor": "Six Apart",
-              "product": "Movable Type",
-              "dateAdded": "2026-12-23",
-              "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-138442",
-              "vendor": "ServiceNow",
-              "product": "ServiceNow AI Platform",
-              "dateAdded": "2026-12-22",
-              "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-145459",
-              "vendor": "Apple",
-              "product": "iOS and iPadOS",
-              "dateAdded": "2026-12-22",
-              "ransomware": false
             }
           ]
         }
       },
-      "etag": "\"1eb564-66350b15a7588\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "etag": "\"1ecb17-663b6243ef780\"",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 100,
-      "bytes": 2012516,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "latencyMs": 162,
+      "bytes": 2018071,
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -185,67 +185,67 @@
         },
         {
           "date": "2026-12-28",
-          "count": 434798
+          "count": 435181
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
-        "publishedAt": "2026-12-27T00:00:00.000Z",
-        "itemCount": 434798,
+        "collectedAt": "2026-12-28T22:27:31.407Z",
+        "publishedAt": "2026-12-28T00:00:00.000Z",
+        "itemCount": 435181,
         "summary": {
-          "totalScored": 434798,
+          "totalScored": 435181,
           "top25AvgEpss": 0.4,
           "topCves": [
             {
+              "cve": "CVE-2027-20604",
+              "epss": 0.00275,
+              "percentile": 0.20512
+            },
+            {
+              "cve": "CVE-2027-20603",
+              "epss": 0.00273,
+              "percentile": 0.20293
+            },
+            {
+              "cve": "CVE-2027-20602",
+              "epss": 0.00305,
+              "percentile": 0.2439
+            },
+            {
               "cve": "CVE-2027-20601",
               "epss": 0.0043,
-              "percentile": 0.38708
+              "percentile": 0.38721
             },
             {
               "cve": "CVE-2027-20600",
               "epss": 0.0043,
-              "percentile": 0.38707
+              "percentile": 0.38721
             },
             {
               "cve": "CVE-2027-20599",
               "epss": 0.00426,
-              "percentile": 0.38337
+              "percentile": 0.3835
             },
             {
               "cve": "CVE-2027-20598",
               "epss": 0.00426,
-              "percentile": 0.38336
+              "percentile": 0.3835
             },
             {
               "cve": "CVE-2027-20597",
               "epss": 0.0043,
-              "percentile": 0.38708
-            },
-            {
-              "cve": "CVE-2027-20596",
-              "epss": 0.00426,
-              "percentile": 0.38337
-            },
-            {
-              "cve": "CVE-2027-20595",
-              "epss": 0.00426,
-              "percentile": 0.38337
-            },
-            {
-              "cve": "CVE-2027-20594",
-              "epss": 0.00536,
-              "percentile": 0.46493
+              "percentile": 0.38721
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 281,
+      "latencyMs": 255,
       "bytes": 2438,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -315,12 +315,12 @@
         }
       },
       "etag": "\"16a-6557159bdca67\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 234,
+      "latencyMs": 203,
       "bytes": 0,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -382,12 +382,12 @@
         }
       },
       "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 283,
+      "latencyMs": 202,
       "bytes": 0,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -431,22 +431,22 @@
         },
         {
           "date": "2026-12-28",
-          "count": 5353
+          "count": 5355
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-27T22:15:54.247Z",
-        "publishedAt": "2026-12-27T00:00:00.000Z",
-        "itemCount": 5353,
+        "collectedAt": "2026-12-28T22:27:31.407Z",
+        "publishedAt": "2026-12-28T00:00:00.000Z",
+        "itemCount": 5355,
         "summary": {
           "upstreamSources": 6,
           "upstreamOk": 6,
-          "exposedDomains": 1906,
-          "c2Hosts": 39,
+          "exposedDomains": 1911,
+          "c2Hosts": 36,
           "topC2": [
             {
               "label": "Vshell",
-              "count": 17
+              "count": 15
             },
             {
               "label": "Sliver",
@@ -454,53 +454,53 @@
             },
             {
               "label": "Cobalt Strike",
-              "count": 6
+              "count": 3
+            },
+            {
+              "label": "Metasploit",
+              "count": 2
+            },
+            {
+              "label": "AdaptixC2",
+              "count": 2
             },
             {
               "label": "Mythic",
               "count": 2
-            },
-            {
-              "label": "Metasploit",
-              "count": 1
-            },
-            {
-              "label": "Supershell",
-              "count": 1
             }
           ],
           "topAsns": [
             {
               "label": "Alibaba (US) Technology Co., Ltd.",
-              "count": 1313
+              "count": 1286
             },
             {
               "label": "CTG Server Limited",
-              "count": 405
+              "count": 401
             },
             {
               "label": "Hangzhou Alibaba Advertising Co.,Ltd.",
-              "count": 318
+              "count": 311
             },
             {
               "label": "Shenzhen Tencent Computer Systems Company Limited",
-              "count": 299
+              "count": 284
             },
             {
               "label": "FASTNET DATA INC",
-              "count": 277
+              "count": 275
             }
           ],
           "detectionLibraryUnique": 3408
         }
       },
-      "etag": "W/\"db2f220b994f0b7b981b06d328a46f0c35d47dd6f0ea777d21b5c07349d7838e\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "etag": "W/\"b88cbe2ec62322c30106bc1fb4ce7feb4a12d2582c2dec46af8d99e8830861da\"",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 344,
-      "bytes": 0,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "httpStatus": 200,
+      "latencyMs": 203,
+      "bytes": 171762,
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -606,12 +606,12 @@
         }
       },
       "etag": "W/\"b19adf1edeb6cff204e42506d4574a3387a1b8be5d86dbbdf50613e3b3b6aa6d\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
-      "httpStatus": 200,
-      "latencyMs": 278,
-      "bytes": 9338,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "httpStatus": 304,
+      "latencyMs": 235,
+      "bytes": 0,
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -659,36 +659,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
-        "publishedAt": "2026-12-27T16:40:59.000Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
+        "publishedAt": "2026-12-28T21:37:41.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "Vodafone data breach exposes banking details of some UK customers",
-              "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-              "publishedAt": "2026-12-27T16:40:59.000Z"
+              "title": "Blackboard confirms security breach behind global LMS outage",
+              "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+              "publishedAt": "2026-12-28T21:37:41.000Z"
             },
             {
-              "title": "Rogers warns of data breach impacting internet and TV customers",
-              "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-              "publishedAt": "2026-12-27T15:37:46.000Z"
+              "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+              "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+              "publishedAt": "2026-12-28T19:59:35.000Z"
             },
             {
-              "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-              "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-              "publishedAt": "2026-12-26T16:49:38.000Z"
+              "title": "Mistral AI discloses breach, asks users to rotate credentials",
+              "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+              "publishedAt": "2026-12-28T15:45:22.000Z"
             }
           ]
         }
       },
-      "etag": "7b232092b9dfaddaf949b141cfe8d5b7",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "etag": "7c7aaedb9e698b5f739666b1ed839f7d",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 147,
-      "bytes": 12876,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "latencyMs": 47,
+      "bytes": 12762,
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -736,36 +736,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
-        "publishedAt": "2026-12-28T05:46:55.000Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
+        "publishedAt": "2026-12-28T17:00:39.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
-              "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
-              "publishedAt": "2026-12-28T05:46:55.000Z"
+              "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+              "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+              "publishedAt": "2026-12-28T17:00:39.000Z"
             },
             {
-              "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
-              "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
-              "publishedAt": "2026-12-28T04:34:56.000Z"
+              "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+              "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+              "publishedAt": "2026-12-28T16:27:40.000Z"
             },
             {
-              "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
-              "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
-              "publishedAt": "2026-12-28T04:16:20.000Z"
+              "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+              "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+              "publishedAt": "2026-12-28T16:09:24.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 131,
-      "bytes": 59776,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "latencyMs": 194,
+      "bytes": 59752,
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -813,7 +813,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
         "publishedAt": "2026-12-21T23:05:56.000Z",
         "itemCount": 10,
         "summary": {
@@ -837,12 +837,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 65,
-      "bytes": 138895,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "latencyMs": 87,
+      "bytes": 138920,
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -890,11 +890,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
-        "publishedAt": "2026-12-23T12:00:00.000Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
+        "publishedAt": "2026-12-28T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+              "publishedAt": "2026-12-28T12:00:00.000Z"
+            },
             {
               "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
               "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
@@ -904,22 +909,17 @@
               "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
               "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
               "publishedAt": "2026-12-22T12:00:00.000Z"
-            },
-            {
-              "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
-              "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
-              "publishedAt": "2026-12-18T12:00:00.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 13,
-      "bytes": 3007272,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "latencyMs": 28,
+      "bytes": 2988943,
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -967,7 +967,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
         "publishedAt": "2026-12-23T02:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -991,12 +991,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 797,
+      "latencyMs": 889,
       "bytes": 37040,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -1068,12 +1068,12 @@
         }
       },
       "etag": "W/\"1797848047\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 55,
+      "latencyMs": 136,
       "bytes": 0,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -1121,7 +1121,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
         "publishedAt": "2026-12-27T09:37:43.000Z",
         "itemCount": 10,
         "summary": {
@@ -1144,13 +1144,13 @@
           ]
         }
       },
-      "etag": "W/\"b16a-663abb7be301b\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "etag": "W/\"b16a-663b921b24a28\"",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 185,
+      "latencyMs": 128,
       "bytes": 45418,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -1198,7 +1198,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
         "publishedAt": "2026-12-21T00:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1214,20 +1214,20 @@
               "publishedAt": "2026-12-18T00:00:00.000Z"
             },
             {
-              "title": "Africa’s domestic debt markets: costs, maturities and responses to shocks",
-              "url": "https://www.bis.org/publications/paper-178-africas-domestic-debt-markets-costs-maturities-and-responses-shocks",
+              "title": "What's in a name? Defining private credit",
+              "url": "https://www.bis.org/publications/bulletin-144-whats-name-defining-private-credit",
               "publishedAt": "2026-12-17T00:00:00.000Z"
             }
           ]
         }
       },
-      "etag": "\"1798397531-gzip\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "etag": "\"1798465250-gzip\"",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 482,
+      "latencyMs": 465,
       "bytes": 45849,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -1275,7 +1275,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
         "publishedAt": "2026-12-23T20:11:04.000Z",
         "itemCount": 15,
         "summary": {
@@ -1299,12 +1299,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 60,
+      "latencyMs": 51,
       "bytes": 366818,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -1352,11 +1352,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
-        "publishedAt": "2026-12-25T12:30:00.000Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
+        "publishedAt": "2026-12-28T12:00:00.000Z",
         "itemCount": 10,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
+              "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
+              "publishedAt": "2026-12-28T12:00:00.000Z"
+            },
             {
               "title": "When can you retire a signing algorithm?",
               "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
@@ -1366,22 +1371,17 @@
               "title": "When OpenTelemetry context survives a message broker, and when it doesn’t",
               "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/",
               "publishedAt": "2026-12-25T12:00:00.000Z"
-            },
-            {
-              "title": "How to build your own DBaaS",
-              "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/",
-              "publishedAt": "2026-12-24T20:24:41.000Z"
             }
           ]
         }
       },
-      "etag": "\"7fe3877b23a73d24242e9d4fab7ed91b\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "etag": "\"34721842df7b56a53499595de94fe66a\"",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 232,
-      "bytes": 236742,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "latencyMs": 233,
+      "bytes": 251340,
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -1453,12 +1453,12 @@
         }
       },
       "etag": "W/\"575866f8f2a61869c8d9fd9f01fdb6be-ssl\"",
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 192,
+      "latencyMs": 229,
       "bytes": 0,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     },
     {
@@ -1506,7 +1506,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T06:27:21.178Z",
+        "collectedAt": "2026-12-28T22:27:31.407Z",
         "publishedAt": "2026-12-22T21:01:44.000Z",
         "itemCount": 15,
         "summary": {
@@ -1530,12 +1530,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-28T06:27:21.178Z",
+      "checkedAt": "2026-12-28T22:27:31.407Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 119,
+      "latencyMs": 191,
       "bytes": 701522,
-      "attemptedAt": "2026-12-28T06:27:21.178Z",
+      "attemptedAt": "2026-12-28T22:27:31.407Z",
       "error": null
     }
   ]
