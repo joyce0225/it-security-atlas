@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T07:05:44.321Z",
+  "generatedAt": "2026-12-29T19:57:27.044Z",
   "summary": {
     "totalSources": 18,
     "structuredSources": 6,
     "rssSources": 12,
     "okCount": 18,
-    "cached304": 5,
+    "cached304": 4,
     "errorCount": 0,
-    "structuredTotalItems": 446852
+    "structuredTotalItems": 447358
   },
   "sources": [
     {
@@ -56,16 +56,16 @@
         },
         {
           "date": "2026-12-29",
-          "count": 1870
+          "count": 1874
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
-        "publishedAt": "2026-12-28T18:50:03.386Z",
-        "itemCount": 1870,
+        "collectedAt": "2026-12-29T19:57:27.044Z",
+        "publishedAt": "2026-12-29T17:48:43.069Z",
+        "itemCount": 1874,
         "summary": {
-          "catalogVersion": "2026.12.28",
-          "totalKev": 1870,
+          "catalogVersion": "2026.12.29",
+          "totalKev": 1874,
           "ransomwareKev": 366,
           "topVendors": [
             {
@@ -95,6 +95,34 @@
           ],
           "latestCves": [
             {
+              "cve": "CVE-2026-161211",
+              "vendor": "Validator",
+              "product": "Nu.Validator",
+              "dateAdded": "2026-12-29",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-52728",
+              "vendor": "pluginsGLPI",
+              "product": "GenericObject",
+              "dateAdded": "2026-12-29",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2020-15175",
+              "vendor": "GLPI Project / Teclib",
+              "product": "GLPI",
+              "dateAdded": "2026-12-29",
+              "ransomware": false
+            },
+            {
+              "cve": "CVE-2026-149358",
+              "vendor": "CAREL",
+              "product": "boss Supervisors",
+              "dateAdded": "2026-12-29",
+              "ransomware": false
+            },
+            {
               "cve": "CVE-2026-152654",
               "vendor": "SonicWall",
               "product": "SMA1000 Appliances",
@@ -107,45 +135,17 @@
               "product": "Movable Type",
               "dateAdded": "2026-12-28",
               "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-155261",
-              "vendor": "Rocket Software",
-              "product": "Rocket Terminal Emulator",
-              "dateAdded": "2026-12-28",
-              "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-156442",
-              "vendor": "Quantum",
-              "product": "CatDV",
-              "dateAdded": "2026-12-23",
-              "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-156441",
-              "vendor": "Quantum",
-              "product": "CatDV",
-              "dateAdded": "2026-12-23",
-              "ransomware": false
-            },
-            {
-              "cve": "CVE-2026-125615",
-              "vendor": "Six Apart",
-              "product": "Movable Type",
-              "dateAdded": "2026-12-23",
-              "ransomware": false
             }
           ]
         }
       },
-      "etag": "\"1ecb17-663b6243ef780\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "etag": "\"1ee95c-663c966b8a850\"",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 122,
-      "bytes": 2018071,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "latencyMs": 119,
+      "bytes": 2025820,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -193,67 +193,67 @@
         },
         {
           "date": "2026-12-29",
-          "count": 435181
+          "count": 435683
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
-        "publishedAt": "2026-12-28T00:00:00.000Z",
-        "itemCount": 435181,
+        "collectedAt": "2026-12-29T19:57:27.044Z",
+        "publishedAt": "2026-12-29T00:00:00.000Z",
+        "itemCount": 435683,
         "summary": {
-          "totalScored": 435181,
+          "totalScored": 435683,
           "top25AvgEpss": 0.4,
           "topCves": [
             {
               "cve": "CVE-2027-20604",
               "epss": 0.00275,
-              "percentile": 0.20512
+              "percentile": 0.20479
             },
             {
               "cve": "CVE-2027-20603",
               "epss": 0.00273,
-              "percentile": 0.20293
+              "percentile": 0.20258
             },
             {
               "cve": "CVE-2027-20602",
               "epss": 0.00305,
-              "percentile": 0.2439
+              "percentile": 0.24355
             },
             {
               "cve": "CVE-2027-20601",
               "epss": 0.0043,
-              "percentile": 0.38721
+              "percentile": 0.38701
             },
             {
               "cve": "CVE-2027-20600",
               "epss": 0.0043,
-              "percentile": 0.38721
+              "percentile": 0.387
             },
             {
               "cve": "CVE-2027-20599",
               "epss": 0.00426,
-              "percentile": 0.3835
+              "percentile": 0.38328
             },
             {
               "cve": "CVE-2027-20598",
               "epss": 0.00426,
-              "percentile": 0.3835
+              "percentile": 0.38329
             },
             {
               "cve": "CVE-2027-20597",
               "epss": 0.0043,
-              "percentile": 0.38721
+              "percentile": 0.387
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 176,
+      "latencyMs": 292,
       "bytes": 2438,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -327,12 +327,12 @@
         }
       },
       "etag": "\"16a-6557159bdca67\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 290,
+      "latencyMs": 81,
       "bytes": 0,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -398,12 +398,12 @@
         }
       },
       "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 166,
+      "latencyMs": 153,
       "bytes": 0,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -455,7 +455,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T22:27:31.407Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
         "publishedAt": "2026-12-28T00:00:00.000Z",
         "itemCount": 5355,
         "summary": {
@@ -514,13 +514,13 @@
           "detectionLibraryUnique": 3408
         }
       },
-      "etag": "W/\"b88cbe2ec62322c30106bc1fb4ce7feb4a12d2582c2dec46af8d99e8830861da\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "etag": "W/\"db9b5fc4a1014ada425f7557e9234d763f7f3e604b39072fedb175671985586e\"",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 191,
-      "bytes": 0,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "httpStatus": 200,
+      "latencyMs": 203,
+      "bytes": 172681,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -630,12 +630,12 @@
         }
       },
       "etag": "W/\"8bc57008973cef71893e8c16fcdd40f05512d854efd6cebe9d0ed8a520681224\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
-      "httpStatus": 200,
-      "latencyMs": 167,
-      "bytes": 9338,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "httpStatus": 304,
+      "latencyMs": 150,
+      "bytes": 0,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -687,36 +687,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
-        "publishedAt": "2026-12-28T22:51:08.000Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
+        "publishedAt": "2026-12-29T19:17:32.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "Japan suspends some online services after My Number Portal breach",
-              "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
-              "publishedAt": "2026-12-28T22:51:08.000Z"
+              "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+              "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+              "publishedAt": "2026-12-29T19:17:32.000Z"
             },
             {
-              "title": "Blackboard confirms security breach behind global LMS outage",
-              "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-              "publishedAt": "2026-12-28T21:37:41.000Z"
+              "title": "Wyoming declares state of emergency after flood of cyberattacks",
+              "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+              "publishedAt": "2026-12-29T16:32:43.000Z"
             },
             {
-              "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
-              "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-              "publishedAt": "2026-12-28T19:59:35.000Z"
+              "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+              "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+              "publishedAt": "2026-12-29T15:00:16.000Z"
             }
           ]
         }
       },
-      "etag": "e15238b21e3df4645f640344ad90fc6d",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "etag": "e880d4da061270d4b60d9399f71ea5aa",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 37,
-      "bytes": 12817,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "latencyMs": 49,
+      "bytes": 12725,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -768,36 +768,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
-        "publishedAt": "2026-12-29T04:18:04.000Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
+        "publishedAt": "2026-12-29T16:11:48.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-              "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-              "publishedAt": "2026-12-29T04:18:04.000Z"
+              "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+              "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+              "publishedAt": "2026-12-29T16:11:48.000Z"
             },
             {
-              "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-              "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
-              "publishedAt": "2026-12-29T04:07:44.000Z"
+              "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+              "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+              "publishedAt": "2026-12-29T16:11:45.000Z"
             },
             {
-              "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
-              "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-              "publishedAt": "2026-12-29T03:48:40.000Z"
+              "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
+              "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
+              "publishedAt": "2026-12-29T16:07:53.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 172,
-      "bytes": 59781,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "latencyMs": 351,
+      "bytes": 59802,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -849,7 +849,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
         "publishedAt": "2026-12-21T23:05:56.000Z",
         "itemCount": 10,
         "summary": {
@@ -873,12 +873,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 67,
-      "bytes": 138896,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "latencyMs": 124,
+      "bytes": 138920,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -930,11 +930,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
-        "publishedAt": "2026-12-28T12:00:00.000Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
+        "publishedAt": "2026-12-29T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+              "publishedAt": "2026-12-29T12:00:00.000Z"
+            },
             {
               "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
               "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
@@ -944,22 +949,17 @@
               "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
               "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
               "publishedAt": "2026-12-23T12:00:00.000Z"
-            },
-            {
-              "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-              "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-              "publishedAt": "2026-12-22T12:00:00.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 12,
-      "bytes": 2988943,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "latencyMs": 19,
+      "bytes": 2968821,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -1011,7 +1011,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
         "publishedAt": "2026-12-23T02:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1035,12 +1035,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 302,
+      "latencyMs": 595,
       "bytes": 37040,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -1092,7 +1092,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-21T16:09:53.940Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
         "publishedAt": "2026-12-16T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1115,13 +1115,13 @@
           ]
         }
       },
-      "etag": "W/\"1797848047\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "etag": "W/\"1798560568\"",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 212,
-      "bytes": 0,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "httpStatus": 200,
+      "latencyMs": 92,
+      "bytes": 11517,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -1173,36 +1173,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
-        "publishedAt": "2026-12-27T09:37:43.000Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
+        "publishedAt": "2026-12-29T15:39:31.000Z",
         "itemCount": 10,
         "summary": {
           "sampleTitles": [
             {
+              "title": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)",
+              "url": "https://isc.sans.edu/diary/rss/33660",
+              "publishedAt": "2026-12-29T15:39:31.000Z"
+            },
+            {
+              "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
+              "url": "https://isc.sans.edu/diary/rss/33658",
+              "publishedAt": "2026-12-29T11:22:43.000Z"
+            },
+            {
               "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
               "url": "https://isc.sans.edu/diary/rss/33656",
               "publishedAt": "2026-12-27T09:37:43.000Z"
-            },
-            {
-              "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
-              "url": "https://isc.sans.edu/diary/rss/33654",
-              "publishedAt": "2026-12-25T10:15:10.000Z"
-            },
-            {
-              "title": "Wireshark's Process Metadata Capture, (Wed, Dec 23rd)",
-              "url": "https://isc.sans.edu/diary/rss/33650",
-              "publishedAt": "2026-12-23T08:24:03.000Z"
             }
           ]
         }
       },
-      "etag": "W/\"b16a-663c064f43683\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "etag": "W/\"b959-663cb265b74ac\"",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 215,
-      "bytes": 45418,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "latencyMs": 63,
+      "bytes": 47449,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -1254,7 +1254,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-28T22:27:31.407Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
         "publishedAt": "2026-12-21T00:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1277,13 +1277,13 @@
           ]
         }
       },
-      "etag": "\"1798465250-gzip\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "etag": "\"1798534863-gzip\"",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 358,
-      "bytes": 0,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "httpStatus": 200,
+      "latencyMs": 509,
+      "bytes": 45849,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -1335,7 +1335,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
         "publishedAt": "2026-12-23T20:11:04.000Z",
         "itemCount": 15,
         "summary": {
@@ -1359,12 +1359,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 27,
+      "latencyMs": 42,
       "bytes": 366818,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -1416,11 +1416,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
-        "publishedAt": "2026-12-28T12:00:00.000Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
+        "publishedAt": "2026-12-29T12:00:00.000Z",
         "itemCount": 10,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails",
+              "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
+              "publishedAt": "2026-12-29T12:00:00.000Z"
+            },
             {
               "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
               "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
@@ -1430,22 +1435,17 @@
               "title": "When can you retire a signing algorithm?",
               "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
               "publishedAt": "2026-12-25T12:30:00.000Z"
-            },
-            {
-              "title": "When OpenTelemetry context survives a message broker, and when it doesn’t",
-              "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/",
-              "publishedAt": "2026-12-25T12:00:00.000Z"
             }
           ]
         }
       },
-      "etag": "\"34721842df7b56a53499595de94fe66a\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "etag": "\"a8752c0a5b8fc9891393701b35f76afd\"",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 187,
-      "bytes": 251340,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "latencyMs": 292,
+      "bytes": 236344,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -1521,12 +1521,12 @@
         }
       },
       "etag": "W/\"8fbbaa522725cd8e4324154c0ffe94b3\"",
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
-      "httpStatus": 200,
-      "latencyMs": 105,
-      "bytes": 971240,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "httpStatus": 304,
+      "latencyMs": 247,
+      "bytes": 0,
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     },
     {
@@ -1578,7 +1578,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T07:05:44.321Z",
+        "collectedAt": "2026-12-29T19:57:27.044Z",
         "publishedAt": "2026-12-22T21:01:44.000Z",
         "itemCount": 15,
         "summary": {
@@ -1602,12 +1602,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-29T07:05:44.321Z",
+      "checkedAt": "2026-12-29T19:57:27.044Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 184,
+      "latencyMs": 144,
       "bytes": 701522,
-      "attemptedAt": "2026-12-29T07:05:44.321Z",
+      "attemptedAt": "2026-12-29T19:57:27.044Z",
       "error": null
     }
   ]
