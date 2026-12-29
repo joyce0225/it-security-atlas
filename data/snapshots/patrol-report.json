@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-28T22:27:33.313Z",
+  "patrolledAt": "2026-12-29T07:05:45.647Z",
   "status": "ESCALATE",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
@@ -9,11 +9,11 @@
   "escalatedCount": 2,
   "escalated": [
     {
-      "rule": "KEV_DELTA",
-      "scope": "cisa-kev",
+      "rule": "ARTEX_HK_EXPOSURE",
+      "scope": "artex-and-friends",
       "severity": "high",
-      "title": "+3 new CISA KEV vulnerabilit(ies) added",
-      "detail": "Catalog grew 1867 → 1870 (ransomware: 366)"
+      "title": "HK offensive-AI exposed IPs rose (775 → 791)",
+      "detail": "Source: brunomarx/artex-and-friends & Shodan (+16 IPs)."
     },
     {
       "rule": "UNLINKED_CVE_NEWS",
@@ -37,7 +37,7 @@
   "incrementalFacts": {
     "cisaKevTotal": 1870,
     "cisaRansomwareTotal": 366,
-    "artexHkIps": 775,
+    "artexHkIps": 791,
     "feodoActiveC2": 1,
     "feedsOk": 18,
     "feedsTotal": 18,

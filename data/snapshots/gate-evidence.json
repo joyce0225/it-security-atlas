@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-28T22:27:33.600Z",
+  "evaluatedAt": "2026-12-29T07:05:46.047Z",
   "passed": true,
   "summary": {
     "terms": 236,
@@ -8,42 +8,42 @@
     "edges": 1224,
     "confusedPairs": 151,
     "googleTrendsLive": 236,
-    "newsItems": 240,
+    "newsItems": 230,
     "plugins": 12,
     "topRanked": [
       {
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 94.7,
+        "composite": 95.8,
         "tier": "BREAKOUT"
       },
       {
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 88,
+        "composite": 88.8,
         "tier": "BREAKOUT"
       },
       {
         "rank": 3,
         "id": "kubernetes",
         "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 86.1,
+        "composite": 85.4,
         "tier": "BREAKOUT"
       },
       {
         "rank": 4,
-        "id": "iac-terraform",
-        "name": "Infrastructure as Code (Terraform / OpenTofu)",
-        "composite": 83.7,
+        "id": "relational-sql",
+        "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
+        "composite": 84,
         "tier": "BREAKOUT"
       },
       {
         "rank": 5,
-        "id": "relational-sql",
-        "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 83.6,
+        "id": "iac-terraform",
+        "name": "Infrastructure as Code (Terraform / OpenTofu)",
+        "composite": 83.5,
         "tier": "BREAKOUT"
       }
     ]
@@ -87,7 +87,7 @@
     {
       "name": "live_news_signals",
       "passed": true,
-      "detail": "240 live ranked tech & security news items"
+      "detail": "230 live ranked tech & security news items"
     },
     {
       "name": "plugin_manifests",
@@ -97,7 +97,7 @@
     {
       "name": "live_feeds_snapshot",
       "passed": true,
-      "detail": "18/18 live feeds OK (304 cached=5, structured items=446899)"
+      "detail": "18/18 live feeds OK (304 cached=5, structured items=446852)"
     }
   ]
 }
