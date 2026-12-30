@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T06:22:04.961Z",
+  "generatedAt": "2026-12-30T19:30:45.896Z",
   "summary": {
     "totalSources": 18,
     "structuredSources": 6,
     "rssSources": 12,
     "okCount": 18,
-    "cached304": 5,
+    "cached304": 4,
     "errorCount": 0,
-    "structuredTotalItems": 447364
+    "structuredTotalItems": 447974
   },
   "sources": [
     {
@@ -60,16 +60,16 @@
         },
         {
           "date": "2026-12-30",
-          "count": 1874
+          "count": 1882
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
-        "publishedAt": "2026-12-29T17:48:43.069Z",
-        "itemCount": 1874,
+        "collectedAt": "2026-12-30T19:30:45.896Z",
+        "publishedAt": "2026-12-30T15:51:05.474Z",
+        "itemCount": 1882,
         "summary": {
-          "catalogVersion": "2026.12.29",
-          "totalKev": 1874,
+          "catalogVersion": "2026.12.30",
+          "totalKev": 1882,
           "ransomwareKev": 366,
           "topVendors": [
             {
@@ -99,57 +99,57 @@
           ],
           "latestCves": [
             {
-              "cve": "CVE-2026-161211",
-              "vendor": "Validator",
-              "product": "Nu.Validator",
-              "dateAdded": "2026-12-29",
+              "cve": "CVE-2026-107105",
+              "vendor": "Trellix",
+              "product": "Trellix HX Console",
+              "dateAdded": "2026-12-30",
               "ransomware": false
             },
             {
-              "cve": "CVE-2026-52728",
-              "vendor": "pluginsGLPI",
-              "product": "GenericObject",
-              "dateAdded": "2026-12-29",
+              "cve": "CVE-2026-149566",
+              "vendor": "Broadcom",
+              "product": "VMware vCenter",
+              "dateAdded": "2026-12-30",
               "ransomware": false
             },
             {
-              "cve": "CVE-2020-15175",
-              "vendor": "GLPI Project / Teclib",
-              "product": "GLPI",
-              "dateAdded": "2026-12-29",
+              "cve": "CVE-2026-13403",
+              "vendor": "Trellix",
+              "product": "Trellix HX Console",
+              "dateAdded": "2026-12-30",
               "ransomware": false
             },
             {
-              "cve": "CVE-2026-149358",
-              "vendor": "CAREL",
-              "product": "boss Supervisors",
-              "dateAdded": "2026-12-29",
+              "cve": "CVE-2026-107101",
+              "vendor": "Trellix",
+              "product": "Trellix HX Console",
+              "dateAdded": "2026-12-30",
               "ransomware": false
             },
             {
-              "cve": "CVE-2026-152654",
-              "vendor": "SonicWall",
-              "product": "SMA1000 Appliances",
-              "dateAdded": "2026-12-28",
+              "cve": "CVE-2026-94182",
+              "vendor": "PaperCut",
+              "product": "PaperCut NG/MF",
+              "dateAdded": "2026-12-30",
               "ransomware": false
             },
             {
-              "cve": "CVE-2026-139968",
-              "vendor": "Six Apart",
-              "product": "Movable Type",
-              "dateAdded": "2026-12-28",
+              "cve": "CVE-2026-160616",
+              "vendor": "PaperCut",
+              "product": "PaperCut NG/MF",
+              "dateAdded": "2026-12-30",
               "ransomware": false
             }
           ]
         }
       },
-      "etag": "\"1ee95c-663c966b8a850\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "etag": "\"1f2039-663dbdfe66958\"",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 206,
-      "bytes": 2025820,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "latencyMs": 189,
+      "bytes": 2039865,
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -201,67 +201,67 @@
         },
         {
           "date": "2026-12-30",
-          "count": 435683
+          "count": 436592
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
-        "publishedAt": "2026-12-29T00:00:00.000Z",
-        "itemCount": 435683,
+        "collectedAt": "2026-12-30T19:30:45.896Z",
+        "publishedAt": "2026-12-30T00:00:00.000Z",
+        "itemCount": 436592,
         "summary": {
-          "totalScored": 435683,
+          "totalScored": 436592,
           "top25AvgEpss": 0.4,
           "topCves": [
             {
               "cve": "CVE-2027-20604",
-              "epss": 0.00275,
-              "percentile": 0.20479
+              "epss": 0.00793,
+              "percentile": 0.58244
             },
             {
               "cve": "CVE-2027-20603",
-              "epss": 0.00273,
-              "percentile": 0.20258
+              "epss": 0.00785,
+              "percentile": 0.57945
             },
             {
               "cve": "CVE-2027-20602",
-              "epss": 0.00305,
-              "percentile": 0.24355
+              "epss": 0.00512,
+              "percentile": 0.44924
             },
             {
               "cve": "CVE-2027-20601",
               "epss": 0.0043,
-              "percentile": 0.38701
+              "percentile": 0.38704
             },
             {
               "cve": "CVE-2027-20600",
               "epss": 0.0043,
-              "percentile": 0.387
+              "percentile": 0.38704
             },
             {
               "cve": "CVE-2027-20599",
               "epss": 0.00426,
-              "percentile": 0.38328
+              "percentile": 0.38332
             },
             {
               "cve": "CVE-2027-20598",
               "epss": 0.00426,
-              "percentile": 0.38329
+              "percentile": 0.38332
             },
             {
               "cve": "CVE-2027-20597",
               "epss": 0.0043,
-              "percentile": 0.387
+              "percentile": 0.38704
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 28,
+      "latencyMs": 57,
       "bytes": 2438,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -339,12 +339,12 @@
         }
       },
       "etag": "\"16a-6557159bdca67\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 96,
+      "latencyMs": 95,
       "bytes": 0,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -414,12 +414,12 @@
         }
       },
       "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 139,
+      "latencyMs": 94,
       "bytes": 0,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -471,18 +471,18 @@
         },
         {
           "date": "2026-12-30",
-          "count": 5355
+          "count": 5048
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T19:57:27.044Z",
-        "publishedAt": "2026-12-28T00:00:00.000Z",
-        "itemCount": 5355,
+        "collectedAt": "2026-12-30T19:30:45.896Z",
+        "publishedAt": "2026-12-30T00:00:00.000Z",
+        "itemCount": 5048,
         "summary": {
           "upstreamSources": 6,
           "upstreamOk": 6,
-          "exposedDomains": 1911,
-          "c2Hosts": 36,
+          "exposedDomains": 1598,
+          "c2Hosts": 42,
           "topC2": [
             {
               "label": "Vshell",
@@ -490,15 +490,11 @@
             },
             {
               "label": "Sliver",
-              "count": 10
+              "count": 11
             },
             {
               "label": "Cobalt Strike",
-              "count": 3
-            },
-            {
-              "label": "Metasploit",
-              "count": 2
+              "count": 7
             },
             {
               "label": "AdaptixC2",
@@ -507,40 +503,44 @@
             {
               "label": "Mythic",
               "count": 2
+            },
+            {
+              "label": "Metasploit",
+              "count": 2
             }
           ],
           "topAsns": [
             {
               "label": "Alibaba (US) Technology Co., Ltd.",
-              "count": 1286
+              "count": 782
             },
             {
               "label": "CTG Server Limited",
-              "count": 401
+              "count": 444
             },
             {
               "label": "Hangzhou Alibaba Advertising Co.,Ltd.",
-              "count": 311
-            },
-            {
-              "label": "Shenzhen Tencent Computer Systems Company Limited",
-              "count": 284
+              "count": 330
             },
             {
               "label": "FASTNET DATA INC",
-              "count": 275
+              "count": 290
+            },
+            {
+              "label": "Shenzhen Tencent Computer Systems Company Limited",
+              "count": 260
             }
           ],
           "detectionLibraryUnique": 3408
         }
       },
-      "etag": "W/\"db9b5fc4a1014ada425f7557e9234d763f7f3e604b39072fedb175671985586e\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "etag": "W/\"f700c8eb5f191b4d153231ac375e9f6e0b8660345ac81244d03bcbdee3040a26\"",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 192,
-      "bytes": 0,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "httpStatus": 200,
+      "latencyMs": 166,
+      "bytes": 185911,
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -654,12 +654,12 @@
         }
       },
       "etag": "W/\"4a9bad592cf611e6a8e7967528b5ae3e1f63a6925b2050449d7da3d43c42f949\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
-      "httpStatus": 200,
-      "latencyMs": 149,
-      "bytes": 9347,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "httpStatus": 304,
+      "latencyMs": 122,
+      "bytes": 0,
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -715,36 +715,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
-        "publishedAt": "2026-12-29T20:36:45.000Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
+        "publishedAt": "2026-12-30T16:31:42.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-              "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-              "publishedAt": "2026-12-29T20:36:45.000Z"
+              "title": "Princess Cruises phishing emails use real customer booking data",
+              "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+              "publishedAt": "2026-12-30T16:31:42.000Z"
             },
             {
-              "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-              "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-              "publishedAt": "2026-12-29T19:17:32.000Z"
+              "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+              "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+              "publishedAt": "2026-12-30T15:26:18.000Z"
             },
             {
-              "title": "Wyoming declares state of emergency after flood of cyberattacks",
-              "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-              "publishedAt": "2026-12-29T16:32:43.000Z"
+              "title": "Apache Software Foundation discloses breach, resets credentials",
+              "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+              "publishedAt": "2026-12-30T13:58:29.000Z"
             }
           ]
         }
       },
-      "etag": "8c22708073c629ff3ea7f99277759373",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "etag": "a3ca056a5d739def7741712e9ca8099f",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 52,
-      "bytes": 12736,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "latencyMs": 35,
+      "bytes": 12806,
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -800,36 +800,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
-        "publishedAt": "2026-12-30T05:18:45.000Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
+        "publishedAt": "2026-12-30T15:18:58.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
-              "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
-              "publishedAt": "2026-12-30T05:18:45.000Z"
+              "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+              "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+              "publishedAt": "2026-12-30T15:18:58.000Z"
             },
             {
-              "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
-              "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
-              "publishedAt": "2026-12-30T02:38:42.000Z"
+              "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+              "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+              "publishedAt": "2026-12-30T15:07:26.000Z"
             },
             {
-              "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
-              "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-              "publishedAt": "2026-12-29T16:11:48.000Z"
+              "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+              "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+              "publishedAt": "2026-12-30T11:42:48.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 111,
+      "latencyMs": 112,
       "bytes": 59800,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -885,7 +885,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
         "publishedAt": "2026-12-29T23:17:21.000Z",
         "itemCount": 10,
         "summary": {
@@ -909,12 +909,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 36,
+      "latencyMs": 69,
       "bytes": 146913,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -970,7 +970,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
         "publishedAt": "2026-12-29T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -994,12 +994,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 21,
+      "latencyMs": 43,
       "bytes": 2968821,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -1055,7 +1055,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
         "publishedAt": "2026-12-23T02:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1079,12 +1079,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 911,
+      "latencyMs": 351,
       "bytes": 37040,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -1140,7 +1140,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-29T19:57:27.044Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
         "publishedAt": "2026-12-16T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1163,13 +1163,13 @@
           ]
         }
       },
-      "etag": "W/\"1798560568\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "etag": "W/\"1798653602\"",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 37,
-      "bytes": 0,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "httpStatus": 200,
+      "latencyMs": 33,
+      "bytes": 11517,
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -1225,11 +1225,16 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
-        "publishedAt": "2026-12-29T15:39:31.000Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
+        "publishedAt": "2026-12-30T15:45:03.000Z",
         "itemCount": 10,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
+              "url": "https://isc.sans.edu/diary/rss/33662",
+              "publishedAt": "2026-12-30T15:45:03.000Z"
+            },
             {
               "title": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)",
               "url": "https://isc.sans.edu/diary/rss/33660",
@@ -1239,22 +1244,17 @@
               "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
               "url": "https://isc.sans.edu/diary/rss/33658",
               "publishedAt": "2026-12-29T11:22:43.000Z"
-            },
-            {
-              "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
-              "url": "https://isc.sans.edu/diary/rss/33656",
-              "publishedAt": "2026-12-27T09:37:43.000Z"
             }
           ]
         }
       },
-      "etag": "W/\"b959-663d3e189ab5c\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "etag": "W/\"c905-663deeae35e82\"",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 185,
-      "bytes": 47449,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "latencyMs": 235,
+      "bytes": 51461,
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -1310,7 +1310,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
         "publishedAt": "2026-12-21T00:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1326,20 +1326,20 @@
               "publishedAt": "2026-12-18T00:00:00.000Z"
             },
             {
-              "title": "Africa’s domestic debt markets: costs, maturities and responses to shocks",
-              "url": "https://www.bis.org/publications/paper-178-africas-domestic-debt-markets-costs-maturities-and-responses-shocks",
+              "title": "What's in a name? Defining private credit",
+              "url": "https://www.bis.org/publications/bulletin-144-whats-name-defining-private-credit",
               "publishedAt": "2026-12-17T00:00:00.000Z"
             }
           ]
         }
       },
-      "etag": "\"1798535102-gzip\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "etag": "\"1798637904-gzip\"",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 314,
+      "latencyMs": 342,
       "bytes": 45849,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -1395,7 +1395,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
         "publishedAt": "2026-12-23T20:11:04.000Z",
         "itemCount": 15,
         "summary": {
@@ -1419,12 +1419,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 28,
+      "latencyMs": 44,
       "bytes": 366818,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -1480,7 +1480,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
         "publishedAt": "2026-12-29T12:00:00.000Z",
         "itemCount": 10,
         "summary": {
@@ -1503,13 +1503,13 @@
           ]
         }
       },
-      "etag": "\"f3876dd389e18560a133112d1dcf9fc7\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "etag": "\"1e1e408309c53241b13b03297e2953a9\"",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 21,
+      "latencyMs": 19,
       "bytes": 236344,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -1589,12 +1589,12 @@
         }
       },
       "etag": "W/\"8fbbaa522725cd8e4324154c0ffe94b3\"",
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 47,
+      "latencyMs": 75,
       "bytes": 0,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     },
     {
@@ -1650,7 +1650,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-30T06:22:04.961Z",
+        "collectedAt": "2026-12-30T19:30:45.896Z",
         "publishedAt": "2026-12-22T21:01:44.000Z",
         "itemCount": 15,
         "summary": {
@@ -1674,12 +1674,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-30T06:22:04.961Z",
+      "checkedAt": "2026-12-30T19:30:45.896Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 28,
+      "latencyMs": 37,
       "bytes": 701522,
-      "attemptedAt": "2026-12-30T06:22:04.961Z",
+      "attemptedAt": "2026-12-30T19:30:45.896Z",
       "error": null
     }
   ]
