@@ -1,10 +1,151 @@
 {
   "version": 2,
-  "discoveredAt": "2026-12-27T10:45:30.956Z",
+  "discoveredAt": "2026-12-30T17:36:11.827Z",
   "existingTermCount": 234,
-  "candidateCount": 20,
+  "candidateCount": 25,
   "openWorldCount": 20,
   "candidates": [
+    {
+      "id": "ai-cyberattacks",
+      "name": "AI Cyberattacks",
+      "origin": "cloudflare-signal-engine",
+      "aliases": [
+        "AI Cyberattacks"
+      ],
+      "layer": "app-observability-secops",
+      "difficulty": "intermediate",
+      "trendKeyword": "AI Cyberattacks",
+      "trendTier": "emerging",
+      "bridgeUrgency": 70,
+      "discoveryScore": 65,
+      "signals": {
+        "newsMentions": 1,
+        "newsPoints": 0,
+        "topRepoStars": 0,
+        "sampleStories": [
+          "AI-powered cyber threats on the rise"
+        ]
+      },
+      "wikiSummary": "AI-powered cyber threats on the rise",
+      "repos": [],
+      "articles": [],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-30T16:53:07.270Z"
+    },
+    {
+      "id": "stablecoin",
+      "name": "Stablecoin",
+      "origin": "cloudflare-signal-engine",
+      "aliases": [
+        "Stablecoin",
+        "fi-insurance-hub"
+      ],
+      "layer": "app-observability-secops",
+      "difficulty": "intermediate",
+      "trendKeyword": "Stablecoin",
+      "trendTier": "emerging",
+      "bridgeUrgency": 85,
+      "discoveryScore": 78,
+      "signals": {
+        "newsMentions": 1,
+        "newsPoints": 0,
+        "topRepoStars": 0,
+        "sampleStories": [
+          "Hong Kong's stablecoin ambitions"
+        ]
+      },
+      "wikiSummary": "Hong Kong's stablecoin ambitions",
+      "repos": [],
+      "articles": [],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-30T16:53:07.270Z"
+    },
+    {
+      "id": "chip-design",
+      "name": "Chip Design",
+      "origin": "cloudflare-signal-engine",
+      "aliases": [
+        "Chip Design"
+      ],
+      "layer": "compute-execution",
+      "difficulty": "intermediate",
+      "trendKeyword": "Chip Design",
+      "trendTier": "emerging",
+      "bridgeUrgency": 70,
+      "discoveryScore": 65,
+      "signals": {
+        "newsMentions": 1,
+        "newsPoints": 0,
+        "topRepoStars": 0,
+        "sampleStories": [
+          "China's AI breakthrough in chip design"
+        ]
+      },
+      "wikiSummary": "China's AI breakthrough in chip design",
+      "repos": [],
+      "articles": [],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-30T16:53:07.270Z"
+    },
+    {
+      "id": "cyber-defence",
+      "name": "Cyber Defence",
+      "origin": "cloudflare-signal-engine",
+      "aliases": [
+        "Cyber Defence"
+      ],
+      "layer": "network-transport",
+      "difficulty": "intermediate",
+      "trendKeyword": "Cyber Defence",
+      "trendTier": "emerging",
+      "bridgeUrgency": 70,
+      "discoveryScore": 65,
+      "signals": {
+        "newsMentions": 1,
+        "newsPoints": 0,
+        "topRepoStars": 0,
+        "sampleStories": [
+          "Hong Kong's cyber defence trials"
+        ]
+      },
+      "wikiSummary": "Hong Kong's cyber defence trials",
+      "repos": [],
+      "articles": [],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-30T16:53:07.270Z"
+    },
+    {
+      "id": "ai-models",
+      "name": "AI Models",
+      "origin": "cloudflare-signal-engine",
+      "aliases": [
+        "AI Models"
+      ],
+      "layer": "ai-agents",
+      "difficulty": "intermediate",
+      "trendKeyword": "AI Models",
+      "trendTier": "emerging",
+      "bridgeUrgency": 70,
+      "discoveryScore": 65,
+      "signals": {
+        "newsMentions": 1,
+        "newsPoints": 0,
+        "topRepoStars": 0,
+        "sampleStories": [
+          "US models crucial to China's AI progress"
+        ]
+      },
+      "wikiSummary": "US models crucial to China's AI progress",
+      "repos": [],
+      "articles": [],
+      "prerequisites": [],
+      "related": [],
+      "discoveredAt": "2026-12-30T16:53:07.270Z"
+    },
     {
       "id": "strix-ai",
       "name": "Strix (Open-source AI penetration testing tool to)",
