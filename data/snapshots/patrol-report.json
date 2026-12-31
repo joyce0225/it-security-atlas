@@ -1,19 +1,26 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-31T06:18:48.812Z",
-  "status": "REVIEW",
+  "patrolledAt": "2026-12-31T19:50:29.961Z",
+  "status": "ESCALATE",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
-  "rawFindingsCount": 2,
+  "rawFindingsCount": 3,
   "suppressedCount": 1,
-  "escalatedCount": 1,
+  "escalatedCount": 2,
   "escalated": [
+    {
+      "rule": "KEV_DELTA",
+      "scope": "cisa-kev",
+      "severity": "high",
+      "title": "+1 new CISA KEV vulnerabilit(ies) added",
+      "detail": "Catalog grew 1882 → 1883 (ransomware: 366)"
+    },
     {
       "rule": "UNLINKED_CVE_NEWS",
       "scope": "term-matcher",
       "severity": "low",
-      "title": "8 CVE news items unlinked to Atlas mechanisms",
-      "detail": "Sample: CISA Adds Eight Known Exploited Vulnerabilities to Catalog | Hackers exploit critical RCE flaw in ByteDance AI agent"
+      "title": "9 CVE news items unlinked to Atlas mechanisms",
+      "detail": "Sample: CISA Adds One Known Exploited Vulnerability to Catalog | CISA Adds Eight Known Exploited Vulnerabilities to Catalog"
     }
   ],
   "suppressed": [
@@ -21,14 +28,14 @@
       "rule": "FEED_STALE_48H",
       "scope": "feodo-tracker",
       "severity": "low",
-      "title": "Structured feed data day is 294d old: abuse.ch Feodo C2",
+      "title": "Structured feed data day is 295d old: abuse.ch Feodo C2",
       "detail": "Latest publishedAt=2026-03-12 (HTTP 304)",
       "suppressedByLesson": "L-002",
       "lessonPattern": "abuse.ch Feodo Tracker recommended blocklist legitimately holds 1 active IP with older `last_online` date when botnet infrastructure is quiet (HTTP 304 verified)."
     }
   ],
   "incrementalFacts": {
-    "cisaKevTotal": 1882,
+    "cisaKevTotal": 1883,
     "cisaRansomwareTotal": 366,
     "artexHkIps": 778,
     "feodoActiveC2": 1,
@@ -36,6 +43,6 @@
     "feedsTotal": 18,
     "trendsLive": 236,
     "termsTotal": 236,
-    "unlinkedCveCount": 8
+    "unlinkedCveCount": 9
   }
 }
