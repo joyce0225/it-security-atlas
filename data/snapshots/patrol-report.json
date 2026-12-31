@@ -1,26 +1,19 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-30T19:30:47.350Z",
-  "status": "ESCALATE",
+  "patrolledAt": "2026-12-31T06:18:48.812Z",
+  "status": "REVIEW",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
-  "rawFindingsCount": 3,
+  "rawFindingsCount": 2,
   "suppressedCount": 1,
-  "escalatedCount": 2,
+  "escalatedCount": 1,
   "escalated": [
-    {
-      "rule": "KEV_DELTA",
-      "scope": "cisa-kev",
-      "severity": "high",
-      "title": "+8 new CISA KEV vulnerabilit(ies) added",
-      "detail": "Catalog grew 1874 → 1882 (ransomware: 366)"
-    },
     {
       "rule": "UNLINKED_CVE_NEWS",
       "scope": "term-matcher",
       "severity": "low",
-      "title": "7 CVE news items unlinked to Atlas mechanisms",
-      "detail": "Sample: Hackers exploit critical RCE flaw in ByteDance AI agent | CISA Adds Four Known Exploited Vulnerabilities to Catalog"
+      "title": "8 CVE news items unlinked to Atlas mechanisms",
+      "detail": "Sample: CISA Adds Eight Known Exploited Vulnerabilities to Catalog | Hackers exploit critical RCE flaw in ByteDance AI agent"
     }
   ],
   "suppressed": [
@@ -37,12 +30,12 @@
   "incrementalFacts": {
     "cisaKevTotal": 1882,
     "cisaRansomwareTotal": 366,
-    "artexHkIps": 820,
+    "artexHkIps": 778,
     "feodoActiveC2": 1,
     "feedsOk": 18,
     "feedsTotal": 18,
     "trendsLive": 236,
     "termsTotal": 236,
-    "unlinkedCveCount": 7
+    "unlinkedCveCount": 8
   }
 }
