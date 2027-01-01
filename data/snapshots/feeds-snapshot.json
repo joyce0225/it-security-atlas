@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T19:50:27.622Z",
+  "generatedAt": "2027-01-01T06:51:56.681Z",
   "summary": {
     "totalSources": 18,
     "structuredSources": 6,
@@ -8,7 +8,7 @@
     "okCount": 18,
     "cached304": 5,
     "errorCount": 0,
-    "structuredTotalItems": 448260
+    "structuredTotalItems": 448171
   },
   "sources": [
     {
@@ -65,10 +65,14 @@
         {
           "date": "2026-12-31",
           "count": 1883
+        },
+        {
+          "date": "2027-01-01",
+          "count": 1883
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-31T16:00:17.783Z",
         "itemCount": 1883,
         "summary": {
@@ -148,12 +152,12 @@
         }
       },
       "etag": "\"1f282f-663f01ea975b8\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 136,
+      "latencyMs": 93,
       "bytes": 2041903,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -210,10 +214,14 @@
         {
           "date": "2026-12-31",
           "count": 437060
+        },
+        {
+          "date": "2027-01-01",
+          "count": 437060
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-31T00:00:00.000Z",
         "itemCount": 437060,
         "summary": {
@@ -264,12 +272,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 151,
+      "latencyMs": 51,
       "bytes": 2438,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -326,6 +334,10 @@
         {
           "date": "2026-12-31",
           "count": 1
+        },
+        {
+          "date": "2027-01-01",
+          "count": 1
         }
       ],
       "lastGood": {
@@ -351,12 +363,12 @@
         }
       },
       "etag": "\"16a-6557159bdca67\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 280,
+      "latencyMs": 176,
       "bytes": 0,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -413,6 +425,10 @@
         {
           "date": "2026-12-31",
           "count": 74
+        },
+        {
+          "date": "2027-01-01",
+          "count": 74
         }
       ],
       "lastGood": {
@@ -430,12 +446,12 @@
         }
       },
       "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 405,
+      "latencyMs": 105,
       "bytes": 0,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -491,6 +507,10 @@
         },
         {
           "date": "2026-12-31",
+          "count": 4914
+        },
+        {
+          "date": "2027-01-01",
           "count": 4914
         }
       ],
@@ -555,12 +575,12 @@
         }
       },
       "etag": "W/\"f55eccbde53caf5bb2e0623772a03fe2af7dccef26006b0a4d2cca4326ece541\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
-      "httpStatus": 200,
-      "latencyMs": 277,
-      "bytes": 193418,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "httpStatus": 304,
+      "latencyMs": 143,
+      "bytes": 0,
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -617,58 +637,62 @@
         {
           "date": "2026-12-31",
           "count": 4328
+        },
+        {
+          "date": "2027-01-01",
+          "count": 4239
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T06:18:45.708Z",
-        "publishedAt": "2026-12-31T04:08:40.000Z",
-        "itemCount": 4328,
+        "collectedAt": "2027-01-01T06:51:56.681Z",
+        "publishedAt": "2027-01-01T04:07:50.000Z",
+        "itemCount": 4239,
         "summary": {
-          "reportedHosts": 4328,
-          "liveServices": 6214,
+          "reportedHosts": 4239,
+          "liveServices": 6167,
           "frameworks": [
             {
               "id": "artex",
               "label": "ARTEX",
-              "count": 3655,
-              "liveServices": 5380,
-              "newIps": 162
+              "count": 3574,
+              "liveServices": 5327,
+              "newIps": 145
             },
             {
               "id": "cyberstrikeai",
               "label": "CyberStrikeAI",
-              "count": 674,
-              "liveServices": 795,
-              "newIps": 17
+              "count": 668,
+              "liveServices": 800,
+              "newIps": 16
             },
             {
               "id": "cairn",
               "label": "Cairn",
-              "count": 38,
-              "liveServices": 39,
-              "newIps": 0
+              "count": 39,
+              "liveServices": 40,
+              "newIps": 1
             }
           ],
           "topCountries": [
             {
               "code": "US",
-              "count": 905
+              "count": 910
             },
             {
               "code": "HK",
-              "count": 778
+              "count": 679
             },
             {
               "code": "ES",
-              "count": 329
+              "count": 328
             },
             {
               "code": "CN",
-              "count": 285
+              "count": 295
             },
             {
               "code": "SG",
-              "count": 160
+              "count": 154
             },
             {
               "code": "JP",
@@ -677,13 +701,13 @@
           ]
         }
       },
-      "etag": "W/\"7c9d577e0c82e65d91b9d50279f80c8a7dc738e3d6be0a68dba2963c0512eba2\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "etag": "W/\"cb131fe402bfc8f22291536a1ab502806bd73385cba5f17f12fe03e0176d62d2\"",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 231,
-      "bytes": 0,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "httpStatus": 200,
+      "latencyMs": 106,
+      "bytes": 9417,
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -740,14 +764,23 @@
         {
           "date": "2026-12-31",
           "count": 15
+        },
+        {
+          "date": "2027-01-01",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
-        "publishedAt": "2026-12-31T16:14:11.000Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
+        "publishedAt": "2026-12-31T20:56:54.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+              "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+              "publishedAt": "2026-12-31T20:56:54.000Z"
+            },
             {
               "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
               "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
@@ -757,22 +790,17 @@
               "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
               "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
               "publishedAt": "2026-12-31T15:49:47.000Z"
-            },
-            {
-              "title": "Zoho confirms data breach after hackers compromise employee accounts",
-              "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
-              "publishedAt": "2026-12-31T14:45:30.000Z"
             }
           ]
         }
       },
-      "etag": "6d0d4c4f3d24c591d7c549e2a8799c3d",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "etag": "b5988087a6f3cba95b1fda634225586e",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 126,
-      "bytes": 12619,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "latencyMs": 70,
+      "bytes": 12629,
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -829,39 +857,43 @@
         {
           "date": "2026-12-31",
           "count": 15
+        },
+        {
+          "date": "2027-01-01",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
-        "publishedAt": "2026-12-31T15:17:26.000Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
+        "publishedAt": "2027-01-01T05:47:13.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
+              "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+              "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+              "publishedAt": "2027-01-01T05:47:13.000Z"
+            },
+            {
+              "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+              "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+              "publishedAt": "2027-01-01T02:03:26.000Z"
+            },
+            {
               "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
               "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
               "publishedAt": "2026-12-31T15:17:26.000Z"
-            },
-            {
-              "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
-              "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
-              "publishedAt": "2026-12-31T11:54:01.000Z"
-            },
-            {
-              "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
-              "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
-              "publishedAt": "2026-12-31T08:51:31.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 148,
-      "bytes": 59740,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "latencyMs": 282,
+      "bytes": 59735,
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -918,10 +950,14 @@
         {
           "date": "2026-12-31",
           "count": 10
+        },
+        {
+          "date": "2027-01-01",
+          "count": 10
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-29T23:17:21.000Z",
         "itemCount": 10,
         "summary": {
@@ -945,12 +981,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 53,
+      "latencyMs": 81,
       "bytes": 146937,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -1007,10 +1043,14 @@
         {
           "date": "2026-12-31",
           "count": 15
+        },
+        {
+          "date": "2027-01-01",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-31T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1034,12 +1074,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 27,
+      "latencyMs": 14,
       "bytes": 2936849,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -1096,10 +1136,14 @@
         {
           "date": "2026-12-31",
           "count": 15
+        },
+        {
+          "date": "2027-01-01",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-31T01:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1123,12 +1167,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 686,
+      "latencyMs": 340,
       "bytes": 37423,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -1185,6 +1229,10 @@
         {
           "date": "2026-12-31",
           "count": 15
+        },
+        {
+          "date": "2027-01-01",
+          "count": 15
         }
       ],
       "lastGood": {
@@ -1212,12 +1260,12 @@
         }
       },
       "etag": "W/\"1798668602\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 113,
+      "latencyMs": 40,
       "bytes": 0,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -1274,10 +1322,14 @@
         {
           "date": "2026-12-31",
           "count": 10
+        },
+        {
+          "date": "2027-01-01",
+          "count": 10
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-31T12:39:55.000Z",
         "itemCount": 10,
         "summary": {
@@ -1300,13 +1352,13 @@
           ]
         }
       },
-      "etag": "W/\"b776-663f35026d4c0\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "etag": "W/\"b776-663fc8886fc19\"",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 185,
+      "latencyMs": 187,
       "bytes": 46966,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -1363,10 +1415,14 @@
         {
           "date": "2026-12-31",
           "count": 15
+        },
+        {
+          "date": "2027-01-01",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-21T00:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1389,13 +1445,13 @@
           ]
         }
       },
-      "etag": "\"1798717501-gzip\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "etag": "\"1798758602-gzip\"",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 905,
+      "latencyMs": 334,
       "bytes": 45849,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -1452,10 +1508,14 @@
         {
           "date": "2026-12-31",
           "count": 15
+        },
+        {
+          "date": "2027-01-01",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-23T20:11:04.000Z",
         "itemCount": 15,
         "summary": {
@@ -1479,12 +1539,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 66,
+      "latencyMs": 48,
       "bytes": 366818,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -1541,10 +1601,14 @@
         {
           "date": "2026-12-31",
           "count": 10
+        },
+        {
+          "date": "2027-01-01",
+          "count": 10
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-30T21:45:28.000Z",
         "itemCount": 10,
         "summary": {
@@ -1567,13 +1631,13 @@
           ]
         }
       },
-      "etag": "\"e7a7e5fa2a532f626c66d457f03dcc6c\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "etag": "\"072071f8161f2907188c510a8d38435f\"",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 173,
+      "latencyMs": 124,
       "bytes": 229171,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -1630,6 +1694,10 @@
         {
           "date": "2026-12-31",
           "count": 15
+        },
+        {
+          "date": "2027-01-01",
+          "count": 15
         }
       ],
       "lastGood": {
@@ -1657,12 +1725,12 @@
         }
       },
       "etag": "W/\"8fbbaa522725cd8e4324154c0ffe94b3\"",
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 117,
+      "latencyMs": 82,
       "bytes": 0,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     },
     {
@@ -1719,10 +1787,14 @@
         {
           "date": "2026-12-31",
           "count": 15
+        },
+        {
+          "date": "2027-01-01",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2026-12-31T19:50:27.622Z",
+        "collectedAt": "2027-01-01T06:51:56.681Z",
         "publishedAt": "2026-12-22T21:01:44.000Z",
         "itemCount": 15,
         "summary": {
@@ -1746,12 +1818,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2026-12-31T19:50:27.622Z",
+      "checkedAt": "2027-01-01T06:51:56.681Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 121,
+      "latencyMs": 63,
       "bytes": 701522,
-      "attemptedAt": "2026-12-31T19:50:27.622Z",
+      "attemptedAt": "2027-01-01T06:51:56.681Z",
       "error": null
     }
   ]

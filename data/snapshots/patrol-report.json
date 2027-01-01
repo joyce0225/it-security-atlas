@@ -1,20 +1,13 @@
 {
   "version": 1,
-  "patrolledAt": "2026-12-31T19:50:29.961Z",
-  "status": "ESCALATE",
+  "patrolledAt": "2027-01-01T06:51:57.809Z",
+  "status": "REVIEW",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
-  "rawFindingsCount": 3,
+  "rawFindingsCount": 2,
   "suppressedCount": 1,
-  "escalatedCount": 2,
+  "escalatedCount": 1,
   "escalated": [
-    {
-      "rule": "KEV_DELTA",
-      "scope": "cisa-kev",
-      "severity": "high",
-      "title": "+1 new CISA KEV vulnerabilit(ies) added",
-      "detail": "Catalog grew 1882 → 1883 (ransomware: 366)"
-    },
     {
       "rule": "UNLINKED_CVE_NEWS",
       "scope": "term-matcher",
@@ -37,7 +30,7 @@
   "incrementalFacts": {
     "cisaKevTotal": 1883,
     "cisaRansomwareTotal": 366,
-    "artexHkIps": 778,
+    "artexHkIps": 679,
     "feodoActiveC2": 1,
     "feedsOk": 18,
     "feedsTotal": 18,

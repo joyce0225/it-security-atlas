@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2026-12-31T19:50:30.259Z",
+  "evaluatedAt": "2027-01-01T06:51:58.094Z",
   "passed": true,
   "summary": {
     "terms": 236,
@@ -22,14 +22,14 @@
         "rank": 2,
         "id": "containers-oci",
         "name": "Containers & OCI Runtimes (Docker / containerd)",
-        "composite": 87.2,
+        "composite": 87.1,
         "tier": "BREAKOUT"
       },
       {
         "rank": 3,
         "id": "kubernetes",
         "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 85.5,
+        "composite": 85.1,
         "tier": "BREAKOUT"
       },
       {
@@ -43,7 +43,7 @@
         "rank": 5,
         "id": "relational-sql",
         "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 84.1,
+        "composite": 83.9,
         "tier": "BREAKOUT"
       }
     ]
@@ -97,7 +97,7 @@
     {
       "name": "live_feeds_snapshot",
       "passed": true,
-      "detail": "18/18 live feeds OK (304 cached=5, structured items=448260)"
+      "detail": "18/18 live feeds OK (304 cached=5, structured items=448171)"
     }
   ]
 }
