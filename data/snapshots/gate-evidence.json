@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "evaluatedAt": "2027-01-02T06:09:08.742Z",
+  "evaluatedAt": "2027-01-02T13:41:55.778Z",
   "passed": true,
   "summary": {
     "terms": 236,
@@ -15,7 +15,7 @@
         "rank": 1,
         "id": "agentic-workflows",
         "name": "Agentic AI Workflows, Tool Calling & Sandboxes",
-        "composite": 95.5,
+        "composite": 95.8,
         "tier": "BREAKOUT"
       },
       {
@@ -29,21 +29,21 @@
         "rank": 3,
         "id": "kubernetes",
         "name": "Kubernetes Control Plane & Cluster Architecture",
-        "composite": 85,
+        "composite": 84.9,
         "tier": "BREAKOUT"
       },
       {
         "rank": 4,
         "id": "tailscale-headscale-overlay",
         "name": "Tailscale & Headscale (WireGuard + DERP Mesh Overlays)",
-        "composite": 84.6,
+        "composite": 84.7,
         "tier": "BREAKOUT"
       },
       {
         "rank": 5,
         "id": "relational-sql",
         "name": "Relational Databases (PostgreSQL / SQL & Parameterization)",
-        "composite": 83.9,
+        "composite": 83.7,
         "tier": "BREAKOUT"
       }
     ]
@@ -97,7 +97,7 @@
     {
       "name": "live_feeds_snapshot",
       "passed": true,
-      "detail": "18/18 live feeds OK (304 cached=5, structured items=448352)"
+      "detail": "18/18 live feeds OK (304 cached=6, structured items=448352)"
     }
   ]
 }

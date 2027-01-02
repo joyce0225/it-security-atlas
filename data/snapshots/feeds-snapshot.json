@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-02T06:09:05.956Z",
+  "generatedAt": "2027-01-02T13:41:53.403Z",
   "summary": {
     "totalSources": 18,
     "structuredSources": 6,
     "rssSources": 12,
     "okCount": 18,
-    "cached304": 5,
+    "cached304": 6,
     "errorCount": 0,
     "structuredTotalItems": 448352
   },
@@ -76,7 +76,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2026-12-31T16:00:17.783Z",
         "itemCount": 1883,
         "summary": {
@@ -156,12 +156,12 @@
         }
       },
       "etag": "\"1f282f-663f01ea975b8\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 174,
+      "latencyMs": 133,
       "bytes": 2041903,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -229,7 +229,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2027-01-01T00:00:00.000Z",
         "itemCount": 437499,
         "summary": {
@@ -280,12 +280,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 112,
+      "latencyMs": 68,
       "bytes": 2435,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -375,12 +375,12 @@
         }
       },
       "etag": "\"16a-6557159bdca67\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 387,
+      "latencyMs": 100,
       "bytes": 0,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -462,12 +462,12 @@
         }
       },
       "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 142,
+      "latencyMs": 379,
       "bytes": 0,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -595,12 +595,12 @@
         }
       },
       "etag": "W/\"dde9cfdab91332dc86b76fda16af3e7b7137bb4af1dda2a4f186bb96f772ad63\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 191,
+      "latencyMs": 396,
       "bytes": 0,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -726,12 +726,12 @@
         }
       },
       "etag": "W/\"fc6d4a8df925505d1fd40b725fef2acaf330d2083949513f3118fdf10384f150\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
-      "httpStatus": 200,
-      "latencyMs": 160,
-      "bytes": 9478,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "httpStatus": 304,
+      "latencyMs": 202,
+      "bytes": 0,
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -799,7 +799,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2027-01-01T13:31:39.000Z",
         "itemCount": 15,
         "summary": {
@@ -822,13 +822,13 @@
           ]
         }
       },
-      "etag": "ed56ad90e3b423f03b12296fda611bdb",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "etag": "d43d3f82d269dd3380f219c57d664258",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 41,
-      "bytes": 12700,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "latencyMs": 139,
+      "bytes": 12688,
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -896,36 +896,36 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
-        "publishedAt": "2027-01-02T01:52:58.000Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
+        "publishedAt": "2027-01-02T12:30:52.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
             {
-              "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
-              "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
-              "publishedAt": "2027-01-02T01:52:58.000Z"
+              "title": "Alby Confirms Bitcoin Theft From Cloud Wallets, Tells Linked Self-Hosted Hubs to Shut Down",
+              "url": "https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html",
+              "publishedAt": "2027-01-02T12:30:52.000Z"
             },
             {
-              "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
-              "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
-              "publishedAt": "2027-01-01T11:30:00.000Z"
+              "title": "Hackers Harvest 23,900+ WhatsApp Business Tokens to Text Customers as Real Businesses",
+              "url": "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html",
+              "publishedAt": "2027-01-02T12:25:16.000Z"
             },
             {
-              "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
-              "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
-              "publishedAt": "2027-01-01T11:20:28.000Z"
+              "title": "Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software",
+              "url": "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html",
+              "publishedAt": "2027-01-02T12:00:38.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 127,
-      "bytes": 59725,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "latencyMs": 149,
+      "bytes": 59772,
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -993,7 +993,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2026-12-29T23:17:21.000Z",
         "itemCount": 10,
         "summary": {
@@ -1017,12 +1017,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 92,
+      "latencyMs": 56,
       "bytes": 146937,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -1090,7 +1090,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2026-12-31T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1114,12 +1114,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 46,
+      "latencyMs": 14,
       "bytes": 2936849,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -1187,7 +1187,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2026-12-31T01:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1211,12 +1211,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 1064,
+      "latencyMs": 787,
       "bytes": 37423,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -1308,12 +1308,12 @@
         }
       },
       "etag": "W/\"1798668602\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 132,
+      "latencyMs": 106,
       "bytes": 0,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -1381,7 +1381,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2027-01-01T13:20:57.000Z",
         "itemCount": 10,
         "summary": {
@@ -1404,13 +1404,13 @@
           ]
         }
       },
-      "etag": "W/\"cbd5-6641005646704\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "etag": "W/\"cbd5-66416625550b3\"",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 111,
+      "latencyMs": 89,
       "bytes": 52181,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -1478,7 +1478,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2026-12-21T00:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1501,13 +1501,13 @@
           ]
         }
       },
-      "etag": "\"1798787102-gzip\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "etag": "\"1798873502-gzip\"",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 424,
+      "latencyMs": 457,
       "bytes": 45849,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -1575,7 +1575,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2026-12-23T20:11:04.000Z",
         "itemCount": 15,
         "summary": {
@@ -1599,12 +1599,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 49,
+      "latencyMs": 52,
       "bytes": 366818,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -1672,7 +1672,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2026-12-30T21:45:28.000Z",
         "itemCount": 10,
         "summary": {
@@ -1695,13 +1695,13 @@
           ]
         }
       },
-      "etag": "\"58a79023930a2074a3bafd7516a518e0\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "etag": "\"39df054df2dbaf89982020691eb312c2\"",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 312,
+      "latencyMs": 164,
       "bytes": 229171,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -1793,12 +1793,12 @@
         }
       },
       "etag": "W/\"8fbbaa522725cd8e4324154c0ffe94b3\"",
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 129,
+      "latencyMs": 103,
       "bytes": 0,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     },
     {
@@ -1866,7 +1866,7 @@
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "collectedAt": "2027-01-02T13:41:53.403Z",
         "publishedAt": "2026-12-22T21:01:44.000Z",
         "itemCount": 15,
         "summary": {
@@ -1890,12 +1890,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-02T06:09:05.956Z",
+      "checkedAt": "2027-01-02T13:41:53.403Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 188,
+      "latencyMs": 152,
       "bytes": 701522,
-      "attemptedAt": "2027-01-02T06:09:05.956Z",
+      "attemptedAt": "2027-01-02T13:41:53.403Z",
       "error": null
     }
   ]
