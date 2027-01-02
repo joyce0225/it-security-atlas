@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T19:51:40.684Z",
+  "generatedAt": "2027-01-02T06:09:05.956Z",
   "summary": {
     "totalSources": 18,
     "structuredSources": 6,
@@ -8,7 +8,7 @@
     "okCount": 18,
     "cached304": 5,
     "errorCount": 0,
-    "structuredTotalItems": 448366
+    "structuredTotalItems": 448352
   },
   "sources": [
     {
@@ -69,10 +69,14 @@
         {
           "date": "2027-01-01",
           "count": 1883
+        },
+        {
+          "date": "2027-01-02",
+          "count": 1883
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2026-12-31T16:00:17.783Z",
         "itemCount": 1883,
         "summary": {
@@ -152,12 +156,12 @@
         }
       },
       "etag": "\"1f282f-663f01ea975b8\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 113,
+      "latencyMs": 174,
       "bytes": 2041903,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -218,10 +222,14 @@
         {
           "date": "2027-01-01",
           "count": 437499
+        },
+        {
+          "date": "2027-01-02",
+          "count": 437499
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2027-01-01T00:00:00.000Z",
         "itemCount": 437499,
         "summary": {
@@ -272,12 +280,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 54,
+      "latencyMs": 112,
       "bytes": 2435,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -338,6 +346,10 @@
         {
           "date": "2027-01-01",
           "count": 1
+        },
+        {
+          "date": "2027-01-02",
+          "count": 1
         }
       ],
       "lastGood": {
@@ -363,12 +375,12 @@
         }
       },
       "etag": "\"16a-6557159bdca67\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 90,
+      "latencyMs": 387,
       "bytes": 0,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -429,6 +441,10 @@
         {
           "date": "2027-01-01",
           "count": 74
+        },
+        {
+          "date": "2027-01-02",
+          "count": 74
         }
       ],
       "lastGood": {
@@ -446,12 +462,12 @@
         }
       },
       "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 138,
+      "latencyMs": 142,
       "bytes": 0,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -511,6 +527,10 @@
         },
         {
           "date": "2027-01-01",
+          "count": 4670
+        },
+        {
+          "date": "2027-01-02",
           "count": 4670
         }
       ],
@@ -575,12 +595,12 @@
         }
       },
       "etag": "W/\"dde9cfdab91332dc86b76fda16af3e7b7137bb4af1dda2a4f186bb96f772ad63\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
-      "httpStatus": 200,
+      "httpStatus": 304,
       "latencyMs": 191,
-      "bytes": 196960,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "bytes": 0,
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -641,29 +661,33 @@
         {
           "date": "2027-01-01",
           "count": 4239
+        },
+        {
+          "date": "2027-01-02",
+          "count": 4225
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T06:51:56.681Z",
-        "publishedAt": "2027-01-01T04:07:50.000Z",
-        "itemCount": 4239,
+        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "publishedAt": "2027-01-02T04:08:34.000Z",
+        "itemCount": 4225,
         "summary": {
-          "reportedHosts": 4239,
-          "liveServices": 6167,
+          "reportedHosts": 4225,
+          "liveServices": 6173,
           "frameworks": [
             {
               "id": "artex",
               "label": "ARTEX",
-              "count": 3574,
-              "liveServices": 5327,
-              "newIps": 145
+              "count": 3560,
+              "liveServices": 5325,
+              "newIps": 139
             },
             {
               "id": "cyberstrikeai",
               "label": "CyberStrikeAI",
-              "count": 668,
-              "liveServices": 800,
-              "newIps": 16
+              "count": 670,
+              "liveServices": 808,
+              "newIps": 18
             },
             {
               "id": "cairn",
@@ -676,11 +700,11 @@
           "topCountries": [
             {
               "code": "US",
-              "count": 910
+              "count": 906
             },
             {
               "code": "HK",
-              "count": 679
+              "count": 675
             },
             {
               "code": "ES",
@@ -692,22 +716,22 @@
             },
             {
               "code": "SG",
-              "count": 154
+              "count": 157
             },
             {
               "code": "JP",
-              "count": 147
+              "count": 141
             }
           ]
         }
       },
-      "etag": "W/\"cb131fe402bfc8f22291536a1ab502806bd73385cba5f17f12fe03e0176d62d2\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "etag": "W/\"fc6d4a8df925505d1fd40b725fef2acaf330d2083949513f3118fdf10384f150\"",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
-      "httpStatus": 304,
-      "latencyMs": 145,
-      "bytes": 0,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "httpStatus": 200,
+      "latencyMs": 160,
+      "bytes": 9478,
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -768,10 +792,14 @@
         {
           "date": "2027-01-01",
           "count": 15
+        },
+        {
+          "date": "2027-01-02",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2027-01-01T13:31:39.000Z",
         "itemCount": 15,
         "summary": {
@@ -794,13 +822,13 @@
           ]
         }
       },
-      "etag": "d81ca281f748d5dc047a3f0c169c2afe",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "etag": "ed56ad90e3b423f03b12296fda611bdb",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 63,
+      "latencyMs": 41,
       "bytes": 12700,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -861,14 +889,23 @@
         {
           "date": "2027-01-01",
           "count": 15
+        },
+        {
+          "date": "2027-01-02",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
-        "publishedAt": "2027-01-01T11:30:00.000Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
+        "publishedAt": "2027-01-02T01:52:58.000Z",
         "itemCount": 15,
         "summary": {
           "sampleTitles": [
+            {
+              "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+              "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+              "publishedAt": "2027-01-02T01:52:58.000Z"
+            },
             {
               "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
               "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
@@ -878,22 +915,17 @@
               "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
               "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
               "publishedAt": "2027-01-01T11:20:28.000Z"
-            },
-            {
-              "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
-              "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
-              "publishedAt": "2027-01-01T10:32:44.000Z"
             }
           ]
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 168,
-      "bytes": 59734,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "latencyMs": 127,
+      "bytes": 59725,
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -954,10 +986,14 @@
         {
           "date": "2027-01-01",
           "count": 10
+        },
+        {
+          "date": "2027-01-02",
+          "count": 10
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2026-12-29T23:17:21.000Z",
         "itemCount": 10,
         "summary": {
@@ -981,12 +1017,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 150,
-      "bytes": 146912,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "latencyMs": 92,
+      "bytes": 146937,
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -1047,10 +1083,14 @@
         {
           "date": "2027-01-01",
           "count": 15
+        },
+        {
+          "date": "2027-01-02",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2026-12-31T12:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1074,12 +1114,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 21,
+      "latencyMs": 46,
       "bytes": 2936849,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -1140,10 +1180,14 @@
         {
           "date": "2027-01-01",
           "count": 15
+        },
+        {
+          "date": "2027-01-02",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2026-12-31T01:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1167,12 +1211,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 785,
+      "latencyMs": 1064,
       "bytes": 37423,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -1233,6 +1277,10 @@
         {
           "date": "2027-01-01",
           "count": 15
+        },
+        {
+          "date": "2027-01-02",
+          "count": 15
         }
       ],
       "lastGood": {
@@ -1260,12 +1308,12 @@
         }
       },
       "etag": "W/\"1798668602\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 79,
+      "latencyMs": 132,
       "bytes": 0,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -1326,10 +1374,14 @@
         {
           "date": "2027-01-01",
           "count": 10
+        },
+        {
+          "date": "2027-01-02",
+          "count": 10
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2027-01-01T13:20:57.000Z",
         "itemCount": 10,
         "summary": {
@@ -1352,13 +1404,13 @@
           ]
         }
       },
-      "etag": "W/\"cbd5-664076e067647\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "etag": "W/\"cbd5-6641005646704\"",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 150,
+      "latencyMs": 111,
       "bytes": 52181,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -1419,10 +1471,14 @@
         {
           "date": "2027-01-01",
           "count": 15
+        },
+        {
+          "date": "2027-01-02",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2026-12-21T00:00:00.000Z",
         "itemCount": 15,
         "summary": {
@@ -1445,13 +1501,13 @@
           ]
         }
       },
-      "etag": "\"1798787101-gzip\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "etag": "\"1798787102-gzip\"",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 369,
+      "latencyMs": 424,
       "bytes": 45849,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -1512,10 +1568,14 @@
         {
           "date": "2027-01-01",
           "count": 15
+        },
+        {
+          "date": "2027-01-02",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2026-12-23T20:11:04.000Z",
         "itemCount": 15,
         "summary": {
@@ -1539,12 +1599,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 43,
+      "latencyMs": 49,
       "bytes": 366818,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -1605,10 +1665,14 @@
         {
           "date": "2027-01-01",
           "count": 10
+        },
+        {
+          "date": "2027-01-02",
+          "count": 10
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2026-12-30T21:45:28.000Z",
         "itemCount": 10,
         "summary": {
@@ -1631,13 +1695,13 @@
           ]
         }
       },
-      "etag": "\"0761eb1d51819c096e57194f505dd742\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "etag": "\"58a79023930a2074a3bafd7516a518e0\"",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 24,
+      "latencyMs": 312,
       "bytes": 229171,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -1698,6 +1762,10 @@
         {
           "date": "2027-01-01",
           "count": 15
+        },
+        {
+          "date": "2027-01-02",
+          "count": 15
         }
       ],
       "lastGood": {
@@ -1725,12 +1793,12 @@
         }
       },
       "etag": "W/\"8fbbaa522725cd8e4324154c0ffe94b3\"",
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 304,
-      "latencyMs": 78,
+      "latencyMs": 129,
       "bytes": 0,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     },
     {
@@ -1791,10 +1859,14 @@
         {
           "date": "2027-01-01",
           "count": 15
+        },
+        {
+          "date": "2027-01-02",
+          "count": 15
         }
       ],
       "lastGood": {
-        "collectedAt": "2027-01-01T19:51:40.684Z",
+        "collectedAt": "2027-01-02T06:09:05.956Z",
         "publishedAt": "2026-12-22T21:01:44.000Z",
         "itemCount": 15,
         "summary": {
@@ -1818,12 +1890,12 @@
         }
       },
       "etag": null,
-      "checkedAt": "2027-01-01T19:51:40.684Z",
+      "checkedAt": "2027-01-02T06:09:05.956Z",
       "status": "ok",
       "httpStatus": 200,
-      "latencyMs": 53,
+      "latencyMs": 188,
       "bytes": 701522,
-      "attemptedAt": "2027-01-01T19:51:40.684Z",
+      "attemptedAt": "2027-01-02T06:09:05.956Z",
       "error": null
     }
   ]

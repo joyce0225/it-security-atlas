@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "patrolledAt": "2027-01-01T19:51:42.504Z",
+  "patrolledAt": "2027-01-02T06:09:08.325Z",
   "status": "REVIEW",
   "lessonsLoaded": 6,
   "totalChecksEvaluated": 6,
@@ -30,7 +30,7 @@
   "incrementalFacts": {
     "cisaKevTotal": 1883,
     "cisaRansomwareTotal": 366,
-    "artexHkIps": 679,
+    "artexHkIps": 675,
     "feodoActiveC2": 1,
     "feedsOk": 18,
     "feedsTotal": 18,
