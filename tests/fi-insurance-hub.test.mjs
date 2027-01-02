@@ -143,9 +143,18 @@ test('FI & Insurance Hub: generateBoardBriefMarkdown produces scoped Board/CISO 
 
   const hkmaMd = generateBoardBriefMarkdown(ds, { regId: 'hkma-craf', bookmarks });
   assert.match(hkmaMd, /HKMA C-RAF 2\.0 \/ TM-G-1/);
+  assert.match(hkmaMd, /SPM OR-2/i);
+  assert.match(hkmaMd, /TM-E-1/i);
+  assert.match(hkmaMd, /Security Architecture Review/i);
+  assert.match(hkmaMd, /Penetration Testing/i);
   assert.match(hkmaMd, /\*\*2 hours\*\*/);
   assert.match(hkmaMd, /Key Control Clauses/);
   assert.match(hkmaMd, /1 Mastered · 1 In Progress/);
+
+  const aiMd = generateBoardBriefMarkdown(ds, { regId: 'sr-11-7-ai', bookmarks });
+  assert.match(aiMd, /Zero Data Retention/i);
+  assert.match(aiMd, /Agent Workflow Sandboxing/i);
+  assert.match(aiMd, /Model Safety Reviews/i);
 
   const payMd = generateBoardBriefMarkdown(ds, { roleId: 'payments-hsm-rails', bookmarks });
   assert.match(payMd, /Payments, HSM & Core Banking Rails/);
