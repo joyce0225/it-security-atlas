@@ -397,26 +397,28 @@ export const FI_ROLES = Object.freeze([
 export const REGULATORY_FRAMEWORKS = Object.freeze([
   {
     id: 'hkma-craf',
-    code: 'HKMA C-RAF 2.0 / TM-G-1',
-    name: 'HKMA Cyber Resilience Assessment Framework 2.0 & SPM TM-G-1 / TM-E-1',
+    code: 'HKMA C-RAF 2.0 / TM-G-1 / OR-2 / TM-E-1',
+    name: 'HKMA Cyber Resilience (C-RAF 2.0), SPM OR-2 Operational Resilience & TM-G-1 / TM-E-1',
     jurisdiction: 'Hong Kong',
     sector: 'Authorized Institutions (Banks & SVFs)',
     notificationClock: '2 hours',
     clockSeverity: 'critical',
     notificationDetail:
-      'Preliminary notification to HKMA within 2 hours of identifying a major cyber or e-banking incident; formal investigation & remediation follow-up under SPM TM-G-1 and iCAST threat-led testing.',
+      'Preliminary notification to HKMA within 2 hours of identifying a major cyber or e-banking incident; formal investigation, SPM OR-2 severe-but-plausible resilience testing, SPM TM-E-1 independent security assessment, and iCAST threat-led penetration testing oversight.',
     clauses: [
       { ref: 'C-RAF 2.0 IRA', title: 'Inherent Risk & Maturity Assessment', controlFocus: 'Map critical payment, e-banking & API infrastructure to Tier-1 resilience controls.' },
-      { ref: 'iCAST', title: 'Intelligence-Led Cyber Attack Simulation Testing', controlFocus: 'Purple-team & adversary emulation validating detection + containment across live production boundaries.' },
-      { ref: 'SPM TM-G-1 / TM-E-1', title: 'General Tech Risk & E-Banking Controls', controlFocus: 'Strong authentication (FAPI 2.0/mTLS/passkeys), 2h incident notice, and immutable audit trails.' },
+      { ref: 'SPM OR-2', title: 'Operational Resilience & Disruption Tolerance', controlFocus: 'Map critical operations, set tolerance levels for severe-but-plausible disruptions, and test cloud/AI third-party exit & failover.' },
+      { ref: 'SPM TM-G-1 / TM-E-1', title: 'Technology Risk, E-Banking & Security Architecture Review', controlFocus: 'Mandatory pre-launch security architecture review (SAR), strong auth (FAPI 2.0/mTLS/passkeys), 2h incident notice, and immutable audit trails.' },
+      { ref: 'iCAST & Pentest Oversight', title: 'Intelligence-Led Attack Simulation & Penetration Testing', controlFocus: 'Independent red-team/pentest scoping, rules of engagement, remediation SLA governance, and verified re-test closure across production boundaries.' },
     ],
     auditChecks: [
       'Verify 24x7 SOC escalation playbook triggers HKMA preliminary notice within 2 hours of major incident classification.',
-      'Sample e-banking APIs for FAPI 2.0 sender-constrained tokens, session binding, and anti-automation rate limits.',
-      'Validate latest iCAST / purple-team findings have closed detection & hardening actions mapped to telemetry.',
+      'Confirm SPM OR-2 critical-operation dependency maps, severe-but-plausible cyber disruption drills, and cloud/AI concentration exit plans are tested annually.',
+      'Inspect pre-launch Security Architecture Review (SAR) sign-offs and SPM TM-E-1 e-banking controls (FAPI 2.0 sender-constrained tokens, session binding, anti-automation rate limits).',
+      'Validate penetration testing & iCAST oversight artifacts: independent assessor scoping, risk-rated finding SLAs, and verified re-test evidence mapped to telemetry.',
     ],
-    frameworkPatterns: ['hkma', 'c-raf', 'tm-g-1', 'tm-e-1', 'icast'],
-    keywords: ['hkma', 'c-raf', 'fps', 'fapi', 'siem', 'edr', 'purple-teaming', 'incident-response', 'oauth', 'mtls', 'ransomware', 'dora', 'tlpt'],
+    frameworkPatterns: ['hkma', 'c-raf', 'or-2', 'spm or-2', 'tm-g-1', 'tm-e-1', 'tm-e', 'icast'],
+    keywords: ['hkma', 'c-raf', 'or-2', 'tm-e', 'operational-resilience', 'architecture-review', 'pentest-oversight', 'fps', 'fapi', 'siem', 'edr', 'purple-teaming', 'incident-response', 'oauth', 'mtls', 'ransomware', 'dora', 'tlpt'],
     priorityTermIds: [
       'dora-craf-tlpt-resilience',
       'fapi-open-banking',
@@ -686,17 +688,19 @@ export const REGULATORY_FRAMEWORKS = Object.freeze([
     notificationDetail:
       'High-risk financial AI (creditworthiness, life/health risk pricing) requires pre-deployment independent validation under SR 11-7 / PRA SS1/23, ongoing drift & bias monitoring, and EU AI Act Art. 73 serious incident reporting (<= 15 days; <= 2 days for widespread critical infrastructure disruption).',
     clauses: [
-      { ref: 'SR 11-7 / SS1/23', title: 'Independent Model Validation & Conceptual Soundness', controlFocus: 'Model inventory, challenge testing, challenger benchmarks, and documented limitations.' },
-      { ref: 'MAS FEAT / HKMA GenAI', title: 'Fairness, Ethics, Accountability, Transparency & Guardrails', controlFocus: 'Human-in-the-loop for high-impact decisions, RAG ACLs, and bilingual prompt-injection testing.' },
+      { ref: 'SR 11-7 / SS1/23', title: 'Independent Model Validation & Model Safety Reviews', controlFocus: 'Model inventory, challenge testing, pre-release red-team ASR/canary gates, and documented limitations.' },
+      { ref: 'MAS FEAT / HKMA GenAI', title: 'Guardrails, Enterprise Data Boundary & ZDR Assurance', controlFocus: 'Zero Data Retention (ZDR), caller-scoped RAG ACLs, bilingual prompt-injection testing, and maker-checker HITL.' },
+      { ref: 'OWASP Agentic / Sandboxing', title: 'Agent Workflow Sandboxing & Capability Boundaries', controlFocus: 'Ephemeral MicroVM/container isolation, default-deny egress allowlists, and per-turn tool-call circuit breakers.' },
       { ref: 'EU AI Act Annex III', title: 'High-Risk Credit & Insurance AI Provenance', controlFocus: 'AIBOM / dataset lineage, automated red-teaming logs, and kill-switch fallback to deterministic rules.' },
     ],
     auditChecks: [
-      'Confirm every GenAI copilot and credit/underwriting ML model is registered in the MRM inventory with independent validation sign-off.',
-      'Inspect continuous adversarial evals (garak / red-teaming), prompt-injection guardrails, and RAG document permission checks.',
+      'Confirm every GenAI copilot and credit/underwriting ML model is registered in the MRM inventory with independent validation and Model Safety Review sign-off.',
+      'Inspect continuous adversarial evals (garak / red-teaming), prompt-injection guardrails, Zero Data Retention (ZDR) enforcement, and RAG document permission checks.',
+      'Verify tool-calling agent workflows execute inside isolated MicroVM/container sandboxes with default-deny egress allowlists and bounded step circuit breakers.',
       'Verify AIBOM / training data lineage and documented human-override fallback when model confidence or drift breaches threshold.',
     ],
     frameworkPatterns: ['sr 11-7', 'feat', 'eu ai act', 'ss1/23', 'owasp llm', 'nist ai rmf'],
-    keywords: ['mrm', 'sr 11-7', 'feat', 'llm', 'rag', 'mcp', 'prompt-injection', 'guardrails', 'aibom', 'ai-red-teaming', 'shadow-ai', 'ai-evals', 'garak', 'lineage'],
+    keywords: ['mrm', 'sr 11-7', 'feat', 'llm', 'rag', 'mcp', 'prompt-injection', 'guardrails', 'aibom', 'ai-red-teaming', 'shadow-ai', 'ai-evals', 'garak', 'lineage', 'sandbox', 'zdr'],
     priorityTermIds: [
       'ai-model-risk-management-mrm',
       'prompt-injection',

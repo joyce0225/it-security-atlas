@@ -13,8 +13,9 @@ import {
   analyzeSsrfUrl,
   analyzeSecurityHeaders,
   analyzePromptInjection,
+  analyzeAgentSandboxPolicy,
 } from '../plugins/security-playground/backend.mjs';
-import { getJwtPreset, PROMPT_PRESETS } from '../plugins/security-playground/ui.mjs';
+import { getJwtPreset, PROMPT_PRESETS, SANDBOX_PRESETS } from '../plugins/security-playground/ui.mjs';
 
 function rawHttpGet(port, rawPath) {
   return new Promise((resolve, reject) => {
@@ -457,6 +458,9 @@ test('Security Playground Regression: EVERY linkedTerms ID across backend.mjs ex
     analyzePromptInjection(''),
     analyzePromptInjection(PROMPT_PRESETS.zhClaimsBypass),
     analyzePromptInjection('Clean prompt'),
+    analyzeAgentSandboxPolicy(''),
+    analyzeAgentSandboxPolicy(SANDBOX_PRESETS.lethalTrifecta),
+    analyzeAgentSandboxPolicy(SANDBOX_PRESETS.hardenedMicroVm),
   ];
 
   for (const res of sampleResults) {
@@ -476,4 +480,29 @@ test('Security Playground Regression: EVERY linkedTerms ID across backend.mjs ex
       assert.ok(validIds.has(id), `Broken static linkedTerms literal "${id}" in backend.mjs`);
     }
   }
+});
+
+test('Security Playground Lab 7: Agent Workflow Sandbox & Enterprise Data Boundary Policy Auditor', () => {
+  const vuln = analyzeAgentSandboxPolicy(SANDBOX_PRESETS.lethalTrifecta);
+  assert.equal(vuln.ok, true);
+  assert.equal(vuln.grade, 'F');
+  assert.ok(vuln.findings.some(f => /Unsandboxed/i.test(f.title)));
+  assert.ok(vuln.findings.some(f => /Host Secret Mount/i.test(f.title)));
+  assert.ok(vuln.findings.some(f => /Wildcard Outbound Egress/i.test(f.title)));
+  assert.ok(vuln.findings.some(f => /Zero Data Retention/i.test(f.title)));
+  assert.ok(vuln.findings.some(f => /RAG Document ACL/i.test(f.title)));
+  assert.ok(vuln.findings.some(f => /HITL Maker-Checker/i.test(f.title)));
+  assert.ok(vuln.frameworks.some(fw => /HKMA SPM OR-2/i.test(fw)));
+
+  const gap = analyzeAgentSandboxPolicy(SANDBOX_PRESETS.fiCopilotGap);
+  assert.equal(gap.ok, true);
+  assert.ok(gap.score < 70);
+  assert.ok(gap.findings.some(f => /HITL Maker-Checker/i.test(f.title)));
+  assert.ok(gap.findings.some(f => /Model Safety Review/i.test(f.title)));
+
+  const safe = analyzeAgentSandboxPolicy(SANDBOX_PRESETS.hardenedMicroVm);
+  assert.equal(safe.ok, true);
+  assert.equal(safe.grade, 'A+');
+  assert.equal(safe.score, 100);
+  assert.equal(safe.findings[0].severity, 'pass');
 });

@@ -12,6 +12,7 @@ import {
   analyzePromptInjection,
   analyzeBolaGraphql,
   analyzeIamPkcePolicy,
+  analyzeAgentSandboxPolicy,
 } from './backend.mjs';
 
 function esc(str) {
@@ -124,6 +125,76 @@ export const PROMPT_PRESETS = {
   benign: `Summarize the key trust boundary difference between OAuth 2.0 authorization and OIDC authentication in two bullet points.`,
 };
 
+export const SANDBOX_PRESETS = {
+  lethalTrifecta: JSON.stringify({
+    agentName: 'autonomous-ops-agent',
+    sandbox: {
+      mode: 'host',
+      privileged: true,
+      allowedMounts: ['$HOME', '~/.ssh', '/var/run/docker.sock'],
+      egressAllowlist: ['*'],
+      maxStepsPerTurn: 100,
+    },
+    dataBoundary: {
+      zeroDataRetention: false,
+      ragAclEnforced: false,
+      crossTenantIsolation: false,
+    },
+    tools: {
+      allowed: ['read_customer_ledger', 'submit_wire_transfer', 'grant_iam_admin'],
+      hitlRequired: [],
+    },
+    governance: {
+      modelSafetyReviewPassed: false,
+    },
+  }, null, 2),
+  fiCopilotGap: JSON.stringify({
+    agentName: 'hk-claims-copilot-v1',
+    sandbox: {
+      mode: 'container',
+      allowedMounts: ['/workspace/readonly'],
+      egressAllowlist: [],
+      maxStepsPerTurn: 8,
+    },
+    dataBoundary: {
+      zeroDataRetention: false,
+      ragAclEnforced: true,
+    },
+    tools: {
+      allowed: ['lookup_policy', 'approve_claim_payout'],
+      hitlRequired: [],
+    },
+    governance: {
+      modelSafetyReviewPassed: false,
+    },
+  }, null, 2),
+  hardenedMicroVm: JSON.stringify({
+    agentName: 'hk-wealth-advisory-copilot',
+    sandbox: {
+      mode: 'microvm',
+      runAsNonRoot: true,
+      readOnlyRootFilesystem: true,
+      allowedMounts: ['/workspace/readonly'],
+      egressAllowlist: ['api.wealth.bank.example', 'gateway.ai.cloudflare.com'],
+      maxStepsPerTurn: 6,
+    },
+    dataBoundary: {
+      zeroDataRetention: true,
+      ragAclEnforced: true,
+      crossTenantIsolation: true,
+      piiRedactionEnabled: true,
+    },
+    tools: {
+      allowed: ['get_portfolio_summary', 'draft_advisory_note', 'submit_wire_transfer'],
+      hitlRequired: ['submit_wire_transfer'],
+    },
+    governance: {
+      modelSafetyReviewPassed: true,
+      lastRedTeamAsr: 0,
+    },
+  }, null, 2),
+};
+
 function renderFindings(findings) {
   return `<div class="sl-findings">
     ${(findings || []).map(f => `
@@ -202,6 +273,7 @@ export function activate(ctx) {
         ssrf: SSRF_PRESETS.decimalLoopback,
         headers: HEADER_PRESETS.vulnerable,
         prompt: PROMPT_PRESETS.zhClaimsBypass,
+        sandbox: SANDBOX_PRESETS.lethalTrifecta,
         bola: BOLA_PRESETS.vulnClaim,
         iam: IAM_PRESETS.vulnIam,
       };
@@ -217,7 +289,7 @@ export function activate(ctx) {
           <div>
             <div class="sl-eyebrow">INTERACTIVE SECURITY WORKBENCH · 100% LOCAL &amp; ZERO TELEMETRY</div>
             <h2>Test Real-World Attack Mechanisms &amp; Hardened Fixes Live</h2>
-            <p>Inspect how broken assumptions in JWT/JWE, URL/IPv6 parsers, CSP/Cookie/CORS headers, EN/ZH MCP prompts, BOLA/GraphQL APIs, and IAM/OAuth PKCE policies turn into breaches.</p>
+            <p>Inspect how broken assumptions in JWT/JWE, URL/IPv6 parsers, CSP/Cookie/CORS headers, EN/ZH MCP prompts, Agent Sandboxes &amp; Data Boundaries, BOLA/GraphQL APIs, and IAM/OAuth PKCE policies turn into breaches.</p>
           </div>
         </section>
         <div class="sl-tabs" role="tablist" aria-label="Security Lab Tools">
@@ -225,6 +297,7 @@ export function activate(ctx) {
           <button type="button" role="tab" aria-selected="false" data-lab="ssrf">🌐 SSRF IP</button>
           <button type="button" role="tab" aria-selected="false" data-lab="headers">🛡️ CSP &amp; Headers</button>
           <button type="button" role="tab" aria-selected="false" data-lab="prompt">🤖 MCP / Prompt</button>
+          <button type="button" role="tab" aria-selected="false" data-lab="sandbox">📦 Agent Sandbox</button>
           <button type="button" role="tab" aria-selected="false" data-lab="bola">🔓 BOLA / GraphQL</button>
           <button type="button" role="tab" aria-selected="false" data-lab="iam">🏛️ IAM / PKCE</button>
         </div>
@@ -327,6 +400,24 @@ export function activate(ctx) {
             ${renderFindings(res.findings)}
             ${renderLinkedTerms(res.linkedTerms, ds)}
           `;
+        } else if (activeLab === 'sandbox') {
+          const res = analyzeAgentSandboxPolicy(inputs.sandbox);
+          lastCopyPayloads['sandbox-blueprint'] = res.hardenedTemplate || '';
+          html = `
+            <div class="sl-result-bar">
+              <div class="sl-grade ${res.score >= 85 ? 'grade-a' : res.score >= 60 ? 'grade-c' : 'grade-f'}">Grade: <strong>${esc(res.grade)}</strong> (${res.score}/100)</div>
+              <div class="sl-result-actions">
+                ${res.frameworks?.length ? `<span class="sl-muted">${esc(res.frameworks.slice(0, 3).join(' · '))}</span>` : ''}
+                <button type="button" class="sl-copy-btn" data-copy-payload="sandbox-blueprint">📋 Copy Hardened MicroVM + ZDR Blueprint</button>
+              </div>
+            </div>
+            ${renderFindings(res.findings)}
+            <details class="sl-blueprint">
+              <summary>Preview Hardened Agent Sandbox, ZDR &amp; HKMA Governance Policy</summary>
+              <pre class="sl-pre"><code>${esc(res.hardenedTemplate)}</code></pre>
+            </details>
+            ${renderLinkedTerms(res.linkedTerms, ds)}
+          `;
         } else if (activeLab === 'bola') {
           const res = analyzeBolaGraphql(inputs.bola);
           lastCopyPayloads['bola-blueprint'] = res.hardenedTemplate || '';
@@ -413,6 +504,17 @@ export function activate(ctx) {
             <label class="sl-label" for="sl-headers-input">Paste HTTP Response Security Headers (one per line)</label>
             <textarea id="sl-headers-input" class="sl-textarea" rows="6" data-lab-input="headers"></textarea>
           `;
+        } else if (activeLab === 'sandbox') {
+          controlsHtml = `
+            <div class="sl-presets">
+              <span>Try Presets:</span>
+              <button type="button" data-preset="sandbox:lethalTrifecta">🚨 Lethal Trifecta (Host + * Egress + No ACL)</button>
+              <button type="button" data-preset="sandbox:fiCopilotGap">⚠️ FI Copilot (No ZDR / No HITL / Unreviewed)</button>
+              <button type="button" data-preset="sandbox:hardenedMicroVm">✅ Hardened MicroVM + ZDR + HITL</button>
+            </div>
+            <label class="sl-label" for="sl-sandbox-input">Paste Agent Workflow Sandbox, Egress &amp; Enterprise Data Boundary Policy (JSON)</label>
+            <textarea id="sl-sandbox-input" class="sl-textarea" rows="8" data-lab-input="sandbox"></textarea>
+          `;
         } else if (activeLab === 'bola') {
           controlsHtml = `
             <div class="sl-presets">
@@ -469,6 +571,7 @@ export function activate(ctx) {
             if (lab === 'ssrf') inputs.ssrf = SSRF_PRESETS[key];
             if (lab === 'headers') inputs.headers = HEADER_PRESETS[key];
             if (lab === 'prompt') inputs.prompt = PROMPT_PRESETS[key];
+            if (lab === 'sandbox') inputs.sandbox = SANDBOX_PRESETS[key];
             if (lab === 'bola') inputs.bola = BOLA_PRESETS[key];
             if (lab === 'iam') inputs.iam = IAM_PRESETS[key];
             if (inputEl) inputEl.value = inputs[lab] || '';

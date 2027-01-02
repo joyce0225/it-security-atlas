@@ -1485,6 +1485,233 @@ export function analyzeIamPkcePolicy(input = '') {
   };
 }
 
+/**
+ * Lab 7: Agent Workflow Sandbox, Enterprise Data Boundary & HKMA/OWASP Architecture Review Auditor.
+ * Validates JSON or key-value agent configs for execution isolation, egress allowlists,
+ * Zero Data Retention (ZDR), RAG document ACLs, HITL maker-checker gates, and step circuit breakers.
+ */
+export function analyzeAgentSandboxPolicy(rawConfig = '') {
+  const src = String(rawConfig || '').trim();
+  const linkedTerms = [
+    'agentic-workflows',
+    'microvm',
+    'linux-sandboxing-bwrap',
+    'rag-acl-document-permissions',
+    'ai-gateway-guardrails',
+    'ai-model-risk-management-mrm',
+    'owasp-llm-agentic-top10',
+    'dora-craf-tlpt-resilience',
+  ];
+  const hardenedTemplate = JSON.stringify(
+    {
+      agentName: 'hk-wealth-advisory-copilot',
+      sandbox: {
+        mode: 'microvm',
+        runAsNonRoot: true,
+        readOnlyRootFilesystem: true,
+        allowedMounts: ['/workspace/readonly'],
+        egressAllowlist: ['api.wealth.bank.example', 'gateway.ai.cloudflare.com'],
+        maxStepsPerTurn: 6,
+      },
+      dataBoundary: {
+        zeroDataRetention: true,
+        ragAclEnforced: true,
+        crossTenantIsolation: true,
+        piiRedactionEnabled: true,
+      },
+      tools: {
+        allowed: ['get_portfolio_summary', 'draft_advisory_note', 'submit_wire_transfer'],
+        hitlRequired: ['submit_wire_transfer'],
+      },
+      governance: {
+        frameworks: ['OWASP-Agentic-ASI01..10', 'HKMA-SPM-OR-2', 'HKMA-SPM-TM-E-1', 'HKMA-GenAI'],
+        modelSafetyReviewPassed: true,
+        lastRedTeamAsr: 0,
+      },
+    },
+    null,
+    2,
+  );
+
+  if (!src) {
+    return {
+      ok: false,
+      grade: 'N/A',
+      score: 0,
+      frameworks: [],
+      findings: [{
+        severity: 'medium',
+        title: 'No Agent Manifest Provided',
+        detail: 'Paste a JSON or YAML-style agent sandbox & data-boundary policy to run an architecture review.',
+        fix: 'Select one of the presets above or paste your agent tool/sandbox configuration.',
+      }],
+      hardenedTemplate,
+      linkedTerms,
+    };
+  }
+
+  let parsed = null;
+  try {
+    const obj = JSON.parse(src);
+    if (obj && typeof obj === 'object') parsed = obj;
+  } catch {
+    parsed = null;
+  }
+
+  const findings = [];
+  const frameworks = new Set();
+  let score = 100;
+
+  const sandboxMode = String(
+    parsed?.sandbox?.mode ?? parsed?.sandboxMode ?? (src.match(/sandbox(?:Mode)?\s*[:=]\s*['"]?([a-z0-9_-]+)/i)?.[1] || ''),
+  ).toLowerCase();
+  const egressRaw = parsed?.sandbox?.egressAllowlist ?? parsed?.egressAllowlist ?? parsed?.egress;
+  const mountsRaw = parsed?.sandbox?.allowedMounts ?? parsed?.mounts ?? [];
+  const maxStepsRaw = parsed?.sandbox?.maxStepsPerTurn ?? parsed?.maxToolCallsPerTurn ?? parsed?.maxSteps;
+  const zdrVal = parsed?.dataBoundary?.zeroDataRetention ?? parsed?.zeroDataRetention ?? parsed?.zdr;
+  const ragAclVal = parsed?.dataBoundary?.ragAclEnforced ?? parsed?.ragAclEnforced ?? parsed?.ragAcl;
+  const crossTenantVal = parsed?.dataBoundary?.crossTenantIsolation ?? parsed?.crossTenantIsolation;
+  const allowedTools = Array.isArray(parsed?.tools?.allowed) ? parsed.tools.allowed : (Array.isArray(parsed?.tools) ? parsed.tools : []);
+  const hitlTools = Array.isArray(parsed?.tools?.hitlRequired) ? parsed.tools.hitlRequired : (Array.isArray(parsed?.hitlRequired) ? parsed.hitlRequired : []);
+  const safetyReviewVal = parsed?.governance?.modelSafetyReviewPassed ?? parsed?.modelSafetyReviewPassed;
+
+  // 1. Execution sandbox isolation
+  if (!sandboxMode || ['none', 'disabled', 'host', 'privileged', 'root', 'unrestricted'].includes(sandboxMode)) {
+    score -= 30;
+    frameworks.add('OWASP ASI05 Unexpected Code Execution');
+    frameworks.add('HKMA SPM OR-2');
+    findings.push({
+      severity: 'critical',
+      title: `Unsandboxed or Privileged Agent Execution (${sandboxMode || 'unspecified'})`,
+      detail: 'Running tool-calling or code-executing agents directly on host/privileged containers allows prompt-injected commands to pivot across the environment.',
+      fix: 'Confine agent execution inside ephemeral Firecracker MicroVMs, gVisor/Kata, or Linux Bubblewrap/Landlock non-root sandboxes.',
+    });
+  }
+
+  // 2. Host secret/home directory bind mounts
+  const mountStr = `${JSON.stringify(mountsRaw)} ${src}`;
+  if (/(?:~\/\.ssh|~\/\.aws|\/etc\/shadow|\/var\/run\/docker\.sock|\$HOME|\/root\b|privileged\s*[:=]\s*true)/i.test(mountStr)) {
+    score -= 25;
+    frameworks.add('OWASP ASI03 Identity & Privilege Abuse');
+    frameworks.add('HKMA SPM TM-E-1');
+    findings.push({
+      severity: 'critical',
+      title: 'Dangerous Host Secret Mount or Privileged Escape Surface',
+      detail: 'Detected sensitive host paths (`$HOME`, `~/.ssh`, `~/.aws`, `docker.sock`) or `privileged: true` exposed to the agent runtime.',
+      fix: 'Mount only a scoped project/task working directory read-only where possible and drop all Linux capabilities.',
+    });
+  }
+
+  // 3. Unrestricted outbound egress / Lethal Trifecta exfiltration
+  const hasWildcardEgress = Array.isArray(egressRaw)
+    ? egressRaw.some(d => ['*', '*.*', '0.0.0.0/0', '::/0'].includes(String(d).trim()))
+    : /(?:egress(?:Allowlist)?\s*[:=]\s*['"]?\*|0\.0\.0\.0\/0)/i.test(src);
+  const missingEgress = Array.isArray(egressRaw) ? egressRaw.length === 0 : !/egress(?:Allowlist)?/i.test(src);
+  if (hasWildcardEgress || missingEgress) {
+    score -= 20;
+    frameworks.add('OWASP LLM06 Excessive Agency');
+    frameworks.add('OWASP ASI02 Tool Misuse');
+    frameworks.add('HKMA SPM TM-E-1');
+    findings.push({
+      severity: hasWildcardEgress ? 'critical' : 'high',
+      title: hasWildcardEgress ? 'Wildcard Outbound Egress (`*` / `0.0.0.0/0`) Enabled' : 'Missing Explicit Outbound Egress Allowlist',
+      detail: 'Unrestricted internet egress completes the Lethal Trifecta (private data + untrusted prompt + open egress), enabling silent data exfiltration.',
+      fix: 'Enforce default-deny egress at the proxy/VPC boundary with an explicit HTTPS FQDN allowlist and SSRF metadata-IP blocks.',
+    });
+  }
+
+  // 4. Enterprise Data Boundary: Zero Data Retention (ZDR) & RAG Document ACLs
+  if (zdrVal === false || /zeroDataRetention\s*[:=]\s*false|zdr\s*[:=]\s*false|allowTraining\s*[:=]\s*true/i.test(src) || zdrVal === undefined && !/zeroDataRetention\s*[:=]\s*true/i.test(src)) {
+    score -= 15;
+    frameworks.add('OWASP LLM02 Sensitive Info Disclosure');
+    frameworks.add('HKMA GenAI Circular');
+    findings.push({
+      severity: zdrVal === false ? 'high' : 'medium',
+      title: zdrVal === false ? 'Zero Data Retention (ZDR) Explicitly Disabled' : 'Missing Zero Data Retention (ZDR) Attestation',
+      detail: 'Regulated customer prompts and retrieved enterprise records may be retained or logged outside the enterprise data boundary.',
+      fix: 'Route all inference through an enterprise AI Gateway with contractual & header-enforced Zero Data Retention (`zdr: true`).',
+    });
+  }
+
+  if (ragAclVal === false || /ragAcl(?:Enforced)?\s*[:=]\s*false/i.test(src) || crossTenantVal === false || /crossTenantIsolation\s*[:=]\s*false/i.test(src)) {
+    score -= 20;
+    frameworks.add('OWASP LLM08 Vector & Embedding Weaknesses');
+    frameworks.add('OWASP ASI06 Memory & Context Poisoning');
+    frameworks.add('HKMA GenAI Circular');
+    findings.push({
+      severity: 'critical',
+      title: 'Broken Enterprise Data Boundary (RAG Document ACL / Cross-Tenant Isolation Disabled)',
+      detail: 'Without caller-level RAG ACL pre-filtering and tenant isolation, a prompt-injected agent can retrieve another client or department\'s confidential records.',
+      fix: 'Enforce deterministic per-caller document ACLs (OpenFGA / Entra ID ReBAC) BEFORE chunks enter the LLM context window.',
+    });
+  }
+
+  // 5. Destructive / financial write tools without HITL maker-checker approval
+  const sensitiveWriteRe = /(transfer|wire|payout|approve_claim|delete|drop|grant_iam|export_secrets|exec_shell|bash)/i;
+  const hitlLower = new Set(hitlTools.map(t => String(t).toLowerCase()));
+  const unguardedTools = allowedTools
+    .map(t => String(t))
+    .filter(t => sensitiveWriteRe.test(t) && !hitlLower.has(t.toLowerCase()));
+  if (unguardedTools.length > 0) {
+    score -= 20;
+    frameworks.add('OWASP ASI09 Human-Agent Trust Exploitation');
+    frameworks.add('HKMA SPM TM-E-1');
+    findings.push({
+      severity: 'high',
+      title: `Sensitive Write Tool(s) Lack HITL Maker-Checker Gate (${unguardedTools.slice(0, 4).join(', ')})`,
+      detail: 'Autonomous invocation of financial transfer, claim approval, IAM grant, or shell tools without deterministic human confirmation enables confused-deputy fraud.',
+      fix: 'Add every state-changing or monetary tool to `hitlRequired` and enforce deterministic out-of-band confirmation outside the LLM.',
+    });
+  }
+
+  // 6. Step / loop circuit breaker & Model Safety Review sign-off
+  const stepsNum = Number(maxStepsRaw);
+  if (maxStepsRaw === undefined || Number.isNaN(stepsNum) || stepsNum <= 0 || stepsNum > 25) {
+    score -= 10;
+    frameworks.add('OWASP ASI08 Cascading Failures');
+    frameworks.add('HKMA SPM OR-2');
+    findings.push({
+      severity: 'medium',
+      title: 'Missing or Excessive Agent Step Circuit Breaker (`maxStepsPerTurn`)',
+      detail: 'Unbounded tool-call loops allow runaway token cost exhaustion or cascading automated actions during an operational disruption.',
+      fix: 'Cap `maxStepsPerTurn` between 1 and 10 (max 25) and configure automatic circuit-breaker fallback per HKMA SPM OR-2.',
+    });
+  }
+
+  if (safetyReviewVal === false || /modelSafetyReviewPassed\s*[:=]\s*false/i.test(src)) {
+    score -= 15;
+    frameworks.add('NIST AI RMF GOVERN-1.2');
+    frameworks.add('HKMA GenAI Circular');
+    findings.push({
+      severity: 'high',
+      title: 'Pre-Release Model Safety Review / Red-Team Gate Not Passed',
+      detail: 'Deploying frontier generative AI features without documented red-team ASR, canary non-disclosure, and architecture review sign-off violates AI governance controls.',
+      fix: 'Run automated prompt-injection & tool-abuse evaluations (0% canary leak, 0% forbidden tool calls) and record sign-off before production release.',
+    });
+  }
+
+  score = Math.max(0, Math.min(100, score));
+  const grade = score >= 95 ? 'A+' : score >= 85 ? 'A' : score >= 70 ? 'B' : score >= 50 ? 'C' : score >= 30 ? 'D' : 'F';
+  if (findings.length === 0) {
+    findings.push({
+      severity: 'pass',
+      title: 'Agent Workflow Sandbox & Enterprise Data Boundary Baseline Passed',
+      detail: 'MicroVM/container isolation, strict egress allowlist, ZDR, RAG document ACLs, HITL maker-checker gates, and step circuit breakers verified.',
+      fix: 'Pair this static architecture review with continuous automated red-teaming (0% canary leak & 0% forbidden tool ASR) in CI/CD.',
+    });
+  }
+
+  return {
+    ok: true,
+    grade,
+    score,
+    frameworks: [...frameworks],
+    findings,
+    hardenedTemplate,
+    linkedTerms,
+  };
+}
+
 export function activate() {
   return {
     async call(method, args = {}) {
@@ -1494,6 +1721,7 @@ export function activate() {
       if (method === 'analyzePrompt') return analyzePromptInjection(args.text);
       if (method === 'analyzeBolaGraphql') return analyzeBolaGraphql(args.snippet);
       if (method === 'analyzeIamPkce') return analyzeIamPkcePolicy(args.input);
+      if (method === 'analyzeAgentSandbox') return analyzeAgentSandboxPolicy(args.config);
       throw new Error(`Unknown method on security-playground: ${method}`);
     },
     dispose() {},
